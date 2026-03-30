@@ -1,0 +1,33 @@
+{
+	"name": "Synapse_staging_VolumesbyCryptoExchanges",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Synapse",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "Kripto/Target/Synapse_staging"
+		},
+		"annotations": [],
+		"type": "AzureSqlDWTable",
+		"schema": [
+			{
+				"name": "Date",
+				"type": "varchar"
+			},
+			{
+				"name": "CryptoExchange",
+				"type": "varchar"
+			},
+			{
+				"name": "JsonFormat",
+				"type": "varchar"
+			}
+		],
+		"typeProperties": {
+			"schema": "staging",
+			"table": "VolumesbyCryptoExchanges"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

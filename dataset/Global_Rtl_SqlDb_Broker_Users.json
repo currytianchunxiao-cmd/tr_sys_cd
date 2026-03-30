@@ -1,0 +1,364 @@
+{
+	"name": "Global_Rtl_SqlDb_Broker_Users",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Global_Rtl_SqlDb_Broker",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "SqlServerTable",
+		"schema": [
+			{
+				"name": "Id",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "Email",
+				"type": "nvarchar"
+			},
+			{
+				"name": "FirstName",
+				"type": "nvarchar"
+			},
+			{
+				"name": "LastName",
+				"type": "nvarchar"
+			},
+			{
+				"name": "BirthDay",
+				"type": "datetime",
+				"precision": 23,
+				"scale": 3
+			},
+			{
+				"name": "Status",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "EmailConfirmedAt",
+				"type": "datetime",
+				"precision": 23,
+				"scale": 3
+			},
+			{
+				"name": "ConfirmedTermsAndConditions",
+				"type": "datetime",
+				"precision": 23,
+				"scale": 3
+			},
+			{
+				"name": "AuthenticatorType",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "TwoFactorSecret",
+				"type": "nvarchar"
+			},
+			{
+				"name": "CountryCodeContactPhone",
+				"type": "nvarchar"
+			},
+			{
+				"name": "ResetPasswordToken",
+				"type": "nvarchar"
+			},
+			{
+				"name": "ResetPasswordSentAt",
+				"type": "datetime",
+				"precision": 23,
+				"scale": 3
+			},
+			{
+				"name": "LastPasswordChangeDate",
+				"type": "datetime",
+				"precision": 23,
+				"scale": 3
+			},
+			{
+				"name": "LastSmsSentAt",
+				"type": "datetime",
+				"precision": 23,
+				"scale": 3
+			},
+			{
+				"name": "SessionTimeout",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "SmsCounter",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "CreatedDate",
+				"type": "datetime",
+				"precision": 23,
+				"scale": 3
+			},
+			{
+				"name": "CreatedBy",
+				"type": "nvarchar"
+			},
+			{
+				"name": "UpdatedDate",
+				"type": "datetime",
+				"precision": 23,
+				"scale": 3
+			},
+			{
+				"name": "UpdatedBy",
+				"type": "nvarchar"
+			},
+			{
+				"name": "LastLoginAt",
+				"type": "datetime",
+				"precision": 23,
+				"scale": 3
+			},
+			{
+				"name": "LastLoginIp",
+				"type": "nvarchar"
+			},
+			{
+				"name": "CurrentLoginAt",
+				"type": "datetime",
+				"precision": 23,
+				"scale": 3
+			},
+			{
+				"name": "CurrentLoginIp",
+				"type": "nvarchar"
+			},
+			{
+				"name": "ConfirmationToken",
+				"type": "nvarchar"
+			},
+			{
+				"name": "ConfirmationTokenSendAt",
+				"type": "datetime",
+				"precision": 23,
+				"scale": 3
+			},
+			{
+				"name": "ConfirmedAccountByTheUser",
+				"type": "datetime",
+				"precision": 23,
+				"scale": 3
+			},
+			{
+				"name": "LoginCount",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "IdNumber",
+				"type": "nvarchar"
+			},
+			{
+				"name": "LastLoginCountry",
+				"type": "nvarchar"
+			},
+			{
+				"name": "InvestAccountId",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "AddressCity",
+				"type": "nvarchar"
+			},
+			{
+				"name": "AddressTown",
+				"type": "nvarchar"
+			},
+			{
+				"name": "AddressDistrict",
+				"type": "nvarchar"
+			},
+			{
+				"name": "EmailConfirmed",
+				"type": "bit"
+			},
+			{
+				"name": "PasswordHash",
+				"type": "nvarchar"
+			},
+			{
+				"name": "SecurityStamp",
+				"type": "nvarchar"
+			},
+			{
+				"name": "PhoneNumber",
+				"type": "nvarchar"
+			},
+			{
+				"name": "PhoneNumberConfirmed",
+				"type": "bit"
+			},
+			{
+				"name": "TwoFactorEnabled",
+				"type": "bit"
+			},
+			{
+				"name": "LockoutEndDateUtc",
+				"type": "datetime",
+				"precision": 23,
+				"scale": 3
+			},
+			{
+				"name": "LockoutEnabled",
+				"type": "bit"
+			},
+			{
+				"name": "AccessFailedCount",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "UserName",
+				"type": "nvarchar"
+			},
+			{
+				"name": "Level",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "SimCardCurrentNetwork",
+				"type": "nvarchar"
+			},
+			{
+				"name": "TransactionCode",
+				"type": "nvarchar"
+			},
+			{
+				"name": "OldEmails",
+				"type": "nvarchar"
+			},
+			{
+				"name": "Address",
+				"type": "nvarchar"
+			},
+			{
+				"name": "BrokerId",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "Gender",
+				"type": "smallint",
+				"precision": 5
+			},
+			{
+				"name": "NormalizedEmail",
+				"type": "nvarchar"
+			},
+			{
+				"name": "NormalizedUserName",
+				"type": "nvarchar"
+			},
+			{
+				"name": "ConcurrencyStamp",
+				"type": "nvarchar"
+			},
+			{
+				"name": "LockoutEnd",
+				"type": "datetimeoffset",
+				"scale": 7
+			},
+			{
+				"name": "Flag",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "PhishingCode",
+				"type": "nvarchar"
+			},
+			{
+				"name": "Pin",
+				"type": "nvarchar"
+			},
+			{
+				"name": "PinCount",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "PinDate",
+				"type": "datetime",
+				"precision": 23,
+				"scale": 3
+			},
+			{
+				"name": "RegisterToken",
+				"type": "nvarchar"
+			},
+			{
+				"name": "CreditCardPayment",
+				"type": "bit"
+			},
+			{
+				"name": "IsTestUser",
+				"type": "bit"
+			},
+			{
+				"name": "AuthSecret",
+				"type": "nvarchar"
+			},
+			{
+				"name": "SkipDeviceVerification",
+				"type": "bit"
+			},
+			{
+				"name": "CountryId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "MemberType",
+				"type": "varchar"
+			},
+			{
+				"name": "NationalityId",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "UserType",
+				"type": "tinyint",
+				"precision": 3
+			},
+			{
+				"name": "UserJobId",
+				"type": "smallint",
+				"precision": 5
+			},
+			{
+				"name": "IsBtcTurkStaff",
+				"type": "bit"
+			},
+			{
+				"name": "RegistrationCompleted",
+				"type": "bit"
+			},
+			{
+				"name": "BlackGateMigrationStatus",
+				"type": "varchar"
+			},
+			{
+				"name": "PasswordMigrationStatus",
+				"type": "tinyint",
+				"precision": 3
+			}
+		],
+		"typeProperties": {
+			"schema": "dbo",
+			"table": "Users"
+		}
+	}
+}

@@ -1,0 +1,78 @@
+{
+	"name": "SqlDB_AddressAmountPair",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "jirxpaehk9_CryptoWalletServiceLive",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "SqlServerTable",
+		"schema": [
+			{
+				"name": "Id",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "AssetId",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "Address",
+				"type": "nvarchar"
+			},
+			{
+				"name": "AddressType",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "DecimalBalance",
+				"type": "decimal",
+				"precision": 28,
+				"scale": 8
+			},
+			{
+				"name": "Notice",
+				"type": "nvarchar"
+			},
+			{
+				"name": "CreatedDate",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "CreatedBy",
+				"type": "nvarchar"
+			},
+			{
+				"name": "UpdatedDate",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "UpdatedBy",
+				"type": "nvarchar"
+			},
+			{
+				"name": "RowVersion",
+				"type": "timestamp"
+			},
+			{
+				"name": "BrokerId",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "BrokerWalletId",
+				"type": "int",
+				"precision": 10
+			}
+		],
+		"typeProperties": {
+			"schema": "dbo",
+			"table": "AddressAmountPair"
+		}
+	}
+}

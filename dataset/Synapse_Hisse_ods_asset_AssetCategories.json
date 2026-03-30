@@ -1,0 +1,60 @@
+{
+	"name": "Synapse_Hisse_ods_asset_AssetCategories",
+	"properties": {
+		"annotations": [],
+		"type": "SqlPoolTable",
+		"schema": [
+			{
+				"name": "Id",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "AssetId",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "CategoryId",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "IsDeleted",
+				"type": "bit"
+			},
+			{
+				"name": "CreatedAt",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "CreatedBy",
+				"type": "nvarchar"
+			},
+			{
+				"name": "UpdatedAt",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "UpdatedBy",
+				"type": "nvarchar"
+			},
+			{
+				"name": "EtlDate",
+				"type": "datetime",
+				"precision": 23,
+				"scale": 3
+			}
+		],
+		"typeProperties": {
+			"schema": "ods_asset",
+			"table": "AssetCategories"
+		},
+		"sqlPool": {
+			"referenceName": "sqlhisseprod",
+			"type": "SqlPoolReference"
+		}
+	}
+}

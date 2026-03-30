@@ -1,0 +1,41 @@
+{
+	"name": "SourceDataset_4he",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "AzureBlobStorage",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "Excel",
+		"typeProperties": {
+			"sheetName": "Sayfa1",
+			"location": {
+				"type": "AzureBlobStorageLocation",
+				"fileName": "ITBTC-34511_data.xlsx",
+				"folderPath": "DataScience/DWH/Adhocs",
+				"container": "btcturkfsproddwh"
+			},
+			"firstRowAsHeader": false
+		},
+		"schema": [
+			{
+				"type": "String"
+			},
+			{
+				"type": "String"
+			},
+			{
+				"type": "String"
+			},
+			{
+				"type": "String"
+			},
+			{
+				"type": "String"
+			},
+			{
+				"type": "String"
+			}
+		]
+	}
+}

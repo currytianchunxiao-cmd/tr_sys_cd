@@ -1,0 +1,436 @@
+{
+    "name": "PL_INI_Global_Rtl_Broker_CrossTrades",
+    "properties": {
+        "activities": [
+            {
+                "name": "ods_global_rtl_CrossTrades",
+                "type": "Copy",
+                "dependsOn": [
+                    {
+                        "activity": "staging_global_rtl_CrossTrades",
+                        "dependencyConditions": [
+                            "Succeeded"
+                        ]
+                    }
+                ],
+                "policy": {
+                    "timeout": "0.01:30:00",
+                    "retry": 2,
+                    "retryIntervalInSeconds": 60,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "source": {
+                        "type": "SqlDWSource",
+                        "sqlReaderQuery": "SELECT [Id]\n      ,[OrderId]\n      ,[TradeResultId]\n      ,CONVERT(NUMERIC(28, 16), CAST([Price] AS FLOAT)) as [Price]\n      ,DATEADD(MILLISECOND, [CreatedDate] % 1000, DATEADD(SECOND, [CreatedDate] / 1000, CAST('1970-01-01' as datetime2(3)))) as [CreatedDate]\n      ,[CreatedBy] as [UpdatedBy]\n      ,DATEADD(MILLISECOND, [CreatedDate] % 1000, DATEADD(SECOND, [CreatedDate] / 1000, CAST('1970-01-01' as datetime2(3)))) as [UpdatedDate]\n      ,[CreatedBy]\n      ,[PairId]\n      ,[Pairsymbol]\n      ,[BrokerId]\n      ,[OrderType]\n      ,[FeeType]\n      ,CONVERT(NUMERIC(28, 16), CAST([Amount] AS FLOAT)) as [Amount]\n      ,CONVERT(NUMERIC(28, 16), CAST([TryVolume] AS FLOAT)) as [TryVolume]\n      ,CONVERT(NUMERIC(28, 16), CAST([numeratorAmount] AS FLOAT)) as [numeratorAmount]\n      ,CONVERT(NUMERIC(28, 16), CAST([denominatorAmount] AS FLOAT)) as [denominatorAmount]\n      ,cast(dateadd(hour,3,getdate()) as datetime) as EtlDate\n  FROM [staging_global_rtl].[CrossTrades]",
+                        "queryTimeout": "01:30:00",
+                        "partitionOption": "None"
+                    },
+                    "sink": {
+                        "type": "SqlDWSink",
+                        "preCopyScript": "truncate table [ods_global_rtl].[CrossTrades];",
+                        "allowPolyBase": true,
+                        "polyBaseSettings": {
+                            "rejectValue": 0,
+                            "rejectType": "value",
+                            "useTypeDefault": false
+                        },
+                        "disableMetricsCollection": false
+                    },
+                    "enableStaging": true,
+                    "stagingSettings": {
+                        "linkedServiceName": {
+                            "referenceName": "AzureDataLakeStorage_Btcturk",
+                            "type": "LinkedServiceReference"
+                        },
+                        "path": "polybase"
+                    },
+                    "enableSkipIncompatibleRow": false,
+                    "translator": {
+                        "type": "TabularTranslator",
+                        "mappings": [
+                            {
+                                "source": {
+                                    "name": "Id",
+                                    "type": "Int64"
+                                },
+                                "sink": {
+                                    "name": "Id",
+                                    "type": "Int64"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "OrderId",
+                                    "type": "Int64"
+                                },
+                                "sink": {
+                                    "name": "OrderId",
+                                    "type": "Int64"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "TradeResultId",
+                                    "type": "Int64"
+                                },
+                                "sink": {
+                                    "name": "TradeResultId",
+                                    "type": "Int64"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "Price",
+                                    "type": "Decimal"
+                                },
+                                "sink": {
+                                    "name": "Price",
+                                    "type": "Decimal"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "CreatedDate",
+                                    "type": "DateTime"
+                                },
+                                "sink": {
+                                    "name": "CreatedDate",
+                                    "type": "DateTime"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "CreatedBy",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "CreatedBy",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "UpdatedDate",
+                                    "type": "DateTime"
+                                },
+                                "sink": {
+                                    "name": "UpdatedDate",
+                                    "type": "DateTime"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "UpdatedBy",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "UpdatedBy",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "OrderType",
+                                    "type": "Int16"
+                                },
+                                "sink": {
+                                    "name": "OrderType",
+                                    "type": "Int32"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "FeeType",
+                                    "type": "Int16"
+                                },
+                                "sink": {
+                                    "name": "FeeType",
+                                    "type": "Int32"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "PairId",
+                                    "type": "Int64"
+                                },
+                                "sink": {
+                                    "name": "PairId",
+                                    "type": "Int64"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "Amount",
+                                    "type": "Decimal"
+                                },
+                                "sink": {
+                                    "name": "Amount",
+                                    "type": "Decimal"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "BrokerId",
+                                    "type": "Int32"
+                                },
+                                "sink": {
+                                    "name": "BrokerId",
+                                    "type": "Int32"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "numeratorAmount",
+                                    "type": "Decimal"
+                                },
+                                "sink": {
+                                    "name": "NumeratorAmount",
+                                    "type": "Decimal"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "denominatorAmount",
+                                    "type": "Decimal"
+                                },
+                                "sink": {
+                                    "name": "DenominatorAmount",
+                                    "type": "Decimal"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "TryVolume",
+                                    "type": "Decimal"
+                                },
+                                "sink": {
+                                    "name": "TryVolume",
+                                    "type": "Decimal"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "EtlDate",
+                                    "type": "DateTime"
+                                },
+                                "sink": {
+                                    "name": "EtlDate",
+                                    "type": "DateTime"
+                                }
+                            }
+                        ]
+                    }
+                },
+                "inputs": [
+                    {
+                        "referenceName": "Synapse_staging_global_rtl_CrossTrades_Mongo",
+                        "type": "DatasetReference"
+                    }
+                ],
+                "outputs": [
+                    {
+                        "referenceName": "Synapse_ods_global_rtl_CrossTrades",
+                        "type": "DatasetReference"
+                    }
+                ]
+            },
+            {
+                "name": "staging_global_rtl_CrossTrades",
+                "type": "Copy",
+                "dependsOn": [],
+                "policy": {
+                    "timeout": "0.01:30:00",
+                    "retry": 2,
+                    "retryIntervalInSeconds": 60,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "source": {
+                        "type": "MongoDbAtlasSource",
+                        "batchSize": 100
+                    },
+                    "sink": {
+                        "type": "SqlDWSink",
+                        "preCopyScript": "truncate table [staging_global_rtl].[CrossTrades];",
+                        "allowCopyCommand": true,
+                        "disableMetricsCollection": false
+                    },
+                    "enableStaging": true,
+                    "stagingSettings": {
+                        "linkedServiceName": {
+                            "referenceName": "AzureDataLakeStorage_Btcturk",
+                            "type": "LinkedServiceReference"
+                        },
+                        "path": "polybase"
+                    },
+                    "enableSkipIncompatibleRow": false,
+                    "translator": {
+                        "type": "TabularTranslator",
+                        "mappings": [
+                            {
+                                "source": {
+                                    "path": "$['_id']"
+                                },
+                                "sink": {
+                                    "name": "Id",
+                                    "type": "Int64"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "path": "$['tradeResultId']"
+                                },
+                                "sink": {
+                                    "name": "TradeResultId",
+                                    "type": "Int64"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "path": "$['orderId']"
+                                },
+                                "sink": {
+                                    "name": "OrderId",
+                                    "type": "Int64"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "path": "$['price']['$numberDecimal']"
+                                },
+                                "sink": {
+                                    "name": "Price",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "path": "$['createdAt']['$date']"
+                                },
+                                "sink": {
+                                    "name": "CreatedDate",
+                                    "type": "Int64"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "path": "$['createdBy']"
+                                },
+                                "sink": {
+                                    "name": "CreatedBy",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "path": "$['side']"
+                                },
+                                "sink": {
+                                    "name": "OrderType",
+                                    "type": "Int16"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "path": "$['feeType']"
+                                },
+                                "sink": {
+                                    "name": "FeeType",
+                                    "type": "Int16"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "path": "$['pairId']"
+                                },
+                                "sink": {
+                                    "name": "PairId",
+                                    "type": "Int64"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "path": "$['pairSymbol']"
+                                },
+                                "sink": {
+                                    "name": "PairSymbol",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "path": "$['amount']['$numberDecimal']"
+                                },
+                                "sink": {
+                                    "name": "Amount",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "path": "$['brokerId']"
+                                },
+                                "sink": {
+                                    "name": "BrokerId",
+                                    "type": "Int32"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "path": "$['tryVolume']['$numberDecimal']"
+                                },
+                                "sink": {
+                                    "name": "TryVolume",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "path": "$['numeratorAmount']['$numberDecimal']"
+                                },
+                                "sink": {
+                                    "name": "NumeratorAmount",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "path": "$['denominatorAmount']['$numberDecimal']"
+                                },
+                                "sink": {
+                                    "name": "DenominatorAmount",
+                                    "type": "String"
+                                }
+                            }
+                        ],
+                        "collectionReference": "",
+                        "mapComplexValuesToString": false
+                    }
+                },
+                "inputs": [
+                    {
+                        "referenceName": "Global_Rtl_MongoDb_Trading_CrossTrades",
+                        "type": "DatasetReference"
+                    }
+                ],
+                "outputs": [
+                    {
+                        "referenceName": "Synapse_staging_global_rtl_CrossTrades_Mongo",
+                        "type": "DatasetReference"
+                    }
+                ]
+            }
+        ],
+        "folder": {
+            "name": "Kripto/Global_Retail/Initial_ods"
+        },
+        "annotations": [],
+        "lastPublishTime": "2024-06-27T12:41:51Z"
+    },
+    "type": "Microsoft.Synapse/workspaces/pipelines"
+}

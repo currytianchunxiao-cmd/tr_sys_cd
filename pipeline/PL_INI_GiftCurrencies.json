@@ -1,0 +1,387 @@
+{
+    "name": "PL_INI_GiftCurrencies",
+    "properties": {
+        "activities": [
+            {
+                "name": "ods_giftcurrencies",
+                "type": "Copy",
+                "dependsOn": [],
+                "policy": {
+                    "timeout": "0.01:30:00",
+                    "retry": 2,
+                    "retryIntervalInSeconds": 60,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [
+                    {
+                        "name": "Source",
+                        "value": "dbo.GiftCurrencies"
+                    },
+                    {
+                        "name": "Destination",
+                        "value": "dbo.GiftCurrencies"
+                    }
+                ],
+                "typeProperties": {
+                    "source": {
+                        "type": "AzureSqlSource",
+                        "additionalColumns": [
+                            {
+                                "name": "EtlDate",
+                                "value": {
+                                    "value": "@addhours(utcnow(),3)",
+                                    "type": "Expression"
+                                }
+                            }
+                        ],
+                        "partitionOption": "None"
+                    },
+                    "sink": {
+                        "type": "SqlDWSink",
+                        "preCopyScript": "truncate table [ods].[GiftCurrencies];",
+                        "writeBehavior": "Insert",
+                        "sqlWriterUseTableLock": false,
+                        "disableMetricsCollection": false
+                    },
+                    "enableStaging": false,
+                    "translator": {
+                        "type": "TabularTranslator",
+                        "mappings": [
+                            {
+                                "source": {
+                                    "name": "Id",
+                                    "type": "Int64",
+                                    "physicalType": "bigint"
+                                },
+                                "sink": {
+                                    "name": "Id",
+                                    "type": "Int64",
+                                    "physicalType": "bigint"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "UserId",
+                                    "type": "Int64",
+                                    "physicalType": "bigint"
+                                },
+                                "sink": {
+                                    "name": "UserId",
+                                    "type": "Int64",
+                                    "physicalType": "bigint"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "CurrencyId",
+                                    "type": "Int64",
+                                    "physicalType": "bigint"
+                                },
+                                "sink": {
+                                    "name": "CurrencyId",
+                                    "type": "Int64",
+                                    "physicalType": "bigint"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "Amount",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 16,
+                                    "precision": 28
+                                },
+                                "sink": {
+                                    "name": "Amount",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 16,
+                                    "precision": 28
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "ExchangeCurrencyId",
+                                    "type": "Int64",
+                                    "physicalType": "bigint"
+                                },
+                                "sink": {
+                                    "name": "ExchangeCurrencyId",
+                                    "type": "Int64",
+                                    "physicalType": "bigint"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "ExchangeAmount",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 16,
+                                    "precision": 28
+                                },
+                                "sink": {
+                                    "name": "ExchangeAmount",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 16,
+                                    "precision": 28
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "Note",
+                                    "type": "String",
+                                    "physicalType": "ntext"
+                                },
+                                "sink": {
+                                    "name": "Note",
+                                    "type": "String",
+                                    "physicalType": "nvarchar"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "CancellationNote",
+                                    "type": "String",
+                                    "physicalType": "nvarchar"
+                                },
+                                "sink": {
+                                    "name": "CancellationNote",
+                                    "type": "String",
+                                    "physicalType": "nvarchar"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "Status",
+                                    "type": "String",
+                                    "physicalType": "nvarchar"
+                                },
+                                "sink": {
+                                    "name": "Status",
+                                    "type": "String",
+                                    "physicalType": "nvarchar"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "ExpiryDate",
+                                    "type": "DateTime",
+                                    "physicalType": "datetime2"
+                                },
+                                "sink": {
+                                    "name": "ExpiryDate",
+                                    "type": "DateTime",
+                                    "physicalType": "datetime2"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "CreatedDate",
+                                    "type": "DateTime",
+                                    "physicalType": "datetime2"
+                                },
+                                "sink": {
+                                    "name": "CreatedDate",
+                                    "type": "DateTime",
+                                    "physicalType": "datetime2"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "CreatedBy",
+                                    "type": "String",
+                                    "physicalType": "nvarchar"
+                                },
+                                "sink": {
+                                    "name": "CreatedBy",
+                                    "type": "String",
+                                    "physicalType": "nvarchar"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "UpdatedBy",
+                                    "type": "String",
+                                    "physicalType": "nvarchar"
+                                },
+                                "sink": {
+                                    "name": "UpdatedBy",
+                                    "type": "String",
+                                    "physicalType": "nvarchar"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "UpdatedDate",
+                                    "type": "DateTime",
+                                    "physicalType": "datetime2"
+                                },
+                                "sink": {
+                                    "name": "UpdatedDate",
+                                    "type": "DateTime",
+                                    "physicalType": "datetime2"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "Code",
+                                    "type": "String",
+                                    "physicalType": "nvarchar"
+                                },
+                                "sink": {
+                                    "name": "Code",
+                                    "type": "String",
+                                    "physicalType": "nvarchar"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "RowVersion",
+                                    "type": "Byte[]",
+                                    "physicalType": "timestamp"
+                                },
+                                "sink": {
+                                    "name": "RowVersion",
+                                    "type": "String",
+                                    "physicalType": "nvarchar"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "ActivatorUser",
+                                    "type": "Int64",
+                                    "physicalType": "bigint"
+                                },
+                                "sink": {
+                                    "name": "ActivatorUser",
+                                    "type": "Int64",
+                                    "physicalType": "bigint"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "ActivationDate",
+                                    "type": "DateTime",
+                                    "physicalType": "datetime2"
+                                },
+                                "sink": {
+                                    "name": "ActivationDate",
+                                    "type": "DateTime",
+                                    "physicalType": "datetime2"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "CardType",
+                                    "type": "String",
+                                    "physicalType": "ntext"
+                                },
+                                "sink": {
+                                    "name": "CardType",
+                                    "type": "String",
+                                    "physicalType": "nvarchar"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "CreatorIpAddress",
+                                    "type": "String",
+                                    "physicalType": "nvarchar"
+                                },
+                                "sink": {
+                                    "name": "CreatorIpAddress",
+                                    "type": "String",
+                                    "physicalType": "nvarchar"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "ActivatorIpAddress",
+                                    "type": "String",
+                                    "physicalType": "nvarchar"
+                                },
+                                "sink": {
+                                    "name": "ActivatorIpAddress",
+                                    "type": "String",
+                                    "physicalType": "nvarchar"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "UserWalletBlockId",
+                                    "type": "Int64",
+                                    "physicalType": "bigint"
+                                },
+                                "sink": {
+                                    "name": "UserWalletBlockId",
+                                    "type": "Int64",
+                                    "physicalType": "bigint"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "ChannelId",
+                                    "type": "String",
+                                    "physicalType": "nvarchar"
+                                },
+                                "sink": {
+                                    "name": "ChannelId",
+                                    "type": "String",
+                                    "physicalType": "nvarchar"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "BrokerId",
+                                    "type": "Int32",
+                                    "physicalType": "int"
+                                },
+                                "sink": {
+                                    "name": "BrokerId",
+                                    "type": "Int32",
+                                    "physicalType": "int"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "EtlDate",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "EtlDate",
+                                    "type": "DateTime",
+                                    "physicalType": "datetime"
+                                }
+                            }
+                        ],
+                        "typeConversion": true,
+                        "typeConversionSettings": {
+                            "allowDataTruncation": true,
+                            "treatBooleanAsNumber": false
+                        }
+                    }
+                },
+                "inputs": [
+                    {
+                        "referenceName": "SqlDB_GiftCurrencies",
+                        "type": "DatasetReference"
+                    }
+                ],
+                "outputs": [
+                    {
+                        "referenceName": "Synapse_ods_GiftCurrency",
+                        "type": "DatasetReference"
+                    }
+                ]
+            }
+        ],
+        "folder": {
+            "name": "Kripto/InitialODSData"
+        },
+        "annotations": [],
+        "lastPublishTime": "2023-07-26T13:02:39Z"
+    },
+    "type": "Microsoft.Synapse/workspaces/pipelines"
+}

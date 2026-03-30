@@ -1,0 +1,87 @@
+{
+	"name": "Global_Rtl_SqlDb_Broker_WithdrawalCommissions",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Global_Rtl_SqlDb_Broker",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "SqlServerTable",
+		"schema": [
+			{
+				"name": "Id",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "Limit",
+				"type": "decimal",
+				"precision": 28,
+				"scale": 16
+			},
+			{
+				"name": "Fee",
+				"type": "decimal",
+				"precision": 28,
+				"scale": 16
+			},
+			{
+				"name": "CurrencyId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "CurrencyName",
+				"type": "nvarchar"
+			},
+			{
+				"name": "FeeCurrencyId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "FeeCurrencyName",
+				"type": "nvarchar"
+			},
+			{
+				"name": "Type",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "CreatedDate",
+				"type": "datetime",
+				"precision": 23,
+				"scale": 3
+			},
+			{
+				"name": "CreatedBy",
+				"type": "nvarchar"
+			},
+			{
+				"name": "UpdatedDate",
+				"type": "datetime",
+				"precision": 23,
+				"scale": 3
+			},
+			{
+				"name": "UpdatedBy",
+				"type": "nvarchar"
+			},
+			{
+				"name": "CryptoChannel",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "CurrencyChannelId",
+				"type": "bigint",
+				"precision": 19
+			}
+		],
+		"typeProperties": {
+			"schema": "dbo",
+			"table": "WithdrawalCommissions"
+		}
+	}
+}

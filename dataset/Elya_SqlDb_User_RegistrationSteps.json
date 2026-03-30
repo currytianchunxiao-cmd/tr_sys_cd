@@ -1,0 +1,65 @@
+{
+	"name": "Elya_SqlDb_User_RegistrationSteps",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Elya_SqlDb_ElyaUser",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "Hisse/Source/Elya SqlDb User"
+		},
+		"annotations": [],
+		"type": "SqlServerTable",
+		"schema": [
+			{
+				"name": "Id",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "Key",
+				"type": "nvarchar"
+			},
+			{
+				"name": "Name",
+				"type": "nvarchar"
+			},
+			{
+				"name": "Order",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "CreatedAt",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "CreatedBy",
+				"type": "nvarchar"
+			},
+			{
+				"name": "UpdatedAt",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "UpdatedBy",
+				"type": "nvarchar"
+			},
+			{
+				"name": "IsDeleted",
+				"type": "bit"
+			},
+			{
+				"name": "IsDefaultOptionEnabled",
+				"type": "bit"
+			}
+		],
+		"typeProperties": {
+			"schema": "user",
+			"table": "RegistrationSteps"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

@@ -1,0 +1,97 @@
+{
+	"name": "Synapse_Staging_BasicStandingOrders",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Synapse",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "Kripto/Target/Synapse_staging"
+		},
+		"annotations": [],
+		"type": "AzureSqlDWTable",
+		"schema": [
+			{
+				"name": "Id",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "UserId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "Amount",
+				"type": "nvarchar"
+			},
+			{
+				"name": "StartDate",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "LastExecutedDate",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "NextExecutionDate",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "NotifyViaSms",
+				"type": "nvarchar"
+			},
+			{
+				"name": "NotifyViaEmail",
+				"type": "nvarchar"
+			},
+			{
+				"name": "NotifyViaPush",
+				"type": "nvarchar"
+			},
+			{
+				"name": "Status",
+				"type": "nvarchar"
+			},
+			{
+				"name": "FrequencyType",
+				"type": "nvarchar"
+			},
+			{
+				"name": "CreatedDate",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "CreatedBy",
+				"type": "nvarchar"
+			},
+			{
+				"name": "UpdatedDate",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "UpdatedBy",
+				"type": "nvarchar"
+			},
+			{
+				"name": "Occurance",
+				"type": "smallint",
+				"precision": 5
+			},
+			{
+				"name": "TotalPurchasedNumeratorAmount",
+				"type": "nvarchar"
+			}
+		],
+		"typeProperties": {
+			"schema": "staging",
+			"table": "BasicStandingOrders"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

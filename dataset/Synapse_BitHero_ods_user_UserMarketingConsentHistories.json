@@ -1,0 +1,67 @@
+{
+	"name": "Synapse_BitHero_ods_user_UserMarketingConsentHistories",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Synapse BitHero",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "BitHero/Target/Synapse_BitHero_ods_user"
+		},
+		"annotations": [],
+		"type": "AzureSqlDWTable",
+		"schema": [
+			{
+				"name": "Id",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "UserId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "MarketingConsent",
+				"type": "nvarchar"
+			},
+			{
+				"name": "Source",
+				"type": "nvarchar"
+			},
+			{
+				"name": "IsAllowed",
+				"type": "bit"
+			},
+			{
+				"name": "AgreementId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "CreatedBy",
+				"type": "nvarchar"
+			},
+			{
+				"name": "CreatedAt",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "ClientId",
+				"type": "nvarchar"
+			},
+			{
+				"name": "EtlDate",
+				"type": "datetime",
+				"precision": 23,
+				"scale": 3
+			}
+		],
+		"typeProperties": {
+			"schema": "ods_user",
+			"table": "UserMarketingConsentHistories"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

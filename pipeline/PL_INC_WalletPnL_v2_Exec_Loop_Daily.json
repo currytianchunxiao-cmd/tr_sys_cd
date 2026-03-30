@@ -1,0 +1,178 @@
+{
+    "name": "PL_INC_WalletPnL_v2_Exec_Loop_Daily",
+    "properties": {
+        "activities": [
+            {
+                "name": "Daily_DatePath",
+                "type": "Lookup",
+                "dependsOn": [],
+                "policy": {
+                    "timeout": "0.01:30:00",
+                    "retry": 2,
+                    "retryIntervalInSeconds": 60,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "source": {
+                        "type": "SqlDWSource",
+                        "sqlReaderQuery": "select format(min(CalendarDate),'yyyy-MM-dd') as DatePath,\ncast(min(CalendarDate) as date) as BeginDate,\ncast(max(CalendarDate) as date) as EndDate,\nformat(max(CalendarDate),'yyyy-MM-dd') as EndDatePath\nfrom [model].[DimCalendar]\nwhere [CalendarDate] between '2024-09-19' and '2024-11-14'",
+                        "queryTimeout": "01:30:00",
+                        "partitionOption": "None"
+                    },
+                    "dataset": {
+                        "referenceName": "Synapse_model_DimCalendar",
+                        "type": "DatasetReference"
+                    },
+                    "firstRowOnly": true
+                }
+            },
+            {
+                "name": "Until1",
+                "type": "Until",
+                "dependsOn": [
+                    {
+                        "activity": "Var_Date",
+                        "dependencyConditions": [
+                            "Succeeded"
+                        ]
+                    }
+                ],
+                "userProperties": [],
+                "typeProperties": {
+                    "expression": {
+                        "value": "@equals(variables('var_date'),activity('Daily_DatePath').output.firstRow.EndDatePath)",
+                        "type": "Expression"
+                    },
+                    "activities": [
+                        {
+                            "name": "Date_Path",
+                            "type": "Lookup",
+                            "dependsOn": [
+                                {
+                                    "activity": "spWalletPnL_v2",
+                                    "dependencyConditions": [
+                                        "Succeeded"
+                                    ]
+                                }
+                            ],
+                            "policy": {
+                                "timeout": "0.01:30:00",
+                                "retry": 2,
+                                "retryIntervalInSeconds": 30,
+                                "secureOutput": false,
+                                "secureInput": false
+                            },
+                            "userProperties": [],
+                            "typeProperties": {
+                                "source": {
+                                    "type": "SqlDWSource",
+                                    "sqlReaderQuery": {
+                                        "value": "select  cast(dateadd(day,1,CalendarDate) as varchar)  as Dates \nfrom [model].[DimCalendar]\nwhere 1=1\nand format(CalendarDate,'yyyy-MM-dd')='@{variables('var_date')}'",
+                                        "type": "Expression"
+                                    },
+                                    "queryTimeout": "01:30:00",
+                                    "partitionOption": "None"
+                                },
+                                "dataset": {
+                                    "referenceName": "Synapse_model_DimCalendar",
+                                    "type": "DatasetReference"
+                                }
+                            }
+                        },
+                        {
+                            "name": "Var_Date_Update",
+                            "type": "SetVariable",
+                            "dependsOn": [
+                                {
+                                    "activity": "Date_Path",
+                                    "dependencyConditions": [
+                                        "Succeeded"
+                                    ]
+                                }
+                            ],
+                            "policy": {
+                                "secureOutput": false,
+                                "secureInput": false
+                            },
+                            "userProperties": [],
+                            "typeProperties": {
+                                "variableName": "var_date",
+                                "value": {
+                                    "value": "@activity('Date_Path').output.firstRow.dates",
+                                    "type": "Expression"
+                                }
+                            }
+                        },
+                        {
+                            "name": "spWalletPnL_v2",
+                            "type": "SqlPoolStoredProcedure",
+                            "dependsOn": [],
+                            "policy": {
+                                "timeout": "0.01:30:00",
+                                "retry": 0,
+                                "retryIntervalInSeconds": 30,
+                                "secureOutput": false,
+                                "secureInput": false
+                            },
+                            "userProperties": [],
+                            "sqlPool": {
+                                "referenceName": "sqlbtcturkprod",
+                                "type": "SqlPoolReference"
+                            },
+                            "typeProperties": {
+                                "storedProcedureName": "[pnl].[spWalletPnL_v2]",
+                                "storedProcedureParameters": {
+                                    "date": {
+                                        "value": {
+                                            "value": "@variables('var_date')",
+                                            "type": "Expression"
+                                        },
+                                        "type": "DateTime"
+                                    }
+                                }
+                            }
+                        }
+                    ],
+                    "timeout": "0.01:30:00"
+                }
+            },
+            {
+                "name": "Var_Date",
+                "type": "SetVariable",
+                "dependsOn": [
+                    {
+                        "activity": "Daily_DatePath",
+                        "dependencyConditions": [
+                            "Succeeded"
+                        ]
+                    }
+                ],
+                "policy": {
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "variableName": "var_date",
+                    "value": {
+                        "value": "@activity('Daily_DatePath').output.firstRow.DatePath",
+                        "type": "Expression"
+                    }
+                }
+            }
+        ],
+        "variables": {
+            "var_date": {
+                "type": "String"
+            }
+        },
+        "folder": {
+            "name": "Kripto/PnL"
+        },
+        "annotations": [],
+        "lastPublishTime": "2024-07-05T08:49:41Z"
+    },
+    "type": "Microsoft.Synapse/workspaces/pipelines"
+}

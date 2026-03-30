@@ -1,0 +1,21 @@
+{
+	"name": "Blob_hw_poc_balance_test_orig_2",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "AzureBlobStorage",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "Parquet",
+		"typeProperties": {
+			"location": {
+				"type": "AzureBlobStorageLocation",
+				"fileName": "deneme1.parquet",
+				"folderPath": "DataScience/DWH",
+				"container": "btcturkfsproddwh"
+			},
+			"compressionCodec": "snappy"
+		},
+		"schema": []
+	}
+}

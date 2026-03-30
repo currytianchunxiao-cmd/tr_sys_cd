@@ -1,0 +1,88 @@
+{
+	"name": "Synapse_Bithero_ods_waas_Network",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Synapse BitHero",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "AzureSqlDWTable",
+		"schema": [
+			{
+				"name": "Id",
+				"type": "smallint",
+				"precision": 5
+			},
+			{
+				"name": "FamilyId",
+				"type": "smallint",
+				"precision": 5
+			},
+			{
+				"name": "Name",
+				"type": "nvarchar"
+			},
+			{
+				"name": "Code",
+				"type": "varchar"
+			},
+			{
+				"name": "AdapterAddress",
+				"type": "nvarchar"
+			},
+			{
+				"name": "Slip44CoinType",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "CoinSelectionType",
+				"type": "varchar"
+			},
+			{
+				"name": "FeeManagerType",
+				"type": "varchar"
+			},
+			{
+				"name": "HasMemo",
+				"type": "bit"
+			},
+			{
+				"name": "ProxyProviderType",
+				"type": "varchar"
+			},
+			{
+				"name": "CreatedAt",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "CreatedBy",
+				"type": "nvarchar"
+			},
+			{
+				"name": "UpdatedAt",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "UpdatedBy",
+				"type": "nvarchar"
+			},
+			{
+				"name": "RowVersion",
+				"type": "nvarchar"
+			},
+			{
+				"name": "EtlDate",
+				"type": "datetime",
+				"precision": 23,
+				"scale": 3
+			}
+		],
+		"typeProperties": {
+			"schema": "ods_waas",
+			"table": "Network"
+		}
+	}
+}

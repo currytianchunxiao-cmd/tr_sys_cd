@@ -1,0 +1,453 @@
+{
+    "name": "PL_INC_BitHero_User_UserMarketingConsents",
+    "properties": {
+        "activities": [
+            {
+                "name": "staging_UserMarketingConsents",
+                "type": "Copy",
+                "dependsOn": [
+                    {
+                        "activity": "OldWaterMark",
+                        "dependencyConditions": [
+                            "Succeeded"
+                        ]
+                    },
+                    {
+                        "activity": "NewWaterMark",
+                        "dependencyConditions": [
+                            "Succeeded"
+                        ]
+                    }
+                ],
+                "policy": {
+                    "timeout": "0.01:30:00",
+                    "retry": 2,
+                    "retryIntervalInSeconds": 60,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "source": {
+                        "type": "SqlServerSource",
+                        "sqlReaderQuery": {
+                            "value": "SELECT  [Id]\n      ,[UserId]\n      ,[Source]\n      ,[MarketingConsent]\n      ,[AgreementId]\n      ,[IsDeleted]\n      ,[CreatedBy]\n      ,[CreatedAt]\n      ,[UpdatedBy]\n      ,[UpdatedAt]\n  FROM [user].[UserMarketingConsents]\n  where ([UpdatedAt] <= '@{activity('NewWaterMark').output.firstRow.NewLoadingDate}' \n  and [UpdatedAt] > '@{activity('OldWaterMark').output.firstRow.LastLoadingDate}' )\n",
+                            "type": "Expression"
+                        },
+                        "queryTimeout": "01:30:00",
+                        "partitionOption": "None"
+                    },
+                    "sink": {
+                        "type": "SqlDWSink",
+                        "preCopyScript": "truncate table [staging].[UserMarketingConsents]",
+                        "allowPolyBase": true,
+                        "polyBaseSettings": {
+                            "rejectValue": 0,
+                            "rejectType": "value",
+                            "useTypeDefault": false
+                        },
+                        "disableMetricsCollection": false
+                    },
+                    "enableStaging": true,
+                    "stagingSettings": {
+                        "linkedServiceName": {
+                            "referenceName": "AzureDataLakeStorage_Btcturk",
+                            "type": "LinkedServiceReference"
+                        },
+                        "path": "polybase"
+                    },
+                    "translator": {
+                        "type": "TabularTranslator",
+                        "mappings": [
+                            {
+                                "source": {
+                                    "name": "Id",
+                                    "type": "Int64"
+                                },
+                                "sink": {
+                                    "name": "Id",
+                                    "type": "Int64"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "UserId",
+                                    "type": "Int64"
+                                },
+                                "sink": {
+                                    "name": "UserId",
+                                    "type": "Int64"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "Source",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "Source",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "MarketingConsent",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "MarketingConsent",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "AgreementId",
+                                    "type": "Int64"
+                                },
+                                "sink": {
+                                    "name": "AgreementId",
+                                    "type": "Int64"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "IsDeleted",
+                                    "type": "Boolean"
+                                },
+                                "sink": {
+                                    "name": "IsDeleted",
+                                    "type": "Boolean"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "CreatedBy",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "CreatedBy",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "CreatedAt",
+                                    "type": "DateTime"
+                                },
+                                "sink": {
+                                    "name": "CreatedAt",
+                                    "type": "DateTime"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "UpdatedBy",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "UpdatedBy",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "UpdatedAt",
+                                    "type": "DateTime"
+                                },
+                                "sink": {
+                                    "name": "UpdatedAt",
+                                    "type": "DateTime"
+                                }
+                            }
+                        ]
+                    }
+                },
+                "inputs": [
+                    {
+                        "referenceName": "BitHero_SqlDb_User_UserMarketingConsents",
+                        "type": "DatasetReference"
+                    }
+                ],
+                "outputs": [
+                    {
+                        "referenceName": "Synapse_BitHero_staging_UserMarketingConsents",
+                        "type": "DatasetReference"
+                    }
+                ]
+            },
+            {
+                "name": "OldWaterMark",
+                "type": "Lookup",
+                "dependsOn": [],
+                "policy": {
+                    "timeout": "0.01:30:00",
+                    "retry": 2,
+                    "retryIntervalInSeconds": 60,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "source": {
+                        "type": "SqlDWSource",
+                        "sqlReaderQuery": "select TableName,LastLoadingDate from dbo.WaterMarkTable where TableName = 'UserMarketingConsents'",
+                        "queryTimeout": "01:30:00",
+                        "partitionOption": "None"
+                    },
+                    "dataset": {
+                        "referenceName": "Synapse_BitHero_WaterMarkTable",
+                        "type": "DatasetReference"
+                    }
+                }
+            },
+            {
+                "name": "NewWaterMark",
+                "type": "Lookup",
+                "dependsOn": [],
+                "policy": {
+                    "timeout": "0.01:30:00",
+                    "retry": 2,
+                    "retryIntervalInSeconds": 60,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "source": {
+                        "type": "SqlDWSource",
+                        "sqlReaderQuery": "select dateadd(hour,3,getdate()) NewLoadingDate",
+                        "queryTimeout": "01:30:00",
+                        "partitionOption": "None"
+                    },
+                    "dataset": {
+                        "referenceName": "Synapse_BitHero_WaterMarkTable",
+                        "type": "DatasetReference"
+                    }
+                }
+            },
+            {
+                "name": "ods_user_UserMarketingConsents",
+                "type": "Copy",
+                "dependsOn": [
+                    {
+                        "activity": "staging_UserMarketingConsents",
+                        "dependencyConditions": [
+                            "Succeeded"
+                        ]
+                    }
+                ],
+                "policy": {
+                    "timeout": "0.01:30:00",
+                    "retry": 2,
+                    "retryIntervalInSeconds": 60,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "source": {
+                        "type": "SqlDWSource",
+                        "sqlReaderQuery": "SELECT  [Id]\n      ,[UserId]\n      ,[Source]\n      ,[MarketingConsent]\n      ,[AgreementId]\n      ,[IsDeleted]\n      ,[CreatedBy]\n      ,[CreatedAt]\n      ,[UpdatedBy]\n      ,[UpdatedAt]\n      ,cast(dateadd(hour,3,getdate()) as datetime) as EtlDate\n  FROM [staging].[UserMarketingConsents]\n      \n",
+                        "queryTimeout": "01:30:00",
+                        "partitionOption": "None"
+                    },
+                    "sink": {
+                        "type": "SqlDWSink",
+                        "preCopyScript": "DELETE\nFROM  [ods_user].[UserMarketingConsents]\nwhere id in (select id from [staging].[UserMarketingConsents])",
+                        "allowPolyBase": true,
+                        "polyBaseSettings": {
+                            "rejectValue": 0,
+                            "rejectType": "value",
+                            "useTypeDefault": false
+                        },
+                        "disableMetricsCollection": false
+                    },
+                    "enableStaging": true,
+                    "stagingSettings": {
+                        "linkedServiceName": {
+                            "referenceName": "AzureDataLakeStorage_Btcturk",
+                            "type": "LinkedServiceReference"
+                        },
+                        "path": "polybase"
+                    },
+                    "translator": {
+                        "type": "TabularTranslator",
+                        "mappings": [
+                            {
+                                "source": {
+                                    "name": "Id",
+                                    "type": "Int64"
+                                },
+                                "sink": {
+                                    "name": "Id",
+                                    "type": "Int64"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "UserId",
+                                    "type": "Int64"
+                                },
+                                "sink": {
+                                    "name": "UserId",
+                                    "type": "Int64"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "Source",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "Source",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "MarketingConsent",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "MarketingConsent",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "AgreementId",
+                                    "type": "Int64"
+                                },
+                                "sink": {
+                                    "name": "AgreementId",
+                                    "type": "Int64"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "IsDeleted",
+                                    "type": "Boolean"
+                                },
+                                "sink": {
+                                    "name": "IsDeleted",
+                                    "type": "Boolean"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "CreatedBy",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "CreatedBy",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "CreatedAt",
+                                    "type": "DateTime"
+                                },
+                                "sink": {
+                                    "name": "CreatedAt",
+                                    "type": "DateTime"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "UpdatedBy",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "UpdatedBy",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "UpdatedAt",
+                                    "type": "DateTime"
+                                },
+                                "sink": {
+                                    "name": "UpdatedAt",
+                                    "type": "DateTime"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "EtlDate",
+                                    "type": "DateTime"
+                                },
+                                "sink": {
+                                    "name": "EtlDate",
+                                    "type": "DateTime"
+                                }
+                            }
+                        ]
+                    }
+                },
+                "inputs": [
+                    {
+                        "referenceName": "Synapse_BitHero_staging_UserMarketingConsents",
+                        "type": "DatasetReference"
+                    }
+                ],
+                "outputs": [
+                    {
+                        "referenceName": "Synapse_BitHero_ods_user_UserMarketingConsents",
+                        "type": "DatasetReference"
+                    }
+                ]
+            },
+            {
+                "name": "Update WaterMarkTable",
+                "type": "SqlServerStoredProcedure",
+                "dependsOn": [
+                    {
+                        "activity": "ods_user_UserMarketingConsents",
+                        "dependencyConditions": [
+                            "Succeeded"
+                        ]
+                    }
+                ],
+                "policy": {
+                    "timeout": "0.01:30:00",
+                    "retry": 2,
+                    "retryIntervalInSeconds": 60,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "storedProcedureName": "[dbo].[spUpdateWatermark]",
+                    "storedProcedureParameters": {
+                        "lastLoadingDate": {
+                            "value": {
+                                "value": "@{activity('NewWaterMark').output.firstRow.NewLoadingDate}",
+                                "type": "Expression"
+                            },
+                            "type": "DateTime"
+                        },
+                        "tableName": {
+                            "value": {
+                                "value": "@{activity('OldWaterMark').output.firstRow.TableName}",
+                                "type": "Expression"
+                            },
+                            "type": "String"
+                        }
+                    }
+                },
+                "linkedServiceName": {
+                    "referenceName": "Synapse BitHero",
+                    "type": "LinkedServiceReference"
+                }
+            }
+        ],
+        "folder": {
+            "name": "BitHero/IncrementalODS"
+        },
+        "annotations": [],
+        "lastPublishTime": "2024-06-03T11:28:00Z"
+    },
+    "type": "Microsoft.Synapse/workspaces/pipelines"
+}

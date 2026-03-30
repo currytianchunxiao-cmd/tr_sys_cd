@@ -1,0 +1,35 @@
+{
+	"name": "Synapse_Hisse_ods_api_EquityCodeChanges",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Synapse Hisse",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "AzureSqlDWTable",
+		"schema": [
+			{
+				"name": "EquityCodeBefore",
+				"type": "varchar"
+			},
+			{
+				"name": "EquityCode",
+				"type": "varchar"
+			},
+			{
+				"name": "ChangeDate",
+				"type": "date"
+			},
+			{
+				"name": "EtlDate",
+				"type": "datetime",
+				"precision": 23,
+				"scale": 3
+			}
+		],
+		"typeProperties": {
+			"schema": "ods_api",
+			"table": "EquityCodeChanges"
+		}
+	}
+}

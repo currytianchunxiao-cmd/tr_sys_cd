@@ -1,0 +1,414 @@
+{
+    "name": "PL_INI_Global_Rtl_Broker_OrderBook",
+    "properties": {
+        "activities": [
+            {
+                "name": "ods_global_rtl_OrderBook",
+                "type": "Copy",
+                "dependsOn": [],
+                "policy": {
+                    "timeout": "0.01:30:00",
+                    "retry": 2,
+                    "retryIntervalInSeconds": 30,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "source": {
+                        "type": "SqlServerSource",
+                        "additionalColumns": [
+                            {
+                                "name": "EtlDate",
+                                "value": {
+                                    "value": "@addhours(utcnow(),3)",
+                                    "type": "Expression"
+                                }
+                            }
+                        ],
+                        "queryTimeout": "01:30:00",
+                        "partitionOption": "None"
+                    },
+                    "sink": {
+                        "type": "SqlDWSink",
+                        "preCopyScript": "TRUNCATE table [ods_global_rtl].[OrderBook]",
+                        "allowCopyCommand": true,
+                        "disableMetricsCollection": false
+                    },
+                    "enableStaging": true,
+                    "stagingSettings": {
+                        "linkedServiceName": {
+                            "referenceName": "AzureDataLakeStorage_Btcturk",
+                            "type": "LinkedServiceReference"
+                        },
+                        "path": "polybase",
+                        "enableCompression": true
+                    },
+                    "translator": {
+                        "type": "TabularTranslator",
+                        "mappings": [
+                            {
+                                "source": {
+                                    "name": "Id",
+                                    "type": "Int64"
+                                },
+                                "sink": {
+                                    "name": "Id",
+                                    "type": "Int64"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "UserId",
+                                    "type": "Int64"
+                                },
+                                "sink": {
+                                    "name": "UserId",
+                                    "type": "Int64"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "PairId",
+                                    "type": "Int64"
+                                },
+                                "sink": {
+                                    "name": "PairId",
+                                    "type": "Int64"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "FeePercentage",
+                                    "type": "Decimal"
+                                },
+                                "sink": {
+                                    "name": "FeePercentage",
+                                    "type": "Decimal"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "Amount",
+                                    "type": "Decimal"
+                                },
+                                "sink": {
+                                    "name": "Amount",
+                                    "type": "Decimal"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "Price",
+                                    "type": "Decimal"
+                                },
+                                "sink": {
+                                    "name": "Price",
+                                    "type": "Decimal"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "Method",
+                                    "type": "Int32"
+                                },
+                                "sink": {
+                                    "name": "Method",
+                                    "type": "Int32"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "Type",
+                                    "type": "Int32"
+                                },
+                                "sink": {
+                                    "name": "Type",
+                                    "type": "Int32"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "Status",
+                                    "type": "Int32"
+                                },
+                                "sink": {
+                                    "name": "Status",
+                                    "type": "Int32"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "TriggerPrice",
+                                    "type": "Decimal"
+                                },
+                                "sink": {
+                                    "name": "TriggerPrice",
+                                    "type": "Decimal"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "RowVersion",
+                                    "type": "Byte[]"
+                                },
+                                "sink": {
+                                    "name": "RowVersion",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "CreatedDate",
+                                    "type": "DateTime"
+                                },
+                                "sink": {
+                                    "name": "CreatedDate",
+                                    "type": "DateTime"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "CreatedBy",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "CreatedBy",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "UpdatedDate",
+                                    "type": "DateTime"
+                                },
+                                "sink": {
+                                    "name": "UpdatedDate",
+                                    "type": "DateTime"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "UpdatedBy",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "UpdatedBy",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "BrokerId",
+                                    "type": "Int32"
+                                },
+                                "sink": {
+                                    "name": "BrokerId",
+                                    "type": "Int32"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "ParentId",
+                                    "type": "Int64"
+                                },
+                                "sink": {
+                                    "name": "ParentId",
+                                    "type": "Int64"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "Total",
+                                    "type": "Decimal"
+                                },
+                                "sink": {
+                                    "name": "Total",
+                                    "type": "Decimal"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "LeftAmount",
+                                    "type": "Decimal"
+                                },
+                                "sink": {
+                                    "name": "LeftAmount",
+                                    "type": "Decimal"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "IsChecked",
+                                    "type": "Int16"
+                                },
+                                "sink": {
+                                    "name": "IsChecked",
+                                    "type": "Int16"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "FirstPrice",
+                                    "type": "Decimal"
+                                },
+                                "sink": {
+                                    "name": "FirstPrice",
+                                    "type": "Decimal"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "TaxPercentage",
+                                    "type": "Decimal"
+                                },
+                                "sink": {
+                                    "name": "TaxPercentage",
+                                    "type": "Decimal"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "MatchedTotal",
+                                    "type": "Decimal"
+                                },
+                                "sink": {
+                                    "name": "MatchedTotal",
+                                    "type": "Decimal"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "FirstOrderTotal",
+                                    "type": "Decimal"
+                                },
+                                "sink": {
+                                    "name": "FirstOrderTotal",
+                                    "type": "Decimal"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "CreatedTimestamp",
+                                    "type": "Int64"
+                                },
+                                "sink": {
+                                    "name": "CreatedTimestamp",
+                                    "type": "Int64"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "DenominatorId",
+                                    "type": "Int64"
+                                },
+                                "sink": {
+                                    "name": "DenominatorId",
+                                    "type": "Int64"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "NumeratorId",
+                                    "type": "Int64"
+                                },
+                                "sink": {
+                                    "name": "NumeratorId",
+                                    "type": "Int64"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "OrderClientId",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "OrderClientId",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "ChannelId",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "ChannelId",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "OriginalFeePercentage",
+                                    "type": "Decimal"
+                                },
+                                "sink": {
+                                    "name": "OriginalFeePercentage",
+                                    "type": "Decimal"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "UsedUserCouponId",
+                                    "type": "Int64"
+                                },
+                                "sink": {
+                                    "name": "UsedUserCouponId",
+                                    "type": "Int64"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "MatchedAmount",
+                                    "type": "Decimal"
+                                },
+                                "sink": {
+                                    "name": "MatchedAmount",
+                                    "type": "Decimal"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "Version",
+                                    "type": "Int32"
+                                },
+                                "sink": {
+                                    "name": "Version",
+                                    "type": "Int64"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "EtlDate",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "EtlDate",
+                                    "type": "DateTime"
+                                }
+                            }
+                        ]
+                    }
+                },
+                "inputs": [
+                    {
+                        "referenceName": "Global_Rtl_SqlDb_Broker_OrderBook",
+                        "type": "DatasetReference"
+                    }
+                ],
+                "outputs": [
+                    {
+                        "referenceName": "Synapse_ods_global_rtl_OrderBook",
+                        "type": "DatasetReference"
+                    }
+                ]
+            }
+        ],
+        "folder": {
+            "name": "Kripto/Global_Retail/Initial_ods"
+        },
+        "annotations": [],
+        "lastPublishTime": "2023-07-26T13:00:41Z"
+    },
+    "type": "Microsoft.Synapse/workspaces/pipelines"
+}

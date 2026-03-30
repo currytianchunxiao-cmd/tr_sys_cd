@@ -1,0 +1,51 @@
+{
+	"name": "SqlDB_UserSellRemainderLog",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "SqlDB",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "Kripto/Source/SqlDB"
+		},
+		"annotations": [],
+		"type": "AzureSqlTable",
+		"schema": [
+			{
+				"name": "Id",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "UserId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "CurrencyId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "OrderId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "CreatedDate",
+				"type": "datetime",
+				"precision": 23,
+				"scale": 3
+			},
+			{
+				"name": "CreatedBy",
+				"type": "nvarchar"
+			}
+		],
+		"typeProperties": {
+			"schema": "dbo",
+			"table": "UserSellRemainderLog"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

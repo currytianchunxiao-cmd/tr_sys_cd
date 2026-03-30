@@ -1,0 +1,89 @@
+{
+	"name": "Banking_SqlDb_EasyTransferRequests",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Kripto_SqlDb_SaasBanking",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "SqlServerTable",
+		"schema": [
+			{
+				"name": "Id",
+				"type": "uniqueidentifier"
+			},
+			{
+				"name": "SenderTenantId",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "ReceiverTenantId",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "UniqueTransactionId",
+				"type": "nvarchar"
+			},
+			{
+				"name": "UserIdNumber",
+				"type": "nvarchar"
+			},
+			{
+				"name": "Amount",
+				"type": "decimal",
+				"precision": 28,
+				"scale": 16
+			},
+			{
+				"name": "Explanation",
+				"type": "nvarchar"
+			},
+			{
+				"name": "Status",
+				"type": "tinyint",
+				"precision": 3
+			},
+			{
+				"name": "SettlementId",
+				"type": "uniqueidentifier"
+			},
+			{
+				"name": "Reason",
+				"type": "nvarchar"
+			},
+			{
+				"name": "CreatedAt",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "CreatedBy",
+				"type": "nvarchar"
+			},
+			{
+				"name": "UpdatedAt",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "UpdatedBy",
+				"type": "nvarchar"
+			},
+			{
+				"name": "RowVersion",
+				"type": "timestamp"
+			},
+			{
+				"name": "Type",
+				"type": "tinyint",
+				"precision": 3
+			}
+		],
+		"typeProperties": {
+			"schema": "dbo",
+			"table": "EasyTransferRequests"
+		}
+	}
+}

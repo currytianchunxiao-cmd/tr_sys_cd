@@ -1,0 +1,245 @@
+{
+    "name": "Test_PL_INC_StorageAudits_Part1",
+    "properties": {
+        "activities": [
+            {
+                "name": "stgTables",
+                "type": "Copy",
+                "dependsOn": [
+                    {
+                        "activity": "TableName",
+                        "dependencyConditions": [
+                            "Succeeded"
+                        ]
+                    }
+                ],
+                "policy": {
+                    "timeout": "0.01:30:00",
+                    "retry": 2,
+                    "retryIntervalInSeconds": 60,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "source": {
+                        "type": "AzureTableSource",
+                        "additionalColumns": [
+                            {
+                                "name": "CurrencyId",
+                                "value": {
+                                    "value": "@activity('TableName').output.firstRow.Id",
+                                    "type": "Expression"
+                                }
+                            }
+                        ],
+                        "azureTableSourceQuery": {
+                            "value": "RowKey gt '@{activity('LU_Tarih').output.firstRow.Tarih}' ",
+                            "type": "Expression"
+                        },
+                        "azureTableSourceIgnoreTableNotFound": false
+                    },
+                    "sink": {
+                        "type": "SqlDWSink",
+                        "preCopyScript": {
+                            "value": "delete from [staging].[StorageAudits_test] where CurrencyId = '@{activity('TableName').output.firstRow.Id}'",
+                            "type": "Expression"
+                        },
+                        "disableMetricsCollection": false
+                    },
+                    "enableStaging": false,
+                    "translator": {
+                        "type": "TabularTranslator",
+                        "mappings": [
+                            {
+                                "source": {
+                                    "name": "CurrencyId",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "CurrencyId",
+                                    "type": "Int64",
+                                    "physicalType": "bigint"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "PartitionKey",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "PartitionKey",
+                                    "type": "DateTime",
+                                    "physicalType": "date"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "RowKey",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "RowKey",
+                                    "type": "DateTime",
+                                    "physicalType": "datetime"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "ColdStorageBalance",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "ColdStorageBalance",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 16,
+                                    "precision": 28
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "WarmStorageBalance",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "WarmStorageBalance",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 16,
+                                    "precision": 28
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "GrandWarmStorageBalance"
+                                },
+                                "sink": {
+                                    "name": "GrandWarmStorageBalance",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 16,
+                                    "precision": 28
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "BTCTurkUserBalance"
+                                },
+                                "sink": {
+                                    "name": "BTCTurkUserBalance"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "BrokerAddressBalance"
+                                },
+                                "sink": {
+                                    "name": "BrokerAddressBalance"
+                                }
+                            }
+                        ],
+                        "typeConversion": true,
+                        "typeConversionSettings": {
+                            "allowDataTruncation": true,
+                            "treatBooleanAsNumber": false
+                        }
+                    }
+                },
+                "inputs": [
+                    {
+                        "referenceName": "TS_AuditTables",
+                        "type": "DatasetReference",
+                        "parameters": {
+                            "TableName": {
+                                "value": "@activity('TableName').output.firstRow.tablename\n",
+                                "type": "Expression"
+                            }
+                        }
+                    }
+                ],
+                "outputs": [
+                    {
+                        "referenceName": "Synapse_stg_StorageAudits_test",
+                        "type": "DatasetReference"
+                    }
+                ]
+            },
+            {
+                "name": "LU_Tarih",
+                "type": "Lookup",
+                "dependsOn": [],
+                "policy": {
+                    "timeout": "0.01:30:00",
+                    "retry": 2,
+                    "retryIntervalInSeconds": 60,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "source": {
+                        "type": "AzureSqlSource",
+                        "sqlReaderQuery": "select format(getdate()-3,'yyyy-MM-dd 21:00:00.000') Tarih",
+                        "queryTimeout": "01:30:00",
+                        "partitionOption": "None"
+                    },
+                    "dataset": {
+                        "referenceName": "SqlDB_Currencies",
+                        "type": "DatasetReference"
+                    }
+                }
+            },
+            {
+                "name": "TableName",
+                "type": "Lookup",
+                "dependsOn": [
+                    {
+                        "activity": "LU_Tarih",
+                        "dependencyConditions": [
+                            "Succeeded"
+                        ]
+                    }
+                ],
+                "policy": {
+                    "timeout": "0.01:30:00",
+                    "retry": 2,
+                    "retryIntervalInSeconds": 60,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "source": {
+                        "type": "SqlDWSource",
+                        "sqlReaderQuery": "select case when Id=36 then 'ShibaAudit'\n\t\t\twhen Id=83 then 'ChainAudit'\n\t\t\twhen Id=46 then 'FetchAudit'\n\t\t\twhen Id=14 then 'AtomAudit'\n\t\t\telse replace(name,' ','') ++'Audit' end as tablename,Id from [ods].[Currencies]\nwhere 1=1\nand Id not in (1,43,65)",
+                        "queryTimeout": "01:30:00",
+                        "partitionOption": "None"
+                    },
+                    "dataset": {
+                        "referenceName": "Synapse_Currencies",
+                        "type": "DatasetReference"
+                    },
+                    "firstRowOnly": true
+                }
+            }
+        ],
+        "variables": {
+            "TableName": {
+                "type": "Array"
+            },
+            "tblname": {
+                "type": "String"
+            },
+            "CurrencyId": {
+                "type": "String"
+            }
+        },
+        "folder": {
+            "name": "Kripto/IncrementalData/INC_StorageAudits"
+        },
+        "annotations": [],
+        "lastPublishTime": "2024-03-26T11:21:02Z"
+    },
+    "type": "Microsoft.Synapse/workspaces/pipelines"
+}

@@ -1,0 +1,40 @@
+{
+	"name": "Synaps_ods_SahibiBelliOlmayan_Kripto",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Synapse",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "Kripto/Target/Synapse_ods"
+		},
+		"annotations": [],
+		"type": "AzureSqlDWTable",
+		"schema": [
+			{
+				"name": "Tip",
+				"type": "nvarchar"
+			},
+			{
+				"name": "CurrencyId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "Createddate",
+				"type": "date"
+			},
+			{
+				"name": "Amount",
+				"type": "decimal",
+				"precision": 38,
+				"scale": 16
+			}
+		],
+		"typeProperties": {
+			"schema": "ods",
+			"table": "SahibiBelliOlmayan_Kripto"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

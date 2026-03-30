@@ -1,0 +1,144 @@
+{
+	"name": "PL_INI_Hisse_Kyc_IdentityVerificationResults",
+	"properties": {
+		"activities": [
+			{
+				"name": "ods_kyc_IdentityVerificationResults",
+				"type": "Copy",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.01:30:00",
+					"retry": 2,
+					"retryIntervalInSeconds": 60,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "SqlServerSource",
+						"additionalColumns": [
+							{
+								"name": "EtlDate",
+								"value": {
+									"value": "@addhours(utcnow(),3)",
+									"type": "Expression"
+								}
+							}
+						],
+						"queryTimeout": "01:30:00",
+						"partitionOption": "None"
+					},
+					"sink": {
+						"type": "SqlDWSink",
+						"preCopyScript": "truncate table [ods_kyc].[IdentityVerificationResults]",
+						"allowCopyCommand": true,
+						"disableMetricsCollection": false
+					},
+					"enableStaging": true,
+					"stagingSettings": {
+						"linkedServiceName": {
+							"referenceName": "AzureDataLakeStorage_Btcturk",
+							"type": "LinkedServiceReference"
+						},
+						"path": "polybase",
+						"enableCompression": true
+					},
+					"translator": {
+						"type": "TabularTranslator",
+						"mappings": [
+							{
+								"source": {
+									"name": "Id",
+									"type": "Int64"
+								},
+								"sink": {
+									"name": "Id",
+									"type": "Int64"
+								}
+							},
+							{
+								"source": {
+									"name": "IdentityVerificationId",
+									"type": "String"
+								},
+								"sink": {
+									"name": "IdentityVerificationId",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "UserId",
+									"type": "String"
+								},
+								"sink": {
+									"name": "UserId",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "ProviderResult",
+									"type": "String"
+								},
+								"sink": {
+									"name": "ProviderResult",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "Status",
+									"type": "Int32"
+								},
+								"sink": {
+									"name": "Status",
+									"type": "Int32"
+								}
+							},
+							{
+								"source": {
+									"name": "CreatedAt",
+									"type": "DateTime"
+								},
+								"sink": {
+									"name": "CreatedAt",
+									"type": "DateTime"
+								}
+							},
+							{
+								"source": {
+									"name": "EtlDate",
+									"type": "String"
+								},
+								"sink": {
+									"name": "EtlDate",
+									"type": "DateTime"
+								}
+							}
+						]
+					}
+				},
+				"inputs": [
+					{
+						"referenceName": "Elya_SqlDb_Kyc_IdentityVerificationResults",
+						"type": "DatasetReference"
+					}
+				],
+				"outputs": [
+					{
+						"referenceName": "Synapse_Hisse_ods_kyc_IdentityVerificationResults",
+						"type": "DatasetReference"
+					}
+				]
+			}
+		],
+		"folder": {
+			"name": "Hisse/InitialODS"
+		},
+		"annotations": [],
+		"lastPublishTime": "2024-06-04T12:56:41Z"
+	},
+	"type": "Microsoft.Synapse/workspaces/pipelines"
+}

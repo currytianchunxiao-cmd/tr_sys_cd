@@ -1,0 +1,84 @@
+{
+	"name": "SqlDB_MakerCheckerRequests",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "SqlDB",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "Kripto/Source/SqlDB"
+		},
+		"annotations": [],
+		"type": "AzureSqlTable",
+		"schema": [
+			{
+				"name": "Id",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "TemplateId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "CustomerUserId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "CustomerUserFullName",
+				"type": "nvarchar"
+			},
+			{
+				"name": "CustomerUserEmail",
+				"type": "nvarchar"
+			},
+			{
+				"name": "Status",
+				"type": "varchar"
+			},
+			{
+				"name": "Data",
+				"type": "nvarchar"
+			},
+			{
+				"name": "CurrentStepId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "RequesterUserId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "RequesterUserFullName",
+				"type": "nvarchar"
+			},
+			{
+				"name": "RequesterUserEmail",
+				"type": "nvarchar"
+			},
+			{
+				"name": "CreatedAt",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "UpdatedAt",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "RequesterNote",
+				"type": "nvarchar"
+			}
+		],
+		"typeProperties": {
+			"schema": "dbo",
+			"table": "MakerCheckerRequests"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

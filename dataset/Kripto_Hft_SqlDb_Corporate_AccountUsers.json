@@ -1,0 +1,55 @@
+{
+	"name": "Kripto_Hft_SqlDb_Corporate_AccountUsers",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Kripto_Hft_SqlDb_Corporate",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "Kripto/Source/Kripto Hft SqlDb Corporate"
+		},
+		"annotations": [],
+		"type": "SqlServerTable",
+		"schema": [
+			{
+				"name": "Id",
+				"type": "varchar"
+			},
+			{
+				"name": "AccountId",
+				"type": "varchar"
+			},
+			{
+				"name": "UserId",
+				"type": "varchar"
+			},
+			{
+				"name": "CreatedBy",
+				"type": "nvarchar"
+			},
+			{
+				"name": "CreatedAt",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "UpdatedBy",
+				"type": "nvarchar"
+			},
+			{
+				"name": "UpdatedAt",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "IsDeleted",
+				"type": "bit"
+			}
+		],
+		"typeProperties": {
+			"schema": "identity",
+			"table": "AccountUsers"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

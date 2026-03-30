@@ -1,0 +1,266 @@
+{
+	"name": "Elya_SqlDb_Findata_Cash",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Elya_SqlDb_Findata",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "SqlServerTable",
+		"schema": [
+			{
+				"name": "id_no",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "amount",
+				"type": "decimal",
+				"precision": 17,
+				"scale": 2
+			},
+			{
+				"name": "branch_id",
+				"type": "decimal",
+				"precision": 4,
+				"scale": 0
+			},
+			{
+				"name": "acc_no",
+				"type": "varchar"
+			},
+			{
+				"name": "i_branch_id",
+				"type": "decimal",
+				"precision": 4,
+				"scale": 0
+			},
+			{
+				"name": "bank_acc_no",
+				"type": "varchar"
+			},
+			{
+				"name": "xaction_type_id",
+				"type": "smallint",
+				"precision": 5
+			},
+			{
+				"name": "acc_id",
+				"type": "smallint",
+				"precision": 5
+			},
+			{
+				"name": "v_date",
+				"type": "smalldatetime",
+				"precision": 16,
+				"scale": 0
+			},
+			{
+				"name": "voucher_id",
+				"type": "decimal",
+				"precision": 6,
+				"scale": 0
+			},
+			{
+				"name": "version",
+				"type": "tinyint",
+				"precision": 3
+			},
+			{
+				"name": "add_description",
+				"type": "varchar"
+			},
+			{
+				"name": "description",
+				"type": "varchar"
+			},
+			{
+				"name": "cust_id",
+				"type": "decimal",
+				"precision": 10,
+				"scale": 0
+			},
+			{
+				"name": "person",
+				"type": "varchar"
+			},
+			{
+				"name": "user_id",
+				"type": "smallint",
+				"precision": 5
+			},
+			{
+				"name": "x_date",
+				"type": "smalldatetime",
+				"precision": 16,
+				"scale": 0
+			},
+			{
+				"name": "cash_branch_id",
+				"type": "decimal",
+				"precision": 6,
+				"scale": 0
+			},
+			{
+				"name": "other_branch_id",
+				"type": "decimal",
+				"precision": 4,
+				"scale": 0
+			},
+			{
+				"name": "other_acc_no",
+				"type": "varchar"
+			},
+			{
+				"name": "other_cust_id",
+				"type": "decimal",
+				"precision": 10,
+				"scale": 0
+			},
+			{
+				"name": "check_no",
+				"type": "varchar"
+			},
+			{
+				"name": "check_date",
+				"type": "smalldatetime",
+				"precision": 16,
+				"scale": 0
+			},
+			{
+				"name": "check_owner",
+				"type": "varchar"
+			},
+			{
+				"name": "check_ciro",
+				"type": "varchar"
+			},
+			{
+				"name": "chk_user_id",
+				"type": "smallint",
+				"precision": 5
+			},
+			{
+				"name": "eft_bank",
+				"type": "decimal",
+				"precision": 4,
+				"scale": 0
+			},
+			{
+				"name": "eft_branch",
+				"type": "varchar"
+			},
+			{
+				"name": "eft_acc_no",
+				"type": "varchar"
+			},
+			{
+				"name": "note",
+				"type": "varchar"
+			},
+			{
+				"name": "fchk",
+				"type": "tinyint",
+				"precision": 3
+			},
+			{
+				"name": "xtime",
+				"type": "smalldatetime",
+				"precision": 16,
+				"scale": 0
+			},
+			{
+				"name": "stat",
+				"type": "smallint",
+				"precision": 5
+			},
+			{
+				"name": "currency",
+				"type": "varchar"
+			},
+			{
+				"name": "channel_code",
+				"type": "varchar"
+			},
+			{
+				"name": "entry_date",
+				"type": "smalldatetime",
+				"precision": 16,
+				"scale": 0
+			},
+			{
+				"name": "entry_user",
+				"type": "smallint",
+				"precision": 5
+			},
+			{
+				"name": "tcmb_chk",
+				"type": "tinyint",
+				"precision": 3
+			},
+			{
+				"name": "eft_branch_no",
+				"type": "decimal",
+				"precision": 6,
+				"scale": 0
+			},
+			{
+				"name": "tel_no",
+				"type": "varchar"
+			},
+			{
+				"name": "eft_name",
+				"type": "varchar"
+			},
+			{
+				"name": "TL",
+				"type": "tinyint",
+				"precision": 3
+			},
+			{
+				"name": "comm_amt",
+				"type": "decimal",
+				"precision": 17,
+				"scale": 2
+			},
+			{
+				"name": "bsmv_cust",
+				"type": "decimal",
+				"precision": 17,
+				"scale": 2
+			},
+			{
+				"name": "thirdPerson",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "oth_amt",
+				"type": "decimal",
+				"precision": 17,
+				"scale": 2
+			},
+			{
+				"name": "bsmv_amt",
+				"type": "decimal",
+				"precision": 17,
+				"scale": 2
+			},
+			{
+				"name": "kasaNo",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "asset_management",
+				"type": "tinyint",
+				"precision": 3
+			}
+		],
+		"typeProperties": {
+			"schema": "dbo",
+			"table": "cash"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

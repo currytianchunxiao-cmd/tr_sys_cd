@@ -1,0 +1,44 @@
+{
+	"name": "Synapse_BitHero_staging_UserDailyVolumes_Mongo",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Synapse BitHero",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "BitHero/Target/Synapse_Bithero_staging"
+		},
+		"annotations": [],
+		"type": "AzureSqlDWTable",
+		"schema": [
+			{
+				"name": "Id",
+				"type": "nvarchar"
+			},
+			{
+				"name": "PairId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "UserId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "CreatedDate",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "Volume",
+				"type": "nvarchar"
+			}
+		],
+		"typeProperties": {
+			"schema": "staging",
+			"table": "UserDailyVolumes"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

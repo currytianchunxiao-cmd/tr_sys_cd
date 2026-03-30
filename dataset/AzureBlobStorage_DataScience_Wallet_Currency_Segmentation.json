@@ -1,0 +1,125 @@
+{
+	"name": "AzureBlobStorage_DataScience_Wallet_Currency_Segmentation",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "AzureBlobStorage",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "Kripto/Source/DataScience"
+		},
+		"annotations": [],
+		"type": "DelimitedText",
+		"typeProperties": {
+			"location": {
+				"type": "AzureBlobStorageLocation",
+				"fileName": "wallet_currency_result_final_live.csv",
+				"folderPath": "DataScience/Dev/Wallet_Segmentation/model",
+				"container": "btcturkfsproddwh"
+			},
+			"columnDelimiter": ",",
+			"escapeChar": "\\",
+			"firstRowAsHeader": true,
+			"quoteChar": "\""
+		},
+		"schema": [
+			{
+				"name": "UserId",
+				"type": "String"
+			},
+			{
+				"name": "PairId",
+				"type": "String"
+			},
+			{
+				"name": "OrderTypeId",
+				"type": "String"
+			},
+			{
+				"name": "CreateddateId",
+				"type": "String"
+			},
+			{
+				"name": "TradeCount",
+				"type": "String"
+			},
+			{
+				"name": "OrderCount",
+				"type": "String"
+			},
+			{
+				"name": "TryVolume",
+				"type": "String"
+			},
+			{
+				"name": "FeeAmount",
+				"type": "String"
+			},
+			{
+				"name": "Source",
+				"type": "String"
+			},
+			{
+				"name": "ChannelId",
+				"type": "String"
+			},
+			{
+				"name": "Createddate",
+				"type": "String"
+			},
+			{
+				"name": "FirstSalesDate",
+				"type": "String"
+			},
+			{
+				"name": "LastSalesDate",
+				"type": "String"
+			},
+			{
+				"name": "Prv_LastSalesDate",
+				"type": "String"
+			},
+			{
+				"name": "TryFee",
+				"type": "String"
+			},
+			{
+				"name": "UsdVolume",
+				"type": "String"
+			},
+			{
+				"name": "UsdFee",
+				"type": "String"
+			},
+			{
+				"name": "TradingAmount",
+				"type": "String"
+			},
+			{
+				"name": "TradingValue_TRY",
+				"type": "String"
+			},
+			{
+				"name": "LastMonthAmount_TRY",
+				"type": "String"
+			},
+			{
+				"name": "FeeType",
+				"type": "String"
+			},
+			{
+				"name": "ComissionLevel",
+				"type": "String"
+			},
+			{
+				"name": "UserType22",
+				"type": "String"
+			},
+			{
+				"name": "OrderClient",
+				"type": "String"
+			}
+		]
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

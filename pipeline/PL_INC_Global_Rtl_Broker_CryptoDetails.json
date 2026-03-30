@@ -1,0 +1,864 @@
+{
+    "name": "PL_INC_Global_Rtl_Broker_CryptoDetails",
+    "properties": {
+        "activities": [
+            {
+                "name": "ods_global_rtl_CryptoDetails",
+                "type": "Copy",
+                "dependsOn": [
+                    {
+                        "activity": "staging_global_rtl_CryptoDetails",
+                        "dependencyConditions": [
+                            "Succeeded"
+                        ]
+                    }
+                ],
+                "policy": {
+                    "timeout": "0.01:30:00",
+                    "retry": 2,
+                    "retryIntervalInSeconds": 30,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "source": {
+                        "type": "SqlDWSource",
+                        "additionalColumns": [
+                            {
+                                "name": "EtlDate",
+                                "value": {
+                                    "value": "@addhours(utcnow(),3)",
+                                    "type": "Expression"
+                                }
+                            }
+                        ],
+                        "queryTimeout": "01:30:00",
+                        "partitionOption": "None"
+                    },
+                    "sink": {
+                        "type": "SqlDWSink",
+                        "preCopyScript": "DELETE\nFROM [ods_global_rtl].[CryptoDetails]\nwhere id in (select id from [staging_global_rtl].[CryptoDetails])",
+                        "allowCopyCommand": true,
+                        "disableMetricsCollection": false
+                    },
+                    "enableStaging": true,
+                    "stagingSettings": {
+                        "linkedServiceName": {
+                            "referenceName": "AzureDataLakeStorage_Btcturk",
+                            "type": "LinkedServiceReference"
+                        },
+                        "path": "polybase",
+                        "enableCompression": true
+                    },
+                    "translator": {
+                        "type": "TabularTranslator",
+                        "mappings": [
+                            {
+                                "source": {
+                                    "name": "Id",
+                                    "type": "Int64"
+                                },
+                                "sink": {
+                                    "name": "Id",
+                                    "type": "Int64"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "BalanceId",
+                                    "type": "Int64"
+                                },
+                                "sink": {
+                                    "name": "BalanceId",
+                                    "type": "Int64"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "FeeBalanceId",
+                                    "type": "Int64"
+                                },
+                                "sink": {
+                                    "name": "FeeBalanceId",
+                                    "type": "Int64"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "TxHash",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "TxHash",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "Address",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "Address",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "ConfirmCount",
+                                    "type": "Int32"
+                                },
+                                "sink": {
+                                    "name": "ConfirmCount",
+                                    "type": "Int32"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "VerificationCode",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "VerificationCode",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "ExtId",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "ExtId",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "Status",
+                                    "type": "Int32"
+                                },
+                                "sink": {
+                                    "name": "Status",
+                                    "type": "Int32"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "FeeType",
+                                    "type": "Int32"
+                                },
+                                "sink": {
+                                    "name": "FeeType",
+                                    "type": "Int32"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "RowVersion",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "RowVersion",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "CreatedDate",
+                                    "type": "DateTime"
+                                },
+                                "sink": {
+                                    "name": "CreatedDate",
+                                    "type": "DateTime"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "CreatedBy",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "CreatedBy",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "UpdatedDate",
+                                    "type": "DateTime"
+                                },
+                                "sink": {
+                                    "name": "UpdatedDate",
+                                    "type": "DateTime"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "UpdatedBy",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "UpdatedBy",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "UserId",
+                                    "type": "Int64"
+                                },
+                                "sink": {
+                                    "name": "UserId",
+                                    "type": "Int64"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "BrokerId",
+                                    "type": "Int32"
+                                },
+                                "sink": {
+                                    "name": "BrokerId",
+                                    "type": "Int32"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "CurrencyId",
+                                    "type": "Int64"
+                                },
+                                "sink": {
+                                    "name": "CurrencyId",
+                                    "type": "Int64"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "ChannelId",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "ChannelId",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "CryptoChannel",
+                                    "type": "Int32"
+                                },
+                                "sink": {
+                                    "name": "CryptoChannel",
+                                    "type": "Int32"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "PairLastPrice",
+                                    "type": "Decimal"
+                                },
+                                "sink": {
+                                    "name": "PairLastPrice",
+                                    "type": "Decimal"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "ConfirmationDate",
+                                    "type": "DateTime"
+                                },
+                                "sink": {
+                                    "name": "ConfirmationDate",
+                                    "type": "DateTime"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "IpAddress",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "IpAddress",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "BalanceAmount",
+                                    "type": "Decimal"
+                                },
+                                "sink": {
+                                    "name": "BalanceAmount",
+                                    "type": "Decimal"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "FeeBalanceAmount",
+                                    "type": "Decimal"
+                                },
+                                "sink": {
+                                    "name": "FeeBalanceAmount",
+                                    "type": "Decimal"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "CryptoType",
+                                    "type": "Int32"
+                                },
+                                "sink": {
+                                    "name": "CryptoType",
+                                    "type": "Int32"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "RemainingFunds",
+                                    "type": "Decimal"
+                                },
+                                "sink": {
+                                    "name": "RemainingFunds",
+                                    "type": "Decimal"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "SecondaryUniqueId",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "SecondaryUniqueId",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "TxLogIndex",
+                                    "type": "Int32"
+                                },
+                                "sink": {
+                                    "name": "TxLogIndex",
+                                    "type": "Int32"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "RemoteReferenceId",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "RemoteReferenceId",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "EtlDate",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "EtlDate",
+                                    "type": "DateTime"
+                                }
+                            }
+                        ]
+                    }
+                },
+                "inputs": [
+                    {
+                        "referenceName": "Synapse_staging_global_rtl_CryptoDetails",
+                        "type": "DatasetReference"
+                    }
+                ],
+                "outputs": [
+                    {
+                        "referenceName": "Synapse_ods_global_rtl_CryptoDetails",
+                        "type": "DatasetReference"
+                    }
+                ]
+            },
+            {
+                "name": "staging_global_rtl_CryptoDetails",
+                "type": "Copy",
+                "dependsOn": [
+                    {
+                        "activity": "OldWaterMark",
+                        "dependencyConditions": [
+                            "Succeeded"
+                        ]
+                    },
+                    {
+                        "activity": "NewWaterMark",
+                        "dependencyConditions": [
+                            "Succeeded"
+                        ]
+                    }
+                ],
+                "policy": {
+                    "timeout": "0.01:30:00",
+                    "retry": 2,
+                    "retryIntervalInSeconds": 60,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "source": {
+                        "type": "SqlServerSource",
+                        "sqlReaderQuery": {
+                            "value": "SELECT [Id]\n      ,[BalanceId]\n      ,[FeeBalanceId]\n      ,[TxHash]\n      ,[Address]\n      ,[ConfirmCount]\n      ,[VerificationCode]\n      ,[ExtId]\n      ,[Status]\n      ,[FeeType]\n      ,[RowVersion]\n      ,[CreatedDate]\n      ,[CreatedBy]\n      ,[UpdatedDate]\n      ,[UpdatedBy]\n      ,[UserId]\n      ,[BrokerId]\n      ,[CurrencyId]\n      ,[ChannelId]\n      ,[CryptoChannel]\n      ,[PairLastPrice]\n      ,[ConfirmationDate]\n      ,[IpAddress]\n      ,[BalanceAmount]\n      ,[FeeBalanceAmount]\n      ,[CryptoType]\n      ,[RemainingFunds]\n      ,[SecondaryUniqueId]\n      ,[TxLogIndex]\n      ,[RemoteReferenceId]\n  FROM [dbo].[CryptoDetails]\n  where ([UpdatedDate] <= '@{activity('NewWaterMark').output.firstRow.NewLoadingDate}' \n   and [UpdatedDate] > '@{activity('OldWaterMark').output.firstRow.LastLoadingDate}' )",
+                            "type": "Expression"
+                        },
+                        "queryTimeout": "01:30:00",
+                        "partitionOption": "None"
+                    },
+                    "sink": {
+                        "type": "SqlDWSink",
+                        "preCopyScript": "TRUNCATE table [staging_global_rtl].[CryptoDetails];",
+                        "allowPolyBase": true,
+                        "polyBaseSettings": {
+                            "rejectValue": 0,
+                            "rejectType": "value",
+                            "useTypeDefault": false
+                        },
+                        "disableMetricsCollection": false
+                    },
+                    "enableStaging": true,
+                    "stagingSettings": {
+                        "linkedServiceName": {
+                            "referenceName": "AzureDataLakeStorage_Btcturk",
+                            "type": "LinkedServiceReference"
+                        },
+                        "path": "polybase"
+                    },
+                    "translator": {
+                        "type": "TabularTranslator",
+                        "mappings": [
+                            {
+                                "source": {
+                                    "name": "Id",
+                                    "type": "Int64"
+                                },
+                                "sink": {
+                                    "name": "Id",
+                                    "type": "Int64"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "BalanceId",
+                                    "type": "Int64"
+                                },
+                                "sink": {
+                                    "name": "BalanceId",
+                                    "type": "Int64"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "FeeBalanceId",
+                                    "type": "Int64"
+                                },
+                                "sink": {
+                                    "name": "FeeBalanceId",
+                                    "type": "Int64"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "TxHash",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "TxHash",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "Address",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "Address",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "ConfirmCount",
+                                    "type": "Int32"
+                                },
+                                "sink": {
+                                    "name": "ConfirmCount",
+                                    "type": "Int32"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "VerificationCode",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "VerificationCode",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "ExtId",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "ExtId",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "Status",
+                                    "type": "Int32"
+                                },
+                                "sink": {
+                                    "name": "Status",
+                                    "type": "Int32"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "FeeType",
+                                    "type": "Int32"
+                                },
+                                "sink": {
+                                    "name": "FeeType",
+                                    "type": "Int32"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "RowVersion",
+                                    "type": "Byte[]"
+                                },
+                                "sink": {
+                                    "name": "RowVersion",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "CreatedDate",
+                                    "type": "DateTime"
+                                },
+                                "sink": {
+                                    "name": "CreatedDate",
+                                    "type": "DateTime"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "CreatedBy",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "CreatedBy",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "UpdatedDate",
+                                    "type": "DateTime"
+                                },
+                                "sink": {
+                                    "name": "UpdatedDate",
+                                    "type": "DateTime"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "UpdatedBy",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "UpdatedBy",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "UserId",
+                                    "type": "Int64"
+                                },
+                                "sink": {
+                                    "name": "UserId",
+                                    "type": "Int64"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "BrokerId",
+                                    "type": "Int32"
+                                },
+                                "sink": {
+                                    "name": "BrokerId",
+                                    "type": "Int32"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "CurrencyId",
+                                    "type": "Int64"
+                                },
+                                "sink": {
+                                    "name": "CurrencyId",
+                                    "type": "Int64"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "ChannelId",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "ChannelId",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "CryptoChannel",
+                                    "type": "Int32"
+                                },
+                                "sink": {
+                                    "name": "CryptoChannel",
+                                    "type": "Int32"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "PairLastPrice",
+                                    "type": "Decimal"
+                                },
+                                "sink": {
+                                    "name": "PairLastPrice",
+                                    "type": "Decimal"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "ConfirmationDate",
+                                    "type": "DateTime"
+                                },
+                                "sink": {
+                                    "name": "ConfirmationDate",
+                                    "type": "DateTime"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "IpAddress",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "IpAddress",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "BalanceAmount",
+                                    "type": "Decimal"
+                                },
+                                "sink": {
+                                    "name": "BalanceAmount",
+                                    "type": "Decimal"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "FeeBalanceAmount",
+                                    "type": "Decimal"
+                                },
+                                "sink": {
+                                    "name": "FeeBalanceAmount",
+                                    "type": "Decimal"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "CryptoType",
+                                    "type": "Int32"
+                                },
+                                "sink": {
+                                    "name": "CryptoType",
+                                    "type": "Int32"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "RemainingFunds",
+                                    "type": "Decimal"
+                                },
+                                "sink": {
+                                    "name": "RemainingFunds",
+                                    "type": "Decimal"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "SecondaryUniqueId",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "SecondaryUniqueId",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "TxLogIndex",
+                                    "type": "Int32"
+                                },
+                                "sink": {
+                                    "name": "TxLogIndex",
+                                    "type": "Int32"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "RemoteReferenceId",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "RemoteReferenceId",
+                                    "type": "String"
+                                }
+                            }
+                        ]
+                    }
+                },
+                "inputs": [
+                    {
+                        "referenceName": "Global_Rtl_SqlDb_Broker_CryptoDetails",
+                        "type": "DatasetReference"
+                    }
+                ],
+                "outputs": [
+                    {
+                        "referenceName": "Synapse_staging_global_rtl_CryptoDetails",
+                        "type": "DatasetReference"
+                    }
+                ]
+            },
+            {
+                "name": "OldWaterMark",
+                "type": "Lookup",
+                "dependsOn": [],
+                "policy": {
+                    "timeout": "0.01:30:00",
+                    "retry": 2,
+                    "retryIntervalInSeconds": 60,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "source": {
+                        "type": "SqlDWSource",
+                        "sqlReaderQuery": "select TableName, SchemaName, LastLoadingDate from dbo.WaterMark where TableName = 'CryptoDetails' and SchemaName = 'ods_global_rtl'",
+                        "queryTimeout": "01:30:00",
+                        "partitionOption": "None"
+                    },
+                    "dataset": {
+                        "referenceName": "Synapse_WaterMarkTable",
+                        "type": "DatasetReference"
+                    }
+                }
+            },
+            {
+                "name": "NewWaterMark",
+                "type": "Lookup",
+                "dependsOn": [],
+                "policy": {
+                    "timeout": "0.01:30:00",
+                    "retry": 2,
+                    "retryIntervalInSeconds": 60,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "source": {
+                        "type": "SqlDWSource",
+                        "sqlReaderQuery": "select GETDATE() NewLoadingDate",
+                        "queryTimeout": "01:30:00",
+                        "partitionOption": "None"
+                    },
+                    "dataset": {
+                        "referenceName": "Synapse_WaterMarkTable",
+                        "type": "DatasetReference"
+                    }
+                }
+            },
+            {
+                "name": "Update WaterMarkTable",
+                "type": "SqlServerStoredProcedure",
+                "dependsOn": [
+                    {
+                        "activity": "ods_global_rtl_CryptoDetails",
+                        "dependencyConditions": [
+                            "Succeeded"
+                        ]
+                    }
+                ],
+                "policy": {
+                    "timeout": "0.01:30:00",
+                    "retry": 2,
+                    "retryIntervalInSeconds": 60,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "storedProcedureName": "[dbo].[spUpdateWatermarkv2]",
+                    "storedProcedureParameters": {
+                        "lastLoadingDate": {
+                            "value": {
+                                "value": "@{activity('NewWaterMark').output.firstRow.NewLoadingDate}",
+                                "type": "Expression"
+                            },
+                            "type": "DateTime"
+                        },
+                        "tableName": {
+                            "value": {
+                                "value": "@{activity('OldWaterMark').output.firstRow.TableName}",
+                                "type": "Expression"
+                            },
+                            "type": "String"
+                        },
+                        "schemaName": {
+                            "value": {
+                                "value": "@{activity('OldWaterMark').output.firstRow.SchemaName}",
+                                "type": "Expression"
+                            },
+                            "type": "String"
+                        }
+                    }
+                },
+                "linkedServiceName": {
+                    "referenceName": "Synapse",
+                    "type": "LinkedServiceReference"
+                }
+            }
+        ],
+        "folder": {
+            "name": "Kripto/Global_Retail/Incremental_ods"
+        },
+        "annotations": [],
+        "lastPublishTime": "2024-06-27T12:41:51Z"
+    },
+    "type": "Microsoft.Synapse/workspaces/pipelines"
+}

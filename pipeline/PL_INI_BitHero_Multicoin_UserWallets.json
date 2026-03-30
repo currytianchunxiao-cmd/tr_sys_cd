@@ -1,0 +1,247 @@
+{
+    "name": "PL_INI_BitHero_Multicoin_UserWallets",
+    "properties": {
+        "activities": [
+            {
+                "name": "ods_multicoin_UserWallets",
+                "type": "Copy",
+                "dependsOn": [],
+                "policy": {
+                    "timeout": "0.01:30:00",
+                    "retry": 2,
+                    "retryIntervalInSeconds": 60,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "source": {
+                        "type": "SqlServerSource",
+                        "additionalColumns": [
+                            {
+                                "name": "EtlDate",
+                                "value": {
+                                    "value": "@addhours(utcnow(),3)",
+                                    "type": "Expression"
+                                }
+                            }
+                        ],
+                        "queryTimeout": "01:30:00",
+                        "partitionOption": "None"
+                    },
+                    "sink": {
+                        "type": "SqlDWSink",
+                        "preCopyScript": "truncate table [ods_multicoin].[UserWallets]",
+                        "writeBehavior": "Insert",
+                        "sqlWriterUseTableLock": false,
+                        "disableMetricsCollection": false
+                    },
+                    "enableStaging": false,
+                    "translator": {
+                        "type": "TabularTranslator",
+                        "mappings": [
+                            {
+                                "source": {
+                                    "name": "Id",
+                                    "type": "Int64",
+                                    "physicalType": "bigint"
+                                },
+                                "sink": {
+                                    "name": "Id",
+                                    "type": "Int64",
+                                    "physicalType": "bigint"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "UserId",
+                                    "type": "Int64",
+                                    "physicalType": "bigint"
+                                },
+                                "sink": {
+                                    "name": "UserId",
+                                    "type": "Int64",
+                                    "physicalType": "bigint"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "CurrencyId",
+                                    "type": "Int32",
+                                    "physicalType": "int"
+                                },
+                                "sink": {
+                                    "name": "CurrencyId",
+                                    "type": "Int32",
+                                    "physicalType": "int"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "OrderFund",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 16,
+                                    "precision": 28
+                                },
+                                "sink": {
+                                    "name": "OrderFund",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 16,
+                                    "precision": 28
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "RequestFund",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 16,
+                                    "precision": 28
+                                },
+                                "sink": {
+                                    "name": "RequestFund",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 16,
+                                    "precision": 28
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "TotalFund",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 16,
+                                    "precision": 28
+                                },
+                                "sink": {
+                                    "name": "TotalFund",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 16,
+                                    "precision": 28
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "CreatedAt",
+                                    "type": "DateTime",
+                                    "physicalType": "datetime"
+                                },
+                                "sink": {
+                                    "name": "CreatedAt",
+                                    "type": "DateTime",
+                                    "physicalType": "datetime"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "CreatedBy",
+                                    "type": "String",
+                                    "physicalType": "nvarchar"
+                                },
+                                "sink": {
+                                    "name": "CreatedBy",
+                                    "type": "String",
+                                    "physicalType": "nvarchar"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "UpdatedAt",
+                                    "type": "DateTime",
+                                    "physicalType": "datetime"
+                                },
+                                "sink": {
+                                    "name": "UpdatedAt",
+                                    "type": "DateTime",
+                                    "physicalType": "datetime"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "UpdatedBy",
+                                    "type": "String",
+                                    "physicalType": "nvarchar"
+                                },
+                                "sink": {
+                                    "name": "UpdatedBy",
+                                    "type": "String",
+                                    "physicalType": "nvarchar"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "AverageTryCost",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 16,
+                                    "precision": 28
+                                },
+                                "sink": {
+                                    "name": "AverageTryCost",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 16,
+                                    "precision": 28
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "BlockedFund",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 16,
+                                    "precision": 28
+                                },
+                                "sink": {
+                                    "name": "BlockedFund",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 16,
+                                    "precision": 28
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "EtlDate",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "EtlDate",
+                                    "type": "DateTime",
+                                    "physicalType": "datetime"
+                                }
+                            }
+                        ],
+                        "typeConversion": true,
+                        "typeConversionSettings": {
+                            "allowDataTruncation": true,
+                            "treatBooleanAsNumber": false
+                        }
+                    }
+                },
+                "inputs": [
+                    {
+                        "referenceName": "BitHero_SqlDb_Multicoin_UserWallets",
+                        "type": "DatasetReference"
+                    }
+                ],
+                "outputs": [
+                    {
+                        "referenceName": "Synapse_Bithero_ods_multicoin_UserWallets",
+                        "type": "DatasetReference"
+                    }
+                ]
+            }
+        ],
+        "folder": {
+            "name": "BitHero/InitialODS"
+        },
+        "annotations": [],
+        "lastPublishTime": "2024-06-03T12:29:10Z"
+    },
+    "type": "Microsoft.Synapse/workspaces/pipelines"
+}

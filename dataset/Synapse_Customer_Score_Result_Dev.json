@@ -1,0 +1,36 @@
+{
+	"name": "Synapse_Customer_Score_Result_Dev",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Synapse",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "Kripto/Target/Synapse_data_science"
+		},
+		"annotations": [],
+		"type": "AzureSqlDWTable",
+		"schema": [
+			{
+				"name": "userid",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "score",
+				"type": "float",
+				"precision": 15
+			},
+			{
+				"name": "prediction_period",
+				"type": "int",
+				"precision": 10
+			}
+		],
+		"typeProperties": {
+			"schema": "ds_dev",
+			"table": "customer_score_result"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

@@ -1,0 +1,63 @@
+{
+	"name": "Synapse_ds_dev_Adjust_Raw_Dev",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Synapse",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "AzureSqlDWTable",
+		"schema": [
+			{
+				"name": "AppName",
+				"type": "varchar"
+			},
+			{
+				"name": "OsName",
+				"type": "varchar"
+			},
+			{
+				"name": "EventName",
+				"type": "varchar"
+			},
+			{
+				"name": "TrackerName",
+				"type": "varchar"
+			},
+			{
+				"name": "UserId",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "ActivityKind",
+				"type": "varchar"
+			},
+			{
+				"name": "AdId",
+				"type": "varchar"
+			},
+			{
+				"name": "IdFaGpsFireAdId",
+				"type": "varchar"
+			},
+			{
+				"name": "IdFv",
+				"type": "varchar"
+			},
+			{
+				"name": "IdFaAndroidId",
+				"type": "varchar"
+			},
+			{
+				"name": "Date",
+				"type": "date"
+			}
+		],
+		"typeProperties": {
+			"schema": "ds_dev",
+			"table": "adjust_raw_data"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

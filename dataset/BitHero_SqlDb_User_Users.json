@@ -1,0 +1,178 @@
+{
+	"name": "BitHero_SqlDb_User_Users",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "BitHero_SqlDb_MultiCoin",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "BitHero/Source/BitHero_SqlDb_User"
+		},
+		"annotations": [],
+		"type": "SqlServerTable",
+		"schema": [
+			{
+				"name": "Id",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "EmailVerificationDate",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "PhoneNumberVerificationDate",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "FirstName",
+				"type": "nvarchar"
+			},
+			{
+				"name": "LastName",
+				"type": "nvarchar"
+			},
+			{
+				"name": "CitizenshipNumber",
+				"type": "nvarchar"
+			},
+			{
+				"name": "DateOfBirth",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "NationalityId",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "IsDeleted",
+				"type": "bit"
+			},
+			{
+				"name": "IsTurkishCitizen",
+				"type": "bit"
+			},
+			{
+				"name": "CreatedBy",
+				"type": "nvarchar"
+			},
+			{
+				"name": "UpdatedBy",
+				"type": "nvarchar"
+			},
+			{
+				"name": "CreatedAt",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "UpdatedAt",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "IsRegistrationCompleted",
+				"type": "bit"
+			},
+			{
+				"name": "LastPasswordChangedAt",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "Subscription",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "PhoneNumberCountryCode",
+				"type": "nvarchar"
+			},
+			{
+				"name": "UserName",
+				"type": "nvarchar"
+			},
+			{
+				"name": "NormalizedUserName",
+				"type": "nvarchar"
+			},
+			{
+				"name": "Email",
+				"type": "nvarchar"
+			},
+			{
+				"name": "NormalizedEmail",
+				"type": "nvarchar"
+			},
+			{
+				"name": "EmailConfirmed",
+				"type": "bit"
+			},
+			{
+				"name": "PasswordHash",
+				"type": "nvarchar"
+			},
+			{
+				"name": "SecurityStamp",
+				"type": "nvarchar"
+			},
+			{
+				"name": "ConcurrencyStamp",
+				"type": "nvarchar"
+			},
+			{
+				"name": "PhoneNumber",
+				"type": "nvarchar"
+			},
+			{
+				"name": "PhoneNumberConfirmed",
+				"type": "bit"
+			},
+			{
+				"name": "TwoFactorEnabled",
+				"type": "bit"
+			},
+			{
+				"name": "LockoutEnd",
+				"type": "datetimeoffset",
+				"scale": 7
+			},
+			{
+				"name": "LockoutEnabled",
+				"type": "bit"
+			},
+			{
+				"name": "AccessFailedCount",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "Status",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "KycCompletionDate",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "KycCompleted",
+				"type": "bit"
+			},
+			{
+				"name": "IsTestUser",
+				"type": "bit"
+			}
+		],
+		"typeProperties": {
+			"schema": "user",
+			"table": "Users"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

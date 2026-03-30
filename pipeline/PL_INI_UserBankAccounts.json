@@ -1,0 +1,184 @@
+{
+    "name": "PL_INI_UserBankAccounts",
+    "properties": {
+        "activities": [
+            {
+                "name": "ods UserBankAccounts",
+                "type": "Copy",
+                "dependsOn": [],
+                "policy": {
+                    "timeout": "0.01:30:00",
+                    "retry": 2,
+                    "retryIntervalInSeconds": 60,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "source": {
+                        "type": "AzureSqlSource",
+                        "additionalColumns": [
+                            {
+                                "name": "EtlDate",
+                                "value": {
+                                    "value": "@addhours(utcnow(),3)",
+                                    "type": "Expression"
+                                }
+                            }
+                        ],
+                        "queryTimeout": "01:30:00",
+                        "partitionOption": "None"
+                    },
+                    "sink": {
+                        "type": "SqlDWSink",
+                        "preCopyScript": "truncate table ods.UserBankAccounts",
+                        "writeBehavior": "Insert",
+                        "disableMetricsCollection": false
+                    },
+                    "enableStaging": true,
+                    "stagingSettings": {
+                        "linkedServiceName": {
+                            "referenceName": "AzureDataLakeStorage_Btcturk",
+                            "type": "LinkedServiceReference"
+                        },
+                        "path": "polybase",
+                        "enableCompression": false
+                    },
+                    "translator": {
+                        "type": "TabularTranslator",
+                        "mappings": [
+                            {
+                                "source": {
+                                    "name": "Id",
+                                    "type": "Int64"
+                                },
+                                "sink": {
+                                    "name": "Id",
+                                    "type": "Int64"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "UserId",
+                                    "type": "Int64"
+                                },
+                                "sink": {
+                                    "name": "UserId",
+                                    "type": "Int64"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "FriendlyName",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "FriendlyName",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "BankId",
+                                    "type": "Int32"
+                                },
+                                "sink": {
+                                    "name": "BankId",
+                                    "type": "Int32"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "Iban",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "Iban",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "BrokerId",
+                                    "type": "Int32"
+                                },
+                                "sink": {
+                                    "name": "BrokerId",
+                                    "type": "Int32"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "IsDeleted",
+                                    "type": "Boolean"
+                                },
+                                "sink": {
+                                    "name": "IsDeleted",
+                                    "type": "Boolean"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "BankCode",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "BankCode",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "CurrencyId",
+                                    "type": "Int64"
+                                },
+                                "sink": {
+                                    "name": "CurrencyId",
+                                    "type": "Int64"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "AvailableDate",
+                                    "type": "DateTime"
+                                },
+                                "sink": {
+                                    "name": "AvailableDate",
+                                    "type": "DateTime"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "EtlDate",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "EtlDate",
+                                    "type": "DateTime"
+                                }
+                            }
+                        ]
+                    }
+                },
+                "inputs": [
+                    {
+                        "referenceName": "Kripto_AzureSqlDb_Fiat_UserBankAccounts",
+                        "type": "DatasetReference"
+                    }
+                ],
+                "outputs": [
+                    {
+                        "referenceName": "Synapse_UserBankAccounts",
+                        "type": "DatasetReference"
+                    }
+                ]
+            }
+        ],
+        "folder": {
+            "name": "Kripto/InitialODSData"
+        },
+        "annotations": [],
+        "lastPublishTime": "2024-06-07T13:50:23Z"
+    },
+    "type": "Microsoft.Synapse/workspaces/pipelines"
+}

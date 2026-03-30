@@ -1,0 +1,19 @@
+{
+	"name": "Kripto_MongoDb_UserFavoriteDB_PairFavorites",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Kripto_MongoDb_UserFavoriteDB",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "Kripto/Source/Kripto MongoDb Favorite"
+		},
+		"annotations": [],
+		"type": "MongoDbAtlasCollection",
+		"schema": [],
+		"typeProperties": {
+			"collection": "pairFavorites"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

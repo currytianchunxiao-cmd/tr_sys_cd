@@ -1,0 +1,29 @@
+{
+    "name": "PL_Job_INC_EVDS_USD",
+    "properties": {
+        "activities": [
+            {
+                "name": "PL_INC_EVDS_USD_Crypto",
+                "type": "ExecutePipeline",
+                "dependsOn": [],
+                "policy": {
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "pipeline": {
+                        "referenceName": "PL_INC_EVDS_USD_Crypto",
+                        "type": "PipelineReference"
+                    },
+                    "waitOnCompletion": true
+                }
+            }
+        ],
+        "folder": {
+            "name": "Kripto"
+        },
+        "annotations": [],
+        "lastPublishTime": "2023-07-26T12:57:49Z"
+    },
+    "type": "Microsoft.Synapse/workspaces/pipelines"
+}

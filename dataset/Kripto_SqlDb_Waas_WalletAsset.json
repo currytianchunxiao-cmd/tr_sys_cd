@@ -1,0 +1,71 @@
+{
+	"name": "Kripto_SqlDb_Waas_WalletAsset",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Kripto_SqlDb_Waas",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "AzureSqlTable",
+		"schema": [
+			{
+				"name": "AssetId",
+				"type": "smallint",
+				"precision": 5
+			},
+			{
+				"name": "NetworkId",
+				"type": "smallint",
+				"precision": 5
+			},
+			{
+				"name": "CurrencyId",
+				"type": "smallint",
+				"precision": 5
+			},
+			{
+				"name": "AccountId",
+				"type": "nvarchar"
+			},
+			{
+				"name": "VaultId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "WalletId",
+				"type": "varchar"
+			},
+			{
+				"name": "IsEnabled",
+				"type": "bit"
+			},
+			{
+				"name": "CreatedAt",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "CreatedBy",
+				"type": "nvarchar"
+			},
+			{
+				"name": "UpdatedAt",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "UpdatedBy",
+				"type": "nvarchar"
+			},
+			{
+				"name": "RowVersion",
+				"type": "timestamp"
+			}
+		],
+		"typeProperties": {
+			"schema": "dbo",
+			"table": "WalletAsset"
+		}
+	}
+}

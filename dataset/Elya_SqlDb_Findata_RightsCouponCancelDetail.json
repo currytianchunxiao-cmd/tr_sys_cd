@@ -1,0 +1,99 @@
+{
+	"name": "Elya_SqlDb_Findata_RightsCouponCancelDetail",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Elya_SqlDb_Findata",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "SqlServerTable",
+		"schema": [
+			{
+				"name": "secTypeId",
+				"type": "decimal",
+				"precision": 2,
+				"scale": 0
+			},
+			{
+				"name": "eCode",
+				"type": "varchar"
+			},
+			{
+				"name": "stDate",
+				"type": "smalldatetime",
+				"precision": 16,
+				"scale": 0
+			},
+			{
+				"name": "branchId",
+				"type": "decimal",
+				"precision": 4,
+				"scale": 0
+			},
+			{
+				"name": "accNo",
+				"type": "varchar"
+			},
+			{
+				"name": "depotId",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "version",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "userId",
+				"type": "smallint",
+				"precision": 5
+			},
+			{
+				"name": "updDate",
+				"type": "datetime",
+				"precision": 23,
+				"scale": 3
+			},
+			{
+				"name": "status",
+				"type": "char"
+			},
+			{
+				"name": "qty",
+				"type": "decimal",
+				"precision": 20,
+				"scale": 5
+			},
+			{
+				"name": "costOut",
+				"type": "decimal",
+				"precision": 20,
+				"scale": 5
+			},
+			{
+				"name": "accId",
+				"type": "decimal",
+				"precision": 20,
+				"scale": 5
+			},
+			{
+				"name": "vDate",
+				"type": "smalldatetime",
+				"precision": 16,
+				"scale": 0
+			},
+			{
+				"name": "voucherId",
+				"type": "decimal",
+				"precision": 6,
+				"scale": 0
+			}
+		],
+		"typeProperties": {
+			"schema": "dbo",
+			"table": "RightsCouponCancelDetail"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

@@ -1,0 +1,35 @@
+{
+	"name": "Synapse_Hisse_ods_findata_PersonelCommGroup",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Synapse Hisse",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "AzureSqlDWTable",
+		"schema": [
+			{
+				"name": "pers_id_no",
+				"type": "smallint",
+				"precision": 5
+			},
+			{
+				"name": "group_id",
+				"type": "decimal",
+				"precision": 3,
+				"scale": 0
+			},
+			{
+				"name": "EtlDate",
+				"type": "datetime",
+				"precision": 23,
+				"scale": 3
+			}
+		],
+		"typeProperties": {
+			"schema": "ods_findata",
+			"table": "PersonelCommGroup"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

@@ -1,0 +1,137 @@
+{
+	"name": "Synapse_staging_IdentityVerifications",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Synapse",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "AzureSqlDWTable",
+		"schema": [
+			{
+				"name": "Id",
+				"type": "varchar"
+			},
+			{
+				"name": "UserId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "ProviderName",
+				"type": "nvarchar"
+			},
+			{
+				"name": "ProviderTransactionDate",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "RedirectUrlExpireDate",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "CreatedAt",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "UpdatedAt",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "CreatedBy",
+				"type": "nvarchar"
+			},
+			{
+				"name": "UpdatedBy",
+				"type": "nvarchar"
+			},
+			{
+				"name": "Status",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "ProviderTransactionReference",
+				"type": "nvarchar"
+			},
+			{
+				"name": "RedirectUrl",
+				"type": "nvarchar"
+			},
+			{
+				"name": "ClientSuccessUrl",
+				"type": "nvarchar"
+			},
+			{
+				"name": "ClientErrorUrl",
+				"type": "nvarchar"
+			},
+			{
+				"name": "FirstName",
+				"type": "nvarchar"
+			},
+			{
+				"name": "LastName",
+				"type": "nvarchar"
+			},
+			{
+				"name": "BirthDate",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "PhoneNumber",
+				"type": "nvarchar"
+			},
+			{
+				"name": "CountryId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "City",
+				"type": "nvarchar"
+			},
+			{
+				"name": "District",
+				"type": "nvarchar"
+			},
+			{
+				"name": "PostalCode",
+				"type": "nvarchar"
+			},
+			{
+				"name": "IpAddress",
+				"type": "nvarchar"
+			},
+			{
+				"name": "CallbackUrl",
+				"type": "nvarchar"
+			},
+			{
+				"name": "IsProviderFlowDrivenBySdk",
+				"type": "bit"
+			},
+			{
+				"name": "IdentityNumber",
+				"type": "nvarchar"
+			},
+			{
+				"name": "LanguageCode",
+				"type": "nvarchar"
+			},
+			{
+				"name": "ClientId",
+				"type": "nvarchar"
+			}
+		],
+		"typeProperties": {
+			"schema": "staging",
+			"table": "IdentityVerifications"
+		}
+	}
+}

@@ -1,0 +1,533 @@
+{
+    "name": "PL_INC_BitHero_Notification_PushNotificationDevices",
+    "properties": {
+        "activities": [
+            {
+                "name": "staging_PushNotificationDevices",
+                "type": "Copy",
+                "dependsOn": [
+                    {
+                        "activity": "OldWaterMark",
+                        "dependencyConditions": [
+                            "Succeeded"
+                        ]
+                    },
+                    {
+                        "activity": "NewWaterMark",
+                        "dependencyConditions": [
+                            "Succeeded"
+                        ]
+                    }
+                ],
+                "policy": {
+                    "timeout": "0.01:30:00",
+                    "retry": 2,
+                    "retryIntervalInSeconds": 60,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "source": {
+                        "type": "SqlServerSource",
+                        "sqlReaderQuery": {
+                            "value": "SELECT  [Id]\n      ,[Culture]\n      ,[DeviceId]\n      ,[DeviceToken]\n      ,[DeviceTokenHash]\n      ,[PushProvider]\n      ,[Type]\n      ,[UserId]\n      ,[CreatedAt]\n      ,[CreatedBy]\n      ,[UpdatedAt]\n      ,[UpdatedBy]\n      ,[IsDeleted]\n      ,[SecondaryUniqueId]\n  FROM [dbo].[PushNotificationDevices]\n  where ([UpdatedAt] <= '@{activity('NewWaterMark').output.firstRow.NewLoadingDate}' \n   and [UpdatedAt] > '@{activity('OldWaterMark').output.firstRow.LastLoadingDate}' )\n",
+                            "type": "Expression"
+                        },
+                        "queryTimeout": "01:30:00",
+                        "partitionOption": "None"
+                    },
+                    "sink": {
+                        "type": "SqlDWSink",
+                        "preCopyScript": "truncate table [staging].[PushNotificationDevices]",
+                        "allowPolyBase": true,
+                        "polyBaseSettings": {
+                            "rejectValue": 0,
+                            "rejectType": "value",
+                            "useTypeDefault": false
+                        },
+                        "disableMetricsCollection": false
+                    },
+                    "enableStaging": true,
+                    "stagingSettings": {
+                        "linkedServiceName": {
+                            "referenceName": "AzureDataLakeStorage_Btcturk",
+                            "type": "LinkedServiceReference"
+                        },
+                        "path": "polybase"
+                    },
+                    "translator": {
+                        "type": "TabularTranslator",
+                        "mappings": [
+                            {
+                                "source": {
+                                    "name": "Id",
+                                    "type": "Int64"
+                                },
+                                "sink": {
+                                    "name": "Id",
+                                    "type": "Int64"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "Culture",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "Culture",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "DeviceId",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "DeviceId",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "DeviceToken",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "DeviceToken",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "DeviceTokenHash",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "DeviceTokenHash",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "PushProvider",
+                                    "type": "Byte"
+                                },
+                                "sink": {
+                                    "name": "PushProvider",
+                                    "type": "Byte"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "Type",
+                                    "type": "Byte"
+                                },
+                                "sink": {
+                                    "name": "Type",
+                                    "type": "Byte"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "UserId",
+                                    "type": "Int64"
+                                },
+                                "sink": {
+                                    "name": "UserId",
+                                    "type": "Int64"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "CreatedAt",
+                                    "type": "DateTime"
+                                },
+                                "sink": {
+                                    "name": "CreatedAt",
+                                    "type": "DateTime"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "CreatedBy",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "CreatedBy",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "UpdatedAt",
+                                    "type": "DateTime"
+                                },
+                                "sink": {
+                                    "name": "UpdatedAt",
+                                    "type": "DateTime"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "UpdatedBy",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "UpdatedBy",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "IsDeleted",
+                                    "type": "Boolean"
+                                },
+                                "sink": {
+                                    "name": "IsDeleted",
+                                    "type": "Boolean"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "SecondaryUniqueId",
+                                    "type": "Guid"
+                                },
+                                "sink": {
+                                    "name": "SecondaryUniqueId",
+                                    "type": "Guid"
+                                }
+                            }
+                        ]
+                    }
+                },
+                "inputs": [
+                    {
+                        "referenceName": "BitHero_SqlDb_Notification_PushNotificationDevices",
+                        "type": "DatasetReference"
+                    }
+                ],
+                "outputs": [
+                    {
+                        "referenceName": "Synapse_BitHero_staging_PushNotificationDevices",
+                        "type": "DatasetReference"
+                    }
+                ]
+            },
+            {
+                "name": "OldWaterMark",
+                "type": "Lookup",
+                "dependsOn": [],
+                "policy": {
+                    "timeout": "0.01:30:00",
+                    "retry": 2,
+                    "retryIntervalInSeconds": 60,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "source": {
+                        "type": "SqlDWSource",
+                        "sqlReaderQuery": "select TableName,LastLoadingDate from dbo.WaterMarkTable where TableName ='PushNotificationDevices'",
+                        "queryTimeout": "01:30:00",
+                        "partitionOption": "None"
+                    },
+                    "dataset": {
+                        "referenceName": "Synapse_BitHero_WaterMarkTable",
+                        "type": "DatasetReference"
+                    }
+                }
+            },
+            {
+                "name": "NewWaterMark",
+                "type": "Lookup",
+                "dependsOn": [],
+                "policy": {
+                    "timeout": "0.01:30:00",
+                    "retry": 2,
+                    "retryIntervalInSeconds": 60,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "source": {
+                        "type": "SqlDWSource",
+                        "sqlReaderQuery": "select dateadd(hour,3,getdate()) NewLoadingDate",
+                        "queryTimeout": "01:30:00",
+                        "partitionOption": "None"
+                    },
+                    "dataset": {
+                        "referenceName": "Synapse_BitHero_WaterMarkTable",
+                        "type": "DatasetReference"
+                    }
+                }
+            },
+            {
+                "name": "ods_notification_PushNotificationDevices",
+                "type": "Copy",
+                "dependsOn": [
+                    {
+                        "activity": "staging_PushNotificationDevices",
+                        "dependencyConditions": [
+                            "Succeeded"
+                        ]
+                    }
+                ],
+                "policy": {
+                    "timeout": "0.01:30:00",
+                    "retry": 2,
+                    "retryIntervalInSeconds": 60,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "source": {
+                        "type": "SqlDWSource",
+                        "sqlReaderQuery": "SELECT  [Id]\n      ,[Culture]\n      ,[DeviceId]\n      ,[DeviceToken]\n      ,[DeviceTokenHash]\n      ,[PushProvider]\n      ,[Type]\n      ,[UserId]\n      ,[CreatedAt]\n      ,[CreatedBy]\n      ,[UpdatedAt]\n      ,[UpdatedBy]\n      ,[IsDeleted]\n      ,[SecondaryUniqueId]\n      ,cast(dateadd(hour,3,getdate()) as datetime) as [EtlDate]\n  FROM [staging].[PushNotificationDevices]\n      \n",
+                        "queryTimeout": "01:30:00",
+                        "partitionOption": "None"
+                    },
+                    "sink": {
+                        "type": "SqlDWSink",
+                        "preCopyScript": "DELETE\nFROM  [ods_notification].[PushNotificationDevices]\nwhere id in (select id from [staging].[PushNotificationDevices])",
+                        "allowPolyBase": true,
+                        "polyBaseSettings": {
+                            "rejectValue": 0,
+                            "rejectType": "value",
+                            "useTypeDefault": false
+                        },
+                        "disableMetricsCollection": false
+                    },
+                    "enableStaging": true,
+                    "stagingSettings": {
+                        "linkedServiceName": {
+                            "referenceName": "AzureDataLakeStorage_Btcturk",
+                            "type": "LinkedServiceReference"
+                        },
+                        "path": "polybase"
+                    },
+                    "translator": {
+                        "type": "TabularTranslator",
+                        "mappings": [
+                            {
+                                "source": {
+                                    "name": "Id",
+                                    "type": "Int64"
+                                },
+                                "sink": {
+                                    "name": "Id",
+                                    "type": "Int64"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "Culture",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "Culture",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "DeviceId",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "DeviceId",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "DeviceToken",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "DeviceToken",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "DeviceTokenHash",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "DeviceTokenHash",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "PushProvider",
+                                    "type": "Byte"
+                                },
+                                "sink": {
+                                    "name": "PushProvider",
+                                    "type": "Byte"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "Type",
+                                    "type": "Byte"
+                                },
+                                "sink": {
+                                    "name": "Type",
+                                    "type": "Byte"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "UserId",
+                                    "type": "Int64"
+                                },
+                                "sink": {
+                                    "name": "UserId",
+                                    "type": "Int64"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "CreatedAt",
+                                    "type": "DateTime"
+                                },
+                                "sink": {
+                                    "name": "CreatedAt",
+                                    "type": "DateTime"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "CreatedBy",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "CreatedBy",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "UpdatedAt",
+                                    "type": "DateTime"
+                                },
+                                "sink": {
+                                    "name": "UpdatedAt",
+                                    "type": "DateTime"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "UpdatedBy",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "UpdatedBy",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "IsDeleted",
+                                    "type": "Boolean"
+                                },
+                                "sink": {
+                                    "name": "IsDeleted",
+                                    "type": "Boolean"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "SecondaryUniqueId",
+                                    "type": "Guid"
+                                },
+                                "sink": {
+                                    "name": "SecondaryUniqueId",
+                                    "type": "Guid"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "EtlDate",
+                                    "type": "DateTime"
+                                },
+                                "sink": {
+                                    "name": "EtlDate",
+                                    "type": "DateTime"
+                                }
+                            }
+                        ]
+                    }
+                },
+                "inputs": [
+                    {
+                        "referenceName": "Synapse_BitHero_staging_PushNotificationDevices",
+                        "type": "DatasetReference"
+                    }
+                ],
+                "outputs": [
+                    {
+                        "referenceName": "Synapse_Bithero_ods_notification_PushNotificationDevices",
+                        "type": "DatasetReference"
+                    }
+                ]
+            },
+            {
+                "name": "Update WaterMarkTable",
+                "type": "SqlServerStoredProcedure",
+                "dependsOn": [
+                    {
+                        "activity": "ods_notification_PushNotificationDevices",
+                        "dependencyConditions": [
+                            "Succeeded"
+                        ]
+                    }
+                ],
+                "policy": {
+                    "timeout": "0.01:30:00",
+                    "retry": 2,
+                    "retryIntervalInSeconds": 60,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "storedProcedureName": "[dbo].[spUpdateWatermark]",
+                    "storedProcedureParameters": {
+                        "lastLoadingDate": {
+                            "value": {
+                                "value": "@{activity('NewWaterMark').output.firstRow.NewLoadingDate}",
+                                "type": "Expression"
+                            },
+                            "type": "DateTime"
+                        },
+                        "tableName": {
+                            "value": {
+                                "value": "@{activity('OldWaterMark').output.firstRow.TableName}",
+                                "type": "Expression"
+                            },
+                            "type": "String"
+                        }
+                    }
+                },
+                "linkedServiceName": {
+                    "referenceName": "Synapse BitHero",
+                    "type": "LinkedServiceReference"
+                }
+            }
+        ],
+        "folder": {
+            "name": "BitHero/IncrementalODS"
+        },
+        "annotations": [],
+        "lastPublishTime": "2024-06-03T11:34:20Z"
+    },
+    "type": "Microsoft.Synapse/workspaces/pipelines"
+}

@@ -1,0 +1,74 @@
+{
+	"name": "Kripto_Hft_SqlDb_Fourstroke_CorpTrans_AccountWallets",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Kripto_Hft_SqlDb_Fourstroke_CorpTrans",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "SqlServerTable",
+		"schema": [
+			{
+				"name": "Id",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "AccountId",
+				"type": "varchar"
+			},
+			{
+				"name": "BrokerCurrencyId",
+				"type": "varchar"
+			},
+			{
+				"name": "OrderFund",
+				"type": "decimal",
+				"precision": 28,
+				"scale": 16
+			},
+			{
+				"name": "RequestFund",
+				"type": "decimal",
+				"precision": 28,
+				"scale": 16
+			},
+			{
+				"name": "TotalFund",
+				"type": "decimal",
+				"precision": 28,
+				"scale": 16
+			},
+			{
+				"name": "RowVersion",
+				"type": "timestamp"
+			},
+			{
+				"name": "CreatedBy",
+				"type": "nvarchar"
+			},
+			{
+				"name": "CreatedAt",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "UpdatedBy",
+				"type": "nvarchar"
+			},
+			{
+				"name": "UpdatedAt",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "IsDeleted",
+				"type": "bit"
+			}
+		],
+		"typeProperties": {
+			"schema": "dbo",
+			"table": "AccountWallets"
+		}
+	}
+}

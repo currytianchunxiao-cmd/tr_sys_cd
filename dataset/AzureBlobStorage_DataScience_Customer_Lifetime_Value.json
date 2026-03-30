@@ -1,0 +1,49 @@
+{
+	"name": "AzureBlobStorage_DataScience_Customer_Lifetime_Value",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "AzureBlobStorage",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "Kripto/Source/DataScience"
+		},
+		"annotations": [],
+		"type": "DelimitedText",
+		"typeProperties": {
+			"location": {
+				"type": "AzureBlobStorageLocation",
+				"fileName": "customerlifetimevalue_result.csv",
+				"folderPath": "DataScience/Dev/CustomerLifeTimeValuePrediction/model/output",
+				"container": "btcturkfsproddwh"
+			},
+			"columnDelimiter": ",",
+			"escapeChar": "\\",
+			"firstRowAsHeader": true,
+			"quoteChar": "\""
+		},
+		"schema": [
+			{
+				"name": "userid",
+				"type": "String"
+			},
+			{
+				"name": "LifeTimeValueRange",
+				"type": "String"
+			},
+			{
+				"name": "LifeTimeValueName",
+				"type": "String"
+			},
+			{
+				"name": "prediction_period",
+				"type": "String"
+			},
+			{
+				"name": "training_period",
+				"type": "String"
+			}
+		]
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

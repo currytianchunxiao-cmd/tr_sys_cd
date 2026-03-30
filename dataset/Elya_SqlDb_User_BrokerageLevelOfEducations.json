@@ -1,0 +1,62 @@
+{
+	"name": "Elya_SqlDb_User_BrokerageLevelOfEducations",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Elya_SqlDb_ElyaUser",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "Hisse/Source/Elya SqlDb User"
+		},
+		"annotations": [],
+		"type": "SqlServerTable",
+		"schema": [
+			{
+				"name": "Id",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "BrokerageId",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "BrokerageValue",
+				"type": "nvarchar"
+			},
+			{
+				"name": "LevelOfEducationId",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "CreatedAt",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "CreatedBy",
+				"type": "nvarchar"
+			},
+			{
+				"name": "UpdatedAt",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "UpdatedBy",
+				"type": "nvarchar"
+			},
+			{
+				"name": "IsDeleted",
+				"type": "bit"
+			}
+		],
+		"typeProperties": {
+			"schema": "user",
+			"table": "BrokerageLevelOfEducations"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

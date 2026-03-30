@@ -1,0 +1,61 @@
+{
+	"name": "Elya_SqlDb_User_UserAccountStatementPreferences",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Elya_SqlDb_ElyaUser",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "Hisse/Source/Elya SqlDb User"
+		},
+		"annotations": [],
+		"type": "SqlServerTable",
+		"schema": [
+			{
+				"name": "Id",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "UserAccountId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "IsEmailAllowed",
+				"type": "bit"
+			},
+			{
+				"name": "IsDefaultOptionUsed",
+				"type": "bit"
+			},
+			{
+				"name": "IsDeleted",
+				"type": "bit"
+			},
+			{
+				"name": "CreatedAt",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "CreatedBy",
+				"type": "nvarchar"
+			},
+			{
+				"name": "UpdatedAt",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "UpdatedBy",
+				"type": "nvarchar"
+			}
+		],
+		"typeProperties": {
+			"schema": "user",
+			"table": "UserAccountStatementPreferences"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

@@ -1,0 +1,31 @@
+{
+    "name": "PL_Kripto_Query_Execution_History_Hourly_Test",
+    "properties": {
+        "activities": [
+            {
+                "name": "PL_Kripto_Query_Execution_History_Hourly",
+                "type": "SqlServerStoredProcedure",
+                "dependsOn": [],
+                "policy": {
+                    "timeout": "0.01:30:00",
+                    "retry": 2,
+                    "retryIntervalInSeconds": 60,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "storedProcedureName": "[dbo].[spQuery_Elapsedtimes]"
+                },
+                "linkedServiceName": {
+                    "referenceName": "Synapse",
+                    "type": "LinkedServiceReference"
+                }
+            }
+        ],
+        "folder": {
+            "name": "Test"
+        },
+        "annotations": []
+    }
+}

@@ -1,0 +1,33 @@
+{
+    "name": "PL_Job_Delete_CancelOrders",
+    "properties": {
+        "activities": [
+            {
+                "name": "ods_spOrderBookDeleteCancelOrders",
+                "type": "SqlServerStoredProcedure",
+                "dependsOn": [],
+                "policy": {
+                    "timeout": "0.01:30:00",
+                    "retry": 2,
+                    "retryIntervalInSeconds": 30,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "storedProcedureName": "[ods].[spOrderBookDeleteCancelOrders]"
+                },
+                "linkedServiceName": {
+                    "referenceName": "Synapse",
+                    "type": "LinkedServiceReference"
+                }
+            }
+        ],
+        "folder": {
+            "name": "Kripto"
+        },
+        "annotations": [],
+        "lastPublishTime": "2023-07-26T12:57:47Z"
+    },
+    "type": "Microsoft.Synapse/workspaces/pipelines"
+}

@@ -1,0 +1,77 @@
+{
+	"name": "AzureBlobStorage_Customer_Scores_Test",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "AzureBlobStorage",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "Test"
+		},
+		"annotations": [],
+		"type": "DelimitedText",
+		"typeProperties": {
+			"location": {
+				"type": "AzureBlobStorageLocation",
+				"fileName": "DataScience_Dev_Customer_Score_customer_scores_test (1).csv",
+				"folderPath": "DataScience/Dev/Customer_Score",
+				"container": "btcturkfsproddwh"
+			},
+			"columnDelimiter": ",",
+			"escapeChar": "\\",
+			"firstRowAsHeader": true,
+			"quoteChar": "\""
+		},
+		"schema": [
+			{
+				"name": "Prop_0",
+				"type": "String"
+			},
+			{
+				"name": "recency",
+				"type": "String"
+			},
+			{
+				"name": "trade_per_month",
+				"type": "String"
+			},
+			{
+				"name": "try_volume_per_month",
+				"type": "String"
+			},
+			{
+				"name": "active_month_rate",
+				"type": "String"
+			},
+			{
+				"name": "max_wallet_volume",
+				"type": "String"
+			},
+			{
+				"name": "avg_wallet_volume",
+				"type": "String"
+			},
+			{
+				"name": "depozit_per_month",
+				"type": "String"
+			},
+			{
+				"name": "depozit_rate",
+				"type": "String"
+			},
+			{
+				"name": "withdraw_per_month",
+				"type": "String"
+			},
+			{
+				"name": "withdraw_rate",
+				"type": "String"
+			},
+			{
+				"name": "userid",
+				"type": "String"
+			}
+		]
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

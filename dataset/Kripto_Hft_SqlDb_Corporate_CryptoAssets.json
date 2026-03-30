@@ -1,0 +1,129 @@
+{
+	"name": "Kripto_Hft_SqlDb_Corporate_CryptoAssets",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Kripto_Hft_SqlDb_Corporate",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "SqlServerTable",
+		"schema": [
+			{
+				"name": "Id",
+				"type": "varchar"
+			},
+			{
+				"name": "RemoteReferenceId",
+				"type": "varchar"
+			},
+			{
+				"name": "CryptoNetworkId",
+				"type": "varchar"
+			},
+			{
+				"name": "BrokerCurrencyId",
+				"type": "varchar"
+			},
+			{
+				"name": "FeeCurrencyId",
+				"type": "varchar"
+			},
+			{
+				"name": "Name",
+				"type": "nvarchar"
+			},
+			{
+				"name": "Symbol",
+				"type": "nvarchar"
+			},
+			{
+				"name": "FeeCoefficient",
+				"type": "decimal",
+				"precision": 28,
+				"scale": 16
+			},
+			{
+				"name": "WithdrawalEnabled",
+				"type": "bit"
+			},
+			{
+				"name": "DepositEnabled",
+				"type": "bit"
+			},
+			{
+				"name": "MinConfirmCount",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "IsAddressRenewable",
+				"type": "bit"
+			},
+			{
+				"name": "HasMemoTag",
+				"type": "bit"
+			},
+			{
+				"name": "MinWithdrawalAmount",
+				"type": "decimal",
+				"precision": 28,
+				"scale": 16
+			},
+			{
+				"name": "MaxWithdrawalAmount",
+				"type": "decimal",
+				"precision": 28,
+				"scale": 16
+			},
+			{
+				"name": "MinDepositAmount",
+				"type": "decimal",
+				"precision": 28,
+				"scale": 16
+			},
+			{
+				"name": "TransferFeeAmount",
+				"type": "decimal",
+				"precision": 28,
+				"scale": 16
+			},
+			{
+				"name": "TagName",
+				"type": "nvarchar"
+			},
+			{
+				"name": "TagMinLen",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "TagMaxLen",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "CreatedAt",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "CreatedBy",
+				"type": "nvarchar"
+			},
+			{
+				"name": "UpdatedAt",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "UpdatedBy",
+				"type": "nvarchar"
+			}
+		],
+		"typeProperties": {
+			"schema": "dbo",
+			"table": "CryptoAssets"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

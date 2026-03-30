@@ -1,0 +1,31 @@
+{
+	"name": "SourceDataset_b6f",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "AzureBlobStorage",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "Excel",
+		"typeProperties": {
+			"sheetName": "Sheet1",
+			"location": {
+				"type": "AzureBlobStorageLocation",
+				"fileName": "ITBTC-33316_data.xlsx",
+				"folderPath": "DataScience/DWH/Adhocs",
+				"container": "btcturkfsproddwh"
+			},
+			"firstRowAsHeader": true
+		},
+		"schema": [
+			{
+				"name": "Created Date",
+				"type": "String"
+			},
+			{
+				"name": "PairSymbol",
+				"type": "String"
+			}
+		]
+	}
+}

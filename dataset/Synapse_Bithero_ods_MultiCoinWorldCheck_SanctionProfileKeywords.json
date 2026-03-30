@@ -1,0 +1,31 @@
+{
+	"name": "Synapse_Bithero_ods_MultiCoinWorldCheck_SanctionProfileKeywords",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Synapse BitHero",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "AzureSqlDWTable",
+		"schema": [
+			{
+				"name": "Id",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "SanctionProfileId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "Keyword",
+				"type": "nvarchar"
+			}
+		],
+		"typeProperties": {
+			"schema": "ods_MultiCoinWorldCheck",
+			"table": "SanctionProfileKeywords"
+		}
+	}
+}

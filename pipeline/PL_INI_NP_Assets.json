@@ -1,0 +1,254 @@
+{
+	"name": "PL_INI_NP_Assets",
+	"properties": {
+		"activities": [
+			{
+				"name": "ods Assets",
+				"type": "Copy",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.01:30:00",
+					"retry": 2,
+					"retryIntervalInSeconds": 60,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "SqlServerSource",
+						"additionalColumns": [
+							{
+								"name": "EtlDate",
+								"value": {
+									"value": "@addhours(utcnow(),3)",
+									"type": "Expression"
+								}
+							}
+						],
+						"queryTimeout": "01:30:00",
+						"partitionOption": "None"
+					},
+					"sink": {
+						"type": "SqlDWSink",
+						"preCopyScript": "truncate table ods.Assets;",
+						"allowCopyCommand": true,
+						"disableMetricsCollection": false
+					},
+					"enableStaging": true,
+					"stagingSettings": {
+						"linkedServiceName": {
+							"referenceName": "AzureDataLakeStorage_Btcturk",
+							"type": "LinkedServiceReference"
+						},
+						"path": "polybase",
+						"enableCompression": true
+					},
+					"translator": {
+						"type": "TabularTranslator",
+						"mappings": [
+							{
+								"source": {
+									"name": "Id",
+									"type": "Int32"
+								},
+								"sink": {
+									"name": "Id",
+									"type": "Int32"
+								}
+							},
+							{
+								"source": {
+									"name": "Network",
+									"type": "Int32"
+								},
+								"sink": {
+									"name": "Network",
+									"type": "Int32"
+								}
+							},
+							{
+								"source": {
+									"name": "Name",
+									"type": "String"
+								},
+								"sink": {
+									"name": "Name",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "Symbol",
+									"type": "String"
+								},
+								"sink": {
+									"name": "Symbol",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "Decimal",
+									"type": "Int32"
+								},
+								"sink": {
+									"name": "Decimal",
+									"type": "Int32"
+								}
+							},
+							{
+								"source": {
+									"name": "UniqueAssetId",
+									"type": "String"
+								},
+								"sink": {
+									"name": "UniqueAssetId",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "ForwardAddress",
+									"type": "String"
+								},
+								"sink": {
+									"name": "ForwardAddress",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "IsForwardByPercentage",
+									"type": "Boolean"
+								},
+								"sink": {
+									"name": "IsForwardByPercentage",
+									"type": "Boolean"
+								}
+							},
+							{
+								"source": {
+									"name": "IsForwardEnabled",
+									"type": "Boolean"
+								},
+								"sink": {
+									"name": "IsForwardEnabled",
+									"type": "Boolean"
+								}
+							},
+							{
+								"source": {
+									"name": "ForwardColdValue",
+									"type": "Decimal"
+								},
+								"sink": {
+									"name": "ForwardColdValue",
+									"type": "Decimal"
+								}
+							},
+							{
+								"source": {
+									"name": "MaxWarmBalanceLimit",
+									"type": "Decimal"
+								},
+								"sink": {
+									"name": "MaxWarmBalanceLimit",
+									"type": "Decimal"
+								}
+							},
+							{
+								"source": {
+									"name": "MinimumLimitForwardToChange",
+									"type": "Decimal"
+								},
+								"sink": {
+									"name": "MinimumLimitForwardToChange",
+									"type": "Decimal"
+								}
+							},
+							{
+								"source": {
+									"name": "MinimumSpendAmount",
+									"type": "Decimal"
+								},
+								"sink": {
+									"name": "MinimumSpendAmount",
+									"type": "Decimal"
+								}
+							},
+							{
+								"source": {
+									"name": "IsDeleted",
+									"type": "Boolean"
+								},
+								"sink": {
+									"name": "IsDeleted",
+									"type": "Boolean"
+								}
+							},
+							{
+								"source": {
+									"name": "HasMemo",
+									"type": "Boolean"
+								},
+								"sink": {
+									"name": "HasMemo",
+									"type": "Boolean"
+								}
+							},
+							{
+								"source": {
+									"name": "TransactionTableName",
+									"type": "String"
+								},
+								"sink": {
+									"name": "TransactionTableName",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "IsNativeCurrency",
+									"type": "Boolean"
+								},
+								"sink": {
+									"name": "IsNativeCurrency",
+									"type": "Boolean"
+								}
+							},
+							{
+								"source": {
+									"name": "EtlDate",
+									"type": "String"
+								},
+								"sink": {
+									"name": "EtlDate",
+									"type": "DateTime"
+								}
+							}
+						]
+					}
+				},
+				"inputs": [
+					{
+						"referenceName": "SqlDB_Assets",
+						"type": "DatasetReference"
+					}
+				],
+				"outputs": [
+					{
+						"referenceName": "Synapse_ods_Assets",
+						"type": "DatasetReference"
+					}
+				]
+			}
+		],
+		"folder": {
+			"name": "Kripto/InitialODSData"
+		},
+		"annotations": [],
+		"lastPublishTime": "2023-07-26T13:03:13Z"
+	},
+	"type": "Microsoft.Synapse/workspaces/pipelines"
+}

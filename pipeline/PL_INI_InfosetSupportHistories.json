@@ -1,0 +1,383 @@
+{
+    "name": "PL_INI_InfosetSupportHistories",
+    "properties": {
+        "activities": [
+            {
+                "name": "staging_InfosetSupportHistories",
+                "type": "Copy",
+                "dependsOn": [],
+                "policy": {
+                    "timeout": "0.01:30:00",
+                    "retry": 2,
+                    "retryIntervalInSeconds": 60,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "source": {
+                        "type": "MongoDbAtlasSource",
+                        "batchSize": 100
+                    },
+                    "sink": {
+                        "type": "SqlDWSink",
+                        "preCopyScript": "truncate table staging.[InfosetSupportHistories]",
+                        "allowCopyCommand": true,
+                        "disableMetricsCollection": false
+                    },
+                    "enableStaging": true,
+                    "stagingSettings": {
+                        "linkedServiceName": {
+                            "referenceName": "AzureDataLakeStorage_Btcturk",
+                            "type": "LinkedServiceReference"
+                        },
+                        "path": "polybase"
+                    },
+                    "translator": {
+                        "type": "TabularTranslator",
+                        "mappings": [
+                            {
+                                "source": {
+                                    "path": "$['_id']['$oid']"
+                                },
+                                "sink": {
+                                    "name": "Id",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "path": "$['providerSourceId']"
+                                },
+                                "sink": {
+                                    "name": "ProviderSourceId",
+                                    "type": "Int64"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "path": "$['providerType']"
+                                },
+                                "sink": {
+                                    "name": "ProviderType",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "path": "$['type']"
+                                },
+                                "sink": {
+                                    "name": "Type",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "path": "$['btcTurkAgentUserId'][0]"
+                                },
+                                "sink": {
+                                    "name": "BtcTurkAgentUserId",
+                                    "type": "Int64"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "path": "$['btcTurkUserId']"
+                                },
+                                "sink": {
+                                    "name": "btcTurkUserId",
+                                    "type": "Int64"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "path": "$['createdAt']['$date']"
+                                },
+                                "sink": {
+                                    "name": "CreatedAt",
+                                    "type": "Int64"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "path": "$['isDeleted']"
+                                },
+                                "sink": {
+                                    "name": "IsDeleted",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "path": "$['status']"
+                                },
+                                "sink": {
+                                    "name": "Status",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "path": "$['updatedAt']['$date']"
+                                },
+                                "sink": {
+                                    "name": "UpdatedAt",
+                                    "type": "Int64"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "path": "$['providerCreatedAt']['$date']"
+                                },
+                                "sink": {
+                                    "name": "ProviderCreatedAt",
+                                    "type": "Int64"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "path": "$['providerUpdatedAt']['$date']"
+                                },
+                                "sink": {
+                                    "name": "ProviderUpdatedAt",
+                                    "type": "Int64"
+                                }
+                            }
+                        ],
+                        "collectionReference": "",
+                        "mapComplexValuesToString": false
+                    }
+                },
+                "inputs": [
+                    {
+                        "referenceName": "Kripto_MongoDb_InfosetDB_SupportHistories",
+                        "type": "DatasetReference"
+                    }
+                ],
+                "outputs": [
+                    {
+                        "referenceName": "Synapse_staging_InfosetSupportHistories",
+                        "type": "DatasetReference"
+                    }
+                ]
+            },
+            {
+                "name": "ods_InfosetSupportHistories",
+                "type": "Copy",
+                "dependsOn": [
+                    {
+                        "activity": "staging_InfosetSupportHistories",
+                        "dependencyConditions": [
+                            "Succeeded"
+                        ]
+                    }
+                ],
+                "policy": {
+                    "timeout": "0.01:30:00",
+                    "retry": 2,
+                    "retryIntervalInSeconds": 60,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "source": {
+                        "type": "SqlDWSource",
+                        "queryTimeout": "01:30:00",
+                        "partitionOption": "None"
+                    },
+                    "sink": {
+                        "type": "SqlDWSink",
+                        "preCopyScript": {
+                            "value": "Truncate table ods.InfosetSupportHistories",
+                            "type": "Expression"
+                        },
+                        "writeBehavior": "Insert",
+                        "disableMetricsCollection": false
+                    },
+                    "enableStaging": true,
+                    "stagingSettings": {
+                        "linkedServiceName": {
+                            "referenceName": "AzureDataLakeStorage_Btcturk",
+                            "type": "LinkedServiceReference"
+                        },
+                        "path": "polybase"
+                    },
+                    "translator": {
+                        "type": "TabularTranslator",
+                        "mappings": [
+                            {
+                                "source": {
+                                    "name": "Id",
+                                    "type": "String",
+                                    "physicalType": "nvarchar"
+                                },
+                                "sink": {
+                                    "name": "Id",
+                                    "type": "String",
+                                    "physicalType": "nvarchar"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "ProviderSourceId",
+                                    "type": "Int64",
+                                    "physicalType": "bigint"
+                                },
+                                "sink": {
+                                    "name": "ProviderSourceId",
+                                    "type": "Int64",
+                                    "physicalType": "bigint"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "ProviderType",
+                                    "type": "String",
+                                    "physicalType": "nvarchar"
+                                },
+                                "sink": {
+                                    "name": "ProviderType",
+                                    "type": "String",
+                                    "physicalType": "nvarchar"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "Type",
+                                    "type": "String",
+                                    "physicalType": "nvarchar"
+                                },
+                                "sink": {
+                                    "name": "Type",
+                                    "type": "String",
+                                    "physicalType": "nvarchar"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "BtcTurkAgentUserId",
+                                    "type": "Int64",
+                                    "physicalType": "bigint"
+                                },
+                                "sink": {
+                                    "name": "BtcTurkAgentUserId",
+                                    "type": "Int64",
+                                    "physicalType": "bigint"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "btcTurkUserId",
+                                    "type": "Int64",
+                                    "physicalType": "bigint"
+                                },
+                                "sink": {
+                                    "name": "btcTurkUserId",
+                                    "type": "Int64",
+                                    "physicalType": "bigint"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "CreatedAt",
+                                    "type": "Int64",
+                                    "physicalType": "bigint"
+                                },
+                                "sink": {
+                                    "name": "CreatedAt",
+                                    "type": "Int64",
+                                    "physicalType": "bigint"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "IsDeleted",
+                                    "type": "String",
+                                    "physicalType": "nvarchar"
+                                },
+                                "sink": {
+                                    "name": "IsDeleted",
+                                    "type": "String",
+                                    "physicalType": "nvarchar"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "Status",
+                                    "type": "String",
+                                    "physicalType": "nvarchar"
+                                },
+                                "sink": {
+                                    "name": "Status",
+                                    "type": "String",
+                                    "physicalType": "nvarchar"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "UpdatedAt",
+                                    "type": "Int64",
+                                    "physicalType": "bigint"
+                                },
+                                "sink": {
+                                    "name": "UpdatedAt",
+                                    "type": "Int64",
+                                    "physicalType": "bigint"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "ProviderCreatedAt",
+                                    "type": "Int64",
+                                    "physicalType": "bigint"
+                                },
+                                "sink": {
+                                    "name": "ProviderCreatedAt",
+                                    "type": "Int64",
+                                    "physicalType": "bigint"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "ProviderUpdatedAt",
+                                    "type": "Int64",
+                                    "physicalType": "bigint"
+                                },
+                                "sink": {
+                                    "name": "ProviderUpdatedAt",
+                                    "type": "Int64",
+                                    "physicalType": "bigint"
+                                }
+                            }
+                        ],
+                        "typeConversion": true,
+                        "typeConversionSettings": {
+                            "allowDataTruncation": true,
+                            "treatBooleanAsNumber": false
+                        }
+                    }
+                },
+                "inputs": [
+                    {
+                        "referenceName": "Synapse_staging_InfosetSupportHistories",
+                        "type": "DatasetReference"
+                    }
+                ],
+                "outputs": [
+                    {
+                        "referenceName": "Synapse_ods_InfosetSupportHistories",
+                        "type": "DatasetReference"
+                    }
+                ]
+            }
+        ],
+        "folder": {
+            "name": "Kripto/InitialODSData"
+        },
+        "annotations": [],
+        "lastPublishTime": "2024-06-07T08:29:44Z"
+    },
+    "type": "Microsoft.Synapse/workspaces/pipelines"
+}

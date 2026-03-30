@@ -1,0 +1,212 @@
+{
+	"name": "PL_INI_DS_ADJUST_RAW_LIVE",
+	"properties": {
+		"activities": [
+			{
+				"name": "DS_ADJUST_RAW_LIVE",
+				"type": "Copy",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.01:30:00",
+					"retry": 2,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "DelimitedTextSource",
+						"storeSettings": {
+							"type": "AzureBlobStorageReadSettings",
+							"recursive": true,
+							"enablePartitionDiscovery": false
+						},
+						"formatSettings": {
+							"type": "DelimitedTextReadSettings"
+						}
+					},
+					"sink": {
+						"type": "SqlDWSink",
+						"writeBehavior": "Insert",
+						"sqlWriterUseTableLock": false,
+						"disableMetricsCollection": false
+					},
+					"enableStaging": false,
+					"translator": {
+						"type": "TabularTranslator",
+						"mappings": [
+							{
+								"source": {
+									"name": "AppName",
+									"type": "String",
+									"physicalType": "String"
+								},
+								"sink": {
+									"name": "AppName",
+									"type": "String",
+									"physicalType": "varchar"
+								}
+							},
+							{
+								"source": {
+									"name": "OsName",
+									"type": "String",
+									"physicalType": "String"
+								},
+								"sink": {
+									"name": "OsName",
+									"type": "String",
+									"physicalType": "varchar"
+								}
+							},
+							{
+								"source": {
+									"name": "EventName",
+									"type": "String",
+									"physicalType": "String"
+								},
+								"sink": {
+									"name": "EventName",
+									"type": "String",
+									"physicalType": "varchar"
+								}
+							},
+							{
+								"source": {
+									"name": "TrackerName",
+									"type": "String",
+									"physicalType": "String"
+								},
+								"sink": {
+									"name": "TrackerName",
+									"type": "String",
+									"physicalType": "varchar"
+								}
+							},
+							{
+								"source": {
+									"name": "UserId",
+									"type": "String",
+									"physicalType": "String"
+								},
+								"sink": {
+									"name": "UserId",
+									"type": "Int32",
+									"physicalType": "int"
+								}
+							},
+							{
+								"source": {
+									"name": "ActivityKind",
+									"type": "String",
+									"physicalType": "String"
+								},
+								"sink": {
+									"name": "ActivityKind",
+									"type": "String",
+									"physicalType": "varchar"
+								}
+							},
+							{
+								"source": {
+									"name": "AdId",
+									"type": "String",
+									"physicalType": "String"
+								},
+								"sink": {
+									"name": "AdId",
+									"type": "String",
+									"physicalType": "varchar"
+								}
+							},
+							{
+								"source": {
+									"name": "IdFaGpsFireAdId",
+									"type": "String",
+									"physicalType": "String"
+								},
+								"sink": {
+									"name": "IdFaGpsFireAdId",
+									"type": "String",
+									"physicalType": "varchar"
+								}
+							},
+							{
+								"source": {
+									"name": "IdFv",
+									"type": "String",
+									"physicalType": "String"
+								},
+								"sink": {
+									"name": "IdFv",
+									"type": "String",
+									"physicalType": "varchar"
+								}
+							},
+							{
+								"source": {
+									"name": "IdFaAndroidId",
+									"type": "String",
+									"physicalType": "String"
+								},
+								"sink": {
+									"name": "IdFaAndroidId",
+									"type": "String",
+									"physicalType": "varchar"
+								}
+							},
+							{
+								"source": {
+									"name": "Date",
+									"type": "String",
+									"physicalType": "String"
+								},
+								"sink": {
+									"name": "Date",
+									"type": "DateTime",
+									"physicalType": "date"
+								}
+							},
+							{
+								"source": {
+									"name": "LastTrackerName",
+									"type": "String",
+									"physicalType": "String"
+								},
+								"sink": {
+									"name": "LastTrackerName",
+									"type": "String",
+									"physicalType": "varchar"
+								}
+							}
+						],
+						"typeConversion": true,
+						"typeConversionSettings": {
+							"allowDataTruncation": true,
+							"treatBooleanAsNumber": false
+						}
+					}
+				},
+				"inputs": [
+					{
+						"referenceName": "AzureBlobStorage_DataScience_Adjust_Raw_Live",
+						"type": "DatasetReference"
+					}
+				],
+				"outputs": [
+					{
+						"referenceName": "Synapse_ds_Adjust_Raw_Live",
+						"type": "DatasetReference"
+					}
+				]
+			}
+		],
+		"folder": {
+			"name": "DataScience/Kripto"
+		},
+		"annotations": [],
+		"lastPublishTime": "2024-06-07T14:25:42Z"
+	},
+	"type": "Microsoft.Synapse/workspaces/pipelines"
+}

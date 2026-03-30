@@ -1,0 +1,42 @@
+{
+	"name": "Elya_SqlDb_Findata_FeatureType",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Elya_SqlDb_Findata",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "SqlServerTable",
+		"schema": [
+			{
+				"name": "featureTypeId",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "featureMainTypeId",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "description",
+				"type": "varchar"
+			},
+			{
+				"name": "xactionId",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "status",
+				"type": "smallint",
+				"precision": 5
+			}
+		],
+		"typeProperties": {
+			"schema": "dbo",
+			"table": "FeatureType"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

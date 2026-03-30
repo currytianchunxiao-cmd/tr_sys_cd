@@ -1,0 +1,84 @@
+{
+	"name": "Synapse_StgUserWallets",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Synapse",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "Kripto/Target/Synapse_staging"
+		},
+		"annotations": [],
+		"type": "AzureSqlDWTable",
+		"schema": [
+			{
+				"name": "Id",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "UserId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "CurrencyId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "OrderFund",
+				"type": "decimal",
+				"precision": 28,
+				"scale": 16
+			},
+			{
+				"name": "RequestFund",
+				"type": "decimal",
+				"precision": 28,
+				"scale": 16
+			},
+			{
+				"name": "TotalFund",
+				"type": "decimal",
+				"precision": 28,
+				"scale": 16
+			},
+			{
+				"name": "CreatedDate",
+				"type": "datetime",
+				"precision": 23,
+				"scale": 3
+			},
+			{
+				"name": "CreatedBy",
+				"type": "nvarchar"
+			},
+			{
+				"name": "UpdatedDate",
+				"type": "datetime",
+				"precision": 23,
+				"scale": 3
+			},
+			{
+				"name": "UpdatedBy",
+				"type": "nvarchar"
+			},
+			{
+				"name": "BrokerId",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "RowVersion",
+				"type": "datetime2",
+				"scale": 7
+			}
+		],
+		"typeProperties": {
+			"schema": "staging",
+			"table": "UserWallets"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

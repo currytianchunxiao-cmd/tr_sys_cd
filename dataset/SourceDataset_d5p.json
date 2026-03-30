@@ -1,0 +1,45 @@
+{
+	"name": "SourceDataset_d5p",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "AzureBlobStorage",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "DelimitedText",
+		"typeProperties": {
+			"location": {
+				"type": "AzureBlobStorageLocation",
+				"fileName": "ITBTC-35567_data.csv",
+				"folderPath": "DataScience/DWH/Adhocs",
+				"container": "btcturkfsproddwh"
+			},
+			"columnDelimiter": ",",
+			"escapeChar": "\\",
+			"firstRowAsHeader": true,
+			"quoteChar": "\""
+		},
+		"schema": [
+			{
+				"name": "userid",
+				"type": "String"
+			},
+			{
+				"name": "AdSoyad",
+				"type": "String"
+			},
+			{
+				"name": "TCKN",
+				"type": "String"
+			},
+			{
+				"name": "Hesap Açılış Tarihi",
+				"type": "String"
+			},
+			{
+				"name": "Fiat İşlem ID",
+				"type": "String"
+			}
+		]
+	}
+}

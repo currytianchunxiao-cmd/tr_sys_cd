@@ -1,0 +1,16 @@
+{
+	"name": "Kripto_AzureSqlDb_Erc20_EthAddress",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "jirxpaehk9_erc20_service_live",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "AzureSqlTable",
+		"schema": [],
+		"typeProperties": {
+			"schema": "dbo",
+			"table": "EthAddress"
+		}
+	}
+}

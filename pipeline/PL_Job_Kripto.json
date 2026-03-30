@@ -1,0 +1,258 @@
+{
+	"name": "PL_Job_Kripto",
+	"properties": {
+		"activities": [
+			{
+				"name": "PL_INC_Daily",
+				"type": "ExecutePipeline",
+				"dependsOn": [
+					{
+						"activity": "sp dbo_spSetWaterMarkTable",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"pipeline": {
+						"referenceName": "PL_Job_INC_Daily",
+						"type": "PipelineReference"
+					},
+					"waitOnCompletion": true
+				}
+			},
+			{
+				"name": "PL_Network_Storage_All",
+				"type": "ExecutePipeline",
+				"dependsOn": [
+					{
+						"activity": "PL_INC_Daily",
+						"dependencyConditions": [
+							"Completed"
+						]
+					},
+					{
+						"activity": "PL_Job_INI_Daily",
+						"dependencyConditions": [
+							"Completed"
+						]
+					}
+				],
+				"policy": {
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"pipeline": {
+						"referenceName": "PL_Network_Storage_All",
+						"type": "PipelineReference"
+					},
+					"waitOnCompletion": true
+				}
+			},
+			{
+				"name": "sp dbo_spSetWaterMarkTable",
+				"type": "SqlPoolStoredProcedure",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.01:30:00",
+					"retry": 2,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"sqlPool": {
+					"referenceName": "sqlbtcturkprod",
+					"type": "SqlPoolReference"
+				},
+				"typeProperties": {
+					"storedProcedureName": "dbo.[spSetWaterMarkTable]"
+				}
+			},
+			{
+				"name": "PL_Model_SP_Exec_1",
+				"type": "ExecutePipeline",
+				"dependsOn": [
+					{
+						"activity": "PL_Job_INI_Daily",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					},
+					{
+						"activity": "PL_INC_Daily",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"pipeline": {
+						"referenceName": "PL_Model_SP_Exec_1",
+						"type": "PipelineReference"
+					},
+					"waitOnCompletion": true
+				}
+			},
+			{
+				"name": "PL_Model_SP_NetworkFees_Exec",
+				"type": "ExecutePipeline",
+				"dependsOn": [
+					{
+						"activity": "PL_Network_Storage_All",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					},
+					{
+						"activity": "PL_Model_SP_Exec_2",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"pipeline": {
+						"referenceName": "PL_Model_SP_NetworkFees_Exec",
+						"type": "PipelineReference"
+					},
+					"waitOnCompletion": true
+				}
+			},
+			{
+				"name": "PL_INC_CustomerDataProfile_sp",
+				"type": "ExecutePipeline",
+				"dependsOn": [
+					{
+						"activity": "PL_Model_SP_NetworkFees_Exec",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"pipeline": {
+						"referenceName": "PL_INC_CustomerDataProfile_sp",
+						"type": "PipelineReference"
+					},
+					"waitOnCompletion": true
+				}
+			},
+			{
+				"name": "PL_Job_INC_EVDS_USD",
+				"type": "ExecutePipeline",
+				"dependsOn": [
+					{
+						"activity": "PL_Model_SP_NetworkFees_Exec",
+						"dependencyConditions": [
+							"Completed"
+						]
+					}
+				],
+				"policy": {
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"pipeline": {
+						"referenceName": "PL_Job_INC_EVDS_USD",
+						"type": "PipelineReference"
+					},
+					"waitOnCompletion": true
+				}
+			},
+			{
+				"name": "PL_Job_INI_Daily",
+				"type": "ExecutePipeline",
+				"dependsOn": [
+					{
+						"activity": "sp dbo_spSetWaterMarkTable",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"pipeline": {
+						"referenceName": "PL_Job_INI_Daily",
+						"type": "PipelineReference"
+					},
+					"waitOnCompletion": true
+				}
+			},
+			{
+				"name": "PL_Model_SP_Exec_2",
+				"type": "ExecutePipeline",
+				"dependsOn": [
+					{
+						"activity": "PL_Prep_SP_Exec",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"pipeline": {
+						"referenceName": "PL_Model_SP_Exec_2",
+						"type": "PipelineReference"
+					},
+					"waitOnCompletion": true
+				}
+			},
+			{
+				"name": "PL_Prep_SP_Exec",
+				"type": "ExecutePipeline",
+				"dependsOn": [
+					{
+						"activity": "PL_Model_SP_Exec_1",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"pipeline": {
+						"referenceName": "PL_Prep_SP_Exec",
+						"type": "PipelineReference"
+					},
+					"waitOnCompletion": true
+				}
+			}
+		],
+		"folder": {
+			"name": "Kripto"
+		},
+		"annotations": [],
+		"lastPublishTime": "2024-07-23T06:24:11Z"
+	},
+	"type": "Microsoft.Synapse/workspaces/pipelines"
+}

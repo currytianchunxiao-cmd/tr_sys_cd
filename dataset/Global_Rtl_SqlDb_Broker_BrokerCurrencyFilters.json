@@ -1,0 +1,36 @@
+{
+	"name": "Global_Rtl_SqlDb_Broker_BrokerCurrencyFilters",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Global_Rtl_SqlDb_Broker",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "SqlServerTable",
+		"schema": [
+			{
+				"name": "Id",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "TagId",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "CurrencyId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "Symbol",
+				"type": "nvarchar"
+			}
+		],
+		"typeProperties": {
+			"schema": "dbo",
+			"table": "BrokerCurrencyFilters"
+		}
+	}
+}

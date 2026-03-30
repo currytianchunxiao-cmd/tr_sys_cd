@@ -1,0 +1,62 @@
+{
+	"name": "Synapse_Hisse_ods_api_YFinance_Historical_AssetPrices",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Synapse Hisse",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "AzureSqlDWTable",
+		"schema": [
+			{
+				"name": "Date",
+				"type": "datetime",
+				"precision": 23,
+				"scale": 3
+			},
+			{
+				"name": "Ticker",
+				"type": "varchar"
+			},
+			{
+				"name": "Close",
+				"type": "decimal",
+				"precision": 38,
+				"scale": 16
+			},
+			{
+				"name": "High",
+				"type": "decimal",
+				"precision": 38,
+				"scale": 16
+			},
+			{
+				"name": "Low",
+				"type": "decimal",
+				"precision": 38,
+				"scale": 16
+			},
+			{
+				"name": "Open",
+				"type": "decimal",
+				"precision": 38,
+				"scale": 16
+			},
+			{
+				"name": "Volume",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "EtlDate",
+				"type": "datetime",
+				"precision": 23,
+				"scale": 3
+			}
+		],
+		"typeProperties": {
+			"schema": "ods_api",
+			"table": "YFinance_Historical_AssetPrices"
+		}
+	}
+}

@@ -1,0 +1,72 @@
+{
+	"name": "SynapseStgUserReceiverAddresses",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Synapse",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "Kripto/Target/Synapse_staging"
+		},
+		"annotations": [],
+		"type": "AzureSqlDWTable",
+		"schema": [
+			{
+				"name": "Id",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "UserId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "CurrencyId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "Address",
+				"type": "nvarchar"
+			},
+			{
+				"name": "ReceiverName",
+				"type": "nvarchar"
+			},
+			{
+				"name": "BrokerId",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "IsDeleted",
+				"type": "bit"
+			},
+			{
+				"name": "Tag",
+				"type": "nvarchar"
+			},
+			{
+				"name": "CryptoChannel",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "RequireConfirm",
+				"type": "bit"
+			},
+			{
+				"name": "CreatedDate",
+				"type": "datetime",
+				"precision": 23,
+				"scale": 3
+			}
+		],
+		"typeProperties": {
+			"schema": "staging",
+			"table": "UserReceiverAddresses"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

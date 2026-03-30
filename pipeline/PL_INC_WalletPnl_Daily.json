@@ -1,0 +1,376 @@
+{
+	"name": "PL_INC_WalletPnl_Daily",
+	"properties": {
+		"activities": [
+			{
+				"name": "Daily_DatePath",
+				"type": "Lookup",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.01:30:00",
+					"retry": 2,
+					"retryIntervalInSeconds": 60,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "SqlDWSource",
+						"sqlReaderQuery": "select cast(CalendarDate as date) as BeginDate,\ncast(CalendarDate as date) as EndDate\nfrom [model].[DimCalendar]\nwhere CalendarDate = cast(dateadd(hour,3,getdate()-1) as date)\n--where CalendarDate = '2025-02-07'",
+						"queryTimeout": "01:30:00",
+						"partitionOption": "None"
+					},
+					"dataset": {
+						"referenceName": "Synapse_model_DimCalendar",
+						"type": "DatasetReference"
+					},
+					"firstRowOnly": true
+				}
+			},
+			{
+				"name": "pnl_spBalances",
+				"type": "SqlPoolStoredProcedure",
+				"dependsOn": [
+					{
+						"activity": "pnl_Balances_temp",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.01:30:00",
+					"retry": 2,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"sqlPool": {
+					"referenceName": "sqlbtcturkprod",
+					"type": "SqlPoolReference"
+				},
+				"typeProperties": {
+					"storedProcedureName": "[pnl].[spBalances]",
+					"storedProcedureParameters": {
+						"date": {
+							"value": {
+								"value": "@activity('Daily_DatePath').output.firstRow.EndDate",
+								"type": "Expression"
+							},
+							"type": "DateTime"
+						}
+					}
+				}
+			},
+			{
+				"name": "pnl_spPnL",
+				"type": "SqlPoolStoredProcedure",
+				"dependsOn": [
+					{
+						"activity": "pnl_pnl_temp",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.01:30:00",
+					"retry": 2,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"sqlPool": {
+					"referenceName": "sqlbtcturkprod",
+					"type": "SqlPoolReference"
+				},
+				"typeProperties": {
+					"storedProcedureName": "[pnl].[spPnL]",
+					"storedProcedureParameters": {
+						"date": {
+							"value": {
+								"value": "@activity('Daily_DatePath').output.firstRow.EndDate",
+								"type": "Expression"
+							},
+							"type": "DateTime"
+						}
+					}
+				}
+			},
+			{
+				"name": "pnl_Balances_temp",
+				"type": "Copy",
+				"dependsOn": [
+					{
+						"activity": "Daily_DatePath",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.01:30:00",
+					"retry": 2,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "ParquetSource",
+						"storeSettings": {
+							"type": "AzureBlobStorageReadSettings",
+							"recursive": true,
+							"enablePartitionDiscovery": false
+						},
+						"formatSettings": {
+							"type": "ParquetReadSettings"
+						}
+					},
+					"sink": {
+						"type": "SqlDWSink",
+						"preCopyScript": {
+							"value": "truncate table [pnl].[Balances_temp]",
+							"type": "Expression"
+						},
+						"allowCopyCommand": true,
+						"disableMetricsCollection": false
+					},
+					"enableStaging": false,
+					"translator": {
+						"type": "TabularTranslator",
+						"mappings": [
+							{
+								"source": {
+									"name": "Date",
+									"type": "DateTime"
+								},
+								"sink": {
+									"name": "Date",
+									"type": "DateTime"
+								}
+							},
+							{
+								"source": {
+									"name": "UserId",
+									"type": "Int64"
+								},
+								"sink": {
+									"name": "UserId",
+									"type": "Int64"
+								}
+							},
+							{
+								"source": {
+									"name": "CurrencyID",
+									"type": "Int64"
+								},
+								"sink": {
+									"name": "CurrencyId",
+									"type": "Int64"
+								}
+							},
+							{
+								"source": {
+									"name": "Amount",
+									"type": "Double"
+								},
+								"sink": {
+									"name": "Amount",
+									"type": "Double"
+								}
+							},
+							{
+								"source": {
+									"name": "TotalCostTRY",
+									"type": "Double"
+								},
+								"sink": {
+									"name": "TotalCostTRY",
+									"type": "Double"
+								}
+							},
+							{
+								"source": {
+									"name": "TotalCostUSDT",
+									"type": "Double"
+								},
+								"sink": {
+									"name": "TotalCostUSDT",
+									"type": "Double"
+								}
+							},
+							{
+								"source": {
+									"name": "TotalCostBTC",
+									"type": "Double"
+								},
+								"sink": {
+									"name": "TotalCostBTC",
+									"type": "Double"
+								}
+							}
+						]
+					}
+				},
+				"inputs": [
+					{
+						"referenceName": "AzureBlobStorage_Daily_Balance_parquet",
+						"type": "DatasetReference"
+					}
+				],
+				"outputs": [
+					{
+						"referenceName": "Synapse_pnl_Balances_temp",
+						"type": "DatasetReference"
+					}
+				]
+			},
+			{
+				"name": "pnl_pnl_temp",
+				"type": "Copy",
+				"dependsOn": [
+					{
+						"activity": "Daily_DatePath",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.01:30:00",
+					"retry": 2,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "ParquetSource",
+						"storeSettings": {
+							"type": "AzureBlobStorageReadSettings",
+							"recursive": true,
+							"enablePartitionDiscovery": false
+						},
+						"formatSettings": {
+							"type": "ParquetReadSettings"
+						}
+					},
+					"sink": {
+						"type": "SqlDWSink",
+						"preCopyScript": {
+							"value": "truncate table [pnl].[PnL_temp]",
+							"type": "Expression"
+						},
+						"allowCopyCommand": true
+					},
+					"enableStaging": false,
+					"translator": {
+						"type": "TabularTranslator",
+						"mappings": [
+							{
+								"source": {
+									"name": "Date",
+									"type": "String"
+								},
+								"sink": {
+									"name": "Date",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "UserId",
+									"type": "Int64"
+								},
+								"sink": {
+									"name": "UserId",
+									"type": "Int64"
+								}
+							},
+							{
+								"source": {
+									"name": "CurrencyID",
+									"type": "Int64"
+								},
+								"sink": {
+									"name": "CurrencyId",
+									"type": "Int64"
+								}
+							},
+							{
+								"source": {
+									"name": "PnLTRY",
+									"type": "Double"
+								},
+								"sink": {
+									"name": "PnLTRY",
+									"type": "Double"
+								}
+							},
+							{
+								"source": {
+									"name": "PnLUSDT",
+									"type": "Double"
+								},
+								"sink": {
+									"name": "PnLUSDT",
+									"type": "Double"
+								}
+							},
+							{
+								"source": {
+									"name": "PnLBTC",
+									"type": "Double"
+								},
+								"sink": {
+									"name": "PnLBTC",
+									"type": "Double"
+								}
+							}
+						]
+					}
+				},
+				"inputs": [
+					{
+						"referenceName": "AzureBlobStorage_Daily_PnL_parquet",
+						"type": "DatasetReference"
+					}
+				],
+				"outputs": [
+					{
+						"referenceName": "Synapse_pnl_pnl_temp",
+						"type": "DatasetReference"
+					}
+				]
+			}
+		],
+		"variables": {
+			"DailyBalanceDate": {
+				"type": "String"
+			},
+			"DailyPnlDate": {
+				"type": "String"
+			},
+			"counter": {
+				"type": "Integer",
+				"defaultValue": 0
+			},
+			"temp": {
+				"type": "Integer",
+				"defaultValue": 0
+			}
+		},
+		"folder": {
+			"name": "Kripto/PnL"
+		},
+		"annotations": [],
+		"lastPublishTime": "2024-07-17T07:32:23Z"
+	},
+	"type": "Microsoft.Synapse/workspaces/pipelines"
+}

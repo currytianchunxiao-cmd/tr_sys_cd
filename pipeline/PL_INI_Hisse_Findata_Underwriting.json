@@ -1,0 +1,795 @@
+{
+    "name": "PL_INI_Hisse_Findata_Underwriting",
+    "properties": {
+        "activities": [
+            {
+                "name": "ods_findata_Underwriting",
+                "type": "Copy",
+                "dependsOn": [],
+                "policy": {
+                    "timeout": "0.01:30:00",
+                    "retry": 2,
+                    "retryIntervalInSeconds": 60,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "source": {
+                        "type": "SqlServerSource",
+                        "additionalColumns": [
+                            {
+                                "name": "EtlDate",
+                                "value": {
+                                    "value": "@addhours(utcnow(),3)",
+                                    "type": "Expression"
+                                }
+                            }
+                        ],
+                        "queryTimeout": "01:30:00",
+                        "partitionOption": "None"
+                    },
+                    "sink": {
+                        "type": "SqlDWSink",
+                        "preCopyScript": "truncate table [ods_findata].[Underwriting]",
+                        "writeBehavior": "Insert",
+                        "sqlWriterUseTableLock": false,
+                        "disableMetricsCollection": false
+                    },
+                    "enableStaging": false,
+                    "translator": {
+                        "type": "TabularTranslator",
+                        "mappings": [
+                            {
+                                "source": {
+                                    "name": "underwriting_code",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 0,
+                                    "precision": 6
+                                },
+                                "sink": {
+                                    "name": "underwriting_code",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 0,
+                                    "precision": 6
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "e_code",
+                                    "type": "String",
+                                    "physicalType": "varchar"
+                                },
+                                "sink": {
+                                    "name": "e_code",
+                                    "type": "String",
+                                    "physicalType": "varchar"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "st_date",
+                                    "type": "DateTime",
+                                    "physicalType": "smalldatetime"
+                                },
+                                "sink": {
+                                    "name": "st_date",
+                                    "type": "DateTime",
+                                    "physicalType": "smalldatetime"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "end_date",
+                                    "type": "DateTime",
+                                    "physicalType": "smalldatetime"
+                                },
+                                "sink": {
+                                    "name": "end_date",
+                                    "type": "DateTime",
+                                    "physicalType": "smalldatetime"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "qty",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 2,
+                                    "precision": 17
+                                },
+                                "sink": {
+                                    "name": "qty",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 2,
+                                    "precision": 17
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "resp_type",
+                                    "type": "String",
+                                    "physicalType": "char"
+                                },
+                                "sink": {
+                                    "name": "resp_type",
+                                    "type": "String",
+                                    "physicalType": "char"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "price_type",
+                                    "type": "Int32",
+                                    "physicalType": "int"
+                                },
+                                "sink": {
+                                    "name": "price_type",
+                                    "type": "Int32",
+                                    "physicalType": "int"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "price",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 2,
+                                    "precision": 17
+                                },
+                                "sink": {
+                                    "name": "price",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 2,
+                                    "precision": 17
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "min_qty",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 2,
+                                    "precision": 17
+                                },
+                                "sink": {
+                                    "name": "min_qty",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 2,
+                                    "precision": 17
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "branch_id",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 0,
+                                    "precision": 3
+                                },
+                                "sink": {
+                                    "name": "branch_id",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 0,
+                                    "precision": 3
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "acc_no",
+                                    "type": "String",
+                                    "physicalType": "varchar"
+                                },
+                                "sink": {
+                                    "name": "acc_no",
+                                    "type": "String",
+                                    "physicalType": "varchar"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "user_code",
+                                    "type": "Int16",
+                                    "physicalType": "smallint"
+                                },
+                                "sink": {
+                                    "name": "user_code",
+                                    "type": "Int16",
+                                    "physicalType": "smallint"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "x_date",
+                                    "type": "DateTime",
+                                    "physicalType": "smalldatetime"
+                                },
+                                "sink": {
+                                    "name": "x_date",
+                                    "type": "DateTime",
+                                    "physicalType": "smalldatetime"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "bid_st_date",
+                                    "type": "DateTime",
+                                    "physicalType": "smalldatetime"
+                                },
+                                "sink": {
+                                    "name": "bid_st_date",
+                                    "type": "DateTime",
+                                    "physicalType": "smalldatetime"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "cust_id",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 0,
+                                    "precision": 6
+                                },
+                                "sink": {
+                                    "name": "cust_id",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 0,
+                                    "precision": 6
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "comm_underwriting",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 5,
+                                    "precision": 8
+                                },
+                                "sink": {
+                                    "name": "comm_underwriting",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 5,
+                                    "precision": 8
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "comm_sale",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 5,
+                                    "precision": 8
+                                },
+                                "sink": {
+                                    "name": "comm_sale",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 5,
+                                    "precision": 8
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "comm_management",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 5,
+                                    "precision": 5
+                                },
+                                "sink": {
+                                    "name": "comm_management",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 5,
+                                    "precision": 5
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "cons_status",
+                                    "type": "Int16",
+                                    "physicalType": "smallint"
+                                },
+                                "sink": {
+                                    "name": "cons_status",
+                                    "type": "Int16",
+                                    "physicalType": "smallint"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "cons_partner_id",
+                                    "type": "Int16",
+                                    "physicalType": "smallint"
+                                },
+                                "sink": {
+                                    "name": "cons_partner_id",
+                                    "type": "Int16",
+                                    "physicalType": "smallint"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "newspapers",
+                                    "type": "String",
+                                    "physicalType": "varchar"
+                                },
+                                "sink": {
+                                    "name": "newspapers",
+                                    "type": "String",
+                                    "physicalType": "varchar"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "sirk_date",
+                                    "type": "DateTime",
+                                    "physicalType": "smalldatetime"
+                                },
+                                "sink": {
+                                    "name": "sirk_date",
+                                    "type": "DateTime",
+                                    "physicalType": "smalldatetime"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "banka_acc_no",
+                                    "type": "String",
+                                    "physicalType": "varchar"
+                                },
+                                "sink": {
+                                    "name": "banka_acc_no",
+                                    "type": "String",
+                                    "physicalType": "varchar"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "banka_acc_no2",
+                                    "type": "String",
+                                    "physicalType": "varchar"
+                                },
+                                "sink": {
+                                    "name": "banka_acc_no2",
+                                    "type": "String",
+                                    "physicalType": "varchar"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "inst_id",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 0,
+                                    "precision": 4
+                                },
+                                "sink": {
+                                    "name": "inst_id",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 0,
+                                    "precision": 4
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "end_date_ok",
+                                    "type": "DateTime",
+                                    "physicalType": "smalldatetime"
+                                },
+                                "sink": {
+                                    "name": "end_date_ok",
+                                    "type": "DateTime",
+                                    "physicalType": "smalldatetime"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "st_date_ok",
+                                    "type": "DateTime",
+                                    "physicalType": "smalldatetime"
+                                },
+                                "sink": {
+                                    "name": "st_date_ok",
+                                    "type": "DateTime",
+                                    "physicalType": "smalldatetime"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "bid_type",
+                                    "type": "String",
+                                    "physicalType": "char"
+                                },
+                                "sink": {
+                                    "name": "bid_type",
+                                    "type": "String",
+                                    "physicalType": "char"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "agent_comm",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 5,
+                                    "precision": 8
+                                },
+                                "sink": {
+                                    "name": "agent_comm",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 5,
+                                    "precision": 8
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "branch_comm",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 5,
+                                    "precision": 8
+                                },
+                                "sink": {
+                                    "name": "branch_comm",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 5,
+                                    "precision": 8
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "finbase",
+                                    "type": "Byte",
+                                    "physicalType": "tinyint"
+                                },
+                                "sink": {
+                                    "name": "finbase",
+                                    "type": "Byte",
+                                    "physicalType": "tinyint"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "internet",
+                                    "type": "Byte",
+                                    "physicalType": "tinyint"
+                                },
+                                "sink": {
+                                    "name": "internet",
+                                    "type": "Byte",
+                                    "physicalType": "tinyint"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "intranet",
+                                    "type": "Byte",
+                                    "physicalType": "tinyint"
+                                },
+                                "sink": {
+                                    "name": "intranet",
+                                    "type": "Byte",
+                                    "physicalType": "tinyint"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "buffer",
+                                    "type": "Byte",
+                                    "physicalType": "tinyint"
+                                },
+                                "sink": {
+                                    "name": "buffer",
+                                    "type": "Byte",
+                                    "physicalType": "tinyint"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "note",
+                                    "type": "String",
+                                    "physicalType": "varchar"
+                                },
+                                "sink": {
+                                    "name": "note",
+                                    "type": "String",
+                                    "physicalType": "varchar"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "taksit_tipi",
+                                    "type": "Int16",
+                                    "physicalType": "smallint"
+                                },
+                                "sink": {
+                                    "name": "taksit_tipi",
+                                    "type": "Int16",
+                                    "physicalType": "smallint"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "internet_note",
+                                    "type": "String",
+                                    "physicalType": "varchar"
+                                },
+                                "sink": {
+                                    "name": "internet_note",
+                                    "type": "String",
+                                    "physicalType": "varchar"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "arttirim",
+                                    "type": "String",
+                                    "physicalType": "char"
+                                },
+                                "sink": {
+                                    "name": "arttirim",
+                                    "type": "String",
+                                    "physicalType": "char"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "banka_acc_no_portlu",
+                                    "type": "String",
+                                    "physicalType": "varchar"
+                                },
+                                "sink": {
+                                    "name": "banka_acc_no_portlu",
+                                    "type": "String",
+                                    "physicalType": "varchar"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "banka_acc_no_portsuz",
+                                    "type": "String",
+                                    "physicalType": "varchar"
+                                },
+                                "sink": {
+                                    "name": "banka_acc_no_portsuz",
+                                    "type": "String",
+                                    "physicalType": "varchar"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "banka_acc_no_kkart",
+                                    "type": "String",
+                                    "physicalType": "varchar"
+                                },
+                                "sink": {
+                                    "name": "banka_acc_no_kkart",
+                                    "type": "String",
+                                    "physicalType": "varchar"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "price_min",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 2,
+                                    "precision": 17
+                                },
+                                "sink": {
+                                    "name": "price_min",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 2,
+                                    "precision": 17
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "price_step",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 2,
+                                    "precision": 17
+                                },
+                                "sink": {
+                                    "name": "price_step",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 2,
+                                    "precision": 17
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "prospectus_url",
+                                    "type": "String",
+                                    "physicalType": "varchar"
+                                },
+                                "sink": {
+                                    "name": "prospectus_url",
+                                    "type": "String",
+                                    "physicalType": "varchar"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "circular_url",
+                                    "type": "String",
+                                    "physicalType": "varchar"
+                                },
+                                "sink": {
+                                    "name": "circular_url",
+                                    "type": "String",
+                                    "physicalType": "varchar"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "status",
+                                    "type": "Int32",
+                                    "physicalType": "int"
+                                },
+                                "sink": {
+                                    "name": "status",
+                                    "type": "Int32",
+                                    "physicalType": "int"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "hold_removal_method",
+                                    "type": "String",
+                                    "physicalType": "varchar"
+                                },
+                                "sink": {
+                                    "name": "hold_removal_method",
+                                    "type": "String",
+                                    "physicalType": "varchar"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "sec_type_id",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 0,
+                                    "precision": 2
+                                },
+                                "sink": {
+                                    "name": "sec_type_id",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 0,
+                                    "precision": 2
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "active",
+                                    "type": "String",
+                                    "physicalType": "char"
+                                },
+                                "sink": {
+                                    "name": "active",
+                                    "type": "String",
+                                    "physicalType": "char"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "dist_price",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 2,
+                                    "precision": 17
+                                },
+                                "sink": {
+                                    "name": "dist_price",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 2,
+                                    "precision": 17
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "spa_note_url",
+                                    "type": "String",
+                                    "physicalType": "varchar"
+                                },
+                                "sink": {
+                                    "name": "spa_note_url",
+                                    "type": "String",
+                                    "physicalType": "varchar"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "risk_form_url",
+                                    "type": "String",
+                                    "physicalType": "varchar"
+                                },
+                                "sink": {
+                                    "name": "risk_form_url",
+                                    "type": "String",
+                                    "physicalType": "varchar"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "distributionType",
+                                    "type": "Int32",
+                                    "physicalType": "int"
+                                },
+                                "sink": {
+                                    "name": "distributionType",
+                                    "type": "Int32",
+                                    "physicalType": "int"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "distributionAccDate",
+                                    "type": "DateTime",
+                                    "physicalType": "smalldatetime"
+                                },
+                                "sink": {
+                                    "name": "distributionAccDate",
+                                    "type": "DateTime",
+                                    "physicalType": "smalldatetime"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "EtlDate",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "EtlDate",
+                                    "type": "DateTime",
+                                    "physicalType": "datetime"
+                                }
+                            }
+                        ],
+                        "typeConversion": true,
+                        "typeConversionSettings": {
+                            "allowDataTruncation": true,
+                            "treatBooleanAsNumber": false
+                        }
+                    }
+                },
+                "inputs": [
+                    {
+                        "referenceName": "Elya_SqlDb_Findata_Underwriting",
+                        "type": "DatasetReference"
+                    }
+                ],
+                "outputs": [
+                    {
+                        "referenceName": "Synapse_Hisse_ods_findata_Underwriting",
+                        "type": "DatasetReference"
+                    }
+                ]
+            }
+        ],
+        "folder": {
+            "name": "Hisse/InitialODS"
+        },
+        "annotations": [],
+        "lastPublishTime": "2024-06-13T04:32:41Z"
+    },
+    "type": "Microsoft.Synapse/workspaces/pipelines"
+}

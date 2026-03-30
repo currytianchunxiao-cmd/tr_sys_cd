@@ -1,0 +1,37 @@
+{
+	"name": "PL_Watcher_Notifier",
+	"properties": {
+		"activities": [
+			{
+				"name": "NB_PL_Watcher_Notifier",
+				"type": "SynapseNotebook",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 0,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"notebook": {
+						"referenceName": "NB_PL_Weekly_Watcher_Notification",
+						"type": "NotebookReference"
+					},
+					"snapshot": true,
+					"sparkPool": {
+						"referenceName": "SmallSpark",
+						"type": "BigDataPoolReference"
+					},
+					"executorSize": "Small",
+					"driverSize": "Small"
+				}
+			}
+		],
+		"folder": {
+			"name": "DataScience"
+		},
+		"annotations": []
+	}
+}

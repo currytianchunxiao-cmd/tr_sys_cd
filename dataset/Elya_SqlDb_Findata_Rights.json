@@ -1,0 +1,125 @@
+{
+	"name": "Elya_SqlDb_Findata_Rights",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Elya_SqlDb_Findata",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "SqlServerTable",
+		"schema": [
+			{
+				"name": "type",
+				"type": "char"
+			},
+			{
+				"name": "x_date",
+				"type": "smalldatetime",
+				"precision": 16,
+				"scale": 0
+			},
+			{
+				"name": "st_date",
+				"type": "smalldatetime",
+				"precision": 16,
+				"scale": 0
+			},
+			{
+				"name": "end_date",
+				"type": "smalldatetime",
+				"precision": 16,
+				"scale": 0
+			},
+			{
+				"name": "rate",
+				"type": "decimal",
+				"precision": 12,
+				"scale": 5
+			},
+			{
+				"name": "sec_type_id",
+				"type": "decimal",
+				"precision": 2,
+				"scale": 0
+			},
+			{
+				"name": "e_code",
+				"type": "varchar"
+			},
+			{
+				"name": "sec_type_new",
+				"type": "decimal",
+				"precision": 2,
+				"scale": 0
+			},
+			{
+				"name": "user_code",
+				"type": "smallint",
+				"precision": 5
+			},
+			{
+				"name": "status",
+				"type": "bit"
+			},
+			{
+				"name": "nominal_value_",
+				"type": "decimal",
+				"precision": 8,
+				"scale": 0
+			},
+			{
+				"name": "e_code_new",
+				"type": "varchar"
+			},
+			{
+				"name": "branch_open",
+				"type": "smallint",
+				"precision": 5
+			},
+			{
+				"name": "valor_date",
+				"type": "smalldatetime",
+				"precision": 16,
+				"scale": 0
+			},
+			{
+				"name": "proc_stat",
+				"type": "smallint",
+				"precision": 5
+			},
+			{
+				"name": "reserve_rate",
+				"type": "decimal",
+				"precision": 17,
+				"scale": 5
+			},
+			{
+				"name": "nominal_value",
+				"type": "decimal",
+				"precision": 10,
+				"scale": 2
+			},
+			{
+				"name": "risk_form_kiymet",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "risk_form_nom",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "sttl_date",
+				"type": "smalldatetime",
+				"precision": 16,
+				"scale": 0
+			}
+		],
+		"typeProperties": {
+			"schema": "dbo",
+			"table": "rights"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

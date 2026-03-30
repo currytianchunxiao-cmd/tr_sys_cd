@@ -1,0 +1,20 @@
+{
+	"name": "Synapse_ods_UserFiles",
+	"properties": {
+		"folder": {
+			"name": "Kripto/Target/Synapse_ods"
+		},
+		"annotations": [],
+		"type": "SqlPoolTable",
+		"schema": [],
+		"typeProperties": {
+			"schema": "ods",
+			"table": "UserFiles"
+		},
+		"sqlPool": {
+			"referenceName": "sqlbtcturkprod",
+			"type": "SqlPoolReference"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

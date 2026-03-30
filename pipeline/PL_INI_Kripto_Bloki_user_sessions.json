@@ -1,0 +1,223 @@
+{
+	"name": "PL_INI_Kripto_Bloki_user_sessions",
+	"properties": {
+		"activities": [
+			{
+				"name": "ods_bloki_user_sessions",
+				"type": "Copy",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.01:30:00",
+					"retry": 2,
+					"retryIntervalInSeconds": 60,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "AzurePostgreSqlSource",
+						"additionalColumns": [
+							{
+								"name": "EtlDate",
+								"value": {
+									"value": "@addhours(utcnow(),3)",
+									"type": "Expression"
+								}
+							}
+						],
+						"partitionOption": "None",
+						"queryTimeout": "02:00:00"
+					},
+					"sink": {
+						"type": "SqlDWSink",
+						"preCopyScript": "TRUNCATE table [ods_bloki].[user_sessions]",
+						"allowCopyCommand": true,
+						"disableMetricsCollection": false
+					},
+					"enableStaging": true,
+					"stagingSettings": {
+						"linkedServiceName": {
+							"referenceName": "AzureDataLakeStorage_Btcturk",
+							"type": "LinkedServiceReference"
+						},
+						"path": "polybase"
+					},
+					"translator": {
+						"type": "TabularTranslator",
+						"mappings": [
+							{
+								"source": {
+									"name": "id",
+									"type": "Int64"
+								},
+								"sink": {
+									"name": "id",
+									"type": "Int64"
+								}
+							},
+							{
+								"source": {
+									"name": "user_id",
+									"type": "String"
+								},
+								"sink": {
+									"name": "user_id",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "channel_id",
+									"type": "String"
+								},
+								"sink": {
+									"name": "channel_id",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "connect_time",
+									"type": "DateTime"
+								},
+								"sink": {
+									"name": "connect_time",
+									"type": "DateTime"
+								}
+							},
+							{
+								"source": {
+									"name": "disconnect_time",
+									"type": "DateTime"
+								},
+								"sink": {
+									"name": "disconnect_time",
+									"type": "DateTime"
+								}
+							},
+							{
+								"source": {
+									"name": "ip_address",
+									"type": "String"
+								},
+								"sink": {
+									"name": "ip_address",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "user_agent",
+									"type": "String"
+								},
+								"sink": {
+									"name": "user_agent",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "server_instance",
+									"type": "String"
+								},
+								"sink": {
+									"name": "server_instance",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "status",
+									"type": "String"
+								},
+								"sink": {
+									"name": "status",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "disconnect_reason",
+									"type": "String"
+								},
+								"sink": {
+									"name": "disconnect_reason",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "duration_seconds",
+									"type": "Int32"
+								},
+								"sink": {
+									"name": "duration_seconds",
+									"type": "Int32"
+								}
+							},
+							{
+								"source": {
+									"name": "connection_metadata",
+									"type": "String"
+								},
+								"sink": {
+									"name": "connection_metadata",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "created_at",
+									"type": "DateTime"
+								},
+								"sink": {
+									"name": "created_at",
+									"type": "DateTime"
+								}
+							},
+							{
+								"source": {
+									"name": "updated_at",
+									"type": "DateTime"
+								},
+								"sink": {
+									"name": "updated_at",
+									"type": "DateTime"
+								}
+							},
+							{
+								"source": {
+									"name": "EtlDate",
+									"type": "String"
+								},
+								"sink": {
+									"name": "EtlDate",
+									"type": "DateTime"
+								}
+							}
+						]
+					}
+				},
+				"inputs": [
+					{
+						"referenceName": "Kripto_AzurePostgre_Bloki_Prometa_user_sessions",
+						"type": "DatasetReference"
+					}
+				],
+				"outputs": [
+					{
+						"referenceName": "Synapse_ods_bloki_user_sessions",
+						"type": "DatasetReference"
+					}
+				]
+			}
+		],
+		"folder": {
+			"name": "Kripto/Bloki/Initial"
+		},
+		"annotations": [],
+		"lastPublishTime": "2024-06-27T12:41:51Z"
+	},
+	"type": "Microsoft.Synapse/workspaces/pipelines"
+}

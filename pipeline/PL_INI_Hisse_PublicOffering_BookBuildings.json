@@ -1,0 +1,243 @@
+{
+	"name": "PL_INI_Hisse_PublicOffering_BookBuildings",
+	"properties": {
+		"activities": [
+			{
+				"name": "ods_publicoffering_BookBuildings",
+				"type": "Copy",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.01:30:00",
+					"retry": 2,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "SqlServerSource",
+						"additionalColumns": [
+							{
+								"name": "EtlDate",
+								"value": {
+									"value": "@addhours(utcnow(),3)",
+									"type": "Expression"
+								}
+							}
+						],
+						"queryTimeout": "01:30:00",
+						"partitionOption": "None"
+					},
+					"sink": {
+						"type": "SqlDWSink",
+						"preCopyScript": "truncate table [ods_publicoffering].[BookBuildings]",
+						"allowCopyCommand": true,
+						"disableMetricsCollection": false
+					},
+					"enableStaging": true,
+					"stagingSettings": {
+						"linkedServiceName": {
+							"referenceName": "AzureDataLakeStorage_Btcturk",
+							"type": "LinkedServiceReference"
+						},
+						"path": "polybase"
+					},
+					"translator": {
+						"type": "TabularTranslator",
+						"mappings": [
+							{
+								"source": {
+									"name": "IntegrationReferenceId",
+									"type": "String"
+								},
+								"sink": {
+									"name": "IntegrationReferenceId",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "DistributionMethod",
+									"type": "Int32"
+								},
+								"sink": {
+									"name": "DistributionMethod",
+									"type": "Int32"
+								}
+							},
+							{
+								"source": {
+									"name": "Symbol",
+									"type": "String"
+								},
+								"sink": {
+									"name": "Symbol",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "Name",
+									"type": "String"
+								},
+								"sink": {
+									"name": "Name",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "Status",
+									"type": "Int32"
+								},
+								"sink": {
+									"name": "Status",
+									"type": "Int32"
+								}
+							},
+							{
+								"source": {
+									"name": "TotalQuantity",
+									"type": "Decimal"
+								},
+								"sink": {
+									"name": "TotalQuantity",
+									"type": "Decimal"
+								}
+							},
+							{
+								"source": {
+									"name": "MaxPrice",
+									"type": "Decimal"
+								},
+								"sink": {
+									"name": "MaxPrice",
+									"type": "Decimal"
+								}
+							},
+							{
+								"source": {
+									"name": "MinPrice",
+									"type": "Decimal"
+								},
+								"sink": {
+									"name": "MinPrice",
+									"type": "Decimal"
+								}
+							},
+							{
+								"source": {
+									"name": "PriceStep",
+									"type": "Decimal"
+								},
+								"sink": {
+									"name": "PriceStep",
+									"type": "Decimal"
+								}
+							},
+							{
+								"source": {
+									"name": "StartedAt",
+									"type": "DateTime"
+								},
+								"sink": {
+									"name": "StartedAt",
+									"type": "DateTime"
+								}
+							},
+							{
+								"source": {
+									"name": "FinishedAt",
+									"type": "DateTime"
+								},
+								"sink": {
+									"name": "FinishedAt",
+									"type": "DateTime"
+								}
+							},
+							{
+								"source": {
+									"name": "IsDeleted",
+									"type": "Boolean"
+								},
+								"sink": {
+									"name": "IsDeleted",
+									"type": "Boolean"
+								}
+							},
+							{
+								"source": {
+									"name": "CreatedAt",
+									"type": "DateTime"
+								},
+								"sink": {
+									"name": "CreatedAt",
+									"type": "DateTime"
+								}
+							},
+							{
+								"source": {
+									"name": "CreatedBy",
+									"type": "String"
+								},
+								"sink": {
+									"name": "CreatedBy",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "UpdatedAt",
+									"type": "DateTime"
+								},
+								"sink": {
+									"name": "UpdatedAt",
+									"type": "DateTime"
+								}
+							},
+							{
+								"source": {
+									"name": "UpdatedBy",
+									"type": "String"
+								},
+								"sink": {
+									"name": "UpdatedBy",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "EtlDate",
+									"type": "String"
+								},
+								"sink": {
+									"name": "EtlDate",
+									"type": "DateTime"
+								}
+							}
+						]
+					}
+				},
+				"inputs": [
+					{
+						"referenceName": "elya_sqdb_publicoffering_BookBuildings",
+						"type": "DatasetReference"
+					}
+				],
+				"outputs": [
+					{
+						"referenceName": "Synapse_Hisse_ods_publicoffering_BookBuildings",
+						"type": "DatasetReference"
+					}
+				]
+			}
+		],
+		"folder": {
+			"name": "Hisse/InitialODS"
+		},
+		"annotations": [],
+		"lastPublishTime": "2024-06-04T13:15:34Z"
+	},
+	"type": "Microsoft.Synapse/workspaces/pipelines"
+}

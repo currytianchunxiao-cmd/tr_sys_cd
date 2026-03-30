@@ -1,0 +1,541 @@
+{
+    "name": "PL_INI_Hft_BrokerPairs",
+    "properties": {
+        "activities": [
+            {
+                "name": "ods_hft_BrokerPairs",
+                "type": "Copy",
+                "dependsOn": [],
+                "policy": {
+                    "timeout": "0.01:30:00",
+                    "retry": 2,
+                    "retryIntervalInSeconds": 60,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "source": {
+                        "type": "SqlServerSource",
+                        "additionalColumns": [
+                            {
+                                "name": "EtlDate",
+                                "value": {
+                                    "value": "@addhours(utcnow(),3)",
+                                    "type": "Expression"
+                                }
+                            }
+                        ],
+                        "queryTimeout": "01:30:00",
+                        "partitionOption": "None"
+                    },
+                    "sink": {
+                        "type": "SqlDWSink",
+                        "preCopyScript": "truncate table ods_hft.BrokerPairs;",
+                        "writeBehavior": "Insert",
+                        "disableMetricsCollection": false
+                    },
+                    "enableStaging": true,
+                    "stagingSettings": {
+                        "linkedServiceName": {
+                            "referenceName": "AzureDataLakeStorage_Btcturk",
+                            "type": "LinkedServiceReference"
+                        },
+                        "path": "polybase"
+                    },
+                    "translator": {
+                        "type": "TabularTranslator",
+                        "mappings": [
+                            {
+                                "source": {
+                                    "name": "Id",
+                                    "type": "String",
+                                    "physicalType": "varchar"
+                                },
+                                "sink": {
+                                    "name": "Id",
+                                    "type": "String",
+                                    "physicalType": "varchar"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "NumeratorId",
+                                    "type": "String",
+                                    "physicalType": "varchar"
+                                },
+                                "sink": {
+                                    "name": "NumeratorId",
+                                    "type": "String",
+                                    "physicalType": "varchar"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "DenominatorId",
+                                    "type": "String",
+                                    "physicalType": "varchar"
+                                },
+                                "sink": {
+                                    "name": "DenominatorId",
+                                    "type": "String",
+                                    "physicalType": "varchar"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "PairSymbol",
+                                    "type": "String",
+                                    "physicalType": "nvarchar"
+                                },
+                                "sink": {
+                                    "name": "PairSymbol",
+                                    "type": "String",
+                                    "physicalType": "nvarchar"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "NumeratorPrecision",
+                                    "type": "Int32",
+                                    "physicalType": "int"
+                                },
+                                "sink": {
+                                    "name": "NumeratorPrecision",
+                                    "type": "Int32",
+                                    "physicalType": "int"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "DenominatorPrecision",
+                                    "type": "Int32",
+                                    "physicalType": "int"
+                                },
+                                "sink": {
+                                    "name": "DenominatorPrecision",
+                                    "type": "Int32",
+                                    "physicalType": "int"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "MinExchangeValue",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 16,
+                                    "precision": 28
+                                },
+                                "sink": {
+                                    "name": "MinExchangeValue",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 16,
+                                    "precision": 28
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "NumeratorSymbol",
+                                    "type": "String",
+                                    "physicalType": "nvarchar"
+                                },
+                                "sink": {
+                                    "name": "NumeratorSymbol",
+                                    "type": "String",
+                                    "physicalType": "nvarchar"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "DenominatorSymbol",
+                                    "type": "String",
+                                    "physicalType": "nvarchar"
+                                },
+                                "sink": {
+                                    "name": "DenominatorSymbol",
+                                    "type": "String",
+                                    "physicalType": "nvarchar"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "HasFraction",
+                                    "type": "Boolean",
+                                    "physicalType": "bit"
+                                },
+                                "sink": {
+                                    "name": "HasFraction",
+                                    "type": "Boolean",
+                                    "physicalType": "bit"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "Order",
+                                    "type": "Int32",
+                                    "physicalType": "int"
+                                },
+                                "sink": {
+                                    "name": "Order",
+                                    "type": "Int32",
+                                    "physicalType": "int"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "NumeratorType",
+                                    "type": "Int32",
+                                    "physicalType": "int"
+                                },
+                                "sink": {
+                                    "name": "NumeratorType",
+                                    "type": "Int32",
+                                    "physicalType": "int"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "NumeratorName",
+                                    "type": "String",
+                                    "physicalType": "nvarchar"
+                                },
+                                "sink": {
+                                    "name": "NumeratorName",
+                                    "type": "String",
+                                    "physicalType": "nvarchar"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "DenominatorType",
+                                    "type": "Int32",
+                                    "physicalType": "int"
+                                },
+                                "sink": {
+                                    "name": "DenominatorType",
+                                    "type": "Int32",
+                                    "physicalType": "int"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "DenominatorName",
+                                    "type": "String",
+                                    "physicalType": "nvarchar"
+                                },
+                                "sink": {
+                                    "name": "DenominatorName",
+                                    "type": "String",
+                                    "physicalType": "nvarchar"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "TickSize",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 16,
+                                    "precision": 28
+                                },
+                                "sink": {
+                                    "name": "TickSize",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 16,
+                                    "precision": 28
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "MinPrice",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 16,
+                                    "precision": 28
+                                },
+                                "sink": {
+                                    "name": "MinPrice",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 16,
+                                    "precision": 28
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "MaxPrice",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 16,
+                                    "precision": 28
+                                },
+                                "sink": {
+                                    "name": "MaxPrice",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 16,
+                                    "precision": 28
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "Market",
+                                    "type": "Boolean",
+                                    "physicalType": "bit"
+                                },
+                                "sink": {
+                                    "name": "Market",
+                                    "type": "Boolean",
+                                    "physicalType": "bit"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "Limit",
+                                    "type": "Boolean",
+                                    "physicalType": "bit"
+                                },
+                                "sink": {
+                                    "name": "Limit",
+                                    "type": "Boolean",
+                                    "physicalType": "bit"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "StopMarket",
+                                    "type": "Boolean",
+                                    "physicalType": "bit"
+                                },
+                                "sink": {
+                                    "name": "StopMarket",
+                                    "type": "Boolean",
+                                    "physicalType": "bit"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "StopLimit",
+                                    "type": "Boolean",
+                                    "physicalType": "bit"
+                                },
+                                "sink": {
+                                    "name": "StopLimit",
+                                    "type": "Boolean",
+                                    "physicalType": "bit"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "DisplayFormat",
+                                    "type": "String",
+                                    "physicalType": "nvarchar"
+                                },
+                                "sink": {
+                                    "name": "DisplayFormat",
+                                    "type": "String",
+                                    "physicalType": "nvarchar"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "DisplayPrecision",
+                                    "type": "Int32",
+                                    "physicalType": "int"
+                                },
+                                "sink": {
+                                    "name": "DisplayPrecision",
+                                    "type": "Int32",
+                                    "physicalType": "int"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "IsEnabled",
+                                    "type": "Boolean",
+                                    "physicalType": "bit"
+                                },
+                                "sink": {
+                                    "name": "IsEnabled",
+                                    "type": "Boolean",
+                                    "physicalType": "bit"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "PriceRounding",
+                                    "type": "Boolean",
+                                    "physicalType": "bit"
+                                },
+                                "sink": {
+                                    "name": "PriceRounding",
+                                    "type": "Boolean",
+                                    "physicalType": "bit"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "EnabledEnvironments",
+                                    "type": "String",
+                                    "physicalType": "nvarchar"
+                                },
+                                "sink": {
+                                    "name": "EnabledEnvironments",
+                                    "type": "String",
+                                    "physicalType": "nvarchar"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "IsNew",
+                                    "type": "Boolean",
+                                    "physicalType": "bit"
+                                },
+                                "sink": {
+                                    "name": "IsNew",
+                                    "type": "Boolean",
+                                    "physicalType": "bit"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "MarketPriceWarningThresholdPercentage",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 16,
+                                    "precision": 28
+                                },
+                                "sink": {
+                                    "name": "MarketPriceWarningThresholdPercentage",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 16,
+                                    "precision": 28
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "MaximumOrderAmount",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 16,
+                                    "precision": 28
+                                },
+                                "sink": {
+                                    "name": "MaximumOrderAmount",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 16,
+                                    "precision": 28
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "IsMaximumOrderAmountEnabled",
+                                    "type": "Boolean",
+                                    "physicalType": "bit"
+                                },
+                                "sink": {
+                                    "name": "IsMaximumOrderAmountEnabled",
+                                    "type": "Boolean",
+                                    "physicalType": "bit"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "MaximumLimitOrderPrice",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 16,
+                                    "precision": 28
+                                },
+                                "sink": {
+                                    "name": "MaximumLimitOrderPrice",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 16,
+                                    "precision": 28
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "MinimumLimitOrderPrice",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 16,
+                                    "precision": 28
+                                },
+                                "sink": {
+                                    "name": "MinimumLimitOrderPrice",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 16,
+                                    "precision": 28
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "IsPriceLimitsActive",
+                                    "type": "Boolean",
+                                    "physicalType": "bit"
+                                },
+                                "sink": {
+                                    "name": "IsPriceLimitsActive",
+                                    "type": "Boolean",
+                                    "physicalType": "bit"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "IsTestPair",
+                                    "type": "Boolean",
+                                    "physicalType": "bit"
+                                },
+                                "sink": {
+                                    "name": "IsTestPair",
+                                    "type": "Boolean",
+                                    "physicalType": "bit"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "EtlDate",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "EtlDate",
+                                    "type": "DateTime",
+                                    "physicalType": "datetime"
+                                }
+                            }
+                        ],
+                        "typeConversion": true,
+                        "typeConversionSettings": {
+                            "allowDataTruncation": true,
+                            "treatBooleanAsNumber": false
+                        }
+                    }
+                },
+                "inputs": [
+                    {
+                        "referenceName": "Kripto_Hft_SqlDb_Corporate_BrokerPairs",
+                        "type": "DatasetReference"
+                    }
+                ],
+                "outputs": [
+                    {
+                        "referenceName": "Synapse_ods_hft_BrokerPairs",
+                        "type": "DatasetReference"
+                    }
+                ]
+            }
+        ],
+        "folder": {
+            "name": "Kripto/Hft Global/Initial"
+        },
+        "annotations": [],
+        "lastPublishTime": "2024-06-06T13:04:28Z"
+    },
+    "type": "Microsoft.Synapse/workspaces/pipelines"
+}

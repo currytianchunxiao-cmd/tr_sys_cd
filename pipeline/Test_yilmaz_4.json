@@ -1,0 +1,678 @@
+{
+	"name": "Test_yilmaz_4",
+	"properties": {
+		"activities": [
+			{
+				"name": "stg_UserReceiverAddresses",
+				"type": "Copy",
+				"dependsOn": [
+					{
+						"activity": "OldWaterMark",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					},
+					{
+						"activity": "NewWaterMark",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.01:30:00",
+					"retry": 2,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "AzureSqlSource",
+						"sqlReaderQuery": {
+							"value": "SELECT  [Id]\n      ,[UserId]\n      ,[CurrencyId]\n      ,[Address]\n      ,[ReceiverName]\n      ,[BrokerId]\n      ,[IsDeleted]\n      ,[Tag]\n      ,[CryptoChannel]\n      ,[RequireConfirm]\n      ,[CreatedDate]\n      ,[CreatedBy]\n      ,[UpdatedDate]\n      ,[UpdatedBy]\n      ,[ReceiverFirstName]\n      ,[ReceiverLastName]\n      ,[ReceiverAddressType]\n      ,[IsUserOwnedAddress]\n      ,[ExchangeId]\n      ,[ReceiverAddressExchangeOtherName]\n  FROM [dbo].[UserReceiverAddresses]\nwhere ([CreatedDate] <= '@{activity('NewWaterMark').output.firstRow.NewLoadingDate}' \n   and [CreatedDate] > '@{activity('OldWaterMark').output.firstRow.LastLoadingDate}' )",
+							"type": "Expression"
+						},
+						"queryTimeout": "01:30:00",
+						"partitionOption": "None"
+					},
+					"sink": {
+						"type": "SqlDWSink",
+						"preCopyScript": "TRUNCATE table [staging].[UserReceiverAddresses];",
+						"allowCopyCommand": true,
+						"disableMetricsCollection": false
+					},
+					"enableStaging": true,
+					"stagingSettings": {
+						"linkedServiceName": {
+							"referenceName": "AzureDataLakeStorage_Btcturk",
+							"type": "LinkedServiceReference"
+						},
+						"path": "polybase",
+						"enableCompression": true
+					},
+					"translator": {
+						"type": "TabularTranslator",
+						"mappings": [
+							{
+								"source": {
+									"name": "Id",
+									"type": "Int64"
+								},
+								"sink": {
+									"name": "Id",
+									"type": "Int64"
+								}
+							},
+							{
+								"source": {
+									"name": "UserId",
+									"type": "Int64"
+								},
+								"sink": {
+									"name": "UserId",
+									"type": "Int64"
+								}
+							},
+							{
+								"source": {
+									"name": "CurrencyId",
+									"type": "Int64"
+								},
+								"sink": {
+									"name": "CurrencyId",
+									"type": "Int64"
+								}
+							},
+							{
+								"source": {
+									"name": "Address",
+									"type": "String"
+								},
+								"sink": {
+									"name": "Address",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "ReceiverName",
+									"type": "String"
+								},
+								"sink": {
+									"name": "ReceiverName",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "BrokerId",
+									"type": "Int32"
+								},
+								"sink": {
+									"name": "BrokerId",
+									"type": "Int32"
+								}
+							},
+							{
+								"source": {
+									"name": "IsDeleted",
+									"type": "Boolean"
+								},
+								"sink": {
+									"name": "IsDeleted",
+									"type": "Boolean"
+								}
+							},
+							{
+								"source": {
+									"name": "Tag",
+									"type": "String"
+								},
+								"sink": {
+									"name": "Tag",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "CryptoChannel",
+									"type": "Int32"
+								},
+								"sink": {
+									"name": "CryptoChannel",
+									"type": "Int32"
+								}
+							},
+							{
+								"source": {
+									"name": "RequireConfirm",
+									"type": "Boolean"
+								},
+								"sink": {
+									"name": "RequireConfirm",
+									"type": "Boolean"
+								}
+							},
+							{
+								"source": {
+									"name": "CreatedDate",
+									"type": "DateTime"
+								},
+								"sink": {
+									"name": "CreatedDate",
+									"type": "DateTime"
+								}
+							},
+							{
+								"source": {
+									"name": "CreatedBy",
+									"type": "String"
+								},
+								"sink": {
+									"name": "CreatedBy",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "UpdatedDate",
+									"type": "DateTime"
+								},
+								"sink": {
+									"name": "UpdatedDate",
+									"type": "DateTime"
+								}
+							},
+							{
+								"source": {
+									"name": "UpdatedBy",
+									"type": "String"
+								},
+								"sink": {
+									"name": "UpdatedBy",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "ReceiverFirstName",
+									"type": "String"
+								},
+								"sink": {
+									"name": "ReceiverFirstName",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "ReceiverLastName",
+									"type": "String"
+								},
+								"sink": {
+									"name": "ReceiverLastName",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "ReceiverAddressType",
+									"type": "String"
+								},
+								"sink": {
+									"name": "ReceiverAddressType",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "IsUserOwnedAddress",
+									"type": "Boolean"
+								},
+								"sink": {
+									"name": "IsUserOwnedAddress",
+									"type": "Boolean"
+								}
+							},
+							{
+								"source": {
+									"name": "ExchangeId",
+									"type": "Int32"
+								},
+								"sink": {
+									"name": "ExchangeId",
+									"type": "Int32"
+								}
+							},
+							{
+								"source": {
+									"name": "ReceiverAddressExchangeOtherName",
+									"type": "String"
+								},
+								"sink": {
+									"name": "ReceiverAddressExchangeOtherName",
+									"type": "String"
+								}
+							}
+						]
+					}
+				},
+				"inputs": [
+					{
+						"referenceName": "SqlDB_UserReceiverAddresses",
+						"type": "DatasetReference"
+					}
+				],
+				"outputs": [
+					{
+						"referenceName": "SynapseStgUserReceiverAddresses",
+						"type": "DatasetReference"
+					}
+				]
+			},
+			{
+				"name": "OldWaterMark",
+				"type": "Lookup",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.01:30:00",
+					"retry": 2,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "SqlDWSource",
+						"sqlReaderQuery": "select TableName,LastLoadingDate from dbo.WaterMarkTable \n  where TableName ='UserReceiverAddresses'",
+						"queryTimeout": "01:30:00",
+						"partitionOption": "None"
+					},
+					"dataset": {
+						"referenceName": "Synapse_WaterMarkTable",
+						"type": "DatasetReference"
+					}
+				}
+			},
+			{
+				"name": "NewWaterMark",
+				"type": "Lookup",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.01:30:00",
+					"retry": 2,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "SqlDWSource",
+						"sqlReaderQuery": "select GETDATE() NewLoadingDate",
+						"queryTimeout": "01:30:00",
+						"partitionOption": "None"
+					},
+					"dataset": {
+						"referenceName": "Synapse_WaterMarkTable",
+						"type": "DatasetReference"
+					}
+				}
+			},
+			{
+				"name": "ods UserReceiverAddresses",
+				"type": "Copy",
+				"dependsOn": [
+					{
+						"activity": "stg_UserReceiverAddresses",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.01:30:00",
+					"retry": 2,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "SqlDWSource",
+						"additionalColumns": [
+							{
+								"name": "EtlDate",
+								"value": {
+									"value": "@addhours(utcnow(),3)",
+									"type": "Expression"
+								}
+							}
+						],
+						"queryTimeout": "01:30:00",
+						"partitionOption": "None"
+					},
+					"sink": {
+						"type": "SqlDWSink",
+						"preCopyScript": "      DELETE\nFROM ods.[UserReceiverAddresses]\nwhere id in (select id from [staging].[UserReceiverAddresses])",
+						"allowCopyCommand": true,
+						"disableMetricsCollection": false
+					},
+					"enableStaging": true,
+					"stagingSettings": {
+						"linkedServiceName": {
+							"referenceName": "AzureDataLakeStorage_Btcturk",
+							"type": "LinkedServiceReference"
+						},
+						"path": "polybase",
+						"enableCompression": true
+					},
+					"translator": {
+						"type": "TabularTranslator",
+						"mappings": [
+							{
+								"source": {
+									"name": "Id",
+									"type": "Int64"
+								},
+								"sink": {
+									"name": "Id",
+									"type": "Int64"
+								}
+							},
+							{
+								"source": {
+									"name": "UserId",
+									"type": "Int64"
+								},
+								"sink": {
+									"name": "UserId",
+									"type": "Int64"
+								}
+							},
+							{
+								"source": {
+									"name": "CurrencyId",
+									"type": "Int64"
+								},
+								"sink": {
+									"name": "CurrencyId",
+									"type": "Int64"
+								}
+							},
+							{
+								"source": {
+									"name": "Address",
+									"type": "String"
+								},
+								"sink": {
+									"name": "Address",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "ReceiverName",
+									"type": "String"
+								},
+								"sink": {
+									"name": "ReceiverName",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "BrokerId",
+									"type": "Int32"
+								},
+								"sink": {
+									"name": "BrokerId",
+									"type": "Int32"
+								}
+							},
+							{
+								"source": {
+									"name": "IsDeleted",
+									"type": "Boolean"
+								},
+								"sink": {
+									"name": "IsDeleted",
+									"type": "Boolean"
+								}
+							},
+							{
+								"source": {
+									"name": "Tag",
+									"type": "String"
+								},
+								"sink": {
+									"name": "Tag",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "CryptoChannel",
+									"type": "Int32"
+								},
+								"sink": {
+									"name": "CryptoChannel",
+									"type": "Int32"
+								}
+							},
+							{
+								"source": {
+									"name": "RequireConfirm",
+									"type": "Boolean"
+								},
+								"sink": {
+									"name": "RequireConfirm",
+									"type": "Boolean"
+								}
+							},
+							{
+								"source": {
+									"name": "CreatedDate",
+									"type": "DateTime"
+								},
+								"sink": {
+									"name": "CreatedDate",
+									"type": "DateTime"
+								}
+							},
+							{
+								"source": {
+									"name": "CreatedBy",
+									"type": "String"
+								},
+								"sink": {
+									"name": "CreatedBy",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "UpdatedDate",
+									"type": "DateTime"
+								},
+								"sink": {
+									"name": "UpdatedDate",
+									"type": "DateTime"
+								}
+							},
+							{
+								"source": {
+									"name": "UpdatedBy",
+									"type": "String"
+								},
+								"sink": {
+									"name": "UpdatedBy",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "ReceiverFirstName",
+									"type": "String"
+								},
+								"sink": {
+									"name": "ReceiverFirstName",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "ReceiverLastName",
+									"type": "String"
+								},
+								"sink": {
+									"name": "ReceiverLastName",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "ReceiverAddressType",
+									"type": "String"
+								},
+								"sink": {
+									"name": "ReceiverAddressType",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "IsUserOwnedAddress",
+									"type": "Boolean"
+								},
+								"sink": {
+									"name": "IsUserOwnedAddress",
+									"type": "Boolean"
+								}
+							},
+							{
+								"source": {
+									"name": "ExchangeId",
+									"type": "Int32"
+								},
+								"sink": {
+									"name": "ExchangeId",
+									"type": "Int32"
+								}
+							},
+							{
+								"source": {
+									"name": "ReceiverAddressExchangeOtherName",
+									"type": "String"
+								},
+								"sink": {
+									"name": "ReceiverAddressExchangeOtherName",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "EtlDate",
+									"type": "String"
+								},
+								"sink": {
+									"name": "EtlDate",
+									"type": "DateTime"
+								}
+							}
+						]
+					}
+				},
+				"inputs": [
+					{
+						"referenceName": "SynapseStgUserReceiverAddresses",
+						"type": "DatasetReference"
+					}
+				],
+				"outputs": [
+					{
+						"referenceName": "Synapse_UserReceiverAddresses",
+						"type": "DatasetReference"
+					}
+				]
+			},
+			{
+				"name": "Update WaterMarkTable",
+				"type": "SqlServerStoredProcedure",
+				"dependsOn": [
+					{
+						"activity": "ods UserReceiverAddresses",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.01:30:00",
+					"retry": 2,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"storedProcedureName": "[dbo].[spUpdateWatermark]",
+					"storedProcedureParameters": {
+						"lastLoadingDate": {
+							"value": {
+								"value": "@{activity('NewWaterMark').output.firstRow.NewLoadingDate}",
+								"type": "Expression"
+							},
+							"type": "DateTime"
+						},
+						"tableName": {
+							"value": {
+								"value": "@{activity('OldWaterMark').output.firstRow.TableName}",
+								"type": "Expression"
+							},
+							"type": "String"
+						}
+					}
+				},
+				"linkedServiceName": {
+					"referenceName": "Synapse",
+					"type": "LinkedServiceReference"
+				}
+			}
+		],
+		"variables": {
+			"xxxx": {
+				"type": "String"
+			},
+			"TableName": {
+				"type": "String"
+			},
+			"var_btcturk_json": {
+				"type": "String"
+			},
+			"var_date": {
+				"type": "String"
+			},
+			"Test": {
+				"type": "Integer"
+			},
+			"counter": {
+				"type": "Integer",
+				"defaultValue": 1
+			},
+			"temp": {
+				"type": "Integer",
+				"defaultValue": 0
+			}
+		},
+		"folder": {
+			"name": "Test"
+		},
+		"annotations": [],
+		"lastPublishTime": "2024-07-24T14:48:12Z"
+	},
+	"type": "Microsoft.Synapse/workspaces/pipelines"
+}

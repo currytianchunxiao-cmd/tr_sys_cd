@@ -1,0 +1,101 @@
+{
+	"name": "Synapse_staging_transactions",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Synapse",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "AzureSqlDWTable",
+		"schema": [
+			{
+				"name": "DB",
+				"type": "varchar"
+			},
+			{
+				"name": "Table",
+				"type": "varchar"
+			},
+			{
+				"name": "Id",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "TransactionHash",
+				"type": "nvarchar"
+			},
+			{
+				"name": "Amount",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "Fee",
+				"type": "decimal",
+				"precision": 18,
+				"scale": 6
+			},
+			{
+				"name": "From",
+				"type": "nvarchar"
+			},
+			{
+				"name": "To",
+				"type": "nvarchar"
+			},
+			{
+				"name": "Type",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "CreatedDate",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "UpdatedDate",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "IsDeleted",
+				"type": "bit"
+			},
+			{
+				"name": "NotificationDone",
+				"type": "bit"
+			},
+			{
+				"name": "BlockNumber",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "AssetId",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "Confirmations",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "BlockHash",
+				"type": "nvarchar"
+			},
+			{
+				"name": "DecimalAmount",
+				"type": "decimal",
+				"precision": 18,
+				"scale": 6
+			}
+		],
+		"typeProperties": {
+			"schema": "staging",
+			"table": "Transactions"
+		}
+	}
+}

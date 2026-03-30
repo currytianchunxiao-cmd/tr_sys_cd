@@ -1,0 +1,17 @@
+{
+	"name": "Synapse_App_Review_Result_Dev",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Synapse",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "AzureSqlDWTable",
+		"schema": [],
+		"typeProperties": {
+			"schema": "ds_dev",
+			"table": "app_reviews"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

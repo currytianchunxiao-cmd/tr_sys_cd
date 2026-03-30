@@ -1,0 +1,37 @@
+{
+	"name": "Synapse_Hisse_ods_findata_Fin_par",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Synapse Hisse",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "AzureSqlDWTable",
+		"schema": [
+			{
+				"name": "id_no",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "description",
+				"type": "varchar"
+			},
+			{
+				"name": "value",
+				"type": "varchar"
+			},
+			{
+				"name": "EtlDate",
+				"type": "datetime",
+				"precision": 23,
+				"scale": 3
+			}
+		],
+		"typeProperties": {
+			"schema": "ods_findata",
+			"table": "Fin_par"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

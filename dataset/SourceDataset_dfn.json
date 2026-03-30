@@ -1,0 +1,26 @@
+{
+	"name": "SourceDataset_dfn",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "AzureBlobStorage",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "Excel",
+		"typeProperties": {
+			"sheetName": "Talep Edilen Liste",
+			"location": {
+				"type": "AzureBlobStorageLocation",
+				"fileName": "ITBTC-32733 UserList.xlsx",
+				"container": "btcturkfsproddwh"
+			},
+			"firstRowAsHeader": true
+		},
+		"schema": [
+			{
+				"name": "UserId",
+				"type": "String"
+			}
+		]
+	}
+}

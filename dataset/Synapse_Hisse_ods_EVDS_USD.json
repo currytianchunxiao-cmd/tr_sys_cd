@@ -1,0 +1,31 @@
+{
+	"name": "Synapse_Hisse_ods_EVDS_USD",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Synapse Hisse",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "Hisse/Target/Synapse_Hisse_ods"
+		},
+		"annotations": [],
+		"type": "AzureSqlDWTable",
+		"schema": [
+			{
+				"name": "TrDate",
+				"type": "date"
+			},
+			{
+				"name": "Value",
+				"type": "decimal",
+				"precision": 28,
+				"scale": 16
+			}
+		],
+		"typeProperties": {
+			"schema": "ods",
+			"table": "EVDS_USD"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

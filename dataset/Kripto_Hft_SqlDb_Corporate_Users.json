@@ -1,0 +1,126 @@
+{
+	"name": "Kripto_Hft_SqlDb_Corporate_Users",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Kripto_Hft_SqlDb_Corporate",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "Kripto/Source/Kripto Hft SqlDb Corporate"
+		},
+		"annotations": [],
+		"type": "SqlServerTable",
+		"schema": [
+			{
+				"name": "Id",
+				"type": "nvarchar"
+			},
+			{
+				"name": "FirstName",
+				"type": "nvarchar"
+			},
+			{
+				"name": "LastName",
+				"type": "nvarchar"
+			},
+			{
+				"name": "PhoneCountryCode",
+				"type": "nvarchar"
+			},
+			{
+				"name": "LocalPhoneNumber",
+				"type": "nvarchar"
+			},
+			{
+				"name": "Status",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "CreatedAt",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "UpdatedAt",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "CreatedBy",
+				"type": "nvarchar"
+			},
+			{
+				"name": "UpdatedBy",
+				"type": "nvarchar"
+			},
+			{
+				"name": "UserName",
+				"type": "nvarchar"
+			},
+			{
+				"name": "NormalizedUserName",
+				"type": "nvarchar"
+			},
+			{
+				"name": "Email",
+				"type": "nvarchar"
+			},
+			{
+				"name": "NormalizedEmail",
+				"type": "nvarchar"
+			},
+			{
+				"name": "EmailConfirmed",
+				"type": "bit"
+			},
+			{
+				"name": "PasswordHash",
+				"type": "nvarchar"
+			},
+			{
+				"name": "SecurityStamp",
+				"type": "nvarchar"
+			},
+			{
+				"name": "ConcurrencyStamp",
+				"type": "nvarchar"
+			},
+			{
+				"name": "PhoneNumber",
+				"type": "nvarchar"
+			},
+			{
+				"name": "PhoneNumberConfirmed",
+				"type": "bit"
+			},
+			{
+				"name": "TwoFactorEnabled",
+				"type": "bit"
+			},
+			{
+				"name": "LockoutEnd",
+				"type": "datetimeoffset",
+				"scale": 7
+			},
+			{
+				"name": "LockoutEnabled",
+				"type": "bit"
+			},
+			{
+				"name": "AccessFailedCount",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "IsDeleted",
+				"type": "bit"
+			}
+		],
+		"typeProperties": {
+			"schema": "identity",
+			"table": "Users"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

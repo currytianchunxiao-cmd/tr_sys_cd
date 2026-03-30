@@ -1,0 +1,71 @@
+{
+	"name": "Elya_SqlDb_User_UserFinancialStatements",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Elya_SqlDb_ElyaUser",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "Hisse/Source/Elya SqlDb User"
+		},
+		"annotations": [],
+		"type": "SqlServerTable",
+		"schema": [
+			{
+				"name": "Id",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "UserId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "MonthlyEstimatedTradingVolumeId",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "MonthlyIncomeId",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "IsLiableToPayTaxAbroad",
+				"type": "bit"
+			},
+			{
+				"name": "IsDeleted",
+				"type": "bit"
+			},
+			{
+				"name": "CreatedBy",
+				"type": "nvarchar"
+			},
+			{
+				"name": "UpdatedBy",
+				"type": "nvarchar"
+			},
+			{
+				"name": "CreatedAt",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "UpdatedAt",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "IsDefaultOptionUsed",
+				"type": "bit"
+			}
+		],
+		"typeProperties": {
+			"schema": "user",
+			"table": "UserFinancialStatements"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

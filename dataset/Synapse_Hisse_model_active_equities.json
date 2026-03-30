@@ -1,0 +1,109 @@
+{
+	"name": "Synapse_Hisse_model_active_equities",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Synapse Hisse",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "AzureSqlDWTable",
+		"schema": [
+			{
+				"name": "AssetId",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "AssetName",
+				"type": "nvarchar"
+			},
+			{
+				"name": "AssetSymbol",
+				"type": "nvarchar"
+			},
+			{
+				"name": "AssetTypeCode",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "AssetTypeDesc",
+				"type": "nvarchar"
+			},
+			{
+				"name": "AssetTypeTrDesc",
+				"type": "nvarchar"
+			},
+			{
+				"name": "MarketSegmentCode",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "MarketSegmentDesc",
+				"type": "nvarchar"
+			},
+			{
+				"name": "MarketSegmentTrDesc",
+				"type": "nvarchar"
+			},
+			{
+				"name": "ExchangeId",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "MinPrice",
+				"type": "money",
+				"precision": 19,
+				"scale": 4
+			},
+			{
+				"name": "MaxPrice",
+				"type": "money",
+				"precision": 19,
+				"scale": 4
+			},
+			{
+				"name": "StatusCode",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "StatusDesc",
+				"type": "nvarchar"
+			},
+			{
+				"name": "StatusTrDesc",
+				"type": "nvarchar"
+			},
+			{
+				"name": "IsBuyable",
+				"type": "bit"
+			},
+			{
+				"name": "IsSellable",
+				"type": "bit"
+			},
+			{
+				"name": "IsDeleted",
+				"type": "bit"
+			},
+			{
+				"name": "IsActive",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "EtlDate",
+				"type": "datetime",
+				"precision": 23,
+				"scale": 3
+			}
+		],
+		"typeProperties": {
+			"schema": "model",
+			"table": "DimAssets"
+		}
+	}
+}

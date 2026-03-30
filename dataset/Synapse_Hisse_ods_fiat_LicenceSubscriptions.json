@@ -1,0 +1,166 @@
+{
+	"name": "Synapse_Hisse_ods_fiat_LicenceSubscriptions",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Synapse Hisse",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "Hisse/Target/Synapse_Hisse_ods"
+		},
+		"annotations": [],
+		"type": "AzureSqlDWTable",
+		"schema": [
+			{
+				"name": "Id",
+				"type": "uniqueidentifier"
+			},
+			{
+				"name": "UserId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "LicencePackageId",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "Amount",
+				"type": "decimal",
+				"precision": 18,
+				"scale": 2
+			},
+			{
+				"name": "FeeAmount",
+				"type": "decimal",
+				"precision": 18,
+				"scale": 2
+			},
+			{
+				"name": "StartedAt",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "FinishedAt",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "UserAccountId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "BrokerageAccountId",
+				"type": "varchar"
+			},
+			{
+				"name": "UserFullName",
+				"type": "nvarchar"
+			},
+			{
+				"name": "UserAddress",
+				"type": "nvarchar"
+			},
+			{
+				"name": "UserTownName",
+				"type": "nvarchar"
+			},
+			{
+				"name": "UserPhoneNumber",
+				"type": "nvarchar"
+			},
+			{
+				"name": "UserAddressCityCode",
+				"type": "nvarchar"
+			},
+			{
+				"name": "IsYieldCancellationApproved",
+				"type": "bit"
+			},
+			{
+				"name": "UserEmail",
+				"type": "nvarchar"
+			},
+			{
+				"name": "CurrencySymbol",
+				"type": "varchar"
+			},
+			{
+				"name": "Status",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "StatusReason",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "BlockageId",
+				"type": "varchar"
+			},
+			{
+				"name": "AmountBlockedAt",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "IpAddress",
+				"type": "varchar"
+			},
+			{
+				"name": "Channel",
+				"type": "varchar"
+			},
+			{
+				"name": "ClientId",
+				"type": "varchar"
+			},
+			{
+				"name": "Culture",
+				"type": "varchar"
+			},
+			{
+				"name": "IsDeleted",
+				"type": "bit"
+			},
+			{
+				"name": "CreatedAt",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "UpdatedAt",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "ISOCountryNumericCode",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "UserPhoneNumberCountryCode",
+				"type": "nvarchar"
+			},
+			{
+				"name": "IsExpired",
+				"type": "bit"
+			},
+			{
+				"name": "EtlDate",
+				"type": "datetime",
+				"precision": 23,
+				"scale": 3
+			}
+		],
+		"typeProperties": {
+			"schema": "ods_fiat",
+			"table": "LicenceSubscriptions"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

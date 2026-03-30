@@ -1,0 +1,96 @@
+{
+	"name": "SqlDB_Assets",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "jirxpaehk9_CryptoWalletServiceLive",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "Kripto/Source/SqlDB"
+		},
+		"annotations": [],
+		"type": "SqlServerTable",
+		"schema": [
+			{
+				"name": "Id",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "Network",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "Name",
+				"type": "nvarchar"
+			},
+			{
+				"name": "Symbol",
+				"type": "nvarchar"
+			},
+			{
+				"name": "Decimal",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "UniqueAssetId",
+				"type": "nvarchar"
+			},
+			{
+				"name": "ForwardAddress",
+				"type": "nvarchar"
+			},
+			{
+				"name": "IsForwardByPercentage",
+				"type": "bit"
+			},
+			{
+				"name": "IsForwardEnabled",
+				"type": "bit"
+			},
+			{
+				"name": "ForwardColdValue",
+				"type": "decimal",
+				"precision": 30,
+				"scale": 4
+			},
+			{
+				"name": "MaxWarmBalanceLimit",
+				"type": "decimal",
+				"precision": 30,
+				"scale": 4
+			},
+			{
+				"name": "MinimumLimitForwardToChange",
+				"type": "decimal",
+				"precision": 30,
+				"scale": 4
+			},
+			{
+				"name": "MinimumSpendAmount",
+				"type": "decimal",
+				"precision": 30,
+				"scale": 8
+			},
+			{
+				"name": "IsDeleted",
+				"type": "bit"
+			},
+			{
+				"name": "HasMemo",
+				"type": "bit"
+			},
+			{
+				"name": "TransactionTableName",
+				"type": "varchar"
+			}
+		],
+		"typeProperties": {
+			"schema": "dbo",
+			"table": "Assets"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

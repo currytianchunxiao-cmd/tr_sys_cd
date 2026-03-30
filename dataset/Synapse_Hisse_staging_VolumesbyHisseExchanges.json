@@ -1,0 +1,47 @@
+{
+	"name": "Synapse_Hisse_staging_VolumesbyHisseExchanges",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Synapse Hisse",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "Hisse/Target/Synapse_Hisse_staging"
+		},
+		"annotations": [],
+		"type": "AzureSqlDWTable",
+		"schema": [
+			{
+				"name": "Date",
+				"type": "date"
+			},
+			{
+				"name": "ParticipantCode",
+				"type": "nvarchar"
+			},
+			{
+				"name": "ParticipantName",
+				"type": "nvarchar"
+			},
+			{
+				"name": "TradedValue",
+				"type": "nvarchar"
+			},
+			{
+				"name": "TradedValuePerc",
+				"type": "nvarchar"
+			},
+			{
+				"name": "EtlDate",
+				"type": "datetime",
+				"precision": 23,
+				"scale": 3
+			}
+		],
+		"typeProperties": {
+			"schema": "staging",
+			"table": "VolumesbyHisseExchanges"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

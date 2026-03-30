@@ -1,0 +1,78 @@
+{
+	"name": "Elya_SqlDb_Fiat_DepositBankAccounts",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Elya_SqlDb_ElyaFiat",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "Hisse/Source/Elya SqlDb Fiat"
+		},
+		"annotations": [],
+		"type": "SqlServerTable",
+		"schema": [
+			{
+				"name": "Id",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "Iban",
+				"type": "varchar"
+			},
+			{
+				"name": "BankId",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "CurrencyId",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "RecipientName",
+				"type": "nvarchar"
+			},
+			{
+				"name": "IsEftAllowed",
+				"type": "bit"
+			},
+			{
+				"name": "IsRemittanceAllowed",
+				"type": "bit"
+			},
+			{
+				"name": "IsPrivilegedDepositBank",
+				"type": "bit"
+			},
+			{
+				"name": "CreatedBy",
+				"type": "nvarchar"
+			},
+			{
+				"name": "UpdatedBy",
+				"type": "nvarchar"
+			},
+			{
+				"name": "CreatedAt",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "UpdatedAt",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "IsDeleted",
+				"type": "bit"
+			}
+		],
+		"typeProperties": {
+			"schema": "dbo",
+			"table": "DepositBankAccounts"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

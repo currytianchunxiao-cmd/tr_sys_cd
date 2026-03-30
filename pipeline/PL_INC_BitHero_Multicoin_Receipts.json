@@ -1,0 +1,776 @@
+{
+    "name": "PL_INC_BitHero_Multicoin_Receipts",
+    "properties": {
+        "activities": [
+            {
+                "name": "staging_Receipts",
+                "type": "Copy",
+                "dependsOn": [
+                    {
+                        "activity": "OldWaterMark",
+                        "dependencyConditions": [
+                            "Succeeded"
+                        ]
+                    },
+                    {
+                        "activity": "NewWaterMark",
+                        "dependencyConditions": [
+                            "Succeeded"
+                        ]
+                    }
+                ],
+                "policy": {
+                    "timeout": "0.01:30:00",
+                    "retry": 2,
+                    "retryIntervalInSeconds": 60,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "source": {
+                        "type": "SqlServerSource",
+                        "sqlReaderQuery": {
+                            "value": "SELECT [Id]\n      ,[IntegrationReferenceId]\n      ,[BankReceiptNo]\n      ,[BankTimestamp]\n      ,[ReceiverBankCode]\n      ,[BankTransactionDateTime]\n      ,[Amount]\n      ,[ReceiverIban]\n      ,[ReceiverBankName]\n      ,[Status]\n      ,[MoneyTransferType]\n      ,[BankTransferType]\n      ,[SenderName]\n      ,[CitizenshipNumber]\n      ,[TaxIdentificationNumber]\n      ,[Description]\n      ,[SenderIban]\n      ,[SenderBankCode]\n      ,[SenderBankName]\n      ,[StatusReason]\n      ,[IpAddress]\n      ,[IsDeleted]\n      ,[CreatedAt]\n      ,[CreatedBy]\n      ,[UpdatedAt]\n      ,[UpdatedBy]\n  FROM [dbo].[Receipts]\nwhere ([UpdatedAt] <= '@{activity('NewWaterMark').output.firstRow.NewLoadingDate}' \n   and [UpdatedAt] > '@{activity('OldWaterMark').output.firstRow.LastLoadingDate}' )",
+                            "type": "Expression"
+                        },
+                        "queryTimeout": "01:30:00",
+                        "partitionOption": "None"
+                    },
+                    "sink": {
+                        "type": "SqlDWSink",
+                        "preCopyScript": "truncate table [staging].[Receipts]",
+                        "allowPolyBase": true,
+                        "polyBaseSettings": {
+                            "rejectValue": 0,
+                            "rejectType": "value",
+                            "useTypeDefault": false
+                        },
+                        "disableMetricsCollection": false
+                    },
+                    "enableStaging": true,
+                    "stagingSettings": {
+                        "linkedServiceName": {
+                            "referenceName": "AzureDataLakeStorage_Btcturk",
+                            "type": "LinkedServiceReference"
+                        },
+                        "path": "polybase"
+                    },
+                    "translator": {
+                        "type": "TabularTranslator",
+                        "mappings": [
+                            {
+                                "source": {
+                                    "name": "Id",
+                                    "type": "Int64"
+                                },
+                                "sink": {
+                                    "name": "Id",
+                                    "type": "Int64"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "IntegrationReferenceId",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "IntegrationReferenceId",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "BankReceiptNo",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "BankReceiptNo",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "BankTimestamp",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "BankTimestamp",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "ReceiverBankCode",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "ReceiverBankCode",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "BankTransactionDateTime",
+                                    "type": "DateTime"
+                                },
+                                "sink": {
+                                    "name": "BankTransactionDateTime",
+                                    "type": "DateTime"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "Amount",
+                                    "type": "Decimal"
+                                },
+                                "sink": {
+                                    "name": "Amount",
+                                    "type": "Decimal"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "ReceiverIban",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "ReceiverIban",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "ReceiverBankName",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "ReceiverBankName",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "Status",
+                                    "type": "Int32"
+                                },
+                                "sink": {
+                                    "name": "Status",
+                                    "type": "Int32"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "MoneyTransferType",
+                                    "type": "Int32"
+                                },
+                                "sink": {
+                                    "name": "MoneyTransferType",
+                                    "type": "Int32"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "BankTransferType",
+                                    "type": "Int32"
+                                },
+                                "sink": {
+                                    "name": "BankTransferType",
+                                    "type": "Int32"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "SenderName",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "SenderName",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "CitizenshipNumber",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "CitizenshipNumber",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "TaxIdentificationNumber",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "TaxIdentificationNumber",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "Description",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "Description",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "SenderIban",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "SenderIban",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "SenderBankCode",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "SenderBankCode",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "SenderBankName",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "SenderBankName",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "StatusReason",
+                                    "type": "Int32"
+                                },
+                                "sink": {
+                                    "name": "StatusReason",
+                                    "type": "Int32"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "IpAddress",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "IpAddress",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "IsDeleted",
+                                    "type": "Boolean"
+                                },
+                                "sink": {
+                                    "name": "IsDeleted",
+                                    "type": "Boolean"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "CreatedAt",
+                                    "type": "DateTime"
+                                },
+                                "sink": {
+                                    "name": "CreatedAt",
+                                    "type": "DateTime"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "CreatedBy",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "CreatedBy",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "UpdatedAt",
+                                    "type": "DateTime"
+                                },
+                                "sink": {
+                                    "name": "UpdatedAt",
+                                    "type": "DateTime"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "UpdatedBy",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "UpdatedBy",
+                                    "type": "String"
+                                }
+                            }
+                        ]
+                    }
+                },
+                "inputs": [
+                    {
+                        "referenceName": "BitHero_SqlDb_Multicoin_Receipts",
+                        "type": "DatasetReference"
+                    }
+                ],
+                "outputs": [
+                    {
+                        "referenceName": "Synapse_BitHero_staging_Receipts",
+                        "type": "DatasetReference"
+                    }
+                ]
+            },
+            {
+                "name": "OldWaterMark",
+                "type": "Lookup",
+                "dependsOn": [],
+                "policy": {
+                    "timeout": "0.01:30:00",
+                    "retry": 2,
+                    "retryIntervalInSeconds": 60,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "source": {
+                        "type": "SqlDWSource",
+                        "sqlReaderQuery": "select TableName,LastLoadingDate from dbo.WaterMarkTable where TableName = 'Receipts'",
+                        "queryTimeout": "01:30:00",
+                        "partitionOption": "None"
+                    },
+                    "dataset": {
+                        "referenceName": "Synapse_BitHero_WaterMarkTable",
+                        "type": "DatasetReference"
+                    }
+                }
+            },
+            {
+                "name": "NewWaterMark",
+                "type": "Lookup",
+                "dependsOn": [],
+                "policy": {
+                    "timeout": "0.01:30:00",
+                    "retry": 2,
+                    "retryIntervalInSeconds": 60,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "source": {
+                        "type": "SqlDWSource",
+                        "sqlReaderQuery": "select dateadd(hour,3,getdate()) NewLoadingDate",
+                        "queryTimeout": "01:30:00",
+                        "partitionOption": "None"
+                    },
+                    "dataset": {
+                        "referenceName": "Synapse_BitHero_WaterMarkTable",
+                        "type": "DatasetReference"
+                    }
+                }
+            },
+            {
+                "name": "ods_multicoin_Receipts",
+                "type": "Copy",
+                "dependsOn": [
+                    {
+                        "activity": "staging_Receipts",
+                        "dependencyConditions": [
+                            "Succeeded"
+                        ]
+                    }
+                ],
+                "policy": {
+                    "timeout": "0.01:30:00",
+                    "retry": 2,
+                    "retryIntervalInSeconds": 60,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "source": {
+                        "type": "SqlDWSource",
+                        "sqlReaderQuery": {
+                            "value": "SELECT [Id]\n      ,[IntegrationReferenceId]\n      ,[BankReceiptNo]\n      ,[BankTimestamp]\n      ,[ReceiverBankCode]\n      ,[BankTransactionDateTime]\n      ,[Amount]\n      ,[ReceiverIban]\n      ,[ReceiverBankName]\n      ,[Status]\n      ,[MoneyTransferType]\n      ,[BankTransferType]\n      ,[SenderName]\n      ,[CitizenshipNumber]\n      ,[TaxIdentificationNumber]\n      ,[Description]\n      ,[SenderIban]\n      ,[SenderBankCode]\n      ,[SenderBankName]\n      ,[StatusReason]\n      ,[IpAddress]\n      ,[IsDeleted]\n      ,[CreatedAt]\n      ,[CreatedBy]\n      ,[UpdatedAt]\n      ,[UpdatedBy]\n\t  ,cast(dateadd(hour,3,getdate()) as datetime) as [EtlDate]\n  FROM [staging].[Receipts]",
+                            "type": "Expression"
+                        },
+                        "queryTimeout": "01:30:00",
+                        "partitionOption": "None"
+                    },
+                    "sink": {
+                        "type": "SqlDWSink",
+                        "preCopyScript": "DELETE\nFROM  [ods_multicoin].[Receipts]\nwhere id in (select id from [staging].[Receipts])",
+                        "allowPolyBase": true,
+                        "polyBaseSettings": {
+                            "rejectValue": 0,
+                            "rejectType": "value",
+                            "useTypeDefault": false
+                        },
+                        "disableMetricsCollection": false
+                    },
+                    "enableStaging": true,
+                    "stagingSettings": {
+                        "linkedServiceName": {
+                            "referenceName": "AzureDataLakeStorage_Btcturk",
+                            "type": "LinkedServiceReference"
+                        },
+                        "path": "polybase"
+                    },
+                    "translator": {
+                        "type": "TabularTranslator",
+                        "mappings": [
+                            {
+                                "source": {
+                                    "name": "Id",
+                                    "type": "Int64"
+                                },
+                                "sink": {
+                                    "name": "Id",
+                                    "type": "Int64"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "IntegrationReferenceId",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "IntegrationReferenceId",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "BankReceiptNo",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "BankReceiptNo",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "BankTimestamp",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "BankTimestamp",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "ReceiverBankCode",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "ReceiverBankCode",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "BankTransactionDateTime",
+                                    "type": "DateTime"
+                                },
+                                "sink": {
+                                    "name": "BankTransactionDateTime",
+                                    "type": "DateTime"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "Amount",
+                                    "type": "Decimal"
+                                },
+                                "sink": {
+                                    "name": "Amount",
+                                    "type": "Decimal"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "ReceiverIban",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "ReceiverIban",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "ReceiverBankName",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "ReceiverBankName",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "Status",
+                                    "type": "Int32"
+                                },
+                                "sink": {
+                                    "name": "Status",
+                                    "type": "Int32"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "MoneyTransferType",
+                                    "type": "Int32"
+                                },
+                                "sink": {
+                                    "name": "MoneyTransferType",
+                                    "type": "Int32"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "BankTransferType",
+                                    "type": "Int32"
+                                },
+                                "sink": {
+                                    "name": "BankTransferType",
+                                    "type": "Int32"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "SenderName",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "SenderName",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "CitizenshipNumber",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "CitizenshipNumber",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "TaxIdentificationNumber",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "TaxIdentificationNumber",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "Description",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "Description",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "SenderIban",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "SenderIban",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "SenderBankCode",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "SenderBankCode",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "SenderBankName",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "SenderBankName",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "StatusReason",
+                                    "type": "Int32"
+                                },
+                                "sink": {
+                                    "name": "StatusReason",
+                                    "type": "Int32"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "IpAddress",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "IpAddress",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "IsDeleted",
+                                    "type": "Boolean"
+                                },
+                                "sink": {
+                                    "name": "IsDeleted",
+                                    "type": "Boolean"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "CreatedAt",
+                                    "type": "DateTime"
+                                },
+                                "sink": {
+                                    "name": "CreatedAt",
+                                    "type": "DateTime"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "CreatedBy",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "CreatedBy",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "UpdatedAt",
+                                    "type": "DateTime"
+                                },
+                                "sink": {
+                                    "name": "UpdatedAt",
+                                    "type": "DateTime"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "UpdatedBy",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "UpdatedBy",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "EtlDate",
+                                    "type": "DateTime"
+                                },
+                                "sink": {
+                                    "name": "EtlDate",
+                                    "type": "DateTime"
+                                }
+                            }
+                        ]
+                    }
+                },
+                "inputs": [
+                    {
+                        "referenceName": "Synapse_BitHero_staging_Receipts",
+                        "type": "DatasetReference"
+                    }
+                ],
+                "outputs": [
+                    {
+                        "referenceName": "Synapse_Bithero_ods_multicoin_Receipts",
+                        "type": "DatasetReference"
+                    }
+                ]
+            },
+            {
+                "name": "Update WaterMarkTable",
+                "type": "SqlServerStoredProcedure",
+                "dependsOn": [
+                    {
+                        "activity": "ods_multicoin_Receipts",
+                        "dependencyConditions": [
+                            "Succeeded"
+                        ]
+                    }
+                ],
+                "policy": {
+                    "timeout": "0.01:30:00",
+                    "retry": 2,
+                    "retryIntervalInSeconds": 60,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "storedProcedureName": "[dbo].[spUpdateWatermark]",
+                    "storedProcedureParameters": {
+                        "lastLoadingDate": {
+                            "value": {
+                                "value": "@{activity('NewWaterMark').output.firstRow.NewLoadingDate}",
+                                "type": "Expression"
+                            },
+                            "type": "DateTime"
+                        },
+                        "tableName": {
+                            "value": {
+                                "value": "@{activity('OldWaterMark').output.firstRow.TableName}",
+                                "type": "Expression"
+                            },
+                            "type": "String"
+                        }
+                    }
+                },
+                "linkedServiceName": {
+                    "referenceName": "Synapse BitHero",
+                    "type": "LinkedServiceReference"
+                }
+            }
+        ],
+        "folder": {
+            "name": "BitHero/IncrementalODS"
+        },
+        "annotations": [],
+        "lastPublishTime": "2024-06-03T12:22:44Z"
+    },
+    "type": "Microsoft.Synapse/workspaces/pipelines"
+}

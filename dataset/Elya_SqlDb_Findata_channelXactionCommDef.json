@@ -1,0 +1,41 @@
+{
+	"name": "Elya_SqlDb_Findata_channelXactionCommDef",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Elya_SqlDb_Findata",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "SqlServerTable",
+		"schema": [
+			{
+				"name": "channel_id",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "xaction_id",
+				"type": "decimal",
+				"precision": 3,
+				"scale": 0
+			},
+			{
+				"name": "min_comm_amt",
+				"type": "decimal",
+				"precision": 17,
+				"scale": 2
+			},
+			{
+				"name": "comm_rate",
+				"type": "decimal",
+				"precision": 15,
+				"scale": 7
+			}
+		],
+		"typeProperties": {
+			"schema": "dbo",
+			"table": "channelXactionCommDef"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

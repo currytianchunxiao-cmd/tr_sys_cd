@@ -1,0 +1,522 @@
+{
+	"name": "PL_INC_Hisse_Wallet_UserWallets",
+	"properties": {
+		"activities": [
+			{
+				"name": "LU_Tarih",
+				"type": "Lookup",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.01:30:00",
+					"retry": 2,
+					"retryIntervalInSeconds": 60,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "AzureSqlSource",
+						"sqlReaderQuery": "select cast(dateadd(hour,3,getdate())-3 as date) BeginDate, cast(dateadd(hour,3,getdate()) as date) EndDate",
+						"queryTimeout": "01:30:00",
+						"partitionOption": "None"
+					},
+					"dataset": {
+						"referenceName": "SqlDB_Currencies",
+						"type": "DatasetReference"
+					}
+				}
+			},
+			{
+				"name": "staging_wallet_UserWallets",
+				"type": "Copy",
+				"dependsOn": [
+					{
+						"activity": "LU_Tarih",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.01:30:00",
+					"retry": 2,
+					"retryIntervalInSeconds": 60,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "SqlServerSource",
+						"sqlReaderQuery": {
+							"value": "SELECT [Id]\n      ,[UserId]\n      ,[UserAccountId]\n      ,[Type]\n      ,[TypeReferenceId]\n      ,[TotalAmount]\n      ,[OrderAmount]\n      ,[WithdrawalAmount]\n      ,[CreatedAt]\n      ,[CreatedBy]\n      ,[UpdatedAt]\n      ,[UpdatedBy]\n      ,[IsDeleted]\n      ,[RowVersion]\n      ,[T1Amount]\n      ,[AverageUsdUnitCost]\n      ,[AverageTryUnitCost]\n  FROM [dbo].[UserWallets]\n  where [UpdatedAt] between '@{activity('LU_Tarih').output.firstRow.BeginDate}' and '@{activity('LU_Tarih').output.firstRow.EndDate}'",
+							"type": "Expression"
+						},
+						"queryTimeout": "01:30:00",
+						"partitionOption": "None"
+					},
+					"sink": {
+						"type": "SqlDWSink",
+						"preCopyScript": "truncate table [staging].[UserWallets]",
+						"allowPolyBase": true,
+						"polyBaseSettings": {
+							"rejectValue": 0,
+							"rejectType": "value",
+							"useTypeDefault": false
+						},
+						"disableMetricsCollection": false
+					},
+					"enableStaging": true,
+					"stagingSettings": {
+						"linkedServiceName": {
+							"referenceName": "AzureDataLakeStorage_Btcturk",
+							"type": "LinkedServiceReference"
+						},
+						"path": "polybase"
+					},
+					"translator": {
+						"type": "TabularTranslator",
+						"mappings": [
+							{
+								"source": {
+									"name": "Id",
+									"type": "Guid"
+								},
+								"sink": {
+									"name": "Id",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "UserId",
+									"type": "Int64"
+								},
+								"sink": {
+									"name": "UserId",
+									"type": "Int64"
+								}
+							},
+							{
+								"source": {
+									"name": "UserAccountId",
+									"type": "Int64"
+								},
+								"sink": {
+									"name": "UserAccountId",
+									"type": "Int64"
+								}
+							},
+							{
+								"source": {
+									"name": "Type",
+									"type": "Int32"
+								},
+								"sink": {
+									"name": "Type",
+									"type": "Int32"
+								}
+							},
+							{
+								"source": {
+									"name": "TypeReferenceId",
+									"type": "Int32"
+								},
+								"sink": {
+									"name": "TypeReferenceId",
+									"type": "Int32"
+								}
+							},
+							{
+								"source": {
+									"name": "TotalAmount",
+									"type": "Decimal"
+								},
+								"sink": {
+									"name": "TotalAmount",
+									"type": "Decimal"
+								}
+							},
+							{
+								"source": {
+									"name": "OrderAmount",
+									"type": "Decimal"
+								},
+								"sink": {
+									"name": "OrderAmount",
+									"type": "Decimal"
+								}
+							},
+							{
+								"source": {
+									"name": "WithdrawalAmount",
+									"type": "Decimal"
+								},
+								"sink": {
+									"name": "WithdrawalAmount",
+									"type": "Decimal"
+								}
+							},
+							{
+								"source": {
+									"name": "CreatedAt",
+									"type": "DateTime"
+								},
+								"sink": {
+									"name": "CreatedAt",
+									"type": "DateTime"
+								}
+							},
+							{
+								"source": {
+									"name": "CreatedBy",
+									"type": "String"
+								},
+								"sink": {
+									"name": "CreatedBy",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "UpdatedAt",
+									"type": "DateTime"
+								},
+								"sink": {
+									"name": "UpdatedAt",
+									"type": "DateTime"
+								}
+							},
+							{
+								"source": {
+									"name": "UpdatedBy",
+									"type": "String"
+								},
+								"sink": {
+									"name": "UpdatedBy",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "IsDeleted",
+									"type": "Boolean"
+								},
+								"sink": {
+									"name": "IsDeleted",
+									"type": "Boolean"
+								}
+							},
+							{
+								"source": {
+									"name": "RowVersion",
+									"type": "Byte[]"
+								},
+								"sink": {
+									"name": "RowVersion",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "T1Amount",
+									"type": "Decimal"
+								},
+								"sink": {
+									"name": "T1Amount",
+									"type": "Decimal"
+								}
+							},
+							{
+								"source": {
+									"name": "AverageUsdUnitCost",
+									"type": "Decimal"
+								},
+								"sink": {
+									"name": "AverageUsdUnitCost",
+									"type": "Decimal"
+								}
+							},
+							{
+								"source": {
+									"name": "AverageTryUnitCost",
+									"type": "Decimal"
+								},
+								"sink": {
+									"name": "AverageTryUnitCost",
+									"type": "Decimal"
+								}
+							}
+						]
+					}
+				},
+				"inputs": [
+					{
+						"referenceName": "Elya_SqlDb_Wallet_UserWallets",
+						"type": "DatasetReference"
+					}
+				],
+				"outputs": [
+					{
+						"referenceName": "Synapse_Hisse_staging_UserWallets",
+						"type": "DatasetReference"
+					}
+				]
+			},
+			{
+				"name": "ods_wallet_UserWallets",
+				"type": "Copy",
+				"dependsOn": [
+					{
+						"activity": "staging_wallet_UserWallets",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.01:30:00",
+					"retry": 2,
+					"retryIntervalInSeconds": 60,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "SqlDWSource",
+						"additionalColumns": [
+							{
+								"name": "EtlDate",
+								"value": {
+									"value": "@addhours(utcnow(),3)",
+									"type": "Expression"
+								}
+							}
+						],
+						"queryTimeout": "01:30:00",
+						"partitionOption": "None"
+					},
+					"sink": {
+						"type": "SqlPoolSink",
+						"preCopyScript": "delete from [ods_wallet].[UserWallets] \n  where [Id] in (select Id from [staging].[UserWallets])",
+						"allowCopyCommand": true
+					},
+					"enableStaging": true,
+					"stagingSettings": {
+						"linkedServiceName": {
+							"referenceName": "AzureDataLakeStorage_Btcturk",
+							"type": "LinkedServiceReference"
+						},
+						"path": "polybase",
+						"enableCompression": true
+					},
+					"translator": {
+						"type": "TabularTranslator",
+						"mappings": [
+							{
+								"source": {
+									"name": "Id",
+									"type": "String"
+								},
+								"sink": {
+									"name": "Id",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "UserId",
+									"type": "Int64"
+								},
+								"sink": {
+									"name": "UserId",
+									"type": "Int64"
+								}
+							},
+							{
+								"source": {
+									"name": "UserAccountId",
+									"type": "Int64"
+								},
+								"sink": {
+									"name": "UserAccountId",
+									"type": "Int64"
+								}
+							},
+							{
+								"source": {
+									"name": "Type",
+									"type": "Int32"
+								},
+								"sink": {
+									"name": "Type",
+									"type": "Int32"
+								}
+							},
+							{
+								"source": {
+									"name": "TypeReferenceId",
+									"type": "Int32"
+								},
+								"sink": {
+									"name": "TypeReferenceId",
+									"type": "Int32"
+								}
+							},
+							{
+								"source": {
+									"name": "TotalAmount",
+									"type": "Decimal"
+								},
+								"sink": {
+									"name": "TotalAmount",
+									"type": "Decimal"
+								}
+							},
+							{
+								"source": {
+									"name": "OrderAmount",
+									"type": "Decimal"
+								},
+								"sink": {
+									"name": "OrderAmount",
+									"type": "Decimal"
+								}
+							},
+							{
+								"source": {
+									"name": "WithdrawalAmount",
+									"type": "Decimal"
+								},
+								"sink": {
+									"name": "WithdrawalAmount",
+									"type": "Decimal"
+								}
+							},
+							{
+								"source": {
+									"name": "CreatedAt",
+									"type": "DateTime"
+								},
+								"sink": {
+									"name": "CreatedAt",
+									"type": "DateTime"
+								}
+							},
+							{
+								"source": {
+									"name": "CreatedBy",
+									"type": "String"
+								},
+								"sink": {
+									"name": "CreatedBy",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "UpdatedAt",
+									"type": "DateTime"
+								},
+								"sink": {
+									"name": "UpdatedAt",
+									"type": "DateTime"
+								}
+							},
+							{
+								"source": {
+									"name": "UpdatedBy",
+									"type": "String"
+								},
+								"sink": {
+									"name": "UpdatedBy",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "IsDeleted",
+									"type": "Boolean"
+								},
+								"sink": {
+									"name": "IsDeleted",
+									"type": "Boolean"
+								}
+							},
+							{
+								"source": {
+									"name": "RowVersion",
+									"type": "String"
+								},
+								"sink": {
+									"name": "RowVersion",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "T1Amount",
+									"type": "Decimal"
+								},
+								"sink": {
+									"name": "T1Amount",
+									"type": "Decimal"
+								}
+							},
+							{
+								"source": {
+									"name": "AverageUsdUnitCost",
+									"type": "Decimal"
+								},
+								"sink": {
+									"name": "AverageUsdUnitCost",
+									"type": "Decimal"
+								}
+							},
+							{
+								"source": {
+									"name": "AverageTryUnitCost",
+									"type": "Decimal"
+								},
+								"sink": {
+									"name": "AverageTryUnitCost",
+									"type": "Decimal"
+								}
+							},
+							{
+								"source": {
+									"name": "EtlDate",
+									"type": "String"
+								},
+								"sink": {
+									"name": "EtlDate",
+									"type": "DateTime"
+								}
+							}
+						]
+					}
+				},
+				"inputs": [
+					{
+						"referenceName": "Synapse_Hisse_staging_UserWallets",
+						"type": "DatasetReference"
+					}
+				],
+				"outputs": [
+					{
+						"referenceName": "Synapse_Hisse_ods_wallet_UserWallets",
+						"type": "DatasetReference"
+					}
+				]
+			}
+		],
+		"folder": {
+			"name": "Hisse/IncrementalODS"
+		},
+		"annotations": [],
+		"lastPublishTime": "2024-06-04T12:53:19Z"
+	},
+	"type": "Microsoft.Synapse/workspaces/pipelines"
+}

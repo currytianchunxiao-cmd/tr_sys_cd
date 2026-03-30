@@ -1,0 +1,60 @@
+{
+	"name": "BitHero_SqlDb_User_UserDeviceInfoHistories",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "BitHero_SqlDb_MultiCoin",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "BitHero/Source/BitHero_SqlDb_User"
+		},
+		"annotations": [],
+		"type": "SqlServerTable",
+		"schema": [
+			{
+				"name": "Id",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "UserId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "Device",
+				"type": "varchar"
+			},
+			{
+				"name": "DeviceId",
+				"type": "varchar"
+			},
+			{
+				"name": "Browser",
+				"type": "varchar"
+			},
+			{
+				"name": "Os",
+				"type": "varchar"
+			},
+			{
+				"name": "Ip",
+				"type": "varchar"
+			},
+			{
+				"name": "CreatedAt",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "CreatedBy",
+				"type": "nvarchar"
+			}
+		],
+		"typeProperties": {
+			"schema": "user",
+			"table": "UserDeviceInfoHistories"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

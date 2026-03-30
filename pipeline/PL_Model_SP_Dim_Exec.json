@@ -1,0 +1,73 @@
+{
+    "name": "PL_Model_SP_Dim_Exec",
+    "properties": {
+        "activities": [
+            {
+                "name": "sp model_spDimHftCurrencies",
+                "type": "SqlPoolStoredProcedure",
+                "dependsOn": [],
+                "policy": {
+                    "timeout": "0.01:30:00",
+                    "retry": 2,
+                    "retryIntervalInSeconds": 60,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "sqlPool": {
+                    "referenceName": "sqlbtcturkprod",
+                    "type": "SqlPoolReference"
+                },
+                "typeProperties": {
+                    "storedProcedureName": "[model].[spDimHftCurrencies]"
+                }
+            },
+            {
+                "name": "sp model_spDimHftPairs",
+                "type": "SqlPoolStoredProcedure",
+                "dependsOn": [],
+                "policy": {
+                    "timeout": "0.01:30:00",
+                    "retry": 2,
+                    "retryIntervalInSeconds": 60,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "sqlPool": {
+                    "referenceName": "sqlbtcturkprod",
+                    "type": "SqlPoolReference"
+                },
+                "typeProperties": {
+                    "storedProcedureName": "[model].[spDimHftPairs]"
+                }
+            },
+            {
+                "name": "sp model_spDimHftCorporateAccounts",
+                "type": "SqlPoolStoredProcedure",
+                "dependsOn": [],
+                "policy": {
+                    "timeout": "0.01:30:00",
+                    "retry": 2,
+                    "retryIntervalInSeconds": 60,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "sqlPool": {
+                    "referenceName": "sqlbtcturkprod",
+                    "type": "SqlPoolReference"
+                },
+                "typeProperties": {
+                    "storedProcedureName": "[model].[spDimHftCorporateAccounts]"
+                }
+            }
+        ],
+        "folder": {
+            "name": "Kripto"
+        },
+        "annotations": [],
+        "lastPublishTime": "2024-05-15T15:29:54Z"
+    },
+    "type": "Microsoft.Synapse/workspaces/pipelines"
+}

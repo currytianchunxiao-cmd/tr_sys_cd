@@ -1,0 +1,180 @@
+{
+	"name": "Synapse_dbo_HisseDimUsers",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Synapse",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "AzureSqlDWTable",
+		"schema": [
+			{
+				"name": "UserId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "IsEmailVerified",
+				"type": "bit"
+			},
+			{
+				"name": "EmailVerificationDate",
+				"type": "date"
+			},
+			{
+				"name": "IsPhoneNumberVerified",
+				"type": "bit"
+			},
+			{
+				"name": "PhoneNumberVerificationDate",
+				"type": "date"
+			},
+			{
+				"name": "DateOfBirth",
+				"type": "date"
+			},
+			{
+				"name": "BirthPlace",
+				"type": "nvarchar"
+			},
+			{
+				"name": "NationalityId",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "NationalityName",
+				"type": "nvarchar"
+			},
+			{
+				"name": "IdentityCardTypeCode",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "IdentityCardTypeDesc",
+				"type": "nvarchar"
+			},
+			{
+				"name": "IdentityCardTypeTrDesc",
+				"type": "nvarchar"
+			},
+			{
+				"name": "IsRegistrationCompleted",
+				"type": "bit"
+			},
+			{
+				"name": "CreatedDate",
+				"type": "date"
+			},
+			{
+				"name": "UpdatedDate",
+				"type": "date"
+			},
+			{
+				"name": "IsTurkishCitizen",
+				"type": "bit"
+			},
+			{
+				"name": "GenderCode",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "GenderDesc",
+				"type": "nvarchar"
+			},
+			{
+				"name": "GenderTrDesc",
+				"type": "nvarchar"
+			},
+			{
+				"name": "AccessFailedCount",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "LockoutEnabled",
+				"type": "bit"
+			},
+			{
+				"name": "PhoneNumberConfirmed",
+				"type": "bit"
+			},
+			{
+				"name": "EmailConfirmed",
+				"type": "bit"
+			},
+			{
+				"name": "PhoneNumberCountryCode",
+				"type": "nvarchar"
+			},
+			{
+				"name": "MembershipLevelCode",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "MembershipLevelDesc",
+				"type": "nvarchar"
+			},
+			{
+				"name": "MembershipLevelTrDesc",
+				"type": "nvarchar"
+			},
+			{
+				"name": "LastRegistrationStepId",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "LastRegistrationStepName",
+				"type": "nvarchar"
+			},
+			{
+				"name": "LastRegistrationStepDate",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "IsCustomer",
+				"type": "bit"
+			},
+			{
+				"name": "CustomerBeginDate",
+				"type": "date"
+			},
+			{
+				"name": "EtlDate",
+				"type": "datetime",
+				"precision": 23,
+				"scale": 3
+			},
+			{
+				"name": "IsKriptoUser",
+				"type": "bit"
+			},
+			{
+				"name": "IsActiveSubscription",
+				"type": "bit"
+			},
+			{
+				"name": "SubscriptionEndDate",
+				"type": "date"
+			},
+			{
+				"name": "IsKriptoAccountConnected",
+				"type": "bit"
+			},
+			{
+				"name": "KriptoUserId",
+				"type": "nvarchar"
+			}
+		],
+		"typeProperties": {
+			"schema": "dbo",
+			"table": "HisseDimUsers"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

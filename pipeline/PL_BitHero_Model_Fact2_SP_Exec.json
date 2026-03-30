@@ -1,0 +1,323 @@
+{
+	"name": "PL_BitHero_Model_Fact2_SP_Exec",
+	"properties": {
+		"activities": [
+			{
+				"name": "LU_Tarih",
+				"type": "Lookup",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.01:30:00",
+					"retry": 2,
+					"retryIntervalInSeconds": 60,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "AzureSqlSource",
+						"sqlReaderQuery": "select cast(getdate()-3 as date) BeginDate, cast(getdate() as date) EndDate",
+						"queryTimeout": "01:30:00",
+						"partitionOption": "None"
+					},
+					"dataset": {
+						"referenceName": "SqlDB_Currencies",
+						"type": "DatasetReference"
+					}
+				}
+			},
+			{
+				"name": "model_spFactTradeByUsers",
+				"type": "SqlPoolStoredProcedure",
+				"dependsOn": [
+					{
+						"activity": "LU_Tarih",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.01:30:00",
+					"retry": 2,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"sqlPool": {
+					"referenceName": "sqlbitheroprod",
+					"type": "SqlPoolReference"
+				},
+				"typeProperties": {
+					"storedProcedureName": "[model].[spFactTradeByUsers]",
+					"storedProcedureParameters": {
+						"BeginDate": {
+							"value": {
+								"value": "@activity('LU_Tarih').output.firstRow.BeginDate",
+								"type": "Expression"
+							},
+							"type": "Datetime"
+						},
+						"EndDate": {
+							"value": {
+								"value": "@activity('LU_Tarih').output.firstRow.EndDate",
+								"type": "Expression"
+							},
+							"type": "Datetime"
+						}
+					}
+				}
+			},
+			{
+				"name": "model_spFactDepositWithdrawalsByUsers",
+				"type": "SqlPoolStoredProcedure",
+				"dependsOn": [
+					{
+						"activity": "LU_Tarih",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.01:30:00",
+					"retry": 2,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"sqlPool": {
+					"referenceName": "sqlbitheroprod",
+					"type": "SqlPoolReference"
+				},
+				"typeProperties": {
+					"storedProcedureName": "[model].[spFactDepositWithdrawalsByUsers]",
+					"storedProcedureParameters": {
+						"BeginDate": {
+							"value": {
+								"value": "@activity('LU_Tarih').output.firstRow.BeginDate",
+								"type": "Expression"
+							},
+							"type": "Datetime"
+						},
+						"EndDate": {
+							"value": {
+								"value": "@activity('LU_Tarih').output.firstRow.EndDate",
+								"type": "Expression"
+							},
+							"type": "Datetime"
+						}
+					}
+				}
+			},
+			{
+				"name": "model_spFactTransSummaryByUsers",
+				"type": "SqlPoolStoredProcedure",
+				"dependsOn": [
+					{
+						"activity": "LU_Tarih",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.01:30:00",
+					"retry": 2,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"sqlPool": {
+					"referenceName": "sqlbitheroprod",
+					"type": "SqlPoolReference"
+				},
+				"typeProperties": {
+					"storedProcedureName": "[model].[spFactTransSummaryByUsers]",
+					"storedProcedureParameters": {
+						"BeginDate": {
+							"value": {
+								"value": "@activity('LU_Tarih').output.firstRow.BeginDate",
+								"type": "Expression"
+							},
+							"type": "Datetime"
+						},
+						"EndDate": {
+							"value": {
+								"value": "@activity('LU_Tarih').output.firstRow.EndDate",
+								"type": "Expression"
+							},
+							"type": "Datetime"
+						}
+					}
+				}
+			},
+			{
+				"name": "model_spFactBalances",
+				"type": "SqlPoolStoredProcedure",
+				"dependsOn": [
+					{
+						"activity": "LU_Tarih",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.01:30:00",
+					"retry": 2,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"sqlPool": {
+					"referenceName": "sqlbitheroprod",
+					"type": "SqlPoolReference"
+				},
+				"typeProperties": {
+					"storedProcedureName": "[model].[spFactBalances]",
+					"storedProcedureParameters": {
+						"BeginDate": {
+							"value": {
+								"value": "@activity('LU_Tarih').output.firstRow.BeginDate",
+								"type": "Expression"
+							},
+							"type": "Datetime"
+						},
+						"EndDate": {
+							"value": {
+								"value": "@activity('LU_Tarih').output.firstRow.EndDate",
+								"type": "Expression"
+							},
+							"type": "Datetime"
+						}
+					}
+				}
+			},
+			{
+				"name": "model_spFactOrderByUsers",
+				"type": "SqlPoolStoredProcedure",
+				"dependsOn": [
+					{
+						"activity": "LU_Tarih",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.01:30:00",
+					"retry": 2,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"sqlPool": {
+					"referenceName": "sqlbitheroprod",
+					"type": "SqlPoolReference"
+				},
+				"typeProperties": {
+					"storedProcedureName": "[model].[spFactOrderByUsers]",
+					"storedProcedureParameters": {
+						"BeginDate": {
+							"value": {
+								"value": "@activity('LU_Tarih').output.firstRow.BeginDate",
+								"type": "Expression"
+							},
+							"type": "Datetime"
+						},
+						"EndDate": {
+							"value": {
+								"value": "@activity('LU_Tarih').output.firstRow.EndDate",
+								"type": "Expression"
+							},
+							"type": "Datetime"
+						}
+					}
+				}
+			},
+			{
+				"name": "model_spFactVolumeByPairs",
+				"type": "SqlPoolStoredProcedure",
+				"dependsOn": [
+					{
+						"activity": "LU_Tarih",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.01:30:00",
+					"retry": 2,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"sqlPool": {
+					"referenceName": "sqlbitheroprod",
+					"type": "SqlPoolReference"
+				},
+				"typeProperties": {
+					"storedProcedureName": "[model].[spFactVolumeByPairs]",
+					"storedProcedureParameters": {
+						"BeginDate": {
+							"value": {
+								"value": "@activity('LU_Tarih').output.firstRow.BeginDate",
+								"type": "Expression"
+							},
+							"type": "Datetime"
+						},
+						"EndDate": {
+							"value": {
+								"value": "@activity('LU_Tarih').output.firstRow.EndDate",
+								"type": "Expression"
+							},
+							"type": "Datetime"
+						}
+					}
+				}
+			},
+			{
+				"name": "model_spFactUserWallets",
+				"type": "SqlPoolStoredProcedure",
+				"dependsOn": [
+					{
+						"activity": "LU_Tarih",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.01:30:00",
+					"retry": 2,
+					"retryIntervalInSeconds": 60,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"sqlPool": {
+					"referenceName": "sqlbitheroprod",
+					"type": "SqlPoolReference"
+				},
+				"typeProperties": {
+					"storedProcedureName": "[model].[spFactUserWallets]"
+				}
+			}
+		],
+		"folder": {
+			"name": "BitHero"
+		},
+		"annotations": [],
+		"lastPublishTime": "2024-05-28T07:13:33Z"
+	},
+	"type": "Microsoft.Synapse/workspaces/pipelines"
+}

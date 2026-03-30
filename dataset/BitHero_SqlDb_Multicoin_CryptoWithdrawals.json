@@ -1,0 +1,154 @@
+{
+	"name": "BitHero_SqlDb_Multicoin_CryptoWithdrawals",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "BitHero_SqlDb_MultiCoin",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "BitHero/Source/BitHero_SqlDb_Multicoin"
+		},
+		"annotations": [],
+		"type": "SqlServerTable",
+		"schema": [
+			{
+				"name": "Id",
+				"type": "uniqueidentifier"
+			},
+			{
+				"name": "UserId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "Amount",
+				"type": "decimal",
+				"precision": 28,
+				"scale": 16
+			},
+			{
+				"name": "FeeAmount",
+				"type": "decimal",
+				"precision": 28,
+				"scale": 16
+			},
+			{
+				"name": "Address",
+				"type": "nvarchar"
+			},
+			{
+				"name": "Memo",
+				"type": "nvarchar"
+			},
+			{
+				"name": "CurrencyId",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "CryptoChannelId",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "TransactionHash",
+				"type": "nvarchar"
+			},
+			{
+				"name": "RemoteReferenceId",
+				"type": "nvarchar"
+			},
+			{
+				"name": "Status",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "RowVersion",
+				"type": "timestamp"
+			},
+			{
+				"name": "CreatedAt",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "CreatedBy",
+				"type": "nvarchar"
+			},
+			{
+				"name": "UpdatedAt",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "UpdatedBy",
+				"type": "nvarchar"
+			},
+			{
+				"name": "WaasFeeCurrencyId",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "WaasInitialFeeAmount",
+				"type": "decimal",
+				"precision": 28,
+				"scale": 16
+			},
+			{
+				"name": "FeeRate",
+				"type": "decimal",
+				"precision": 28,
+				"scale": 16
+			},
+			{
+				"name": "WaasActualFeeAmount",
+				"type": "decimal",
+				"precision": 28,
+				"scale": 16
+			},
+			{
+				"name": "UniqueTransactionId",
+				"type": "varchar"
+			},
+			{
+				"name": "TryPairLastPrice",
+				"type": "decimal",
+				"precision": 28,
+				"scale": 16
+			},
+			{
+				"name": "RemainingFunds",
+				"type": "decimal",
+				"precision": 28,
+				"scale": 16
+			},
+			{
+				"name": "IsApprovalRequired",
+				"type": "bit"
+			},
+			{
+				"name": "TryAmount",
+				"type": "decimal",
+				"precision": 28,
+				"scale": 16
+			},
+			{
+				"name": "Description",
+				"type": "nvarchar"
+			},
+			{
+				"name": "UsdtAmount",
+				"type": "decimal",
+				"precision": 28,
+				"scale": 16
+			}
+		],
+		"typeProperties": {
+			"schema": "dbo",
+			"table": "CryptoWithdrawals"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

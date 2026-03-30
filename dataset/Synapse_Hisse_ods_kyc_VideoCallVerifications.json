@@ -1,0 +1,96 @@
+{
+	"name": "Synapse_Hisse_ods_kyc_VideoCallVerifications",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Synapse Hisse",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "AzureSqlDWTable",
+		"schema": [
+			{
+				"name": "Id",
+				"type": "varchar"
+			},
+			{
+				"name": "UserId",
+				"type": "nvarchar"
+			},
+			{
+				"name": "ProviderName",
+				"type": "nvarchar"
+			},
+			{
+				"name": "ProviderTransactionDate",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "ExpiredAt",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "Status",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "ProviderTransactionReferenceId",
+				"type": "nvarchar"
+			},
+			{
+				"name": "RedirectUrl",
+				"type": "nvarchar"
+			},
+			{
+				"name": "IpAddress",
+				"type": "nvarchar"
+			},
+			{
+				"name": "IdentityNumber",
+				"type": "nvarchar"
+			},
+			{
+				"name": "Culture",
+				"type": "nvarchar"
+			},
+			{
+				"name": "ClientId",
+				"type": "nvarchar"
+			},
+			{
+				"name": "IsDeleted",
+				"type": "bit"
+			},
+			{
+				"name": "CreatedAt",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "UpdatedAt",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "CreatedBy",
+				"type": "nvarchar"
+			},
+			{
+				"name": "UpdatedBy",
+				"type": "nvarchar"
+			},
+			{
+				"name": "EtlDate",
+				"type": "datetime",
+				"precision": 23,
+				"scale": 3
+			}
+		],
+		"typeProperties": {
+			"schema": "ods_kyc",
+			"table": "VideoCallVerifications"
+		}
+	}
+}

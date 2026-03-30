@@ -1,0 +1,62 @@
+{
+	"name": "Parquet3",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "AzureBlobStorage",
+			"type": "LinkedServiceReference"
+		},
+		"parameters": {
+			"itemname": {
+				"type": "String"
+			}
+		},
+		"annotations": [],
+		"type": "Parquet",
+		"typeProperties": {
+			"location": {
+				"type": "AzureBlobStorageLocation",
+				"fileName": {
+					"value": "@dataset().itemname",
+					"type": "Expression"
+				},
+				"folderPath": "DataScience/Prod/PnL/main/balance",
+				"container": "btcturkfsproddwh"
+			},
+			"compressionCodec": "snappy"
+		},
+		"schema": [
+			{
+				"name": "Datetime",
+				"type": "INT64"
+			},
+			{
+				"name": "UserId",
+				"type": "INT64"
+			},
+			{
+				"name": "CurrencyID",
+				"type": "INT64"
+			},
+			{
+				"name": "Type",
+				"type": "INT64"
+			},
+			{
+				"name": "CostTRY",
+				"type": "DOUBLE"
+			},
+			{
+				"name": "CostUSDT",
+				"type": "DOUBLE"
+			},
+			{
+				"name": "CostBTC",
+				"type": "DOUBLE"
+			},
+			{
+				"name": "Amount",
+				"type": "DOUBLE"
+			}
+		]
+	}
+}

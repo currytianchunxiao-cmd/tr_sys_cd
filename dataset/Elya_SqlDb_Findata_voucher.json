@@ -1,0 +1,121 @@
+{
+	"name": "Elya_SqlDb_Findata_voucher",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Elya_SqlDb_Findata",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "SqlServerTable",
+		"schema": [
+			{
+				"name": "id_no",
+				"type": "decimal",
+				"precision": 6,
+				"scale": 0
+			},
+			{
+				"name": "acc_id",
+				"type": "smallint",
+				"precision": 5
+			},
+			{
+				"name": "version",
+				"type": "tinyint",
+				"precision": 3
+			},
+			{
+				"name": "type",
+				"type": "char"
+			},
+			{
+				"name": "x_date",
+				"type": "smalldatetime",
+				"precision": 16,
+				"scale": 0
+			},
+			{
+				"name": "v_date",
+				"type": "smalldatetime",
+				"precision": 16,
+				"scale": 0
+			},
+			{
+				"name": "p_date",
+				"type": "smalldatetime",
+				"precision": 16,
+				"scale": 0
+			},
+			{
+				"name": "xaction_id",
+				"type": "decimal",
+				"precision": 3,
+				"scale": 0
+			},
+			{
+				"name": "user_id",
+				"type": "smallint",
+				"precision": 5
+			},
+			{
+				"name": "chk_user_id",
+				"type": "smallint",
+				"precision": 5
+			},
+			{
+				"name": "branch_id",
+				"type": "decimal",
+				"precision": 4,
+				"scale": 0
+			},
+			{
+				"name": "belge_tipi",
+				"type": "char"
+			},
+			{
+				"name": "belge_trh",
+				"type": "smalldatetime",
+				"precision": 16,
+				"scale": 0
+			},
+			{
+				"name": "belge_no",
+				"type": "varchar"
+			},
+			{
+				"name": "belge_diger_ack",
+				"type": "varchar"
+			},
+			{
+				"name": "odeme_tipi",
+				"type": "char"
+			},
+			{
+				"name": "odeme_diger_ack",
+				"type": "varchar"
+			},
+			{
+				"name": "sub_xaction",
+				"type": "char"
+			},
+			{
+				"name": "personnelId",
+				"type": "smallint",
+				"precision": 5
+			},
+			{
+				"name": "infAccVch",
+				"type": "tinyint",
+				"precision": 3
+			},
+			{
+				"name": "deletionDescr",
+				"type": "varchar"
+			}
+		],
+		"typeProperties": {
+			"schema": "dbo",
+			"table": "voucher"
+		}
+	}
+}

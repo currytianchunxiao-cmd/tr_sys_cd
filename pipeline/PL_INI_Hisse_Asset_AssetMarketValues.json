@@ -1,0 +1,447 @@
+{
+    "name": "PL_INI_Hisse_Asset_AssetMarketValues",
+    "properties": {
+        "activities": [
+            {
+                "name": "ods_asset_AssetMarketValues",
+                "type": "Copy",
+                "dependsOn": [],
+                "policy": {
+                    "timeout": "0.01:30:00",
+                    "retry": 2,
+                    "retryIntervalInSeconds": 60,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "source": {
+                        "type": "SqlServerSource",
+                        "additionalColumns": [
+                            {
+                                "name": "EtlDate",
+                                "value": {
+                                    "value": "@addhours(utcnow(),3)",
+                                    "type": "Expression"
+                                }
+                            }
+                        ],
+                        "queryTimeout": "01:30:00",
+                        "partitionOption": "None"
+                    },
+                    "sink": {
+                        "type": "SqlDWSink",
+                        "preCopyScript": "truncate table [ods_asset].[AssetMarketValues]",
+                        "writeBehavior": "Insert",
+                        "sqlWriterUseTableLock": false,
+                        "disableMetricsCollection": false
+                    },
+                    "enableStaging": false,
+                    "translator": {
+                        "type": "TabularTranslator",
+                        "mappings": [
+                            {
+                                "source": {
+                                    "name": "Symbol",
+                                    "type": "String",
+                                    "physicalType": "nvarchar"
+                                },
+                                "sink": {
+                                    "name": "Symbol",
+                                    "type": "String",
+                                    "physicalType": "nvarchar"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "LastPrice",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 5,
+                                    "precision": 20
+                                },
+                                "sink": {
+                                    "name": "LastPrice",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 5,
+                                    "precision": 20
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "DailyVolume",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 5,
+                                    "precision": 20
+                                },
+                                "sink": {
+                                    "name": "DailyVolume",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 5,
+                                    "precision": 20
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "PreviousDayClosingPrice",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 5,
+                                    "precision": 20
+                                },
+                                "sink": {
+                                    "name": "PreviousDayClosingPrice",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 5,
+                                    "precision": 20
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "DailyExchangeRatio",
+                                    "type": "Double",
+                                    "physicalType": "float"
+                                },
+                                "sink": {
+                                    "name": "DailyExchangeRatio",
+                                    "type": "Single",
+                                    "physicalType": "float"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "CreatedAt",
+                                    "type": "DateTime",
+                                    "physicalType": "datetime2"
+                                },
+                                "sink": {
+                                    "name": "CreatedAt",
+                                    "type": "DateTime",
+                                    "physicalType": "datetime2"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "UpdatedAt",
+                                    "type": "DateTime",
+                                    "physicalType": "datetime2"
+                                },
+                                "sink": {
+                                    "name": "UpdatedAt",
+                                    "type": "DateTime",
+                                    "physicalType": "datetime2"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "IsDeleted",
+                                    "type": "Boolean",
+                                    "physicalType": "bit"
+                                },
+                                "sink": {
+                                    "name": "IsDeleted",
+                                    "type": "Boolean",
+                                    "physicalType": "bit"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "MeanPrice",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 5,
+                                    "precision": 20
+                                },
+                                "sink": {
+                                    "name": "MeanPrice",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 5,
+                                    "precision": 20
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "LimitUpPrice",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 5,
+                                    "precision": 20
+                                },
+                                "sink": {
+                                    "name": "LimitUpPrice",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 5,
+                                    "precision": 20
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "LimitDownPrice",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 5,
+                                    "precision": 20
+                                },
+                                "sink": {
+                                    "name": "LimitDownPrice",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 5,
+                                    "precision": 20
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "Capital",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 5,
+                                    "precision": 20
+                                },
+                                "sink": {
+                                    "name": "Capital",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 5,
+                                    "precision": 20
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "ShiftedNetProceed",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 5,
+                                    "precision": 20
+                                },
+                                "sink": {
+                                    "name": "ShiftedNetProceed",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 5,
+                                    "precision": 20
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "DailyLowPrice",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 5,
+                                    "precision": 20
+                                },
+                                "sink": {
+                                    "name": "DailyLowPrice",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 5,
+                                    "precision": 20
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "DailyHighPrice",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 5,
+                                    "precision": 20
+                                },
+                                "sink": {
+                                    "name": "DailyHighPrice",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 5,
+                                    "precision": 20
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "DailyQuantity",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 5,
+                                    "precision": 20
+                                },
+                                "sink": {
+                                    "name": "DailyQuantity",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 5,
+                                    "precision": 20
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "OpeningPrice",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 5,
+                                    "precision": 20
+                                },
+                                "sink": {
+                                    "name": "OpeningPrice",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 5,
+                                    "precision": 20
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "YearHighPrice",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 5,
+                                    "precision": 20
+                                },
+                                "sink": {
+                                    "name": "YearHighPrice",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 5,
+                                    "precision": 20
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "YearLowPrice",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 5,
+                                    "precision": 20
+                                },
+                                "sink": {
+                                    "name": "YearLowPrice",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 5,
+                                    "precision": 20
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "Equity",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 5,
+                                    "precision": 20
+                                },
+                                "sink": {
+                                    "name": "Equity",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 5,
+                                    "precision": 20
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "CirculatingSharesPercentage",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 5,
+                                    "precision": 20
+                                },
+                                "sink": {
+                                    "name": "CirculatingSharesPercentage",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 5,
+                                    "precision": 20
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "CirculatingShares",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 5,
+                                    "precision": 20
+                                },
+                                "sink": {
+                                    "name": "CirculatingShares",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 5,
+                                    "precision": 20
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "NetProceeds",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 5,
+                                    "precision": 20
+                                },
+                                "sink": {
+                                    "name": "NetProceeds",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 5,
+                                    "precision": 20
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "CashNetDividend",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 5,
+                                    "precision": 20
+                                },
+                                "sink": {
+                                    "name": "CashNetDividend",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 5,
+                                    "precision": 20
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "EtlDate",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "EtlDate",
+                                    "type": "DateTime",
+                                    "physicalType": "datetime"
+                                }
+                            }
+                        ],
+                        "typeConversion": true,
+                        "typeConversionSettings": {
+                            "allowDataTruncation": true,
+                            "treatBooleanAsNumber": false
+                        }
+                    }
+                },
+                "inputs": [
+                    {
+                        "referenceName": "Elya_SqlDb_Asset_AssetMarketValues",
+                        "type": "DatasetReference"
+                    }
+                ],
+                "outputs": [
+                    {
+                        "referenceName": "Synapse_Hisse_ods_asset_AssetMarketValues",
+                        "type": "DatasetReference"
+                    }
+                ]
+            }
+        ],
+        "folder": {
+            "name": "Hisse/InitialODS"
+        },
+        "annotations": [],
+        "lastPublishTime": "2024-06-04T12:25:02Z"
+    },
+    "type": "Microsoft.Synapse/workspaces/pipelines"
+}

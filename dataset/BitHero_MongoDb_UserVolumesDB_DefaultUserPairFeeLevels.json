@@ -1,0 +1,19 @@
+{
+	"name": "BitHero_MongoDb_UserVolumesDB_DefaultUserPairFeeLevels",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "BitHero_MongoDb_UserVolumesDB",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "BitHero/Source/BitHero_MongoDb_UserVolumes"
+		},
+		"annotations": [],
+		"type": "MongoDbAtlasCollection",
+		"schema": [],
+		"typeProperties": {
+			"collection": "defaultUserPairFeeLevels"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

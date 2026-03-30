@@ -1,0 +1,241 @@
+{
+    "name": "Test_PL_MSTR_Process",
+    "properties": {
+        "activities": [
+            {
+                "name": "Until Refresh Complete",
+                "type": "Until",
+                "dependsOn": [
+                    {
+                        "activity": "Filter To Current Refresh",
+                        "dependencyConditions": [
+                            "Succeeded"
+                        ]
+                    }
+                ],
+                "userProperties": [],
+                "typeProperties": {
+                    "expression": {
+                        "value": "@not(equals(activity('Get AAS Refresh Status').output.status,'inProgress'))",
+                        "type": "Expression"
+                    },
+                    "activities": [
+                        {
+                            "name": "Get AAS Refresh Status",
+                            "type": "WebActivity",
+                            "dependsOn": [
+                                {
+                                    "activity": "Wait 30 Seconds",
+                                    "dependencyConditions": [
+                                        "Succeeded"
+                                    ]
+                                }
+                            ],
+                            "policy": {
+                                "timeout": "0.01:30:00",
+                                "retry": 2,
+                                "retryIntervalInSeconds": 30,
+                                "secureOutput": false
+                            },
+                            "userProperties": [],
+                            "typeProperties": {
+                                "method": "GET",
+                                "url": {
+                                    "value": "@concat('https://',pipeline().parameters.Region,'.asazure.windows.net/servers/',pipeline().parameters.Server,'/models/',pipeline().parameters.DatabaseName,'/refreshes/',activity('Filter To Current Refresh').output.Value[0].refreshId)",
+                                    "type": "Expression"
+                                },
+                                "connectVia": {
+                                    "referenceName": "AutoResolveIntegrationRuntime",
+                                    "type": "IntegrationRuntimeReference"
+                                },
+                                "authentication": {
+                                    "type": "MSI",
+                                    "resource": "https://*.asazure.windows.net"
+                                }
+                            }
+                        },
+                        {
+                            "name": "Wait 30 Seconds",
+                            "type": "Wait",
+                            "dependsOn": [],
+                            "userProperties": [],
+                            "typeProperties": {
+                                "waitTimeInSeconds": 30
+                            }
+                        }
+                    ],
+                    "timeout": "0.01:30:00"
+                }
+            },
+            {
+                "name": "Start Process AAS",
+                "type": "WebActivity",
+                "dependsOn": [],
+                "policy": {
+                    "timeout": "0.01:30:00",
+                    "retry": 2,
+                    "retryIntervalInSeconds": 60,
+                    "secureOutput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "method": "POST",
+                    "url": {
+                        "value": "@concat('https://',pipeline().parameters.Region,'.asazure.windows.net/servers/',pipeline().parameters.Server,'/models/',pipeline().parameters.DatabaseName,'/refreshes')",
+                        "type": "Expression"
+                    },
+                    "connectVia": {
+                        "referenceName": "AutoResolveIntegrationRuntime",
+                        "type": "IntegrationRuntimeReference"
+                    },
+                    "body": {
+                        "value": "@pipeline().parameters.ProcessScript",
+                        "type": "Expression"
+                    },
+                    "authentication": {
+                        "type": "MSI",
+                        "resource": "https://*.asazure.windows.net"
+                    }
+                }
+            },
+            {
+                "name": "If Failed",
+                "type": "IfCondition",
+                "dependsOn": [
+                    {
+                        "activity": "Until Refresh Complete",
+                        "dependencyConditions": [
+                            "Succeeded"
+                        ]
+                    }
+                ],
+                "userProperties": [],
+                "typeProperties": {
+                    "expression": {
+                        "value": "@equals(activity('Get AAS Refresh Status').output.status,'failed')",
+                        "type": "Expression"
+                    },
+                    "ifTrueActivities": [
+                        {
+                            "name": "Throw Error On Failure",
+                            "type": "WebActivity",
+                            "dependsOn": [],
+                            "policy": {
+                                "timeout": "0.01:30:00",
+                                "retry": 2,
+                                "retryIntervalInSeconds": 30,
+                                "secureOutput": false
+                            },
+                            "userProperties": [],
+                            "typeProperties": {
+                                "method": "GET",
+                                "url": {
+                                    "value": "@string(activity('Get AAS Refresh Status').output)",
+                                    "type": "Expression"
+                                },
+                                "connectVia": {
+                                    "referenceName": "AutoResolveIntegrationRuntime",
+                                    "type": "IntegrationRuntimeReference"
+                                }
+                            }
+                        }
+                    ]
+                }
+            },
+            {
+                "name": "Get AAS Refreshes",
+                "type": "WebActivity",
+                "dependsOn": [
+                    {
+                        "activity": "Start Process AAS",
+                        "dependencyConditions": [
+                            "Succeeded"
+                        ]
+                    }
+                ],
+                "policy": {
+                    "timeout": "0.01:30:00",
+                    "retry": 2,
+                    "retryIntervalInSeconds": 60,
+                    "secureOutput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "method": "GET",
+                    "url": {
+                        "value": "@concat('https://',pipeline().parameters.Region,'.asazure.windows.net/servers/',pipeline().parameters.Server,'/models/',pipeline().parameters.DatabaseName,'/refreshes')",
+                        "type": "Expression"
+                    },
+                    "connectVia": {
+                        "referenceName": "AutoResolveIntegrationRuntime",
+                        "type": "IntegrationRuntimeReference"
+                    },
+                    "body": {
+                        "Type": "Full",
+                        "CommitMode": "transactional",
+                        "MaxParallelism": 10,
+                        "RetryCount": 2
+                    },
+                    "authentication": {
+                        "type": "MSI",
+                        "resource": "https://*.asazure.windows.net"
+                    }
+                }
+            },
+            {
+                "name": "Filter To Current Refresh",
+                "type": "Filter",
+                "dependsOn": [
+                    {
+                        "activity": "Get AAS Refreshes",
+                        "dependencyConditions": [
+                            "Succeeded"
+                        ]
+                    }
+                ],
+                "userProperties": [],
+                "typeProperties": {
+                    "items": {
+                        "value": "@json(activity('Get AAS Refreshes').output.Response)",
+                        "type": "Expression"
+                    },
+                    "condition": {
+                        "value": "@greaterOrEquals(item().startTime,addseconds(activity('Start Process AAS').output.startTime,-30))",
+                        "type": "Expression"
+                    }
+                }
+            }
+        ],
+        "parameters": {
+            "TenantID": {
+                "type": "String",
+                "defaultValue": "416b44b3-72ac-4656-857b-6efadc0d60fa"
+            },
+            "SubscriptionID": {
+                "type": "String",
+                "defaultValue": "7cd3a791-369f-48a7-966d-2f21afc2c6d8"
+            },
+            "Region": {
+                "type": "String",
+                "defaultValue": "westeurope"
+            },
+            "Server": {
+                "type": "String",
+                "defaultValue": "asbtcturkprod"
+            },
+            "DatabaseName": {
+                "type": "String",
+                "defaultValue": "BTCTabular"
+            },
+            "ProcessScript": {
+                "type": "string"
+            }
+        },
+        "folder": {
+            "name": "Kripto"
+        },
+        "annotations": [],
+        "lastPublishTime": "2023-07-26T13:06:55Z"
+    },
+    "type": "Microsoft.Synapse/workspaces/pipelines"
+}

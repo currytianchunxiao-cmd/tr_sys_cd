@@ -1,0 +1,436 @@
+{
+	"name": "PL_INC_Hisse_User_Agreements",
+	"properties": {
+		"activities": [
+			{
+				"name": "ods_user_Agreements",
+				"type": "Copy",
+				"dependsOn": [
+					{
+						"activity": "staging_Agreements",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.01:30:00",
+					"retry": 2,
+					"retryIntervalInSeconds": 60,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "SqlDWSource",
+						"additionalColumns": [
+							{
+								"name": "EtlDate",
+								"value": "@addhours(utcnow(),3)"
+							}
+						],
+						"queryTimeout": "01:30:00",
+						"partitionOption": "None"
+					},
+					"sink": {
+						"type": "SqlDWSink",
+						"preCopyScript": "delete from [ods_user].[Agreements]\n  where [Id] in (select Id from [staging].[Agreements])",
+						"allowCopyCommand": true,
+						"disableMetricsCollection": false
+					},
+					"enableStaging": true,
+					"stagingSettings": {
+						"linkedServiceName": {
+							"referenceName": "AzureDataLakeStorage_Btcturk",
+							"type": "LinkedServiceReference"
+						},
+						"path": "polybase",
+						"enableCompression": true
+					},
+					"translator": {
+						"type": "TabularTranslator",
+						"mappings": [
+							{
+								"source": {
+									"name": "Id",
+									"type": "Int64"
+								},
+								"sink": {
+									"name": "Id",
+									"type": "Int64"
+								}
+							},
+							{
+								"source": {
+									"name": "Name",
+									"type": "String"
+								},
+								"sink": {
+									"name": "Name",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "Type",
+									"type": "Int32"
+								},
+								"sink": {
+									"name": "Type",
+									"type": "Int32"
+								}
+							},
+							{
+								"source": {
+									"name": "Version",
+									"type": "Int32"
+								},
+								"sink": {
+									"name": "Version",
+									"type": "Int32"
+								}
+							},
+							{
+								"source": {
+									"name": "HasTemplateContent",
+									"type": "Boolean"
+								},
+								"sink": {
+									"name": "HasTemplateContent",
+									"type": "Boolean"
+								}
+							},
+							{
+								"source": {
+									"name": "IsEnabled",
+									"type": "Boolean"
+								},
+								"sink": {
+									"name": "IsEnabled",
+									"type": "Boolean"
+								}
+							},
+							{
+								"source": {
+									"name": "IsRequired",
+									"type": "Boolean"
+								},
+								"sink": {
+									"name": "IsRequired",
+									"type": "Boolean"
+								}
+							},
+							{
+								"source": {
+									"name": "IsDeleted",
+									"type": "Boolean"
+								},
+								"sink": {
+									"name": "IsDeleted",
+									"type": "Boolean"
+								}
+							},
+							{
+								"source": {
+									"name": "CreatedBy",
+									"type": "String"
+								},
+								"sink": {
+									"name": "CreatedBy",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "UpdatedBy",
+									"type": "String"
+								},
+								"sink": {
+									"name": "UpdatedBy",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "CreatedAt",
+									"type": "DateTime"
+								},
+								"sink": {
+									"name": "CreatedAt",
+									"type": "DateTime"
+								}
+							},
+							{
+								"source": {
+									"name": "UpdatedAt",
+									"type": "DateTime"
+								},
+								"sink": {
+									"name": "UpdatedAt",
+									"type": "DateTime"
+								}
+							},
+							{
+								"source": {
+									"name": "ContentType",
+									"type": "Int32"
+								},
+								"sink": {
+									"name": "ContentType",
+									"type": "Int32"
+								}
+							},
+							{
+								"source": {
+									"name": "EtlDate",
+									"type": "String"
+								},
+								"sink": {
+									"name": "EtlDate",
+									"type": "DateTime"
+								}
+							}
+						]
+					}
+				},
+				"inputs": [
+					{
+						"referenceName": "Synapse_Hisse_staging_Agreements",
+						"type": "DatasetReference"
+					}
+				],
+				"outputs": [
+					{
+						"referenceName": "Synapse_Hisse_ods_user_Agreements",
+						"type": "DatasetReference"
+					}
+				]
+			},
+			{
+				"name": "LU_Tarih",
+				"type": "Lookup",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.01:30:00",
+					"retry": 2,
+					"retryIntervalInSeconds": 60,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "AzureSqlSource",
+						"sqlReaderQuery": "select \ncast(getdate()-3 as date) AS BeginDate, cast(getdate() as date) EndDate",
+						"queryTimeout": "01:30:00",
+						"partitionOption": "None"
+					},
+					"dataset": {
+						"referenceName": "SqlDB_Currencies",
+						"type": "DatasetReference"
+					}
+				}
+			},
+			{
+				"name": "staging_Agreements",
+				"type": "Copy",
+				"dependsOn": [
+					{
+						"activity": "LU_Tarih",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.01:30:00",
+					"retry": 2,
+					"retryIntervalInSeconds": 60,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "SqlServerSource",
+						"sqlReaderQuery": {
+							"value": "SELECT [Id]\n      ,[Name]\n      ,[Type]\n      ,[Version]\n      ,[HasTemplateContent]\n      ,[IsEnabled]\n      ,[IsRequired]\n      ,[IsDeleted]\n      ,[CreatedBy]\n      ,[UpdatedBy]\n      ,[CreatedAt]\n      ,[UpdatedAt]\n      ,[ContentType]\n  FROM [user].[Agreements]\n    where [UpdatedAt] between '@{activity('LU_Tarih').output.firstRow.BeginDate}' and '@{activity('LU_Tarih').output.firstRow.EndDate}'\n",
+							"type": "Expression"
+						},
+						"queryTimeout": "01:30:00",
+						"partitionOption": "None"
+					},
+					"sink": {
+						"type": "SqlDWSink",
+						"preCopyScript": "truncate table [staging].[Agreements]",
+						"allowCopyCommand": true,
+						"disableMetricsCollection": false
+					},
+					"enableStaging": true,
+					"stagingSettings": {
+						"linkedServiceName": {
+							"referenceName": "AzureDataLakeStorage_Btcturk",
+							"type": "LinkedServiceReference"
+						},
+						"path": "polybase",
+						"enableCompression": true
+					},
+					"translator": {
+						"type": "TabularTranslator",
+						"mappings": [
+							{
+								"source": {
+									"name": "Id",
+									"type": "Int64"
+								},
+								"sink": {
+									"name": "Id",
+									"type": "Int64"
+								}
+							},
+							{
+								"source": {
+									"name": "Name",
+									"type": "String"
+								},
+								"sink": {
+									"name": "Name",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "Type",
+									"type": "Int32"
+								},
+								"sink": {
+									"name": "Type",
+									"type": "Int32"
+								}
+							},
+							{
+								"source": {
+									"name": "Version",
+									"type": "Int32"
+								},
+								"sink": {
+									"name": "Version",
+									"type": "Int32"
+								}
+							},
+							{
+								"source": {
+									"name": "HasTemplateContent",
+									"type": "Boolean"
+								},
+								"sink": {
+									"name": "HasTemplateContent",
+									"type": "Boolean"
+								}
+							},
+							{
+								"source": {
+									"name": "IsEnabled",
+									"type": "Boolean"
+								},
+								"sink": {
+									"name": "IsEnabled",
+									"type": "Boolean"
+								}
+							},
+							{
+								"source": {
+									"name": "IsRequired",
+									"type": "Boolean"
+								},
+								"sink": {
+									"name": "IsRequired",
+									"type": "Boolean"
+								}
+							},
+							{
+								"source": {
+									"name": "IsDeleted",
+									"type": "Boolean"
+								},
+								"sink": {
+									"name": "IsDeleted",
+									"type": "Boolean"
+								}
+							},
+							{
+								"source": {
+									"name": "CreatedBy",
+									"type": "String"
+								},
+								"sink": {
+									"name": "CreatedBy",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "UpdatedBy",
+									"type": "String"
+								},
+								"sink": {
+									"name": "UpdatedBy",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "CreatedAt",
+									"type": "DateTime"
+								},
+								"sink": {
+									"name": "CreatedAt",
+									"type": "DateTime"
+								}
+							},
+							{
+								"source": {
+									"name": "UpdatedAt",
+									"type": "DateTime"
+								},
+								"sink": {
+									"name": "UpdatedAt",
+									"type": "DateTime"
+								}
+							},
+							{
+								"source": {
+									"name": "ContentType",
+									"type": "Int32"
+								},
+								"sink": {
+									"name": "ContentType",
+									"type": "Int32"
+								}
+							}
+						]
+					}
+				},
+				"inputs": [
+					{
+						"referenceName": "Elya_SqlDb_Agreements",
+						"type": "DatasetReference"
+					}
+				],
+				"outputs": [
+					{
+						"referenceName": "Synapse_Hisse_staging_Agreements",
+						"type": "DatasetReference"
+					}
+				]
+			}
+		],
+		"folder": {
+			"name": "Hisse/IncrementalODS"
+		},
+		"annotations": [],
+		"lastPublishTime": "2024-06-04T13:50:59Z"
+	},
+	"type": "Microsoft.Synapse/workspaces/pipelines"
+}

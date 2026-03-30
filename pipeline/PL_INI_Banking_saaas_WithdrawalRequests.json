@@ -1,0 +1,323 @@
+{
+	"name": "PL_INI_Banking_saaas_WithdrawalRequests",
+	"properties": {
+		"activities": [
+			{
+				"name": "ods_schema_table",
+				"type": "Copy",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.01:30:00",
+					"retry": 2,
+					"retryIntervalInSeconds": 60,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "SqlServerSource",
+						"additionalColumns": [
+							{
+								"name": "EtlDate",
+								"value": {
+									"value": "@addhours(utcnow(),3)",
+									"type": "Expression"
+								}
+							}
+						],
+						"queryTimeout": "01:30:00",
+						"partitionOption": "None"
+					},
+					"sink": {
+						"type": "SqlDWSink",
+						"preCopyScript": "TRUNCATE table [ods_saas_banking].[WithdrawalRequests]",
+						"allowCopyCommand": true,
+						"disableMetricsCollection": false
+					},
+					"enableStaging": true,
+					"stagingSettings": {
+						"linkedServiceName": {
+							"referenceName": "AzureDataLakeStorage_Btcturk",
+							"type": "LinkedServiceReference"
+						},
+						"path": "polybase"
+					},
+					"translator": {
+						"type": "TabularTranslator",
+						"mappings": [
+							{
+								"source": {
+									"name": "Id",
+									"type": "Guid"
+								},
+								"sink": {
+									"name": "Id",
+									"type": "Guid"
+								}
+							},
+							{
+								"source": {
+									"name": "TenantId",
+									"type": "Int32"
+								},
+								"sink": {
+									"name": "TenantId",
+									"type": "Int32"
+								}
+							},
+							{
+								"source": {
+									"name": "SenderIban",
+									"type": "String"
+								},
+								"sink": {
+									"name": "SenderIban",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "ReceiverIban",
+									"type": "String"
+								},
+								"sink": {
+									"name": "ReceiverIban",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "Amount",
+									"type": "Decimal"
+								},
+								"sink": {
+									"name": "Amount",
+									"type": "Decimal"
+								}
+							},
+							{
+								"source": {
+									"name": "CurrencySymbol",
+									"type": "String"
+								},
+								"sink": {
+									"name": "CurrencySymbol",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "ReceiverName",
+									"type": "String"
+								},
+								"sink": {
+									"name": "ReceiverName",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "ReceiverIdentityNumber",
+									"type": "String"
+								},
+								"sink": {
+									"name": "ReceiverIdentityNumber",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "Explanation",
+									"type": "String"
+								},
+								"sink": {
+									"name": "Explanation",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "UniqueTransactionId",
+									"type": "String"
+								},
+								"sink": {
+									"name": "UniqueTransactionId",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "OptionalField",
+									"type": "String"
+								},
+								"sink": {
+									"name": "OptionalField",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "WebhookUrl",
+									"type": "String"
+								},
+								"sink": {
+									"name": "WebhookUrl",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "BankTransferReferenceNo",
+									"type": "String"
+								},
+								"sink": {
+									"name": "BankTransferReferenceNo",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "Status",
+									"type": "Int32"
+								},
+								"sink": {
+									"name": "Status",
+									"type": "Int32"
+								}
+							},
+							{
+								"source": {
+									"name": "RowVersion",
+									"type": "Byte[]"
+								},
+								"sink": {
+									"name": "RowVersion",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "CreatedAt",
+									"type": "DateTime"
+								},
+								"sink": {
+									"name": "CreatedAt",
+									"type": "DateTime"
+								}
+							},
+							{
+								"source": {
+									"name": "CreatedBy",
+									"type": "String"
+								},
+								"sink": {
+									"name": "CreatedBy",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "UpdatedAt",
+									"type": "DateTime"
+								},
+								"sink": {
+									"name": "UpdatedAt",
+									"type": "DateTime"
+								}
+							},
+							{
+								"source": {
+									"name": "UpdatedBy",
+									"type": "String"
+								},
+								"sink": {
+									"name": "UpdatedBy",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "IpAddress",
+									"type": "String"
+								},
+								"sink": {
+									"name": "IpAddress",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "TransactionDateTime",
+									"type": "DateTime"
+								},
+								"sink": {
+									"name": "TransactionDateTime",
+									"type": "DateTime"
+								}
+							},
+							{
+								"source": {
+									"name": "TransferType",
+									"type": "Int32"
+								},
+								"sink": {
+									"name": "TransferType",
+									"type": "Int32"
+								}
+							},
+							{
+								"source": {
+									"name": "IsNotified",
+									"type": "Boolean"
+								},
+								"sink": {
+									"name": "IsNotified",
+									"type": "Boolean"
+								}
+							},
+							{
+								"source": {
+									"name": "NotifiedAt",
+									"type": "DateTime"
+								},
+								"sink": {
+									"name": "NotifiedAt",
+									"type": "DateTime"
+								}
+							},
+							{
+								"source": {
+									"name": "EtlDate",
+									"type": "String"
+								},
+								"sink": {
+									"name": "EtlDate",
+									"type": "DateTime"
+								}
+							}
+						]
+					}
+				},
+				"inputs": [
+					{
+						"referenceName": "Banking_SqlDb_WithdrawalRequests",
+						"type": "DatasetReference"
+					}
+				],
+				"outputs": [
+					{
+						"referenceName": "Synapse_ods_saas_banking_WithdrawalRequests",
+						"type": "DatasetReference"
+					}
+				]
+			}
+		],
+		"folder": {
+			"name": "Migration"
+		},
+		"annotations": [],
+		"lastPublishTime": "2024-06-27T12:41:51Z"
+	},
+	"type": "Microsoft.Synapse/workspaces/pipelines"
+}

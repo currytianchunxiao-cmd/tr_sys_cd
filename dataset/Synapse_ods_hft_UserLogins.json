@@ -1,0 +1,43 @@
+{
+	"name": "Synapse_ods_hft_UserLogins",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Synapse",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "Kripto/Target/Synapse_ods_hft"
+		},
+		"annotations": [],
+		"type": "AzureSqlDWTable",
+		"schema": [
+			{
+				"name": "LoginProvider",
+				"type": "nvarchar"
+			},
+			{
+				"name": "ProviderKey",
+				"type": "nvarchar"
+			},
+			{
+				"name": "ProviderDisplayName",
+				"type": "nvarchar"
+			},
+			{
+				"name": "UserId",
+				"type": "nvarchar"
+			},
+			{
+				"name": "EtlDate",
+				"type": "datetime",
+				"precision": 23,
+				"scale": 3
+			}
+		],
+		"typeProperties": {
+			"schema": "ods_hft",
+			"table": "UserLogins"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

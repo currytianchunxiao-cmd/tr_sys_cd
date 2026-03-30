@@ -1,0 +1,45 @@
+{
+    "name": "PL_INI_Monthly_Lookups",
+    "properties": {
+        "activities": [
+            {
+                "name": "PL_INI_CryptoChannels",
+                "type": "ExecutePipeline",
+                "dependsOn": [],
+                "policy": {
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "pipeline": {
+                        "referenceName": "PL_INI_CryptoChannels",
+                        "type": "PipelineReference"
+                    },
+                    "waitOnCompletion": true
+                }
+            },
+            {
+                "name": "PL_INI_CountryPhoneCodes",
+                "type": "ExecutePipeline",
+                "dependsOn": [],
+                "policy": {
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "pipeline": {
+                        "referenceName": "PL_INI_CountryPhoneCodes",
+                        "type": "PipelineReference"
+                    },
+                    "waitOnCompletion": true
+                }
+            }
+        ],
+        "folder": {
+            "name": "Kripto"
+        },
+        "annotations": [],
+        "lastPublishTime": "2023-08-01T08:05:49Z"
+    },
+    "type": "Microsoft.Synapse/workspaces/pipelines"
+}

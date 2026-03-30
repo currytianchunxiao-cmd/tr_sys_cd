@@ -1,0 +1,109 @@
+{
+	"name": "Kripto_SqlDb_Waas_Asset",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Kripto_SqlDb_Waas",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "AzureSqlTable",
+		"schema": [
+			{
+				"name": "Id",
+				"type": "smallint",
+				"precision": 5
+			},
+			{
+				"name": "NetworkId",
+				"type": "smallint",
+				"precision": 5
+			},
+			{
+				"name": "CurrencyId",
+				"type": "smallint",
+				"precision": 5
+			},
+			{
+				"name": "Symbol",
+				"type": "nvarchar"
+			},
+			{
+				"name": "Name",
+				"type": "nvarchar"
+			},
+			{
+				"name": "LogoUrl",
+				"type": "nvarchar"
+			},
+			{
+				"name": "Color",
+				"type": "nvarchar"
+			},
+			{
+				"name": "Order",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "Decimals",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "HighFee",
+				"type": "varchar"
+			},
+			{
+				"name": "MidFee",
+				"type": "varchar"
+			},
+			{
+				"name": "LowFee",
+				"type": "varchar"
+			},
+			{
+				"name": "ContractAddress",
+				"type": "nvarchar"
+			},
+			{
+				"name": "IsNativeCurrency",
+				"type": "bit"
+			},
+			{
+				"name": "IsEnabled",
+				"type": "bit"
+			},
+			{
+				"name": "RemoteSymbol",
+				"type": "nvarchar"
+			},
+			{
+				"name": "CreatedAt",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "CreatedBy",
+				"type": "nvarchar"
+			},
+			{
+				"name": "UpdatedAt",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "UpdatedBy",
+				"type": "nvarchar"
+			},
+			{
+				"name": "RowVersion",
+				"type": "timestamp"
+			}
+		],
+		"typeProperties": {
+			"schema": "dbo",
+			"table": "Asset"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

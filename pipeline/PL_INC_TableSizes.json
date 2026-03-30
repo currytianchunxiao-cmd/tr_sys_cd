@@ -1,0 +1,28 @@
+{
+	"name": "PL_INC_TableSizes",
+	"properties": {
+		"activities": [
+			{
+				"name": "sp model_spTableSizes",
+				"type": "SqlPoolStoredProcedure",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.01:30:00",
+					"retry": 2,
+					"retryIntervalInSeconds": 60,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"sqlPool": {
+					"referenceName": "sqlbtcturkprod",
+					"type": "SqlPoolReference"
+				},
+				"typeProperties": {
+					"storedProcedureName": "[dbo].[spTableSizes]"
+				}
+			}
+		],
+		"annotations": []
+	}
+}

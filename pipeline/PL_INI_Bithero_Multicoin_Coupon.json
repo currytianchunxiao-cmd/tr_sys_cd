@@ -1,0 +1,981 @@
+{
+	"name": "PL_INI_Bithero_Multicoin_Coupon",
+	"properties": {
+		"activities": [
+			{
+				"name": "ods_multicoin_Coupon",
+				"type": "Copy",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.01:30:00",
+					"retry": 2,
+					"retryIntervalInSeconds": 60,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "SqlServerSource",
+						"additionalColumns": [
+							{
+								"name": "EtlDate",
+								"value": {
+									"value": "@addhours(utcnow(),3)",
+									"type": "Expression"
+								}
+							}
+						],
+						"queryTimeout": "01:30:00",
+						"partitionOption": "None"
+					},
+					"sink": {
+						"type": "SqlDWSink",
+						"preCopyScript": "truncate table [ods_multicoin].[Coupon]",
+						"allowCopyCommand": true,
+						"disableMetricsCollection": false
+					},
+					"enableStaging": true,
+					"stagingSettings": {
+						"linkedServiceName": {
+							"referenceName": "AzureDataLakeStorage_Btcturk",
+							"type": "LinkedServiceReference"
+						},
+						"path": "polybase"
+					},
+					"translator": {
+						"type": "TabularTranslator",
+						"mappings": [
+							{
+								"source": {
+									"name": "Id",
+									"type": "Guid"
+								},
+								"sink": {
+									"name": "Id",
+									"type": "Guid"
+								}
+							},
+							{
+								"source": {
+									"name": "Name",
+									"type": "String"
+								},
+								"sink": {
+									"name": "Name",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "Description",
+									"type": "String"
+								},
+								"sink": {
+									"name": "Description",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "CouponType",
+									"type": "Byte"
+								},
+								"sink": {
+									"name": "CouponType",
+									"type": "Byte"
+								}
+							},
+							{
+								"source": {
+									"name": "CouponCode",
+									"type": "String"
+								},
+								"sink": {
+									"name": "CouponCode",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "Prefix",
+									"type": "String"
+								},
+								"sink": {
+									"name": "Prefix",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "OnlyForNewUsers",
+									"type": "Boolean"
+								},
+								"sink": {
+									"name": "OnlyForNewUsers",
+									"type": "Boolean"
+								}
+							},
+							{
+								"source": {
+									"name": "StartDate",
+									"type": "DateTime"
+								},
+								"sink": {
+									"name": "StartDate",
+									"type": "DateTime"
+								}
+							},
+							{
+								"source": {
+									"name": "EndDate",
+									"type": "DateTime"
+								},
+								"sink": {
+									"name": "EndDate",
+									"type": "DateTime"
+								}
+							},
+							{
+								"source": {
+									"name": "CouponEarningType",
+									"type": "Byte"
+								},
+								"sink": {
+									"name": "CouponEarningType",
+									"type": "Byte"
+								}
+							},
+							{
+								"source": {
+									"name": "FeeDiscountCampaignId",
+									"type": "Int32"
+								},
+								"sink": {
+									"name": "FeeDiscountCampaignId",
+									"type": "Int32"
+								}
+							},
+							{
+								"source": {
+									"name": "AddBalanceCurrencyId",
+									"type": "Int32"
+								},
+								"sink": {
+									"name": "AddBalanceCurrencyId",
+									"type": "Int32"
+								}
+							},
+							{
+								"source": {
+									"name": "AddBalanceAmount",
+									"type": "Decimal"
+								},
+								"sink": {
+									"name": "AddBalanceAmount",
+									"type": "Decimal"
+								}
+							},
+							{
+								"source": {
+									"name": "CouponCount",
+									"type": "Int32"
+								},
+								"sink": {
+									"name": "CouponCount",
+									"type": "Int32"
+								}
+							},
+							{
+								"source": {
+									"name": "CreatedBy",
+									"type": "String"
+								},
+								"sink": {
+									"name": "CreatedBy",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "CreatedAt",
+									"type": "DateTime"
+								},
+								"sink": {
+									"name": "CreatedAt",
+									"type": "DateTime"
+								}
+							},
+							{
+								"source": {
+									"name": "UpdatedBy",
+									"type": "String"
+								},
+								"sink": {
+									"name": "UpdatedBy",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "UpdatedAt",
+									"type": "DateTime"
+								},
+								"sink": {
+									"name": "UpdatedAt",
+									"type": "DateTime"
+								}
+							},
+							{
+								"source": {
+									"name": "CouponUserType",
+									"type": "Byte"
+								},
+								"sink": {
+									"name": "CouponUserType",
+									"type": "Byte"
+								}
+							},
+							{
+								"source": {
+									"name": "EtlDate",
+									"type": "String"
+								},
+								"sink": {
+									"name": "EtlDate",
+									"type": "DateTime"
+								}
+							}
+						]
+					}
+				},
+				"inputs": [
+					{
+						"referenceName": "Bihero_SqlDb_Multicoin_Coupon",
+						"type": "DatasetReference"
+					}
+				],
+				"outputs": [
+					{
+						"referenceName": "Synapse_Bithero_ods_multicoin_Coupons",
+						"type": "DatasetReference"
+					}
+				]
+			},
+			{
+				"name": "ods_multicoin_CouponCodes",
+				"type": "Copy",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.01:30:00",
+					"retry": 2,
+					"retryIntervalInSeconds": 60,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "SqlServerSource",
+						"additionalColumns": [
+							{
+								"name": "EtlDate",
+								"value": {
+									"value": "@addhours(utcnow(),3)",
+									"type": "Expression"
+								}
+							}
+						],
+						"queryTimeout": "01:30:00",
+						"partitionOption": "None"
+					},
+					"sink": {
+						"type": "SqlDWSink",
+						"preCopyScript": "truncate table [ods_multicoin].[CouponCodes]",
+						"allowCopyCommand": true,
+						"disableMetricsCollection": false
+					},
+					"enableStaging": true,
+					"stagingSettings": {
+						"linkedServiceName": {
+							"referenceName": "AzureDataLakeStorage_Btcturk",
+							"type": "LinkedServiceReference"
+						},
+						"path": "polybase"
+					},
+					"translator": {
+						"type": "TabularTranslator",
+						"mappings": [
+							{
+								"source": {
+									"name": "Id",
+									"type": "Guid"
+								},
+								"sink": {
+									"name": "Id",
+									"type": "Guid"
+								}
+							},
+							{
+								"source": {
+									"name": "Code",
+									"type": "String"
+								},
+								"sink": {
+									"name": "Code",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "CouponId",
+									"type": "Guid"
+								},
+								"sink": {
+									"name": "CouponId",
+									"type": "Guid"
+								}
+							},
+							{
+								"source": {
+									"name": "CouponType",
+									"type": "Byte"
+								},
+								"sink": {
+									"name": "CouponType",
+									"type": "Byte"
+								}
+							},
+							{
+								"source": {
+									"name": "CouponEarningType",
+									"type": "Byte"
+								},
+								"sink": {
+									"name": "CouponEarningType",
+									"type": "Byte"
+								}
+							},
+							{
+								"source": {
+									"name": "StartDate",
+									"type": "DateTime"
+								},
+								"sink": {
+									"name": "StartDate",
+									"type": "DateTime"
+								}
+							},
+							{
+								"source": {
+									"name": "EndDate",
+									"type": "DateTime"
+								},
+								"sink": {
+									"name": "EndDate",
+									"type": "DateTime"
+								}
+							},
+							{
+								"source": {
+									"name": "CouponCount",
+									"type": "Int32"
+								},
+								"sink": {
+									"name": "CouponCount",
+									"type": "Int32"
+								}
+							},
+							{
+								"source": {
+									"name": "UsedQuantity",
+									"type": "Int32"
+								},
+								"sink": {
+									"name": "UsedQuantity",
+									"type": "Int32"
+								}
+							},
+							{
+								"source": {
+									"name": "FeeDiscountCampaignId",
+									"type": "Int32"
+								},
+								"sink": {
+									"name": "FeeDiscountCampaignId",
+									"type": "Int32"
+								}
+							},
+							{
+								"source": {
+									"name": "AddBalanceCurrencyId",
+									"type": "Int32"
+								},
+								"sink": {
+									"name": "AddBalanceCurrencyId",
+									"type": "Int32"
+								}
+							},
+							{
+								"source": {
+									"name": "AddBalanceAmount",
+									"type": "Decimal"
+								},
+								"sink": {
+									"name": "AddBalanceAmount",
+									"type": "Decimal"
+								}
+							},
+							{
+								"source": {
+									"name": "OnlyForNewUsers",
+									"type": "Boolean"
+								},
+								"sink": {
+									"name": "OnlyForNewUsers",
+									"type": "Boolean"
+								}
+							},
+							{
+								"source": {
+									"name": "CreatedBy",
+									"type": "String"
+								},
+								"sink": {
+									"name": "CreatedBy",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "CreatedAt",
+									"type": "DateTime"
+								},
+								"sink": {
+									"name": "CreatedAt",
+									"type": "DateTime"
+								}
+							},
+							{
+								"source": {
+									"name": "UpdatedBy",
+									"type": "String"
+								},
+								"sink": {
+									"name": "UpdatedBy",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "UpdatedAt",
+									"type": "DateTime"
+								},
+								"sink": {
+									"name": "UpdatedAt",
+									"type": "DateTime"
+								}
+							},
+							{
+								"source": {
+									"name": "EtlDate",
+									"type": "String"
+								},
+								"sink": {
+									"name": "EtlDate",
+									"type": "DateTime"
+								}
+							}
+						]
+					}
+				},
+				"inputs": [
+					{
+						"referenceName": "Bihero_SqlDb_Multicoin_CouponCodes",
+						"type": "DatasetReference"
+					}
+				],
+				"outputs": [
+					{
+						"referenceName": "Synapse_Bithero_ods_multicoin_CouponCodes",
+						"type": "DatasetReference"
+					}
+				]
+			},
+			{
+				"name": "ods_multicoin_CouponUsers",
+				"type": "Copy",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.01:30:00",
+					"retry": 2,
+					"retryIntervalInSeconds": 60,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "SqlServerSource",
+						"additionalColumns": [
+							{
+								"name": "EtlDate",
+								"value": {
+									"value": "@addhours(utcnow(),3)",
+									"type": "Expression"
+								}
+							}
+						],
+						"queryTimeout": "01:30:00",
+						"partitionOption": "None"
+					},
+					"sink": {
+						"type": "SqlDWSink",
+						"preCopyScript": "truncate table [ods_multicoin].[CouponUsers]",
+						"allowCopyCommand": true,
+						"disableMetricsCollection": false
+					},
+					"enableStaging": true,
+					"stagingSettings": {
+						"linkedServiceName": {
+							"referenceName": "AzureDataLakeStorage_Btcturk",
+							"type": "LinkedServiceReference"
+						},
+						"path": "polybase"
+					},
+					"translator": {
+						"type": "TabularTranslator",
+						"mappings": [
+							{
+								"source": {
+									"name": "Id",
+									"type": "Guid"
+								},
+								"sink": {
+									"name": "Id",
+									"type": "Guid"
+								}
+							},
+							{
+								"source": {
+									"name": "Code",
+									"type": "String"
+								},
+								"sink": {
+									"name": "Code",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "CouponId",
+									"type": "Guid"
+								},
+								"sink": {
+									"name": "CouponId",
+									"type": "Guid"
+								}
+							},
+							{
+								"source": {
+									"name": "CouponType",
+									"type": "Byte"
+								},
+								"sink": {
+									"name": "CouponType",
+									"type": "Byte"
+								}
+							},
+							{
+								"source": {
+									"name": "CouponEarningType",
+									"type": "Byte"
+								},
+								"sink": {
+									"name": "CouponEarningType",
+									"type": "Byte"
+								}
+							},
+							{
+								"source": {
+									"name": "StartDate",
+									"type": "DateTime"
+								},
+								"sink": {
+									"name": "StartDate",
+									"type": "DateTime"
+								}
+							},
+							{
+								"source": {
+									"name": "EndDate",
+									"type": "DateTime"
+								},
+								"sink": {
+									"name": "EndDate",
+									"type": "DateTime"
+								}
+							},
+							{
+								"source": {
+									"name": "CouponCount",
+									"type": "Int32"
+								},
+								"sink": {
+									"name": "CouponCount",
+									"type": "Int32"
+								}
+							},
+							{
+								"source": {
+									"name": "UsedQuantity",
+									"type": "Int32"
+								},
+								"sink": {
+									"name": "UsedQuantity",
+									"type": "Int32"
+								}
+							},
+							{
+								"source": {
+									"name": "FeeDiscountCampaignId",
+									"type": "Int32"
+								},
+								"sink": {
+									"name": "FeeDiscountCampaignId",
+									"type": "Int32"
+								}
+							},
+							{
+								"source": {
+									"name": "AddBalanceCurrencyId",
+									"type": "Int32"
+								},
+								"sink": {
+									"name": "AddBalanceCurrencyId",
+									"type": "Int32"
+								}
+							},
+							{
+								"source": {
+									"name": "AddBalanceAmount",
+									"type": "Decimal"
+								},
+								"sink": {
+									"name": "AddBalanceAmount",
+									"type": "Decimal"
+								}
+							},
+							{
+								"source": {
+									"name": "OnlyForNewUsers",
+									"type": "Boolean"
+								},
+								"sink": {
+									"name": "OnlyForNewUsers",
+									"type": "Boolean"
+								}
+							},
+							{
+								"source": {
+									"name": "CreatedBy",
+									"type": "String"
+								},
+								"sink": {
+									"name": "CreatedBy",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "CreatedAt",
+									"type": "DateTime"
+								},
+								"sink": {
+									"name": "CreatedAt",
+									"type": "DateTime"
+								}
+							},
+							{
+								"source": {
+									"name": "UpdatedBy",
+									"type": "String"
+								},
+								"sink": {
+									"name": "UpdatedBy",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "UpdatedAt",
+									"type": "DateTime"
+								},
+								"sink": {
+									"name": "UpdatedAt",
+									"type": "DateTime"
+								}
+							},
+							{
+								"source": {
+									"name": "EtlDate",
+									"type": "String"
+								},
+								"sink": {
+									"name": "EtlDate",
+									"type": "DateTime"
+								}
+							}
+						]
+					}
+				},
+				"inputs": [
+					{
+						"referenceName": "Bihero_SqlDb_Multicoin_CouponUsers",
+						"type": "DatasetReference"
+					}
+				],
+				"outputs": [
+					{
+						"referenceName": "Synapse_Bithero_ods_multicoin_CouponUsers",
+						"type": "DatasetReference"
+					}
+				]
+			},
+			{
+				"name": "ods_multicoin_UserCouponCodes",
+				"type": "Copy",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.01:30:00",
+					"retry": 2,
+					"retryIntervalInSeconds": 60,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "SqlServerSource",
+						"additionalColumns": [
+							{
+								"name": "EtlDate",
+								"value": {
+									"value": "@addhours(utcnow(),3)",
+									"type": "Expression"
+								}
+							}
+						],
+						"queryTimeout": "01:30:00",
+						"partitionOption": "None"
+					},
+					"sink": {
+						"type": "SqlDWSink",
+						"preCopyScript": "truncate table [ods_multicoin].[UserCouponCodes]",
+						"allowCopyCommand": true,
+						"disableMetricsCollection": false
+					},
+					"enableStaging": true,
+					"stagingSettings": {
+						"linkedServiceName": {
+							"referenceName": "AzureDataLakeStorage_Btcturk",
+							"type": "LinkedServiceReference"
+						},
+						"path": "polybase"
+					},
+					"translator": {
+						"type": "TabularTranslator",
+						"mappings": [
+							{
+								"source": {
+									"name": "Id",
+									"type": "Guid"
+								},
+								"sink": {
+									"name": "Id",
+									"type": "Guid"
+								}
+							},
+							{
+								"source": {
+									"name": "UserId",
+									"type": "Int64"
+								},
+								"sink": {
+									"name": "UserId",
+									"type": "Int64"
+								}
+							},
+							{
+								"source": {
+									"name": "CouponCodeId",
+									"type": "Guid"
+								},
+								"sink": {
+									"name": "CouponCodeId",
+									"type": "Guid"
+								}
+							},
+							{
+								"source": {
+									"name": "CouponCode",
+									"type": "String"
+								},
+								"sink": {
+									"name": "CouponCode",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "CouponId",
+									"type": "Guid"
+								},
+								"sink": {
+									"name": "CouponId",
+									"type": "Guid"
+								}
+							},
+							{
+								"source": {
+									"name": "ActivationDate",
+									"type": "DateTime"
+								},
+								"sink": {
+									"name": "ActivationDate",
+									"type": "DateTime"
+								}
+							},
+							{
+								"source": {
+									"name": "CouponEarningType",
+									"type": "Byte"
+								},
+								"sink": {
+									"name": "CouponEarningType",
+									"type": "Byte"
+								}
+							},
+							{
+								"source": {
+									"name": "FeeDiscountCampaignId",
+									"type": "Int32"
+								},
+								"sink": {
+									"name": "FeeDiscountCampaignId",
+									"type": "Int32"
+								}
+							},
+							{
+								"source": {
+									"name": "AddBalanceCurrencyId",
+									"type": "Int32"
+								},
+								"sink": {
+									"name": "AddBalanceCurrencyId",
+									"type": "Int32"
+								}
+							},
+							{
+								"source": {
+									"name": "AddBalanceAmount",
+									"type": "Decimal"
+								},
+								"sink": {
+									"name": "AddBalanceAmount",
+									"type": "Decimal"
+								}
+							},
+							{
+								"source": {
+									"name": "Channel",
+									"type": "String"
+								},
+								"sink": {
+									"name": "Channel",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "IpAddress",
+									"type": "String"
+								},
+								"sink": {
+									"name": "IpAddress",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "CreatedBy",
+									"type": "String"
+								},
+								"sink": {
+									"name": "CreatedBy",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "CreatedAt",
+									"type": "DateTime"
+								},
+								"sink": {
+									"name": "CreatedAt",
+									"type": "DateTime"
+								}
+							},
+							{
+								"source": {
+									"name": "UpdatedBy",
+									"type": "String"
+								},
+								"sink": {
+									"name": "UpdatedBy",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "UpdatedAt",
+									"type": "DateTime"
+								},
+								"sink": {
+									"name": "UpdatedAt",
+									"type": "DateTime"
+								}
+							},
+							{
+								"source": {
+									"name": "EtlDate",
+									"type": "String"
+								},
+								"sink": {
+									"name": "EtlDate",
+									"type": "DateTime"
+								}
+							}
+						]
+					}
+				},
+				"inputs": [
+					{
+						"referenceName": "Bihero_SqlDb_Multicoin_UserCouponCodes",
+						"type": "DatasetReference"
+					}
+				],
+				"outputs": [
+					{
+						"referenceName": "Synapse_Bithero_ods_multicoin_UserCouponCodes",
+						"type": "DatasetReference"
+					}
+				]
+			}
+		],
+		"folder": {
+			"name": "BitHero/InitialODS"
+		},
+		"annotations": []
+	}
+}

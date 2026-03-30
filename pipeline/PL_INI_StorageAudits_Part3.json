@@ -1,0 +1,573 @@
+{
+    "name": "PL_INI_StorageAudits_Part3",
+    "properties": {
+        "activities": [
+            {
+                "name": "stg BLURAudit",
+                "type": "Copy",
+                "dependsOn": [],
+                "policy": {
+                    "timeout": "0.01:30:00",
+                    "retry": 2,
+                    "retryIntervalInSeconds": 30,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "source": {
+                        "type": "AzureTableSource",
+                        "additionalColumns": [
+                            {
+                                "name": "CurrencyId",
+                                "value": "91"
+                            }
+                        ],
+                        "azureTableSourceIgnoreTableNotFound": false
+                    },
+                    "sink": {
+                        "type": "SqlDWSink",
+                        "preCopyScript": "delete from [staging].[StorageAudits] where currencyid=91;",
+                        "disableMetricsCollection": false
+                    },
+                    "enableStaging": false,
+                    "translator": {
+                        "type": "TabularTranslator",
+                        "mappings": [
+                            {
+                                "source": {
+                                    "name": "CurrencyId",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "CurrencyId",
+                                    "type": "Int64",
+                                    "physicalType": "bigint"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "PartitionKey",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "PartitionKey",
+                                    "type": "DateTime",
+                                    "physicalType": "date"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "RowKey",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "RowKey",
+                                    "type": "DateTime",
+                                    "physicalType": "datetime"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "ColdStorageBalance",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "ColdStorageBalance",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 16,
+                                    "precision": 28
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "WarmStorageBalance",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "WarmStorageBalance",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 16,
+                                    "precision": 28
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "GrandWarmStorageBalance"
+                                },
+                                "sink": {
+                                    "name": "GrandWarmStorageBalance",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 16,
+                                    "precision": 28
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "BTCTurkUserBalance"
+                                },
+                                "sink": {
+                                    "name": "BTCTurkUserBalance"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "BrokerAddressBalance"
+                                },
+                                "sink": {
+                                    "name": "BrokerAddressBalance"
+                                }
+                            }
+                        ],
+                        "typeConversion": true,
+                        "typeConversionSettings": {
+                            "allowDataTruncation": true,
+                            "treatBooleanAsNumber": false
+                        }
+                    }
+                },
+                "inputs": [
+                    {
+                        "referenceName": "TS_BLURAudit",
+                        "type": "DatasetReference"
+                    }
+                ],
+                "outputs": [
+                    {
+                        "referenceName": "Synapse_stg_StorageAudits",
+                        "type": "DatasetReference"
+                    }
+                ]
+            },
+            {
+                "name": "stg ANTAudit",
+                "type": "Copy",
+                "dependsOn": [],
+                "policy": {
+                    "timeout": "0.01:30:00",
+                    "retry": 2,
+                    "retryIntervalInSeconds": 30,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "source": {
+                        "type": "AzureTableSource",
+                        "additionalColumns": [
+                            {
+                                "name": "CurrencyId",
+                                "value": "94"
+                            }
+                        ],
+                        "azureTableSourceIgnoreTableNotFound": false
+                    },
+                    "sink": {
+                        "type": "SqlDWSink",
+                        "preCopyScript": "delete from [staging].[StorageAudits] where currencyid=94;",
+                        "disableMetricsCollection": false
+                    },
+                    "enableStaging": false,
+                    "translator": {
+                        "type": "TabularTranslator",
+                        "mappings": [
+                            {
+                                "source": {
+                                    "name": "CurrencyId",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "CurrencyId",
+                                    "type": "Int64",
+                                    "physicalType": "bigint"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "PartitionKey",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "PartitionKey",
+                                    "type": "DateTime",
+                                    "physicalType": "date"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "RowKey",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "RowKey",
+                                    "type": "DateTime",
+                                    "physicalType": "datetime"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "ColdStorageBalance",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "ColdStorageBalance",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 16,
+                                    "precision": 28
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "WarmStorageBalance",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "WarmStorageBalance",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 16,
+                                    "precision": 28
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "GrandWarmStorageBalance"
+                                },
+                                "sink": {
+                                    "name": "GrandWarmStorageBalance",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 16,
+                                    "precision": 28
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "BTCTurkUserBalance"
+                                },
+                                "sink": {
+                                    "name": "BTCTurkUserBalance"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "BrokerAddressBalance"
+                                },
+                                "sink": {
+                                    "name": "BrokerAddressBalance"
+                                }
+                            }
+                        ],
+                        "typeConversion": true,
+                        "typeConversionSettings": {
+                            "allowDataTruncation": true,
+                            "treatBooleanAsNumber": false
+                        }
+                    }
+                },
+                "inputs": [
+                    {
+                        "referenceName": "TS_ANTAudit",
+                        "type": "DatasetReference"
+                    }
+                ],
+                "outputs": [
+                    {
+                        "referenceName": "Synapse_stg_StorageAudits",
+                        "type": "DatasetReference"
+                    }
+                ]
+            },
+            {
+                "name": "stg OGNAudit",
+                "type": "Copy",
+                "dependsOn": [],
+                "policy": {
+                    "timeout": "0.01:30:00",
+                    "retry": 2,
+                    "retryIntervalInSeconds": 30,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "source": {
+                        "type": "AzureTableSource",
+                        "additionalColumns": [
+                            {
+                                "name": "CurrencyId",
+                                "value": "95"
+                            }
+                        ],
+                        "azureTableSourceIgnoreTableNotFound": false
+                    },
+                    "sink": {
+                        "type": "SqlDWSink",
+                        "preCopyScript": "delete from [staging].[StorageAudits] where currencyid=95;",
+                        "disableMetricsCollection": false
+                    },
+                    "enableStaging": false,
+                    "translator": {
+                        "type": "TabularTranslator",
+                        "mappings": [
+                            {
+                                "source": {
+                                    "name": "CurrencyId",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "CurrencyId",
+                                    "type": "Int64",
+                                    "physicalType": "bigint"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "PartitionKey",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "PartitionKey",
+                                    "type": "DateTime",
+                                    "physicalType": "date"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "RowKey",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "RowKey",
+                                    "type": "DateTime",
+                                    "physicalType": "datetime"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "ColdStorageBalance",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "ColdStorageBalance",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 16,
+                                    "precision": 28
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "WarmStorageBalance",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "WarmStorageBalance",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 16,
+                                    "precision": 28
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "GrandWarmStorageBalance"
+                                },
+                                "sink": {
+                                    "name": "GrandWarmStorageBalance",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 16,
+                                    "precision": 28
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "BTCTurkUserBalance"
+                                },
+                                "sink": {
+                                    "name": "BTCTurkUserBalance"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "BrokerAddressBalance"
+                                },
+                                "sink": {
+                                    "name": "BrokerAddressBalance"
+                                }
+                            }
+                        ],
+                        "typeConversion": true,
+                        "typeConversionSettings": {
+                            "allowDataTruncation": true,
+                            "treatBooleanAsNumber": false
+                        }
+                    }
+                },
+                "inputs": [
+                    {
+                        "referenceName": "TS_OGNAudit",
+                        "type": "DatasetReference"
+                    }
+                ],
+                "outputs": [
+                    {
+                        "referenceName": "Synapse_stg_StorageAudits",
+                        "type": "DatasetReference"
+                    }
+                ]
+            },
+            {
+                "name": "stg INJAudit",
+                "type": "Copy",
+                "dependsOn": [],
+                "policy": {
+                    "timeout": "0.01:30:00",
+                    "retry": 2,
+                    "retryIntervalInSeconds": 30,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "source": {
+                        "type": "AzureTableSource",
+                        "additionalColumns": [
+                            {
+                                "name": "CurrencyId",
+                                "value": "93"
+                            }
+                        ],
+                        "azureTableSourceIgnoreTableNotFound": false
+                    },
+                    "sink": {
+                        "type": "SqlDWSink",
+                        "preCopyScript": "delete from [staging].[StorageAudits] where currencyid=93;",
+                        "disableMetricsCollection": false
+                    },
+                    "enableStaging": false,
+                    "translator": {
+                        "type": "TabularTranslator",
+                        "mappings": [
+                            {
+                                "source": {
+                                    "name": "CurrencyId",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "CurrencyId",
+                                    "type": "Int64",
+                                    "physicalType": "bigint"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "PartitionKey",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "PartitionKey",
+                                    "type": "DateTime",
+                                    "physicalType": "date"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "RowKey",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "RowKey",
+                                    "type": "DateTime",
+                                    "physicalType": "datetime"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "ColdStorageBalance",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "ColdStorageBalance",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 16,
+                                    "precision": 28
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "WarmStorageBalance",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "WarmStorageBalance",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 16,
+                                    "precision": 28
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "GrandWarmStorageBalance"
+                                },
+                                "sink": {
+                                    "name": "GrandWarmStorageBalance",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 16,
+                                    "precision": 28
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "BTCTurkUserBalance"
+                                },
+                                "sink": {
+                                    "name": "BTCTurkUserBalance"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "BrokerAddressBalance"
+                                },
+                                "sink": {
+                                    "name": "BrokerAddressBalance"
+                                }
+                            }
+                        ],
+                        "typeConversion": true,
+                        "typeConversionSettings": {
+                            "allowDataTruncation": true,
+                            "treatBooleanAsNumber": false
+                        }
+                    }
+                },
+                "inputs": [
+                    {
+                        "referenceName": "TS_INJAudit",
+                        "type": "DatasetReference"
+                    }
+                ],
+                "outputs": [
+                    {
+                        "referenceName": "Synapse_stg_StorageAudits",
+                        "type": "DatasetReference"
+                    }
+                ]
+            }
+        ],
+        "folder": {
+            "name": "Kripto/InitialODSData/StorageAudits"
+        },
+        "annotations": [],
+        "lastPublishTime": "2023-07-26T13:06:40Z"
+    },
+    "type": "Microsoft.Synapse/workspaces/pipelines"
+}

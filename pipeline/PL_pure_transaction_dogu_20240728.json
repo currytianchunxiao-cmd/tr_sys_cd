@@ -1,0 +1,36 @@
+{
+    "name": "PL_pure_transaction_dogu_20240728",
+    "properties": {
+        "activities": [
+            {
+                "name": "sppuretransaction",
+                "type": "SqlServerStoredProcedure",
+                "dependsOn": [],
+                "policy": {
+                    "timeout": "0.01:30:00",
+                    "retry": 2,
+                    "retryIntervalInSeconds": 60,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "storedProcedureName": "[pnl].[sppure_pnltransactions_for_balance_v1]",
+                    "storedProcedureParameters": {
+                        "current_date_28": {
+                            "value": "2024-07-28"
+                        }
+                    }
+                },
+                "linkedServiceName": {
+                    "referenceName": "Synapse",
+                    "type": "LinkedServiceReference"
+                }
+            }
+        ],
+        "folder": {
+            "name": "Test"
+        },
+        "annotations": []
+    }
+}

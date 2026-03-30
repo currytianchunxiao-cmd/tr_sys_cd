@@ -1,0 +1,139 @@
+{
+    "name": "Test_Eda_copy1",
+    "properties": {
+        "activities": [
+            {
+                "name": "cal",
+                "type": "Copy",
+                "dependsOn": [],
+                "policy": {
+                    "timeout": "0.01:30:00",
+                    "retry": 2,
+                    "retryIntervalInSeconds": 60,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "source": {
+                        "type": "SqlDWSource",
+                        "queryTimeout": "01:30:00",
+                        "partitionOption": "None"
+                    },
+                    "sink": {
+                        "type": "SqlDWSink",
+                        "writeBehavior": "Insert",
+                        "sqlWriterUseTableLock": false,
+                        "disableMetricsCollection": false
+                    },
+                    "enableStaging": false,
+                    "translator": {
+                        "type": "TabularTranslator",
+                        "mappings": [
+                            {
+                                "source": {
+                                    "name": "CalendarDate",
+                                    "type": "DateTime",
+                                    "physicalType": "date"
+                                },
+                                "sink": {
+                                    "name": "CalendarDate",
+                                    "type": "DateTime",
+                                    "physicalType": "date"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "YTD_DAY",
+                                    "type": "DateTime",
+                                    "physicalType": "date"
+                                },
+                                "sink": {
+                                    "name": "YTD_DAY",
+                                    "type": "DateTime",
+                                    "physicalType": "date"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "YTD_DAY_LY",
+                                    "type": "DateTime",
+                                    "physicalType": "date"
+                                },
+                                "sink": {
+                                    "name": "YTD_DAY_LY",
+                                    "type": "DateTime",
+                                    "physicalType": "date"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "YTD_DAY_L2Y",
+                                    "type": "DateTime",
+                                    "physicalType": "date"
+                                },
+                                "sink": {
+                                    "name": "YTD_DAY_L2Y",
+                                    "type": "DateTime",
+                                    "physicalType": "date"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "YTD_DAY_L3Y",
+                                    "type": "DateTime",
+                                    "physicalType": "date"
+                                },
+                                "sink": {
+                                    "name": "YTD_DAY_L3Y",
+                                    "type": "DateTime",
+                                    "physicalType": "date"
+                                }
+                            }
+                        ],
+                        "typeConversion": true,
+                        "typeConversionSettings": {
+                            "allowDataTruncation": true,
+                            "treatBooleanAsNumber": false
+                        }
+                    }
+                },
+                "inputs": [
+                    {
+                        "referenceName": "Synapse_Hisse_model_DimCalendar_YTD",
+                        "type": "DatasetReference"
+                    }
+                ],
+                "outputs": [
+                    {
+                        "referenceName": "Synapse_BitHero_model_DimCalendar_YTD",
+                        "type": "DatasetReference"
+                    }
+                ]
+            }
+        ],
+        "variables": {
+            "PnlDates": {
+                "type": "String"
+            },
+            "Pnl_Dates_Test": {
+                "type": "String"
+            },
+            "Daily_Balance_test": {
+                "type": "Array"
+            },
+            "Pnl_DatePath_Test": {
+                "type": "Array"
+            },
+            "modes_test_2": {
+                "type": "Array"
+            }
+        },
+        "folder": {
+            "name": "Test"
+        },
+        "annotations": [],
+        "lastPublishTime": "2024-03-15T05:55:17Z"
+    },
+    "type": "Microsoft.Synapse/workspaces/pipelines"
+}

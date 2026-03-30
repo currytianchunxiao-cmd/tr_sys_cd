@@ -1,0 +1,313 @@
+{
+	"name": "PL_INI_UserPositions",
+	"properties": {
+		"activities": [
+			{
+				"name": "ods_UserPositions",
+				"type": "Copy",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.01:30:00",
+					"retry": 2,
+					"retryIntervalInSeconds": 60,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "AzureSqlSource",
+						"additionalColumns": [
+							{
+								"name": "EtlDate",
+								"value": {
+									"value": "@addhours(utcnow(),3)",
+									"type": "Expression"
+								}
+							}
+						],
+						"queryTimeout": "02:00:00",
+						"partitionOption": "None"
+					},
+					"sink": {
+						"type": "SqlDWSink",
+						"preCopyScript": "TRUNCATE table [ods].[UserPositions]",
+						"allowCopyCommand": true,
+						"disableMetricsCollection": false
+					},
+					"enableStaging": true,
+					"stagingSettings": {
+						"linkedServiceName": {
+							"referenceName": "AzureDataLakeStorage_Btcturk",
+							"type": "LinkedServiceReference"
+						},
+						"path": "polybase"
+					},
+					"translator": {
+						"type": "TabularTranslator",
+						"mappings": [
+							{
+								"source": {
+									"name": "Id",
+									"type": "Int64"
+								},
+								"sink": {
+									"name": "Id",
+									"type": "Int64"
+								}
+							},
+							{
+								"source": {
+									"name": "UserId",
+									"type": "Int64"
+								},
+								"sink": {
+									"name": "UserId",
+									"type": "Int64"
+								}
+							},
+							{
+								"source": {
+									"name": "OrderId",
+									"type": "Int64"
+								},
+								"sink": {
+									"name": "OrderId",
+									"type": "Int64"
+								}
+							},
+							{
+								"source": {
+									"name": "SellOrderId",
+									"type": "Int64"
+								},
+								"sink": {
+									"name": "SellOrderId",
+									"type": "Int64"
+								}
+							},
+							{
+								"source": {
+									"name": "PairId",
+									"type": "Int64"
+								},
+								"sink": {
+									"name": "PairId",
+									"type": "Int64"
+								}
+							},
+							{
+								"source": {
+									"name": "BuyAmount",
+									"type": "Decimal"
+								},
+								"sink": {
+									"name": "BuyAmount",
+									"type": "Decimal"
+								}
+							},
+							{
+								"source": {
+									"name": "BuyPrice",
+									"type": "Decimal"
+								},
+								"sink": {
+									"name": "BuyPrice",
+									"type": "Decimal"
+								}
+							},
+							{
+								"source": {
+									"name": "RealizedPnlTry",
+									"type": "Decimal"
+								},
+								"sink": {
+									"name": "RealizedPnlTry",
+									"type": "Decimal"
+								}
+							},
+							{
+								"source": {
+									"name": "RealizedPnlUsdt",
+									"type": "Decimal"
+								},
+								"sink": {
+									"name": "RealizedPnlUsdt",
+									"type": "Decimal"
+								}
+							},
+							{
+								"source": {
+									"name": "SellAmount",
+									"type": "Decimal"
+								},
+								"sink": {
+									"name": "SellAmount",
+									"type": "Decimal"
+								}
+							},
+							{
+								"source": {
+									"name": "SellAveragePrice",
+									"type": "Decimal"
+								},
+								"sink": {
+									"name": "SellAveragePrice",
+									"type": "Decimal"
+								}
+							},
+							{
+								"source": {
+									"name": "Status",
+									"type": "String"
+								},
+								"sink": {
+									"name": "Status",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "CreatedBy",
+									"type": "String"
+								},
+								"sink": {
+									"name": "CreatedBy",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "UpdatedBy",
+									"type": "String"
+								},
+								"sink": {
+									"name": "UpdatedBy",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "CreatedAt",
+									"type": "DateTime"
+								},
+								"sink": {
+									"name": "CreatedAt",
+									"type": "DateTime"
+								}
+							},
+							{
+								"source": {
+									"name": "UpdatedAt",
+									"type": "DateTime"
+								},
+								"sink": {
+									"name": "UpdatedAt",
+									"type": "DateTime"
+								}
+							},
+							{
+								"source": {
+									"name": "RowVersion",
+									"type": "Byte[]"
+								},
+								"sink": {
+									"name": "RowVersion",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "OrderMethod",
+									"type": "Byte"
+								},
+								"sink": {
+									"name": "OrderMethod",
+									"type": "Byte"
+								}
+							},
+							{
+								"source": {
+									"name": "BuyFeeAmount",
+									"type": "Decimal"
+								},
+								"sink": {
+									"name": "BuyFeeAmount",
+									"type": "Decimal"
+								}
+							},
+							{
+								"source": {
+									"name": "BuyTaxAmount",
+									"type": "Decimal"
+								},
+								"sink": {
+									"name": "BuyTaxAmount",
+									"type": "Decimal"
+								}
+							},
+							{
+								"source": {
+									"name": "SellFeeAmount",
+									"type": "Decimal"
+								},
+								"sink": {
+									"name": "SellFeeAmount",
+									"type": "Decimal"
+								}
+							},
+							{
+								"source": {
+									"name": "SellTaxAmount",
+									"type": "Decimal"
+								},
+								"sink": {
+									"name": "SellTaxAmount",
+									"type": "Decimal"
+								}
+							},
+							{
+								"source": {
+									"name": "IsDeleted",
+									"type": "Boolean"
+								},
+								"sink": {
+									"name": "IsDeleted",
+									"type": "Boolean"
+								}
+							},
+							{
+								"source": {
+									"name": "EtlDate",
+									"type": "String"
+								},
+								"sink": {
+									"name": "EtlDate",
+									"type": "DateTime"
+								}
+							}
+						]
+					}
+				},
+				"inputs": [
+					{
+						"referenceName": "SqlDb_UserPositions",
+						"type": "DatasetReference"
+					}
+				],
+				"outputs": [
+					{
+						"referenceName": "Synapse_ods_UserPositions",
+						"type": "DatasetReference"
+					}
+				]
+			}
+		],
+		"folder": {
+			"name": "Kripto/InitialODSData"
+		},
+		"annotations": [],
+		"lastPublishTime": "2024-06-27T12:41:51Z"
+	},
+	"type": "Microsoft.Synapse/workspaces/pipelines"
+}

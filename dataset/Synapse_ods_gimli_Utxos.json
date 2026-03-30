@@ -1,0 +1,134 @@
+{
+	"name": "Synapse_ods_gimli_Utxos",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Synapse",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "AzureSqlDWTable",
+		"schema": [
+			{
+				"name": "Id",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "CryptoCode",
+				"type": "nvarchar"
+			},
+			{
+				"name": "TransactionHash",
+				"type": "nvarchar"
+			},
+			{
+				"name": "BlockHash",
+				"type": "nvarchar"
+			},
+			{
+				"name": "Height",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "Confirmations",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "Timestamp",
+				"type": "datetime",
+				"precision": 23,
+				"scale": 3
+			},
+			{
+				"name": "DerivationStrategy",
+				"type": "nvarchar"
+			},
+			{
+				"name": "KeyPath",
+				"type": "nvarchar"
+			},
+			{
+				"name": "ScriptPubKey",
+				"type": "nvarchar"
+			},
+			{
+				"name": "Address",
+				"type": "nvarchar"
+			},
+			{
+				"name": "Amount",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "Vout",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "UniqueAssetId",
+				"type": "nvarchar"
+			},
+			{
+				"name": "AssetId",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "Feature",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "IsSpent",
+				"type": "bit"
+			},
+			{
+				"name": "DecimalAmount",
+				"type": "decimal",
+				"precision": 30,
+				"scale": 8
+			},
+			{
+				"name": "SpentWithTxHash",
+				"type": "nvarchar"
+			},
+			{
+				"name": "IsChange",
+				"type": "bit"
+			},
+			{
+				"name": "BrokerId",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "BrokerWalletId",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "Notice",
+				"type": "nvarchar"
+			},
+			{
+				"name": "SpentAt",
+				"type": "datetime",
+				"precision": 23,
+				"scale": 3
+			},
+			{
+				"name": "EtlDate",
+				"type": "datetime",
+				"precision": 23,
+				"scale": 3
+			}
+		],
+		"typeProperties": {
+			"schema": "ods_gimli",
+			"table": "Utxos"
+		}
+	}
+}

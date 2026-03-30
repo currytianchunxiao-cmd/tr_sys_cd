@@ -1,0 +1,202 @@
+{
+    "name": "PL_INC_Api_CoingeckoCurrencyPrices_hist_copy1",
+    "properties": {
+        "activities": [
+            {
+                "name": "LU_Date",
+                "type": "Lookup",
+                "dependsOn": [],
+                "policy": {
+                    "timeout": "0.01:30:00",
+                    "retry": 2,
+                    "retryIntervalInSeconds": 60,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "source": {
+                        "type": "SqlDWSource",
+                        "sqlReaderQuery": "select dateadd(hour,3,getdate()) TrDate",
+                        "queryTimeout": "01:30:00",
+                        "partitionOption": "None"
+                    },
+                    "dataset": {
+                        "referenceName": "Synapse_staging_CoingeckoCurrencyPrices",
+                        "type": "DatasetReference"
+                    }
+                }
+            },
+            {
+                "name": "Variable Date",
+                "type": "SetVariable",
+                "dependsOn": [
+                    {
+                        "activity": "LU_Date",
+                        "dependencyConditions": [
+                            "Succeeded"
+                        ]
+                    }
+                ],
+                "policy": {
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "variableName": "var_date",
+                    "value": {
+                        "value": "@string(activity('LU_Date').output.firstRow.TrDate)",
+                        "type": "Expression"
+                    }
+                }
+            },
+            {
+                "name": "LU_CurrencyId",
+                "type": "Lookup",
+                "dependsOn": [],
+                "policy": {
+                    "timeout": "0.01:30:00",
+                    "retry": 2,
+                    "retryIntervalInSeconds": 60,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "source": {
+                        "type": "SqlDWSource",
+                        "sqlReaderQuery": "select a.id from\n(select a.id, row_number() over (order by a.id asc) as row_num\nfrom\n(select g.id, case when g.Symbol = 'GAL' and id = 'galatasaray-fan-token' then 1 \nwhen g.Symbol = 'GAL' and id != 'galatasaray-fan-token' then 2 else g.row_num end row_num\nfrom \n(select co.*, row_number() over (partition by symbol order by MarketCapUsd desc) as row_num from [ods].[CoingeckoCurrencyPrices] co\nwhere [Datetime] = '2023-10-20 05:41:22.207'\nand Symbol != 'TRY') g) a\nwhere a.row_num = 1) a\nwhere id = 'tether'",
+                        "queryTimeout": "01:30:00",
+                        "partitionOption": "None"
+                    },
+                    "dataset": {
+                        "referenceName": "Synapse_staging_CoingeckoCurrencyPrices",
+                        "type": "DatasetReference"
+                    },
+                    "firstRowOnly": true
+                }
+            },
+            {
+                "name": "Variable Currencies",
+                "type": "SetVariable",
+                "dependsOn": [
+                    {
+                        "activity": "LU_CurrencyId",
+                        "dependencyConditions": [
+                            "Succeeded"
+                        ]
+                    }
+                ],
+                "policy": {
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "variableName": "var_currid_string",
+                    "value": {
+                        "value": "@string(activity('LU_CurrencyId').output.firstRow.id)",
+                        "type": "Expression"
+                    }
+                }
+            },
+            {
+                "name": "CurrencyPrices",
+                "type": "WebActivity",
+                "dependsOn": [
+                    {
+                        "activity": "Variable Currencies",
+                        "dependencyConditions": [
+                            "Succeeded"
+                        ]
+                    },
+                    {
+                        "activity": "Variable Date",
+                        "dependencyConditions": [
+                            "Succeeded"
+                        ]
+                    }
+                ],
+                "policy": {
+                    "timeout": "0.01:30:00",
+                    "retry": 2,
+                    "retryIntervalInSeconds": 60,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "method": "GET",
+                    "url": {
+                        "value": "@concat(concat('https://api.coingecko.com/api/v3/coins/',variables('var_currid_string')),'/market_chart/range?vs_currency=try&from=1483228800&to=1704153600&precision=16')",
+                        "type": "Expression"
+                    },
+                    "connectVia": {
+                        "referenceName": "AutoResolveIntegrationRuntime",
+                        "type": "IntegrationRuntimeReference"
+                    }
+                }
+            },
+            {
+                "name": "CoingeckoCurrencyPrices",
+                "type": "Script",
+                "dependsOn": [
+                    {
+                        "activity": "CurrencyPrices",
+                        "dependencyConditions": [
+                            "Succeeded"
+                        ]
+                    }
+                ],
+                "policy": {
+                    "timeout": "0.01:30:00",
+                    "retry": 2,
+                    "retryIntervalInSeconds": 60,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "linkedServiceName": {
+                    "referenceName": "Synapse",
+                    "type": "LinkedServiceReference"
+                },
+                "typeProperties": {
+                    "scripts": [
+                        {
+                            "type": "Query",
+                            "text": {
+                                "value": "insert into [staging].[CoingeckoCurrencyPricesHist] (\n[Date], [Id], [JsonFormat])\nvalues\n('@{variables('var_date')}', '@{variables('var_currid_string')}', '@{replace(string(activity('CurrencyPrices').output),'''','')}');\n\n",
+                                "type": "Expression"
+                            }
+                        }
+                    ],
+                    "scriptBlockExecutionTimeout": "02:00:00"
+                }
+            }
+        ],
+        "variables": {
+            "var_date": {
+                "type": "String"
+            },
+            "var_curr": {
+                "type": "String"
+            },
+            "var_json": {
+                "type": "String"
+            },
+            "var_currid": {
+                "type": "Array"
+            },
+            "var_currid_string": {
+                "type": "String"
+            }
+        },
+        "folder": {
+            "name": "Test"
+        },
+        "annotations": [],
+        "lastPublishTime": "2024-01-02T13:36:59Z"
+    },
+    "type": "Microsoft.Synapse/workspaces/pipelines"
+}

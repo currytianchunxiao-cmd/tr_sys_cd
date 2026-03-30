@@ -1,0 +1,40 @@
+{
+	"name": "Synapse_ds_BinanceTr_Api_Live",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Synapse",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "AzureSqlDWTable",
+		"schema": [
+			{
+				"name": "Date",
+				"type": "date"
+			},
+			{
+				"name": "Ask",
+				"type": "decimal",
+				"precision": 28,
+				"scale": 6
+			},
+			{
+				"name": "Bid",
+				"type": "decimal",
+				"precision": 28,
+				"scale": 6
+			},
+			{
+				"name": "EtlDate",
+				"type": "datetime",
+				"precision": 23,
+				"scale": 3
+			}
+		],
+		"typeProperties": {
+			"schema": "ds",
+			"table": "BinanceTrApi"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

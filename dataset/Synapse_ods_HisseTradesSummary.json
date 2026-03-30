@@ -1,0 +1,80 @@
+{
+	"name": "Synapse_ods_HisseTradesSummary",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Synapse",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "Kripto/Target/Synapse_ods"
+		},
+		"annotations": [],
+		"type": "AzureSqlDWTable",
+		"schema": [
+			{
+				"name": "Date",
+				"type": "date"
+			},
+			{
+				"name": "UserId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "TradeBuyAmount",
+				"type": "decimal",
+				"precision": 38,
+				"scale": 16
+			},
+			{
+				"name": "TradeSellAmount",
+				"type": "decimal",
+				"precision": 38,
+				"scale": 16
+			},
+			{
+				"name": "TotalTradeAmount",
+				"type": "decimal",
+				"precision": 38,
+				"scale": 16
+			},
+			{
+				"name": "TradeBuyCount",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "TradeSellCount",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "TotalTradingCount",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "TotalCommissionAmount",
+				"type": "decimal",
+				"precision": 38,
+				"scale": 16
+			},
+			{
+				"name": "TradedOrderCount",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "EtlDate",
+				"type": "datetime",
+				"precision": 23,
+				"scale": 3
+			}
+		],
+		"typeProperties": {
+			"schema": "ods",
+			"table": "HisseTradesSummary"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

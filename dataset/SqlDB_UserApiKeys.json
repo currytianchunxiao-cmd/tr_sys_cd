@@ -1,0 +1,66 @@
+{
+	"name": "SqlDB_UserApiKeys",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "SqlDB",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "Kripto/Source/SqlDB"
+		},
+		"annotations": [],
+		"type": "AzureSqlTable",
+		"schema": [
+			{
+				"name": "Id",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "UserId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "PublicKey",
+				"type": "nvarchar"
+			},
+			{
+				"name": "PrivateKey",
+				"type": "nvarchar"
+			},
+			{
+				"name": "IpAddress",
+				"type": "nvarchar"
+			},
+			{
+				"name": "Activation",
+				"type": "bit"
+			},
+			{
+				"name": "IsUsedByMobile",
+				"type": "bit"
+			},
+			{
+				"name": "BrokerId",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "Channel",
+				"type": "nvarchar"
+			},
+			{
+				"name": "CreatedDate",
+				"type": "datetime",
+				"precision": 23,
+				"scale": 3
+			}
+		],
+		"typeProperties": {
+			"schema": "dbo",
+			"table": "UserApiKeys"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

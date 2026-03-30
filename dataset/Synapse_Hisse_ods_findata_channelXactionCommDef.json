@@ -1,0 +1,47 @@
+{
+	"name": "Synapse_Hisse_ods_findata_channelXactionCommDef",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Synapse Hisse",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "AzureSqlDWTable",
+		"schema": [
+			{
+				"name": "channel_id",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "xaction_id",
+				"type": "decimal",
+				"precision": 3,
+				"scale": 0
+			},
+			{
+				"name": "min_comm_amt",
+				"type": "decimal",
+				"precision": 17,
+				"scale": 2
+			},
+			{
+				"name": "comm_rate",
+				"type": "decimal",
+				"precision": 15,
+				"scale": 7
+			},
+			{
+				"name": "EtlDate",
+				"type": "datetime",
+				"precision": 23,
+				"scale": 3
+			}
+		],
+		"typeProperties": {
+			"schema": "ods_findata",
+			"table": "channelXactionCommDef"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

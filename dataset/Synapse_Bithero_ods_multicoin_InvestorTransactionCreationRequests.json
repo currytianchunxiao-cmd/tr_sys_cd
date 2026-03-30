@@ -1,0 +1,96 @@
+{
+	"name": "Synapse_Bithero_ods_multicoin_InvestorTransactionCreationRequests",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Synapse BitHero",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "AzureSqlDWTable",
+		"schema": [
+			{
+				"name": "Id",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "UniqueTransactionId",
+				"type": "nvarchar"
+			},
+			{
+				"name": "UserId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "MkkRequestRef",
+				"type": "nvarchar"
+			},
+			{
+				"name": "Status",
+				"type": "tinyint",
+				"precision": 3
+			},
+			{
+				"name": "Type",
+				"type": "tinyint",
+				"precision": 3
+			},
+			{
+				"name": "DeclaredAt",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "RequestPayload",
+				"type": "nvarchar"
+			},
+			{
+				"name": "ErrorMessage",
+				"type": "nvarchar"
+			},
+			{
+				"name": "StatusCheckCount",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "Priority",
+				"type": "tinyint",
+				"precision": 3
+			},
+			{
+				"name": "CreatedBy",
+				"type": "nvarchar"
+			},
+			{
+				"name": "CreatedAt",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "UpdatedBy",
+				"type": "nvarchar"
+			},
+			{
+				"name": "UpdatedAt",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "MkkTransactionId",
+				"type": "uniqueidentifier"
+			},
+			{
+				"name": "EtlDate",
+				"type": "datetime",
+				"precision": 23,
+				"scale": 3
+			}
+		],
+		"typeProperties": {
+			"schema": "ods_multicoin",
+			"table": "InvestorTransactionCreationRequests"
+		}
+	}
+}

@@ -1,0 +1,16 @@
+{
+	"name": "DestinationDataset_8kb",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Synapse",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "AzureSqlDWTable",
+		"schema": [],
+		"typeProperties": {
+			"schema": "dbo",
+			"table": "ITBTC-34699"
+		}
+	}
+}

@@ -1,0 +1,215 @@
+{
+	"name": "PL_Model_SP_NetworkFees_Exec",
+	"properties": {
+		"activities": [
+			{
+				"name": "sp model_NetworkPaidFeesAll",
+				"type": "SqlPoolStoredProcedure",
+				"dependsOn": [
+					{
+						"activity": "LU_Tarih",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.01:30:00",
+					"retry": 2,
+					"retryIntervalInSeconds": 60,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"sqlPool": {
+					"referenceName": "sqlbtcturkprod",
+					"type": "SqlPoolReference"
+				},
+				"typeProperties": {
+					"storedProcedureName": "[model].[spNetworkPaidFeesAll]"
+				}
+			},
+			{
+				"name": "sp model_spPaidCollectedFee",
+				"type": "SqlPoolStoredProcedure",
+				"dependsOn": [
+					{
+						"activity": "sp model_NetworkPaidFeesAll",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.01:30:00",
+					"retry": 2,
+					"retryIntervalInSeconds": 60,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"sqlPool": {
+					"referenceName": "sqlbtcturkprod",
+					"type": "SqlPoolReference"
+				},
+				"typeProperties": {
+					"storedProcedureName": "[model].[spPaidCollectedFee]"
+				}
+			},
+			{
+				"name": "sp model_spFactCuzdanMutabakat",
+				"type": "SqlPoolStoredProcedure",
+				"dependsOn": [
+					{
+						"activity": "LU_Tarih",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.01:30:00",
+					"retry": 2,
+					"retryIntervalInSeconds": 60,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"sqlPool": {
+					"referenceName": "sqlbtcturkprod",
+					"type": "SqlPoolReference"
+				},
+				"typeProperties": {
+					"storedProcedureName": "[model].[spFactCuzdanMutabakat]",
+					"storedProcedureParameters": {
+						"beginDate": {
+							"value": {
+								"value": "@activity('LU_Tarih').output.firstRow.BeginDate",
+								"type": "Expression"
+							}
+						},
+						"endDate": {
+							"value": {
+								"value": "@activity('LU_Tarih').output.firstRow.EndDate",
+								"type": "Expression"
+							}
+						}
+					}
+				}
+			},
+			{
+				"name": "LU_Tarih",
+				"type": "Lookup",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.01:30:00",
+					"retry": 2,
+					"retryIntervalInSeconds": 60,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "AzureSqlSource",
+						"sqlReaderQuery": "select cast(getdate()-3 as date) BeginDate, cast(getdate() as date) EndDate",
+						"queryTimeout": "01:30:00",
+						"partitionOption": "None"
+					},
+					"dataset": {
+						"referenceName": "SqlDB_Currencies",
+						"type": "DatasetReference"
+					}
+				}
+			},
+			{
+				"name": "sp_prep_spNetworkPaidFeeAllTransactions",
+				"type": "SqlServerStoredProcedure",
+				"dependsOn": [
+					{
+						"activity": "LU_Tarih",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.01:30:00",
+					"retry": 2,
+					"retryIntervalInSeconds": 60,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"storedProcedureName": "[prep].[spNetworkPaidFeeAllTransactions]",
+					"storedProcedureParameters": {
+						"beginDate": {
+							"value": {
+								"value": "@activity('LU_Tarih').output.firstRow.BeginDate",
+								"type": "Expression"
+							}
+						},
+						"endDate": {
+							"value": {
+								"value": "@activity('LU_Tarih').output.firstRow.EndDate",
+								"type": "Expression"
+							}
+						}
+					}
+				},
+				"linkedServiceName": {
+					"referenceName": "Synapse",
+					"type": "LinkedServiceReference"
+				}
+			},
+			{
+				"name": "sp_model_spFactNetworkPaidAndCollectedFees",
+				"type": "SqlServerStoredProcedure",
+				"dependsOn": [
+					{
+						"activity": "sp_prep_spNetworkPaidFeeAllTransactions",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.01:30:00",
+					"retry": 2,
+					"retryIntervalInSeconds": 60,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"storedProcedureName": "[model].[spFactNetworkPaidAndCollectedFees]",
+					"storedProcedureParameters": {
+						"beginDate": {
+							"value": {
+								"value": "@activity('LU_Tarih').output.firstRow.BeginDate",
+								"type": "Expression"
+							}
+						},
+						"endDate": {
+							"value": {
+								"value": "@activity('LU_Tarih').output.firstRow.EndDate",
+								"type": "Expression"
+							}
+						}
+					}
+				},
+				"linkedServiceName": {
+					"referenceName": "Synapse",
+					"type": "LinkedServiceReference"
+				}
+			}
+		],
+		"folder": {
+			"name": "Kripto"
+		},
+		"annotations": [],
+		"lastPublishTime": "2023-07-26T13:06:12Z"
+	},
+	"type": "Microsoft.Synapse/workspaces/pipelines"
+}

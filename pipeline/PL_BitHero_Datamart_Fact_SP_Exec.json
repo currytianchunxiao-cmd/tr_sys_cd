@@ -1,0 +1,81 @@
+{
+    "name": "PL_BitHero_Datamart_Fact_SP_Exec",
+    "properties": {
+        "activities": [
+            {
+                "name": "LU_Tarih",
+                "type": "Lookup",
+                "dependsOn": [],
+                "policy": {
+                    "timeout": "0.01:30:00",
+                    "retry": 2,
+                    "retryIntervalInSeconds": 60,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "source": {
+                        "type": "AzureSqlSource",
+                        "sqlReaderQuery": "select cast(getdate()-3 as date) BeginDate, cast(getdate() as date) EndDate",
+                        "queryTimeout": "01:30:00",
+                        "partitionOption": "None"
+                    },
+                    "dataset": {
+                        "referenceName": "SqlDB_Currencies",
+                        "type": "DatasetReference"
+                    }
+                }
+            },
+            {
+                "name": "datamart_spFactFirstTimeTrade",
+                "type": "SqlPoolStoredProcedure",
+                "dependsOn": [
+                    {
+                        "activity": "LU_Tarih",
+                        "dependencyConditions": [
+                            "Succeeded"
+                        ]
+                    }
+                ],
+                "policy": {
+                    "timeout": "0.01:30:00",
+                    "retry": 2,
+                    "retryIntervalInSeconds": 30,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "sqlPool": {
+                    "referenceName": "sqlbitheroprod",
+                    "type": "SqlPoolReference"
+                },
+                "typeProperties": {
+                    "storedProcedureName": "[datamart].[spFactFirstTimeTrade]",
+                    "storedProcedureParameters": {
+                        "BeginDate": {
+                            "value": {
+                                "value": "@activity('LU_Tarih').output.firstRow.BeginDate",
+                                "type": "Expression"
+                            },
+                            "type": "Datetime"
+                        },
+                        "EndDate": {
+                            "value": {
+                                "value": "@activity('LU_Tarih').output.firstRow.EndDate",
+                                "type": "Expression"
+                            },
+                            "type": "Datetime"
+                        }
+                    }
+                }
+            }
+        ],
+        "folder": {
+            "name": "BitHero"
+        },
+        "annotations": [],
+        "lastPublishTime": "2024-04-29T12:47:25Z"
+    },
+    "type": "Microsoft.Synapse/workspaces/pipelines"
+}

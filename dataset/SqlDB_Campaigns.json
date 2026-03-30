@@ -1,0 +1,160 @@
+{
+	"name": "SqlDB_Campaigns",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "SqlDB",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "Kripto/Source/SqlDB"
+		},
+		"annotations": [],
+		"type": "AzureSqlTable",
+		"schema": [
+			{
+				"name": "Id",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "BrokerId",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "Name",
+				"type": "nvarchar"
+			},
+			{
+				"name": "CampaignType",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "CouponType",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "Status",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "CouponCode",
+				"type": "nvarchar"
+			},
+			{
+				"name": "CouponPrefix",
+				"type": "nvarchar"
+			},
+			{
+				"name": "CouponCount",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "StartDate",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "EndDate",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "Channel",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "TermsOfUse",
+				"type": "nvarchar"
+			},
+			{
+				"name": "CouponDiscountPercentage",
+				"type": "decimal",
+				"precision": 18,
+				"scale": 4
+			},
+			{
+				"name": "CouponDiscountAmount",
+				"type": "decimal",
+				"precision": 28,
+				"scale": 16
+			},
+			{
+				"name": "CouponDiscountThreshold",
+				"type": "decimal",
+				"precision": 28,
+				"scale": 16
+			},
+			{
+				"name": "CouponAvailabilityPeriodDays",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "CouponAvailabilityPeriodHours",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "Pairs",
+				"type": "nvarchar"
+			},
+			{
+				"name": "AssetCurrencyId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "AssetAmount",
+				"type": "decimal",
+				"precision": 28,
+				"scale": 16
+			},
+			{
+				"name": "AssetCampaignAllowMultiUsage",
+				"type": "bit"
+			},
+			{
+				"name": "AssetCampaignDescription",
+				"type": "nvarchar"
+			},
+			{
+				"name": "ApprovedBy",
+				"type": "nvarchar"
+			},
+			{
+				"name": "ApprovedDate",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "CreatedBy",
+				"type": "nvarchar"
+			},
+			{
+				"name": "CreatedDate",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "UpdatedBy",
+				"type": "nvarchar"
+			},
+			{
+				"name": "UpdatedDate",
+				"type": "datetime2",
+				"scale": 7
+			}
+		],
+		"typeProperties": {
+			"schema": "dbo",
+			"table": "Campaigns"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

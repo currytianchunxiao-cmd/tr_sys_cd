@@ -1,0 +1,94 @@
+{
+	"name": "Kripto_SqlDb_CryptoWallet_CryptoAddresses",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "jirxpaehk9_CryptoWalletServiceLive",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "SqlServerTable",
+		"schema": [
+			{
+				"name": "Id",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "AssetId",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "BrokerId",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "Address",
+				"type": "nvarchar"
+			},
+			{
+				"name": "ConfidentialAddress",
+				"type": "nvarchar"
+			},
+			{
+				"name": "BrokerReference",
+				"type": "nvarchar"
+			},
+			{
+				"name": "IsUsedBefore",
+				"type": "bit"
+			},
+			{
+				"name": "AddressType",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "Index",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "Script",
+				"type": "nvarchar"
+			},
+			{
+				"name": "IsDeleted",
+				"type": "bit"
+			},
+			{
+				"name": "PubKeyType",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "Network",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "WalletId",
+				"type": "nvarchar"
+			},
+			{
+				"name": "RowVersion",
+				"type": "timestamp"
+			},
+			{
+				"name": "BrokerWalletId",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "StakingRole",
+				"type": "int",
+				"precision": 10
+			}
+		],
+		"typeProperties": {
+			"schema": "dbo",
+			"table": "CryptoAddresses"
+		}
+	}
+}

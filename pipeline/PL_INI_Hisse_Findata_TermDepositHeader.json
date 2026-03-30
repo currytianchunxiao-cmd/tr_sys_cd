@@ -1,0 +1,435 @@
+{
+    "name": "PL_INI_Hisse_Findata_TermDepositHeader",
+    "properties": {
+        "activities": [
+            {
+                "name": "ods_findata_TermDepositHeader",
+                "type": "Copy",
+                "dependsOn": [],
+                "policy": {
+                    "timeout": "0.01:30:00",
+                    "retry": 2,
+                    "retryIntervalInSeconds": 60,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "source": {
+                        "type": "SqlServerSource",
+                        "additionalColumns": [
+                            {
+                                "name": "EtlDate",
+                                "value": {
+                                    "value": "@addhours(utcnow(),3)",
+                                    "type": "Expression"
+                                }
+                            }
+                        ],
+                        "queryTimeout": "01:30:00",
+                        "partitionOption": "None"
+                    },
+                    "sink": {
+                        "type": "SqlDWSink",
+                        "preCopyScript": "truncate table [ods_findata].[TermDepositHeader]",
+                        "writeBehavior": "Insert",
+                        "sqlWriterUseTableLock": false,
+                        "disableMetricsCollection": false
+                    },
+                    "enableStaging": false,
+                    "translator": {
+                        "type": "TabularTranslator",
+                        "mappings": [
+                            {
+                                "source": {
+                                    "name": "termDepositId",
+                                    "type": "Int32",
+                                    "physicalType": "int"
+                                },
+                                "sink": {
+                                    "name": "termDepositId",
+                                    "type": "Int32",
+                                    "physicalType": "int"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "depositDate",
+                                    "type": "DateTime",
+                                    "physicalType": "smalldatetime"
+                                },
+                                "sink": {
+                                    "name": "depositDate",
+                                    "type": "DateTime",
+                                    "physicalType": "smalldatetime"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "returnDate",
+                                    "type": "DateTime",
+                                    "physicalType": "smalldatetime"
+                                },
+                                "sink": {
+                                    "name": "returnDate",
+                                    "type": "DateTime",
+                                    "physicalType": "smalldatetime"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "tDate",
+                                    "type": "DateTime",
+                                    "physicalType": "smalldatetime"
+                                },
+                                "sink": {
+                                    "name": "tDate",
+                                    "type": "DateTime",
+                                    "physicalType": "smalldatetime"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "depositTime",
+                                    "type": "DateTime",
+                                    "physicalType": "smalldatetime"
+                                },
+                                "sink": {
+                                    "name": "depositTime",
+                                    "type": "DateTime",
+                                    "physicalType": "smalldatetime"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "portfolioType",
+                                    "type": "Int32",
+                                    "physicalType": "int"
+                                },
+                                "sink": {
+                                    "name": "portfolioType",
+                                    "type": "Int32",
+                                    "physicalType": "int"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "bankCustomerRelation",
+                                    "type": "Int32",
+                                    "physicalType": "int"
+                                },
+                                "sink": {
+                                    "name": "bankCustomerRelation",
+                                    "type": "Int32",
+                                    "physicalType": "int"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "bankAccNo",
+                                    "type": "String",
+                                    "physicalType": "varchar"
+                                },
+                                "sink": {
+                                    "name": "bankAccNo",
+                                    "type": "String",
+                                    "physicalType": "varchar"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "cashType",
+                                    "type": "Int32",
+                                    "physicalType": "int"
+                                },
+                                "sink": {
+                                    "name": "cashType",
+                                    "type": "Int32",
+                                    "physicalType": "int"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "returnType",
+                                    "type": "Int32",
+                                    "physicalType": "int"
+                                },
+                                "sink": {
+                                    "name": "returnType",
+                                    "type": "Int32",
+                                    "physicalType": "int"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "returnRate",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 10,
+                                    "precision": 20
+                                },
+                                "sink": {
+                                    "name": "returnRate",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 10,
+                                    "precision": 20
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "interestRate",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 10,
+                                    "precision": 15
+                                },
+                                "sink": {
+                                    "name": "interestRate",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 10,
+                                    "precision": 15
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "customerInterestRate",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 10,
+                                    "precision": 15
+                                },
+                                "sink": {
+                                    "name": "customerInterestRate",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 10,
+                                    "precision": 15
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "stopageRate",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 10,
+                                    "precision": 20
+                                },
+                                "sink": {
+                                    "name": "stopageRate",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 10,
+                                    "precision": 20
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "totalDepositAmount",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 2,
+                                    "precision": 17
+                                },
+                                "sink": {
+                                    "name": "totalDepositAmount",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 2,
+                                    "precision": 17
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "totalGrossReturnAmount",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 2,
+                                    "precision": 17
+                                },
+                                "sink": {
+                                    "name": "totalGrossReturnAmount",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 2,
+                                    "precision": 17
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "totalCalculatedReturnAmount",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 2,
+                                    "precision": 17
+                                },
+                                "sink": {
+                                    "name": "totalCalculatedReturnAmount",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 2,
+                                    "precision": 17
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "totalStopageAmount",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 2,
+                                    "precision": 17
+                                },
+                                "sink": {
+                                    "name": "totalStopageAmount",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 2,
+                                    "precision": 17
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "totalInterestAmount",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 2,
+                                    "precision": 17
+                                },
+                                "sink": {
+                                    "name": "totalInterestAmount",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 2,
+                                    "precision": 17
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "customerToInstitutionAmount",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 2,
+                                    "precision": 17
+                                },
+                                "sink": {
+                                    "name": "customerToInstitutionAmount",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 2,
+                                    "precision": 17
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "daysInAYear",
+                                    "type": "Int32",
+                                    "physicalType": "int"
+                                },
+                                "sink": {
+                                    "name": "daysInAYear",
+                                    "type": "Int32",
+                                    "physicalType": "int"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "profitPreference",
+                                    "type": "Int32",
+                                    "physicalType": "int"
+                                },
+                                "sink": {
+                                    "name": "profitPreference",
+                                    "type": "Int32",
+                                    "physicalType": "int"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "status",
+                                    "type": "Int16",
+                                    "physicalType": "smallint"
+                                },
+                                "sink": {
+                                    "name": "status",
+                                    "type": "Int16",
+                                    "physicalType": "smallint"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "userId",
+                                    "type": "Int32",
+                                    "physicalType": "int"
+                                },
+                                "sink": {
+                                    "name": "userId",
+                                    "type": "Int32",
+                                    "physicalType": "int"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "updateDate",
+                                    "type": "DateTime",
+                                    "physicalType": "smalldatetime"
+                                },
+                                "sink": {
+                                    "name": "updateDate",
+                                    "type": "DateTime",
+                                    "physicalType": "smalldatetime"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "version",
+                                    "type": "Int32",
+                                    "physicalType": "int"
+                                },
+                                "sink": {
+                                    "name": "version",
+                                    "type": "Int32",
+                                    "physicalType": "int"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "EtlDate",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "EtlDate",
+                                    "type": "DateTime",
+                                    "physicalType": "datetime"
+                                }
+                            }
+                        ],
+                        "typeConversion": true,
+                        "typeConversionSettings": {
+                            "allowDataTruncation": true,
+                            "treatBooleanAsNumber": false
+                        }
+                    }
+                },
+                "inputs": [
+                    {
+                        "referenceName": "Elya_SqlDb_Findata_TermDepositHeader",
+                        "type": "DatasetReference"
+                    }
+                ],
+                "outputs": [
+                    {
+                        "referenceName": "Synapse_Hisse_ods_findata_TermDepositHeader",
+                        "type": "DatasetReference"
+                    }
+                ]
+            }
+        ],
+        "folder": {
+            "name": "Hisse/InitialODS"
+        },
+        "annotations": [],
+        "lastPublishTime": "2024-06-13T12:08:41Z"
+    },
+    "type": "Microsoft.Synapse/workspaces/pipelines"
+}

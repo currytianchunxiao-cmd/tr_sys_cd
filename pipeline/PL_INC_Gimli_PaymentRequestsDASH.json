@@ -1,0 +1,598 @@
+{
+	"name": "PL_INC_Gimli_PaymentRequestsDASH",
+	"properties": {
+		"activities": [
+			{
+				"name": "OldWaterMark",
+				"type": "Lookup",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.01:30:00",
+					"retry": 2,
+					"retryIntervalInSeconds": 60,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "SqlDWSource",
+						"sqlReaderQuery": "select TableName,LastLoadingDate from dbo.WaterMarkTable where TableName = 'GimliPaymentRequestsDASH'",
+						"queryTimeout": "01:30:00",
+						"partitionOption": "None"
+					},
+					"dataset": {
+						"referenceName": "Synapse_WaterMarkTable",
+						"type": "DatasetReference"
+					}
+				}
+			},
+			{
+				"name": "NewWaterMark",
+				"type": "Lookup",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.01:30:00",
+					"retry": 2,
+					"retryIntervalInSeconds": 60,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "SqlDWSource",
+						"sqlReaderQuery": "select GETDATE() NewLoadingDate",
+						"queryTimeout": "01:30:00",
+						"partitionOption": "None"
+					},
+					"dataset": {
+						"referenceName": "Synapse_WaterMarkTable",
+						"type": "DatasetReference"
+					}
+				}
+			},
+			{
+				"name": "Update WaterMarkTable",
+				"type": "SqlServerStoredProcedure",
+				"dependsOn": [
+					{
+						"activity": "ods_gimli PaymentRequestsDASH",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.01:30:00",
+					"retry": 2,
+					"retryIntervalInSeconds": 60,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"storedProcedureName": "[dbo].[spUpdateWatermark]",
+					"storedProcedureParameters": {
+						"lastLoadingDate": {
+							"value": {
+								"value": "@{activity('NewWaterMark').output.firstRow.NewLoadingDate}",
+								"type": "Expression"
+							},
+							"type": "DateTime"
+						},
+						"tableName": {
+							"value": {
+								"value": "@{activity('OldWaterMark').output.firstRow.TableName}",
+								"type": "Expression"
+							},
+							"type": "String"
+						}
+					}
+				},
+				"linkedServiceName": {
+					"referenceName": "Synapse",
+					"type": "LinkedServiceReference"
+				}
+			},
+			{
+				"name": "stg_GimliPaymentRequestsDASH",
+				"type": "Copy",
+				"dependsOn": [
+					{
+						"activity": "OldWaterMark",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					},
+					{
+						"activity": "NewWaterMark",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.01:30:00",
+					"retry": 2,
+					"retryIntervalInSeconds": 60,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "SqlServerSource",
+						"sqlReaderQuery": {
+							"value": "SELECT [Id]\n      ,[BrokerId]\n      ,[AssetId]\n      ,[ReceiverAddress]\n      ,[BrokerReference]\n      ,[Amount]\n      ,[TransactionHash]\n      ,[NotificationDone]\n      ,[IsSpent]\n      ,[Nonce]\n      ,[Status]\n      ,[CreateDate]\n      ,[UpdatedDate]\n      ,[IsDeleted]\n      ,[Notice]\n      ,[Fee]\n      ,[BrokerWalletId]\n  FROM [dbo].[PaymentRequests]\n  where ([UpdatedDate] <= '@{activity('NewWaterMark').output.firstRow.NewLoadingDate}' \n   and [UpdatedDate] > '@{activity('OldWaterMark').output.firstRow.LastLoadingDate}' )",
+							"type": "Expression"
+						},
+						"queryTimeout": "01:30:00",
+						"partitionOption": "None"
+					},
+					"sink": {
+						"type": "SqlDWSink",
+						"preCopyScript": "TRUNCATE table [staging].[GimliPaymentRequestsDASH];",
+						"allowPolyBase": true,
+						"polyBaseSettings": {
+							"rejectValue": 0,
+							"rejectType": "value",
+							"useTypeDefault": true
+						},
+						"disableMetricsCollection": false
+					},
+					"enableStaging": true,
+					"stagingSettings": {
+						"linkedServiceName": {
+							"referenceName": "AzureDataLakeStorage_Btcturk",
+							"type": "LinkedServiceReference"
+						},
+						"path": "polybase",
+						"enableCompression": true
+					},
+					"translator": {
+						"type": "TabularTranslator",
+						"mappings": [
+							{
+								"source": {
+									"name": "Id",
+									"type": "Int64"
+								},
+								"sink": {
+									"name": "Id",
+									"type": "Int64"
+								}
+							},
+							{
+								"source": {
+									"name": "BrokerId",
+									"type": "Int32"
+								},
+								"sink": {
+									"name": "BrokerId",
+									"type": "Int32"
+								}
+							},
+							{
+								"source": {
+									"name": "AssetId",
+									"type": "Int32"
+								},
+								"sink": {
+									"name": "AssetId",
+									"type": "Int32"
+								}
+							},
+							{
+								"source": {
+									"name": "ReceiverAddress",
+									"type": "String"
+								},
+								"sink": {
+									"name": "ReceiverAddress",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "BrokerReference",
+									"type": "String"
+								},
+								"sink": {
+									"name": "BrokerReference",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "Amount",
+									"type": "Decimal"
+								},
+								"sink": {
+									"name": "Amount",
+									"type": "Decimal"
+								}
+							},
+							{
+								"source": {
+									"name": "TransactionHash",
+									"type": "String"
+								},
+								"sink": {
+									"name": "TransactionHash",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "NotificationDone",
+									"type": "Boolean"
+								},
+								"sink": {
+									"name": "NotificationDone",
+									"type": "Boolean"
+								}
+							},
+							{
+								"source": {
+									"name": "IsSpent",
+									"type": "Boolean"
+								},
+								"sink": {
+									"name": "IsSpent",
+									"type": "Boolean"
+								}
+							},
+							{
+								"source": {
+									"name": "Nonce",
+									"type": "Int64"
+								},
+								"sink": {
+									"name": "Nonce",
+									"type": "Int64"
+								}
+							},
+							{
+								"source": {
+									"name": "Status",
+									"type": "Int32"
+								},
+								"sink": {
+									"name": "Status",
+									"type": "Int32"
+								}
+							},
+							{
+								"source": {
+									"name": "CreateDate",
+									"type": "DateTime"
+								},
+								"sink": {
+									"name": "CreateDate",
+									"type": "DateTime"
+								}
+							},
+							{
+								"source": {
+									"name": "UpdatedDate",
+									"type": "DateTime"
+								},
+								"sink": {
+									"name": "UpdatedDate",
+									"type": "DateTime"
+								}
+							},
+							{
+								"source": {
+									"name": "IsDeleted",
+									"type": "Boolean"
+								},
+								"sink": {
+									"name": "IsDeleted",
+									"type": "Boolean"
+								}
+							},
+							{
+								"source": {
+									"name": "Notice",
+									"type": "String"
+								},
+								"sink": {
+									"name": "Notice",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "Fee",
+									"type": "Decimal"
+								},
+								"sink": {
+									"name": "Fee",
+									"type": "Decimal"
+								}
+							},
+							{
+								"source": {
+									"name": "BrokerWalletId",
+									"type": "Int32"
+								},
+								"sink": {
+									"name": "BrokerWalletId",
+									"type": "Int32"
+								}
+							}
+						]
+					}
+				},
+				"inputs": [
+					{
+						"referenceName": "Kripto_SqlDb_CryptoWallet_Gimli_PaymentRequests",
+						"type": "DatasetReference"
+					}
+				],
+				"outputs": [
+					{
+						"referenceName": "Synapse_staging_GimliPaymentRequestsDASH",
+						"type": "DatasetReference"
+					}
+				]
+			},
+			{
+				"name": "ods_gimli PaymentRequestsDASH",
+				"type": "Copy",
+				"dependsOn": [
+					{
+						"activity": "stg_GimliPaymentRequestsDASH",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.01:30:00",
+					"retry": 2,
+					"retryIntervalInSeconds": 60,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "SqlDWSource",
+						"additionalColumns": [
+							{
+								"name": "EtlDate",
+								"value": {
+									"value": "@addhours(utcnow(),3)",
+									"type": "Expression"
+								}
+							}
+						],
+						"queryTimeout": "01:30:00",
+						"partitionOption": "None"
+					},
+					"sink": {
+						"type": "SqlDWSink",
+						"preCopyScript": "DELETE\nFROM ods_gimli.[PaymentRequestsDASH]\nwhere id in (select id from [staging].[GimliPaymentRequestsDASH])",
+						"allowCopyCommand": true,
+						"disableMetricsCollection": false
+					},
+					"enableStaging": true,
+					"stagingSettings": {
+						"linkedServiceName": {
+							"referenceName": "AzureDataLakeStorage_Btcturk",
+							"type": "LinkedServiceReference"
+						},
+						"path": "polybase",
+						"enableCompression": true
+					},
+					"translator": {
+						"type": "TabularTranslator",
+						"mappings": [
+							{
+								"source": {
+									"name": "Id",
+									"type": "Int64"
+								},
+								"sink": {
+									"name": "Id",
+									"type": "Int64"
+								}
+							},
+							{
+								"source": {
+									"name": "BrokerId",
+									"type": "Int32"
+								},
+								"sink": {
+									"name": "BrokerId",
+									"type": "Int32"
+								}
+							},
+							{
+								"source": {
+									"name": "AssetId",
+									"type": "Int32"
+								},
+								"sink": {
+									"name": "AssetId",
+									"type": "Int32"
+								}
+							},
+							{
+								"source": {
+									"name": "ReceiverAddress",
+									"type": "String"
+								},
+								"sink": {
+									"name": "ReceiverAddress",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "BrokerReference",
+									"type": "String"
+								},
+								"sink": {
+									"name": "BrokerReference",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "Amount",
+									"type": "Decimal"
+								},
+								"sink": {
+									"name": "Amount",
+									"type": "Decimal"
+								}
+							},
+							{
+								"source": {
+									"name": "TransactionHash",
+									"type": "String"
+								},
+								"sink": {
+									"name": "TransactionHash",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "NotificationDone",
+									"type": "Boolean"
+								},
+								"sink": {
+									"name": "NotificationDone",
+									"type": "Boolean"
+								}
+							},
+							{
+								"source": {
+									"name": "IsSpent",
+									"type": "Boolean"
+								},
+								"sink": {
+									"name": "IsSpent",
+									"type": "Boolean"
+								}
+							},
+							{
+								"source": {
+									"name": "Nonce",
+									"type": "Int64"
+								},
+								"sink": {
+									"name": "Nonce",
+									"type": "Int64"
+								}
+							},
+							{
+								"source": {
+									"name": "Status",
+									"type": "Int32"
+								},
+								"sink": {
+									"name": "Status",
+									"type": "Int32"
+								}
+							},
+							{
+								"source": {
+									"name": "CreateDate",
+									"type": "DateTime"
+								},
+								"sink": {
+									"name": "CreateDate",
+									"type": "DateTime"
+								}
+							},
+							{
+								"source": {
+									"name": "UpdatedDate",
+									"type": "DateTime"
+								},
+								"sink": {
+									"name": "UpdatedDate",
+									"type": "DateTime"
+								}
+							},
+							{
+								"source": {
+									"name": "IsDeleted",
+									"type": "Boolean"
+								},
+								"sink": {
+									"name": "IsDeleted",
+									"type": "Boolean"
+								}
+							},
+							{
+								"source": {
+									"name": "Notice",
+									"type": "String"
+								},
+								"sink": {
+									"name": "Notice",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "Fee",
+									"type": "Decimal"
+								},
+								"sink": {
+									"name": "Fee",
+									"type": "Decimal"
+								}
+							},
+							{
+								"source": {
+									"name": "BrokerWalletId",
+									"type": "Int32"
+								},
+								"sink": {
+									"name": "BrokerWalletId",
+									"type": "Int32"
+								}
+							},
+							{
+								"source": {
+									"name": "EtlDate",
+									"type": "String"
+								},
+								"sink": {
+									"name": "EtlDate",
+									"type": "DateTime"
+								}
+							}
+						]
+					}
+				},
+				"inputs": [
+					{
+						"referenceName": "Synapse_staging_GimliPaymentRequestsDASH",
+						"type": "DatasetReference"
+					}
+				],
+				"outputs": [
+					{
+						"referenceName": "Synapse_ods_gimli_PaymentRequestsDASH",
+						"type": "DatasetReference"
+					}
+				]
+			}
+		],
+		"folder": {
+			"name": "Kripto/IncrementalData"
+		},
+		"annotations": [],
+		"lastPublishTime": "2023-07-26T13:01:44Z"
+	},
+	"type": "Microsoft.Synapse/workspaces/pipelines"
+}

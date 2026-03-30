@@ -1,0 +1,60 @@
+{
+	"name": "BitHero_SqlDb_Kyc_IdentityVerificationResults",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "BitHero_SqlDb_MultiCoin",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "BitHero/Source/BitHero_SqlDb_Kyc"
+		},
+		"annotations": [],
+		"type": "SqlServerTable",
+		"schema": [
+			{
+				"name": "Id",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "IdentityVerificationId",
+				"type": "varchar"
+			},
+			{
+				"name": "UserId",
+				"type": "nvarchar"
+			},
+			{
+				"name": "ProviderResult",
+				"type": "nvarchar"
+			},
+			{
+				"name": "Status",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "CreatedAt",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "CreatedBy",
+				"type": "nvarchar"
+			},
+			{
+				"name": "IpAddress",
+				"type": "nvarchar"
+			},
+			{
+				"name": "UnequalFields",
+				"type": "nvarchar"
+			}
+		],
+		"typeProperties": {
+			"schema": "kyc",
+			"table": "IdentityVerificationResults"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

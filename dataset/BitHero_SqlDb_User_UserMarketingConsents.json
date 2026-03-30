@@ -1,0 +1,66 @@
+{
+	"name": "BitHero_SqlDb_User_UserMarketingConsents",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "BitHero_SqlDb_MultiCoin",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "BitHero/Source/BitHero_SqlDb_User"
+		},
+		"annotations": [],
+		"type": "SqlServerTable",
+		"schema": [
+			{
+				"name": "Id",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "UserId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "Source",
+				"type": "nvarchar"
+			},
+			{
+				"name": "MarketingConsent",
+				"type": "nvarchar"
+			},
+			{
+				"name": "AgreementId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "IsDeleted",
+				"type": "bit"
+			},
+			{
+				"name": "CreatedBy",
+				"type": "nvarchar"
+			},
+			{
+				"name": "CreatedAt",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "UpdatedBy",
+				"type": "nvarchar"
+			},
+			{
+				"name": "UpdatedAt",
+				"type": "datetime2",
+				"scale": 7
+			}
+		],
+		"typeProperties": {
+			"schema": "user",
+			"table": "UserMarketingConsents"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

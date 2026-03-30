@@ -1,0 +1,48 @@
+{
+	"name": "Synapse_Hisse_ods_findata_FeatureType",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Synapse Hisse",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "AzureSqlDWTable",
+		"schema": [
+			{
+				"name": "featureTypeId",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "featureMainTypeId",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "description",
+				"type": "varchar"
+			},
+			{
+				"name": "xactionId",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "status",
+				"type": "smallint",
+				"precision": 5
+			},
+			{
+				"name": "EtlDate",
+				"type": "datetime",
+				"precision": 23,
+				"scale": 3
+			}
+		],
+		"typeProperties": {
+			"schema": "ods_findata",
+			"table": "FeatureType"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

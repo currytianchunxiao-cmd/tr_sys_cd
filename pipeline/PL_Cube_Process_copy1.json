@@ -1,0 +1,58 @@
+{
+    "name": "PL_Cube_Process_copy1",
+    "properties": {
+        "activities": [
+            {
+                "name": "Dim_Tables",
+                "type": "ExecutePipeline",
+                "dependsOn": [],
+                "policy": {
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "pipeline": {
+                        "referenceName": "PL_AAS_Process",
+                        "type": "PipelineReference"
+                    },
+                    "waitOnCompletion": true,
+                    "parameters": {
+                        "ProcessScript": "{ \"Type\": \"Full\", \"CommitMode\": \"transactional\", \"MaxParallelism\": 2, \"RetryCount\": 2,  \"objects\": [\n{         \"database\": \"BTCTabular\",         \"table\": \"DimBalanceType\"       },\n{         \"database\": \"BTCTabular\",         \"table\": \"DimChannel\"       },\n{         \"database\": \"BTCTabular\",         \"table\": \"DimCurrencies\"       },\n{         \"database\": \"BTCTabular\",         \"table\": \"DimDate\"       },\n{         \"database\": \"BTCTabular\",         \"table\": \"DimDenominator\"       },\n{         \"database\": \"BTCTabular\",         \"table\": \"DimDepositWithdrawal\"       },\n{         \"database\": \"BTCTabular\",         \"table\": \"DimOrderType\"       },\n{         \"database\": \"BTCTabular\",         \"table\": \"DimPairs\"       },\n{         \"database\": \"BTCTabular\",         \"table\": \"DimTopnParameters\"       },\n{         \"database\": \"BTCTabular\",         \"table\": \"DimUsers\"       },\n{         \"database\": \"BTCTabular\",         \"table\": \"FactDailyBankTransactions\"       },\n{         \"database\": \"BTCTabular\",         \"table\": \"FactFirstTimeDepositWithdrawelUserList\"       },\n{        \"database\": \"BTCTabular\",       \"table\": \"AveragePairPrices\"      },\n{        \"database\": \"BTCTabular\",        \"table\": \"CryptoTradingValue\"      },\n{        \"database\": \"BTCTabular\",        \"table\": \"FactCryptoFeeAndTax\"      },\n{        \"database\": \"BTCTabular\",        \"table\": \"FactUserSellRemainder\"      },\n{        \"database\": \"BTCTabular\",        \"table\": \"FactKolayOrdersAnalysis\"      },\n{        \"database\": \"BTCTabular\",        \"table\": \"FactNetworkPaidFees\"      },\n{        \"database\": \"BTCTabular\",        \"table\": \"FinanceBudget\"      },\n{        \"database\": \"BTCTabular\",        \"table\": \"CollectedFees\"      },\n{        \"database\": \"BTCTabular\",        \"table\": \"FactBasicStandingOrdersView\"      },\n{        \"database\": \"BTCTabular\",        \"table\": \"UserCampaignCoupons\"      },\n{         \"database\": \"BTCTabular\",         \"table\": \"refresh_date\"       }     ] }"
+                    }
+                }
+            },
+            {
+                "name": "FactBalances",
+                "type": "ExecutePipeline",
+                "dependsOn": [
+                    {
+                        "activity": "Dim_Tables",
+                        "dependencyConditions": [
+                            "Succeeded"
+                        ]
+                    }
+                ],
+                "policy": {
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "pipeline": {
+                        "referenceName": "PL_AAS_Process",
+                        "type": "PipelineReference"
+                    },
+                    "waitOnCompletion": true,
+                    "parameters": {
+                        "ProcessScript": "{ \"Type\": \"full\", \"CommitMode\": \"transactional\", \"MaxParallelism\": 5, \"RetryCount\": 2,  \"objects\": [\n      {\n        \"database\": \"BTCTabular\",\n        \"table\": \"FactBalances\"\n      }\n    ] \n}"
+                    }
+                }
+            }
+        ],
+        "folder": {
+            "name": "Kripto"
+        },
+        "annotations": [],
+        "lastPublishTime": "2023-07-26T12:58:02Z"
+    },
+    "type": "Microsoft.Synapse/workspaces/pipelines"
+}

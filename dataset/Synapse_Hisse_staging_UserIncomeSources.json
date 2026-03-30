@@ -1,0 +1,50 @@
+{
+	"name": "Synapse_Hisse_staging_UserIncomeSources",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Synapse Hisse",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "Hisse/Target/Synapse_Hisse_staging"
+		},
+		"annotations": [],
+		"type": "AzureSqlDWTable",
+		"schema": [
+			{
+				"name": "Id",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "UserFinancialStatementId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "IncomeSourceId",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "IsDeleted",
+				"type": "bit"
+			},
+			{
+				"name": "CreatedAt",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "UpdatedAt",
+				"type": "datetime2",
+				"scale": 7
+			}
+		],
+		"typeProperties": {
+			"schema": "staging",
+			"table": "UserIncomeSources"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

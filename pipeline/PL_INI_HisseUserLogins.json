@@ -1,0 +1,134 @@
+{
+	"name": "PL_INI_HisseUserLogins",
+	"properties": {
+		"activities": [
+			{
+				"name": "ods_hisse_UserLogins",
+				"type": "Copy",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.01:30:00",
+					"retry": 2,
+					"retryIntervalInSeconds": 60,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "SqlServerSource",
+						"additionalColumns": [
+							{
+								"name": "EtlDate",
+								"value": {
+									"value": "@addhours(utcnow(),3)",
+									"type": "Expression"
+								}
+							}
+						],
+						"queryTimeout": "01:30:00",
+						"partitionOption": "None"
+					},
+					"sink": {
+						"type": "SqlDWSink",
+						"preCopyScript": "truncate table [ods_hisse].[UserLogins]",
+						"allowCopyCommand": true,
+						"disableMetricsCollection": false
+					},
+					"enableStaging": true,
+					"stagingSettings": {
+						"linkedServiceName": {
+							"referenceName": "AzureDataLakeStorage_Btcturk",
+							"type": "LinkedServiceReference"
+						},
+						"path": "polybase",
+						"enableCompression": true
+					},
+					"translator": {
+						"type": "TabularTranslator",
+						"mappings": [
+							{
+								"source": {
+									"name": "LoginProvider",
+									"type": "String"
+								},
+								"sink": {
+									"name": "LoginProvider",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "ProviderKey",
+									"type": "String"
+								},
+								"sink": {
+									"name": "ProviderKey",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "ProviderDisplayName",
+									"type": "String"
+								},
+								"sink": {
+									"name": "ProviderDisplayName",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "UserId",
+									"type": "Int64"
+								},
+								"sink": {
+									"name": "UserId",
+									"type": "Int64"
+								}
+							},
+							{
+								"source": {
+									"name": "EtlDate",
+									"type": "String"
+								},
+								"sink": {
+									"name": "EtlDate",
+									"type": "DateTime"
+								}
+							},
+							{
+								"source": {
+									"name": "ConsentSource",
+									"type": "Int32"
+								},
+								"sink": {
+									"name": "ConsentSource",
+									"type": "Int32"
+								}
+							}
+						]
+					}
+				},
+				"inputs": [
+					{
+						"referenceName": "Elya_SqlDb_User_UserLogins",
+						"type": "DatasetReference"
+					}
+				],
+				"outputs": [
+					{
+						"referenceName": "Synapse_ods_hisse_UserLogins",
+						"type": "DatasetReference"
+					}
+				]
+			}
+		],
+		"folder": {
+			"name": "Kripto/InitialODSData"
+		},
+		"annotations": [],
+		"lastPublishTime": "2024-06-04T13:50:48Z"
+	},
+	"type": "Microsoft.Synapse/workspaces/pipelines"
+}

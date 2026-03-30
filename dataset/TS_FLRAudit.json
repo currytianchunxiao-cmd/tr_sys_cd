@@ -1,0 +1,19 @@
+{
+	"name": "TS_FLRAudit",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "traderbtcaccounting",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "Kripto/Source/Audit Table Storage"
+		},
+		"annotations": [],
+		"type": "AzureTable",
+		"schema": [],
+		"typeProperties": {
+			"tableName": "FlareAudit"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

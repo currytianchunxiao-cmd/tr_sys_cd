@@ -1,0 +1,348 @@
+{
+	"name": "Synapse_ods_InfosetRooms",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Synapse",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "Kripto/Target/Synapse_ods"
+		},
+		"annotations": [],
+		"type": "AzureSqlDWTable",
+		"schema": [
+			{
+				"name": "Id",
+				"type": "nvarchar"
+			},
+			{
+				"name": "RoomId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "TotalItems",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "ItemsId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "ItemsUserRatingId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "ItemsUserrRatingScore",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "ItemsAccountId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "ItemsChatId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "ItemsRoomId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "ItemsRootId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "ItemsChannel",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "ItemsChannelId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "ItemsChannelName",
+				"type": "nvarchar"
+			},
+			{
+				"name": "ItemsVisitor",
+				"type": "nvarchar"
+			},
+			{
+				"name": "ItemsVisitorName",
+				"type": "nvarchar"
+			},
+			{
+				"name": "ItemsVisitorPhoto",
+				"type": "nvarchar"
+			},
+			{
+				"name": "ItemsVisitorAssignedTo",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "ItemsVisitorAssignedToGroup",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "ItemsPhoto",
+				"type": "nvarchar"
+			},
+			{
+				"name": "ItemsContactId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "ItemsCompanyId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "ItemsStatus",
+				"type": "nvarchar"
+			},
+			{
+				"name": "ItemsIsResolved",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "ItemsClosingTime",
+				"type": "nvarchar"
+			},
+			{
+				"name": "ItemsLastMessage",
+				"type": "nvarchar"
+			},
+			{
+				"name": "ItemsLogTime",
+				"type": "nvarchar"
+			},
+			{
+				"name": "ItemsLastMessageTime",
+				"type": "nvarchar"
+			},
+			{
+				"name": "ItemsLastMessageIsAgent",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "ItemsChatTagIds",
+				"type": "nvarchar"
+			},
+			{
+				"name": "ItemsMentionedUserIds",
+				"type": "nvarchar"
+			},
+			{
+				"name": "ItemsFirstAssignTimeSec",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "ItemsPageUrl",
+				"type": "nvarchar"
+			},
+			{
+				"name": "ItemsFullUrl",
+				"type": "nvarchar"
+			},
+			{
+				"name": "ItemsReferrer",
+				"type": "nvarchar"
+			},
+			{
+				"name": "ItemsIpAddress",
+				"type": "nvarchar"
+			},
+			{
+				"name": "ItemsCity",
+				"type": "nvarchar"
+			},
+			{
+				"name": "ItemsCountryCode",
+				"type": "nvarchar"
+			},
+			{
+				"name": "ItemsClientOs",
+				"type": "nvarchar"
+			},
+			{
+				"name": "ItemsClosedActorType",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "ItemsBrowserType",
+				"type": "nvarchar"
+			},
+			{
+				"name": "ItemsBrowserVer",
+				"type": "nvarchar"
+			},
+			{
+				"name": "ItemsBrowserLang",
+				"type": "nvarchar"
+			},
+			{
+				"name": "ItemsTimezoneOffset",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "ItemsLatitude",
+				"type": "nvarchar"
+			},
+			{
+				"name": "ItemsLongitude",
+				"type": "nvarchar"
+			},
+			{
+				"name": "ItemsUtm",
+				"type": "nvarchar"
+			},
+			{
+				"name": "ItemsTicketId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "ItemsDealId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "ItemsSlaId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "ItemsNextSlaBreach",
+				"type": "nvarchar"
+			},
+			{
+				"name": "SlaStatsId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "SlaStatsSlaId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "SlaStatsLinkedType",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "SlaStatsLinkedId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "SlaStatsDueBy",
+				"type": "nvarchar"
+			},
+			{
+				"name": "SlaStatsResolveTime",
+				"type": "nvarchar"
+			},
+			{
+				"name": "SlaStatsDueEscalated",
+				"type": "nvarchar"
+			},
+			{
+				"name": "SlaStatsfrDueBy",
+				"type": "nvarchar"
+			},
+			{
+				"name": "SlaStatsfrTime",
+				"type": "nvarchar"
+			},
+			{
+				"name": "SlaStatsfrEscalated",
+				"type": "nvarchar"
+			},
+			{
+				"name": "SlaStatsnrDueBy",
+				"type": "nvarchar"
+			},
+			{
+				"name": "SlaStatsnrTime",
+				"type": "nvarchar"
+			},
+			{
+				"name": "SlaStatsnrEscalated",
+				"type": "nvarchar"
+			},
+			{
+				"name": "SlaStatsAccountId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "ItemsTranslatedBy",
+				"type": "nvarchar"
+			},
+			{
+				"name": "ItemsfrTimeSec",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "ItemsFirstResponseTime",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "ItemsResolveTimeSec",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "ItemsfrTimeBusinessSec",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "ItemsResolveTimeBusinessSec",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "ItemsResolvedInFirstContact",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "IsDeleted",
+				"type": "nvarchar"
+			},
+			{
+				"name": "LastSynchronizedDate",
+				"type": "bigint",
+				"precision": 19
+			}
+		],
+		"typeProperties": {
+			"schema": "ods",
+			"table": "InfosetRooms"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

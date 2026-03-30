@@ -1,0 +1,55 @@
+{
+	"name": "Elya_SqlDb_User_Nationalities",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Elya_SqlDb_ElyaUser",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "Hisse/Source/Elya SqlDb User"
+		},
+		"annotations": [],
+		"type": "SqlServerTable",
+		"schema": [
+			{
+				"name": "Id",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "Name",
+				"type": "nvarchar"
+			},
+			{
+				"name": "ISOAlpha2Code",
+				"type": "nvarchar"
+			},
+			{
+				"name": "ISOAlpha3Code",
+				"type": "nvarchar"
+			},
+			{
+				"name": "Region",
+				"type": "nvarchar"
+			},
+			{
+				"name": "IsDeleted",
+				"type": "bit"
+			},
+			{
+				"name": "ShowInRegister",
+				"type": "bit"
+			},
+			{
+				"name": "KPSCode",
+				"type": "int",
+				"precision": 10
+			}
+		],
+		"typeProperties": {
+			"schema": "user",
+			"table": "Nationalities"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

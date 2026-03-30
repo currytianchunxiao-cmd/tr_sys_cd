@@ -1,0 +1,41 @@
+{
+	"name": "Microstrategy_Metadata_Rapor_Yetki",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Microstrategy_Metadata",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "Kripto/Source/Microstrategy Metadata"
+		},
+		"annotations": [],
+		"type": "SqlServerTable",
+		"schema": [
+			{
+				"name": "Project",
+				"type": "nvarchar"
+			},
+			{
+				"name": "Klasör",
+				"type": "nvarchar"
+			},
+			{
+				"name": "Report",
+				"type": "nvarchar"
+			},
+			{
+				"name": "Groups",
+				"type": "nvarchar"
+			},
+			{
+				"name": "Users",
+				"type": "nvarchar"
+			}
+		],
+		"typeProperties": {
+			"schema": "dbo",
+			"table": "RaporYetkiView"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

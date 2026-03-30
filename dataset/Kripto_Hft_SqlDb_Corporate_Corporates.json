@@ -1,0 +1,94 @@
+{
+	"name": "Kripto_Hft_SqlDb_Corporate_Corporates",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Kripto_Hft_SqlDb_Corporate",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "Kripto/Source/Kripto Hft SqlDb Corporate"
+		},
+		"annotations": [],
+		"type": "SqlServerTable",
+		"schema": [
+			{
+				"name": "Id",
+				"type": "varchar"
+			},
+			{
+				"name": "Name",
+				"type": "nvarchar"
+			},
+			{
+				"name": "IdentificationNumber",
+				"type": "nvarchar"
+			},
+			{
+				"name": "Email",
+				"type": "nvarchar"
+			},
+			{
+				"name": "PhoneCountryCode",
+				"type": "nvarchar"
+			},
+			{
+				"name": "PhoneNumber",
+				"type": "nvarchar"
+			},
+			{
+				"name": "CountryId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "OperationCountryId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "BusinessTypeId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "Website",
+				"type": "nvarchar"
+			},
+			{
+				"name": "CreatedBy",
+				"type": "nvarchar"
+			},
+			{
+				"name": "CreatedAt",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "UpdatedBy",
+				"type": "nvarchar"
+			},
+			{
+				"name": "UpdatedAt",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "IsDeleted",
+				"type": "bit"
+			},
+			{
+				"name": "Code",
+				"type": "nvarchar"
+			},
+			{
+				"name": "ApiUrl",
+				"type": "nvarchar"
+			}
+		],
+		"typeProperties": {
+			"schema": "identity",
+			"table": "Corporates"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

@@ -1,0 +1,27 @@
+{
+	"name": "Elya_SqlDb_Findata_ChannelDef",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Elya_SqlDb_Findata",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "SqlServerTable",
+		"schema": [
+			{
+				"name": "id",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "channel",
+				"type": "varchar"
+			}
+		],
+		"typeProperties": {
+			"schema": "dbo",
+			"table": "channelDef"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

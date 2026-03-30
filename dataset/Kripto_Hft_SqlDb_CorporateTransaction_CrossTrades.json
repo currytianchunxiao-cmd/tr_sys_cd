@@ -1,0 +1,97 @@
+{
+	"name": "Kripto_Hft_SqlDb_CorporateTransaction_CrossTrades",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Kripto_Hft_SqlDb_CorporateTransaction",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "Kripto/Source/Kripto Hft SqlDb CorporateTransaction"
+		},
+		"annotations": [],
+		"type": "SqlServerTable",
+		"schema": [
+			{
+				"name": "Id",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "OrderId",
+				"type": "nvarchar"
+			},
+			{
+				"name": "Side",
+				"type": "smallint",
+				"precision": 5
+			},
+			{
+				"name": "FeeType",
+				"type": "smallint",
+				"precision": 5
+			},
+			{
+				"name": "BrokerPairId",
+				"type": "nvarchar"
+			},
+			{
+				"name": "PairSymbol",
+				"type": "nvarchar"
+			},
+			{
+				"name": "BrokerId",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "MatchId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "Amount",
+				"type": "decimal",
+				"precision": 28,
+				"scale": 16
+			},
+			{
+				"name": "NumeratorAmount",
+				"type": "decimal",
+				"precision": 28,
+				"scale": 16
+			},
+			{
+				"name": "DenominatorAmount",
+				"type": "decimal",
+				"precision": 28,
+				"scale": 16
+			},
+			{
+				"name": "Price",
+				"type": "decimal",
+				"precision": 28,
+				"scale": 16
+			},
+			{
+				"name": "TryVolume",
+				"type": "decimal",
+				"precision": 28,
+				"scale": 16
+			},
+			{
+				"name": "CreatedAt",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "CreatedBy",
+				"type": "nvarchar"
+			}
+		],
+		"typeProperties": {
+			"schema": "dbo",
+			"table": "CrossTrades"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

@@ -1,0 +1,237 @@
+{
+	"name": "Synapse_staging_InfosetTickets",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Synapse",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "Kripto/Target/Synapse_staging"
+		},
+		"annotations": [],
+		"type": "AzureSqlDWTable",
+		"schema": [
+			{
+				"name": "Id",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "Subject",
+				"type": "nvarchar"
+			},
+			{
+				"name": "ContactId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "CompanyId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "CategoryIds",
+				"type": "nvarchar"
+			},
+			{
+				"name": "OwnerIds",
+				"type": "nvarchar"
+			},
+			{
+				"name": "OwnerGroupId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "FollowerIds",
+				"type": "nvarchar"
+			},
+			{
+				"name": "CreatedContactId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "CreatedAutomationId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "CreatedUserId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "CreatedDate",
+				"type": "datetime",
+				"precision": 23,
+				"scale": 3
+			},
+			{
+				"name": "UpdatedUserId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "UpdatedDate",
+				"type": "datetime",
+				"precision": 23,
+				"scale": 3
+			},
+			{
+				"name": "StartDate",
+				"type": "datetime",
+				"precision": 23,
+				"scale": 3
+			},
+			{
+				"name": "DueDate",
+				"type": "datetime",
+				"precision": 23,
+				"scale": 3
+			},
+			{
+				"name": "FirstResponseDate",
+				"type": "datetime",
+				"precision": 23,
+				"scale": 3
+			},
+			{
+				"name": "ClosingDate",
+				"type": "datetime",
+				"precision": 23,
+				"scale": 3
+			},
+			{
+				"name": "Source",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "Status",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "Priority",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "Notes",
+				"type": "nvarchar"
+			},
+			{
+				"name": "PipelineId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "StageId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "OrderNo",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "LinkedType",
+				"type": "nvarchar"
+			},
+			{
+				"name": "LinkedId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "CustomFields",
+				"type": "nvarchar"
+			},
+			{
+				"name": "IsSpam",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "MergeTickets",
+				"type": "nvarchar"
+			},
+			{
+				"name": "SlaId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "MergeId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "NextSlaBreach",
+				"type": "nvarchar"
+			},
+			{
+				"name": "SlaStats",
+				"type": "nvarchar"
+			},
+			{
+				"name": "ResolveTimeSec",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "ResolveTimeBusinessSec",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "FrTimeSec",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "FrTimeBusinessSec",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "OpenTimeSec",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "OpenTimeBusinessSec",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "PendingTimeSec",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "PendingTimeBusinessSec",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "IsDeleted",
+				"type": "nvarchar"
+			},
+			{
+				"name": "LastSynchronizedDate",
+				"type": "datetime",
+				"precision": 23,
+				"scale": 3
+			}
+		],
+		"typeProperties": {
+			"schema": "staging",
+			"table": "InfosetTickets"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

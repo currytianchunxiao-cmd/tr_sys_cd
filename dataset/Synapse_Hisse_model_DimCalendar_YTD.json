@@ -1,0 +1,41 @@
+{
+	"name": "Synapse_Hisse_model_DimCalendar_YTD",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Synapse Hisse",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "Hisse/Target/Synapse Hisse model"
+		},
+		"annotations": [],
+		"type": "AzureSqlDWTable",
+		"schema": [
+			{
+				"name": "CalendarDate",
+				"type": "date"
+			},
+			{
+				"name": "YTD_DAY",
+				"type": "date"
+			},
+			{
+				"name": "YTD_DAY_LY",
+				"type": "date"
+			},
+			{
+				"name": "YTD_DAY_L2Y",
+				"type": "date"
+			},
+			{
+				"name": "YTD_DAY_L3Y",
+				"type": "date"
+			}
+		],
+		"typeProperties": {
+			"schema": "model",
+			"table": "DimCalendar_YTD"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

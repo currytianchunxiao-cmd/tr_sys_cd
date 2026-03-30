@@ -1,0 +1,61 @@
+{
+	"name": "Synapse_Bithero_ods_multicoin_CryptoWallets",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Synapse BitHero",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "BitHero/Target/Synapse_Bithero_ods_multicoin"
+		},
+		"annotations": [],
+		"type": "AzureSqlDWTable",
+		"schema": [
+			{
+				"name": "Id",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "CryptoChannelId",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "RemoteReferenceWalletId",
+				"type": "nvarchar"
+			},
+			{
+				"name": "CreatedAt",
+				"type": "datetime",
+				"precision": 23,
+				"scale": 3
+			},
+			{
+				"name": "CreatedBy",
+				"type": "nvarchar"
+			},
+			{
+				"name": "UpdatedAt",
+				"type": "datetime",
+				"precision": 23,
+				"scale": 3
+			},
+			{
+				"name": "UpdatedBy",
+				"type": "nvarchar"
+			},
+			{
+				"name": "EtlDate",
+				"type": "datetime",
+				"precision": 23,
+				"scale": 3
+			}
+		],
+		"typeProperties": {
+			"schema": "ods_multicoin",
+			"table": "CryptoWallets"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

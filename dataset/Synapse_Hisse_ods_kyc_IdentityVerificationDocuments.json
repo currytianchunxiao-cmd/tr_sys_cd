@@ -1,0 +1,49 @@
+{
+	"name": "Synapse_Hisse_ods_kyc_IdentityVerificationDocuments",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Synapse Hisse",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "Hisse/Target/Synapse_Hisse_ods"
+		},
+		"annotations": [],
+		"type": "AzureSqlDWTable",
+		"schema": [
+			{
+				"name": "Id",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "IdentityVerificationId",
+				"type": "varchar"
+			},
+			{
+				"name": "IdentityVerificationResultId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "ProviderDocumentReferenceId",
+				"type": "nvarchar"
+			},
+			{
+				"name": "Type",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "CreatedAt",
+				"type": "datetime2",
+				"scale": 7
+			}
+		],
+		"typeProperties": {
+			"schema": "ods_kyc",
+			"table": "IdentityVerificationDocuments"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

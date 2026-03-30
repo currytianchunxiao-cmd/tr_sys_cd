@@ -1,0 +1,214 @@
+{
+	"name": "PL_INI_AddressAmountPair",
+	"properties": {
+		"activities": [
+			{
+				"name": "ods AddressAmountPair",
+				"type": "Copy",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.01:30:00",
+					"retry": 2,
+					"retryIntervalInSeconds": 60,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "SqlServerSource",
+						"additionalColumns": [
+							{
+								"name": "EtlDate",
+								"value": {
+									"value": "@addhours(utcnow(),3)",
+									"type": "Expression"
+								}
+							}
+						],
+						"queryTimeout": "02:00:00",
+						"partitionOption": "None"
+					},
+					"sink": {
+						"type": "SqlDWSink",
+						"preCopyScript": "truncate table ods.AddressAmountPair;",
+						"allowCopyCommand": true,
+						"disableMetricsCollection": false
+					},
+					"enableStaging": true,
+					"stagingSettings": {
+						"linkedServiceName": {
+							"referenceName": "AzureDataLakeStorage_Btcturk",
+							"type": "LinkedServiceReference"
+						},
+						"path": "polybase",
+						"enableCompression": true
+					},
+					"translator": {
+						"type": "TabularTranslator",
+						"mappings": [
+							{
+								"source": {
+									"name": "Id",
+									"type": "Int64"
+								},
+								"sink": {
+									"name": "Id",
+									"type": "Int64"
+								}
+							},
+							{
+								"source": {
+									"name": "AssetId",
+									"type": "Int32"
+								},
+								"sink": {
+									"name": "AssetId",
+									"type": "Int32"
+								}
+							},
+							{
+								"source": {
+									"name": "Address",
+									"type": "String"
+								},
+								"sink": {
+									"name": "Address",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "AddressType",
+									"type": "Int32"
+								},
+								"sink": {
+									"name": "AddressType",
+									"type": "Int32"
+								}
+							},
+							{
+								"source": {
+									"name": "DecimalBalance",
+									"type": "Decimal"
+								},
+								"sink": {
+									"name": "DecimalBalance",
+									"type": "Decimal"
+								}
+							},
+							{
+								"source": {
+									"name": "Notice",
+									"type": "String"
+								},
+								"sink": {
+									"name": "Notice",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "CreatedDate",
+									"type": "DateTime"
+								},
+								"sink": {
+									"name": "CreatedDate",
+									"type": "DateTime"
+								}
+							},
+							{
+								"source": {
+									"name": "CreatedBy",
+									"type": "String"
+								},
+								"sink": {
+									"name": "CreatedBy",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "UpdatedDate",
+									"type": "DateTime"
+								},
+								"sink": {
+									"name": "UpdatedDate",
+									"type": "DateTime"
+								}
+							},
+							{
+								"source": {
+									"name": "UpdatedBy",
+									"type": "String"
+								},
+								"sink": {
+									"name": "UpdatedBy",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "RowVersion",
+									"type": "Byte[]"
+								},
+								"sink": {
+									"name": "RowVersion",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "BrokerId",
+									"type": "Int32"
+								},
+								"sink": {
+									"name": "BrokerId",
+									"type": "Int32"
+								}
+							},
+							{
+								"source": {
+									"name": "BrokerWalletId",
+									"type": "Int32"
+								},
+								"sink": {
+									"name": "BrokerWalletId",
+									"type": "Int32"
+								}
+							},
+							{
+								"source": {
+									"name": "EtlDate",
+									"type": "String"
+								},
+								"sink": {
+									"name": "EtlDate",
+									"type": "DateTime"
+								}
+							}
+						]
+					}
+				},
+				"inputs": [
+					{
+						"referenceName": "SqlDB_AddressAmountPair",
+						"type": "DatasetReference"
+					}
+				],
+				"outputs": [
+					{
+						"referenceName": "Synapse_ods_AddressAmountPair",
+						"type": "DatasetReference"
+					}
+				]
+			}
+		],
+		"folder": {
+			"name": "Kripto/InitialODSData"
+		},
+		"annotations": [],
+		"lastPublishTime": "2024-03-26T11:24:58Z"
+	},
+	"type": "Microsoft.Synapse/workspaces/pipelines"
+}

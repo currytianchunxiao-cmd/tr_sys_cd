@@ -1,0 +1,114 @@
+{
+	"name": "AzureSynapseAnalyticsTable1",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Synapse",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "AzureSqlDWTable",
+		"schema": [
+			{
+				"name": "Date",
+				"type": "date"
+			},
+			{
+				"name": "Datetime",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "UserId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "CurrencySymbol",
+				"type": "nvarchar"
+			},
+			{
+				"name": "CurrencyId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "PriceTRY",
+				"type": "decimal",
+				"precision": 38,
+				"scale": 16
+			},
+			{
+				"name": "PriceUSDT",
+				"type": "decimal",
+				"precision": 38,
+				"scale": 16
+			},
+			{
+				"name": "PriceBTC",
+				"type": "decimal",
+				"precision": 38,
+				"scale": 16
+			},
+			{
+				"name": "Amount",
+				"type": "decimal",
+				"precision": 38,
+				"scale": 16
+			},
+			{
+				"name": "TaxAmountTRY",
+				"type": "decimal",
+				"precision": 38,
+				"scale": 16
+			},
+			{
+				"name": "FeeAmountTRY",
+				"type": "decimal",
+				"precision": 38,
+				"scale": 16
+			},
+			{
+				"name": "TaxAmountUSDT",
+				"type": "decimal",
+				"precision": 38,
+				"scale": 16
+			},
+			{
+				"name": "FeeAmountUSDT",
+				"type": "decimal",
+				"precision": 38,
+				"scale": 16
+			},
+			{
+				"name": "TaxAmountBTC",
+				"type": "decimal",
+				"precision": 38,
+				"scale": 16
+			},
+			{
+				"name": "FeeAmountBTC",
+				"type": "decimal",
+				"precision": 38,
+				"scale": 16
+			},
+			{
+				"name": "Type",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "Source",
+				"type": "varchar"
+			},
+			{
+				"name": "SourceId",
+				"type": "bigint",
+				"precision": 19
+			}
+		],
+		"typeProperties": {
+			"schema": "pnl",
+			"table": "PnL_Balance_Dogu_Test"
+		}
+	}
+}

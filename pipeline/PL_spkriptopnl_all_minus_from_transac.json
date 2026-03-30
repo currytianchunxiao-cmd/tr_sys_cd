@@ -1,0 +1,31 @@
+{
+    "name": "PL_spkriptopnl_all_minus_from_transac",
+    "properties": {
+        "activities": [
+            {
+                "name": "spkriptopnl_all_minus_from_transac",
+                "type": "SqlServerStoredProcedure",
+                "dependsOn": [],
+                "policy": {
+                    "timeout": "0.01:30:00",
+                    "retry": 2,
+                    "retryIntervalInSeconds": 60,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "storedProcedureName": "[pnl].[spKriptoPnl_all_minus_from_transac_dogu]"
+                },
+                "linkedServiceName": {
+                    "referenceName": "Synapse",
+                    "type": "LinkedServiceReference"
+                }
+            }
+        ],
+        "folder": {
+            "name": "Test"
+        },
+        "annotations": []
+    }
+}

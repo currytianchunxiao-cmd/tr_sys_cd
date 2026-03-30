@@ -1,0 +1,55 @@
+{
+	"name": "Synapse_Hisse_ods_user_FinancialCrimesInvestigationBoardRiskRanges",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Synapse Hisse",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "Hisse/Target/Synapse_Hisse_ods"
+		},
+		"annotations": [],
+		"type": "AzureSqlDWTable",
+		"schema": [
+			{
+				"name": "Id",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "RiskScore",
+				"type": "float",
+				"precision": 15
+			},
+			{
+				"name": "MinScore",
+				"type": "float",
+				"precision": 15
+			},
+			{
+				"name": "MaxScore",
+				"type": "float",
+				"precision": 15
+			},
+			{
+				"name": "IsDeleted",
+				"type": "bit"
+			},
+			{
+				"name": "CreatedAt",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "UpdatedAt",
+				"type": "datetime2",
+				"scale": 7
+			}
+		],
+		"typeProperties": {
+			"schema": "ods_user",
+			"table": "FinancialCrimesInvestigationBoardRiskRanges"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

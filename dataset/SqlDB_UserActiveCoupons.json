@@ -1,0 +1,81 @@
+{
+	"name": "SqlDB_UserActiveCoupons",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "SqlDB",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "Kripto/Source/SqlDB"
+		},
+		"annotations": [],
+		"type": "AzureSqlTable",
+		"schema": [
+			{
+				"name": "UserId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "CouponId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "CouponCode",
+				"type": "nvarchar"
+			},
+			{
+				"name": "ActivationDate",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "ExpiryDate",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "CouponAvailabilityPeriodDays",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "CouponAvailabilityPeriodHours",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "IsDeleted",
+				"type": "bit"
+			},
+			{
+				"name": "RowVersion",
+				"type": "timestamp"
+			},
+			{
+				"name": "CreatedDate",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "CreatedBy",
+				"type": "nvarchar"
+			},
+			{
+				"name": "UpdatedDate",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "UpdatedBy",
+				"type": "nvarchar"
+			}
+		],
+		"typeProperties": {
+			"schema": "dbo",
+			"table": "UserActiveCoupons"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

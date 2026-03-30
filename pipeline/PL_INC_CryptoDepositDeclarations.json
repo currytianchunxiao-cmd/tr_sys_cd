@@ -1,0 +1,571 @@
+{
+	"name": "PL_INC_CryptoDepositDeclarations",
+	"properties": {
+		"activities": [
+			{
+				"name": "stg CryptoDepositDeclarations",
+				"type": "Copy",
+				"dependsOn": [
+					{
+						"activity": "OldWaterMark",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					},
+					{
+						"activity": "NewWaterMark",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.01:30:00",
+					"retry": 2,
+					"retryIntervalInSeconds": 60,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "AzureSqlSource",
+						"sqlReaderQuery": {
+							"value": "SELECT [CryptoDetailId]\n      ,[UserId]\n      ,[CreatedAt]\n      ,[Status]\n      ,[Amount]\n      ,[CurrencyId]\n      ,[ConfirmedAt]\n      ,[ConfirmedBy]\n      ,[FirstName]\n      ,[LastName]\n      ,[LightningInvoice]\n      ,[Address]\n      ,[MemoTag]\n      ,[CryptoChannelId]\n      ,[TxHash]\n      ,[IsDeclarationRequired]\nFROM dbo.cryptodepositdeclarations\nwhere ([CreatedAt] <= '@{activity('NewWaterMark').output.firstRow.NewLoadingDate}' \n   and [CreatedAt] > '@{activity('OldWaterMark').output.firstRow.LastLoadingDate}' )\n\n",
+							"type": "Expression"
+						},
+						"queryTimeout": "02:00:00",
+						"partitionOption": "None"
+					},
+					"sink": {
+						"type": "SqlDWSink",
+						"preCopyScript": "TRUNCATE table staging.CryptoDepositDeclarations",
+						"allowCopyCommand": true,
+						"disableMetricsCollection": false
+					},
+					"enableStaging": true,
+					"stagingSettings": {
+						"linkedServiceName": {
+							"referenceName": "AzureDataLakeStorage_Btcturk",
+							"type": "LinkedServiceReference"
+						},
+						"path": "polybase"
+					},
+					"translator": {
+						"type": "TabularTranslator",
+						"mappings": [
+							{
+								"source": {
+									"name": "CryptoDetailId",
+									"type": "Int64"
+								},
+								"sink": {
+									"name": "CryptoDetailId",
+									"type": "Int64"
+								}
+							},
+							{
+								"source": {
+									"name": "UserId",
+									"type": "Int64"
+								},
+								"sink": {
+									"name": "UserId",
+									"type": "Int64"
+								}
+							},
+							{
+								"source": {
+									"name": "CreatedAt",
+									"type": "DateTime"
+								},
+								"sink": {
+									"name": "CreatedAt",
+									"type": "DateTime"
+								}
+							},
+							{
+								"source": {
+									"name": "Status",
+									"type": "String"
+								},
+								"sink": {
+									"name": "Status",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "Amount",
+									"type": "Decimal"
+								},
+								"sink": {
+									"name": "Amount",
+									"type": "Decimal"
+								}
+							},
+							{
+								"source": {
+									"name": "CurrencyId",
+									"type": "Int64"
+								},
+								"sink": {
+									"name": "CurrencyId",
+									"type": "Int64"
+								}
+							},
+							{
+								"source": {
+									"name": "ConfirmedAt",
+									"type": "DateTime"
+								},
+								"sink": {
+									"name": "ConfirmedAt",
+									"type": "DateTime"
+								}
+							},
+							{
+								"source": {
+									"name": "ConfirmedBy",
+									"type": "String"
+								},
+								"sink": {
+									"name": "ConfirmedBy",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "FirstName",
+									"type": "String"
+								},
+								"sink": {
+									"name": "FirstName",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "LastName",
+									"type": "String"
+								},
+								"sink": {
+									"name": "LastName",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "LightningInvoice",
+									"type": "String"
+								},
+								"sink": {
+									"name": "LightningInvoice",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "Address",
+									"type": "String"
+								},
+								"sink": {
+									"name": "Address",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "MemoTag",
+									"type": "String"
+								},
+								"sink": {
+									"name": "MemoTag",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "CryptoChannelId",
+									"type": "Int64"
+								},
+								"sink": {
+									"name": "CryptoChannelId",
+									"type": "Int64"
+								}
+							},
+							{
+								"source": {
+									"name": "TxHash",
+									"type": "String"
+								},
+								"sink": {
+									"name": "TxHash",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "IsDeclarationRequired",
+									"type": "Boolean"
+								},
+								"sink": {
+									"name": "IsDeclarationRequired",
+									"type": "Boolean"
+								}
+							}
+						]
+					}
+				},
+				"inputs": [
+					{
+						"referenceName": "SqlDB_CryptoDepositDeclarations",
+						"type": "DatasetReference"
+					}
+				],
+				"outputs": [
+					{
+						"referenceName": "Synapse_stgCryptoDepositDeclarations",
+						"type": "DatasetReference"
+					}
+				]
+			},
+			{
+				"name": "OldWaterMark",
+				"type": "Lookup",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.01:30:00",
+					"retry": 2,
+					"retryIntervalInSeconds": 60,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "SqlDWSource",
+						"sqlReaderQuery": "select TableName,LastLoadingDate from dbo.WaterMarkTable where TableName = 'CryptoDepositDeclarations'",
+						"queryTimeout": "01:30:00",
+						"partitionOption": "None"
+					},
+					"dataset": {
+						"referenceName": "Synapse_WaterMarkTable",
+						"type": "DatasetReference"
+					}
+				}
+			},
+			{
+				"name": "NewWaterMark",
+				"type": "Lookup",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.01:30:00",
+					"retry": 2,
+					"retryIntervalInSeconds": 60,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "SqlDWSource",
+						"sqlReaderQuery": "select GETDATE() NewLoadingDate",
+						"queryTimeout": "01:30:00",
+						"partitionOption": "None"
+					},
+					"dataset": {
+						"referenceName": "Synapse_WaterMarkTable",
+						"type": "DatasetReference"
+					}
+				}
+			},
+			{
+				"name": "ods CryptoDepositDeclarations",
+				"type": "Copy",
+				"dependsOn": [
+					{
+						"activity": "stg CryptoDepositDeclarations",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.01:30:00",
+					"retry": 2,
+					"retryIntervalInSeconds": 60,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "SqlDWSource",
+						"additionalColumns": [
+							{
+								"name": "EtlDate",
+								"value": {
+									"value": "@addhours(utcnow(),3)",
+									"type": "Expression"
+								}
+							}
+						],
+						"queryTimeout": "02:00:00",
+						"partitionOption": "None"
+					},
+					"sink": {
+						"type": "SqlDWSink",
+						"preCopyScript": "DELETE\nFROM ods.CryptoDepositDeclarations\nwhere cryptodetailid in (select cryptodetailid from staging.CryptoDepositDeclarations)",
+						"allowCopyCommand": true,
+						"disableMetricsCollection": false
+					},
+					"enableStaging": true,
+					"stagingSettings": {
+						"linkedServiceName": {
+							"referenceName": "AzureDataLakeStorage_Btcturk",
+							"type": "LinkedServiceReference"
+						},
+						"path": "polybase"
+					},
+					"translator": {
+						"type": "TabularTranslator",
+						"mappings": [
+							{
+								"source": {
+									"name": "CryptoDetailId",
+									"type": "Int64"
+								},
+								"sink": {
+									"name": "CryptoDetailId",
+									"type": "Int64"
+								}
+							},
+							{
+								"source": {
+									"name": "UserId",
+									"type": "Int64"
+								},
+								"sink": {
+									"name": "UserId",
+									"type": "Int64"
+								}
+							},
+							{
+								"source": {
+									"name": "CreatedAt",
+									"type": "DateTime"
+								},
+								"sink": {
+									"name": "CreatedAt",
+									"type": "DateTime"
+								}
+							},
+							{
+								"source": {
+									"name": "Status",
+									"type": "String"
+								},
+								"sink": {
+									"name": "Status",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "Amount",
+									"type": "Decimal"
+								},
+								"sink": {
+									"name": "Amount",
+									"type": "Decimal"
+								}
+							},
+							{
+								"source": {
+									"name": "CurrencyId",
+									"type": "Int64"
+								},
+								"sink": {
+									"name": "CurrencyId",
+									"type": "Int64"
+								}
+							},
+							{
+								"source": {
+									"name": "ConfirmedAt",
+									"type": "DateTime"
+								},
+								"sink": {
+									"name": "ConfirmedAt",
+									"type": "DateTime"
+								}
+							},
+							{
+								"source": {
+									"name": "ConfirmedBy",
+									"type": "String"
+								},
+								"sink": {
+									"name": "ConfirmedBy",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "FirstName",
+									"type": "String"
+								},
+								"sink": {
+									"name": "FirstName",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "LastName",
+									"type": "String"
+								},
+								"sink": {
+									"name": "LastName",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "LightningInvoice",
+									"type": "String"
+								},
+								"sink": {
+									"name": "LightningInvoice",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "Address",
+									"type": "String"
+								},
+								"sink": {
+									"name": "Address",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "MemoTag",
+									"type": "String"
+								},
+								"sink": {
+									"name": "MemoTag",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "CryptoChannelId",
+									"type": "Int64"
+								},
+								"sink": {
+									"name": "CryptoChannelId",
+									"type": "Int64"
+								}
+							},
+							{
+								"source": {
+									"name": "TxHash",
+									"type": "String"
+								},
+								"sink": {
+									"name": "TxHash",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "EtlDate",
+									"type": "String"
+								},
+								"sink": {
+									"name": "EtlDate",
+									"type": "DateTime"
+								}
+							},
+							{
+								"source": {
+									"name": "IsDeclarationRequired",
+									"type": "Boolean"
+								},
+								"sink": {
+									"name": "IsDeclarationRequired",
+									"type": "Boolean"
+								}
+							}
+						]
+					}
+				},
+				"inputs": [
+					{
+						"referenceName": "Synapse_stgCryptoDepositDeclarations",
+						"type": "DatasetReference"
+					}
+				],
+				"outputs": [
+					{
+						"referenceName": "Synapse_CryptoDepositDeclarations",
+						"type": "DatasetReference"
+					}
+				]
+			},
+			{
+				"name": "Update WaterMarkTable",
+				"type": "SqlServerStoredProcedure",
+				"dependsOn": [
+					{
+						"activity": "ods CryptoDepositDeclarations",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.01:30:00",
+					"retry": 2,
+					"retryIntervalInSeconds": 60,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"storedProcedureName": "[dbo].[spUpdateWatermark]",
+					"storedProcedureParameters": {
+						"lastLoadingDate": {
+							"value": {
+								"value": "@{activity('NewWaterMark').output.firstRow.NewLoadingDate}",
+								"type": "Expression"
+							},
+							"type": "DateTime"
+						},
+						"tableName": {
+							"value": {
+								"value": "@{activity('OldWaterMark').output.firstRow.TableName}",
+								"type": "Expression"
+							},
+							"type": "String"
+						}
+					}
+				},
+				"linkedServiceName": {
+					"referenceName": "Synapse",
+					"type": "LinkedServiceReference"
+				}
+			}
+		],
+		"folder": {
+			"name": "Kripto/IncrementalData"
+		},
+		"annotations": [],
+		"lastPublishTime": "2024-06-27T12:41:51Z"
+	},
+	"type": "Microsoft.Synapse/workspaces/pipelines"
+}

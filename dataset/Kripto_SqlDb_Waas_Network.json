@@ -1,0 +1,83 @@
+{
+	"name": "Kripto_SqlDb_Waas_Network",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Kripto_SqlDb_Waas",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "AzureSqlTable",
+		"schema": [
+			{
+				"name": "Id",
+				"type": "smallint",
+				"precision": 5
+			},
+			{
+				"name": "FamilyId",
+				"type": "smallint",
+				"precision": 5
+			},
+			{
+				"name": "Name",
+				"type": "nvarchar"
+			},
+			{
+				"name": "Code",
+				"type": "varchar"
+			},
+			{
+				"name": "AdapterAddress",
+				"type": "nvarchar"
+			},
+			{
+				"name": "Slip44CoinType",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "CoinSelectionType",
+				"type": "varchar"
+			},
+			{
+				"name": "FeeManagerType",
+				"type": "varchar"
+			},
+			{
+				"name": "HasMemo",
+				"type": "bit"
+			},
+			{
+				"name": "ProxyProviderType",
+				"type": "varchar"
+			},
+			{
+				"name": "CreatedAt",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "CreatedBy",
+				"type": "nvarchar"
+			},
+			{
+				"name": "UpdatedAt",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "UpdatedBy",
+				"type": "nvarchar"
+			},
+			{
+				"name": "RowVersion",
+				"type": "timestamp"
+			}
+		],
+		"typeProperties": {
+			"schema": "dbo",
+			"table": "Network"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

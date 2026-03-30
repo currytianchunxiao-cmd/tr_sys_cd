@@ -1,0 +1,45 @@
+{
+	"name": "Synapse_ods_hisse_UserLogins",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Synapse",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "AzureSqlDWTable",
+		"schema": [
+			{
+				"name": "LoginProvider",
+				"type": "nvarchar"
+			},
+			{
+				"name": "ProviderKey",
+				"type": "nvarchar"
+			},
+			{
+				"name": "ProviderDisplayName",
+				"type": "nvarchar"
+			},
+			{
+				"name": "UserId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "EtlDate",
+				"type": "datetime",
+				"precision": 23,
+				"scale": 3
+			},
+			{
+				"name": "ConsentSource",
+				"type": "int",
+				"precision": 10
+			}
+		],
+		"typeProperties": {
+			"schema": "ods_hisse",
+			"table": "UserLogins"
+		}
+	}
+}

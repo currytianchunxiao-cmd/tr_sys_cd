@@ -1,0 +1,83 @@
+{
+	"name": "Kripto_AzurePostgre_Bloki_Prometa_user_conversations",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Kripto_AzurePostgre_Bloki_Prometa",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "AzurePostgreSqlTable",
+		"schema": [
+			{
+				"name": "id",
+				"type": "bigint",
+				"precision": 0,
+				"scale": 0
+			},
+			{
+				"name": "message_id",
+				"type": "character varying",
+				"precision": 0,
+				"scale": 0
+			},
+			{
+				"name": "user_id",
+				"type": "character varying",
+				"precision": 0,
+				"scale": 0
+			},
+			{
+				"name": "session_id",
+				"type": "character varying",
+				"precision": 0,
+				"scale": 0
+			},
+			{
+				"name": "sender",
+				"type": "character varying",
+				"precision": 0,
+				"scale": 0
+			},
+			{
+				"name": "message",
+				"type": "text",
+				"precision": 0,
+				"scale": 0
+			},
+			{
+				"name": "auto_corrected_message",
+				"type": "text",
+				"precision": 0,
+				"scale": 0
+			},
+			{
+				"name": "component",
+				"type": "text",
+				"precision": 0,
+				"scale": 0
+			},
+			{
+				"name": "category",
+				"type": "character varying",
+				"precision": 0,
+				"scale": 0
+			},
+			{
+				"name": "created_at",
+				"type": "timestamp with time zone",
+				"precision": 0,
+				"scale": 0
+			},
+			{
+				"name": "updated_at",
+				"type": "timestamp with time zone",
+				"precision": 0,
+				"scale": 0
+			}
+		],
+		"typeProperties": {
+			"schema": "public",
+			"table": "user_conversations"
+		}
+	}
+}

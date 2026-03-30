@@ -1,0 +1,153 @@
+{
+	"name": "SqlDB_CampaignCoupons",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "SqlDB",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "Kripto/Source/SqlDB"
+		},
+		"annotations": [],
+		"type": "AzureSqlTable",
+		"schema": [
+			{
+				"name": "Id",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "BrokerId",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "CampaignId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "CouponCode",
+				"type": "nvarchar"
+			},
+			{
+				"name": "CampaignType",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "CampaignTermsId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "CouponCount",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "UsedQuantity",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "StartDate",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "EndDate",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "Channel",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "CouponDiscountThreshold",
+				"type": "decimal",
+				"precision": 28,
+				"scale": 16
+			},
+			{
+				"name": "CouponDiscountPercentage",
+				"type": "decimal",
+				"precision": 18,
+				"scale": 4
+			},
+			{
+				"name": "CouponDiscountAmount",
+				"type": "decimal",
+				"precision": 28,
+				"scale": 16
+			},
+			{
+				"name": "CouponAvailabilityPeriodDays",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "CouponAvailabilityPeriodHours",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "Pairs",
+				"type": "nvarchar"
+			},
+			{
+				"name": "AssetCurrencyId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "AssetAmount",
+				"type": "decimal",
+				"precision": 28,
+				"scale": 16
+			},
+			{
+				"name": "AssetCampaignAllowMultiUsage",
+				"type": "bit"
+			},
+			{
+				"name": "RowVersion",
+				"type": "timestamp"
+			},
+			{
+				"name": "CreatedDate",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "CreatedBy",
+				"type": "nvarchar"
+			},
+			{
+				"name": "UpdatedDate",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "UpdatedBy",
+				"type": "nvarchar"
+			},
+			{
+				"name": "IsDeleted",
+				"type": "bit"
+			},
+			{
+				"name": "AssignedUserId",
+				"type": "bigint",
+				"precision": 19
+			}
+		],
+		"typeProperties": {
+			"schema": "dbo",
+			"table": "CampaignCoupons"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

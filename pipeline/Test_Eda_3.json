@@ -1,0 +1,376 @@
+{
+    "name": "Test_Eda_3",
+    "properties": {
+        "activities": [
+            {
+                "name": "Daily_Balance_DatePath",
+                "type": "Lookup",
+                "dependsOn": [],
+                "policy": {
+                    "timeout": "0.01:30:00",
+                    "retry": 2,
+                    "retryIntervalInSeconds": 60,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "source": {
+                        "type": "SqlDWSource",
+                        "sqlReaderQuery": "select format(CalendarDate,'yyyy-MM-dd') as DailyBalanceDates\nfrom [model].[DimCalendar]\nwhere CalendarDate between '2022-01-03' and '2022-01-05'\norder by CalendarDate",
+                        "queryTimeout": "01:30:00",
+                        "partitionOption": "None"
+                    },
+                    "dataset": {
+                        "referenceName": "Synapse_Trades",
+                        "type": "DatasetReference"
+                    },
+                    "firstRowOnly": true
+                }
+            },
+            {
+                "name": "Daily_Balance_Date_Variable",
+                "type": "SetVariable",
+                "dependsOn": [
+                    {
+                        "activity": "Daily_Balance_DatePath",
+                        "dependencyConditions": [
+                            "Succeeded"
+                        ]
+                    }
+                ],
+                "policy": {
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "variableName": "DailyBalanceTest_1",
+                    "value": {
+                        "value": "@activity('Daily_Balance_DatePath').output.firstRow.DailyBalanceDates",
+                        "type": "Expression"
+                    }
+                }
+            },
+            {
+                "name": "Until1",
+                "type": "Until",
+                "dependsOn": [
+                    {
+                        "activity": "Daily_Balance_Date_Variable",
+                        "dependencyConditions": [
+                            "Succeeded"
+                        ]
+                    },
+                    {
+                        "activity": "ForEach",
+                        "dependencyConditions": [
+                            "Succeeded"
+                        ]
+                    }
+                ],
+                "userProperties": [],
+                "typeProperties": {
+                    "expression": {
+                        "value": "@equals(variables('DailyBalanceTest_1'),'2022-01-05')\n",
+                        "type": "Expression"
+                    },
+                    "activities": [
+                        {
+                            "name": "DS_Daily_Balance_copy1",
+                            "type": "Copy",
+                            "dependsOn": [],
+                            "policy": {
+                                "timeout": "0.01:30:00",
+                                "retry": 2,
+                                "retryIntervalInSeconds": 60,
+                                "secureOutput": false,
+                                "secureInput": false
+                            },
+                            "userProperties": [],
+                            "typeProperties": {
+                                "source": {
+                                    "type": "DelimitedTextSource",
+                                    "storeSettings": {
+                                        "type": "AzureBlobStorageReadSettings",
+                                        "recursive": true,
+                                        "enablePartitionDiscovery": false
+                                    },
+                                    "formatSettings": {
+                                        "type": "DelimitedTextReadSettings"
+                                    }
+                                },
+                                "sink": {
+                                    "type": "SqlDWSink",
+                                    "writeBehavior": "Insert",
+                                    "sqlWriterUseTableLock": false
+                                },
+                                "enableStaging": false,
+                                "translator": {
+                                    "type": "TabularTranslator",
+                                    "mappings": [
+                                        {
+                                            "source": {
+                                                "name": "Date",
+                                                "type": "String",
+                                                "physicalType": "String"
+                                            },
+                                            "sink": {
+                                                "name": "Date",
+                                                "type": "DateTime",
+                                                "physicalType": "date"
+                                            }
+                                        },
+                                        {
+                                            "source": {
+                                                "name": "UserId",
+                                                "type": "String",
+                                                "physicalType": "String"
+                                            },
+                                            "sink": {
+                                                "name": "UserId",
+                                                "type": "Int32",
+                                                "physicalType": "int"
+                                            }
+                                        },
+                                        {
+                                            "source": {
+                                                "name": "CurrencyID",
+                                                "type": "String",
+                                                "physicalType": "String"
+                                            },
+                                            "sink": {
+                                                "name": "CurrencyId",
+                                                "type": "Int32",
+                                                "physicalType": "int"
+                                            }
+                                        },
+                                        {
+                                            "source": {
+                                                "name": "Amount",
+                                                "type": "String",
+                                                "physicalType": "String"
+                                            },
+                                            "sink": {
+                                                "name": "Amount",
+                                                "type": "Decimal",
+                                                "physicalType": "decimal",
+                                                "scale": 6,
+                                                "precision": 38
+                                            }
+                                        },
+                                        {
+                                            "source": {
+                                                "name": "TotalCostTRY",
+                                                "type": "String",
+                                                "physicalType": "String"
+                                            },
+                                            "sink": {
+                                                "name": "TotalCostTRY",
+                                                "type": "Decimal",
+                                                "physicalType": "decimal",
+                                                "scale": 6,
+                                                "precision": 38
+                                            }
+                                        },
+                                        {
+                                            "source": {
+                                                "name": "TotalCostUSDT",
+                                                "type": "String",
+                                                "physicalType": "String"
+                                            },
+                                            "sink": {
+                                                "name": "TotalCostUSDT",
+                                                "type": "Decimal",
+                                                "physicalType": "decimal",
+                                                "scale": 6,
+                                                "precision": 38
+                                            }
+                                        }
+                                    ],
+                                    "typeConversion": true,
+                                    "typeConversionSettings": {
+                                        "allowDataTruncation": true,
+                                        "treatBooleanAsNumber": false
+                                    }
+                                }
+                            },
+                            "inputs": [
+                                {
+                                    "referenceName": "AzureBlobStorage_Daily_Balance_test",
+                                    "type": "DatasetReference",
+                                    "parameters": {
+                                        "PnlDates": {
+                                            "value": "daily_balance_@{variables('DailyBalanceTest_1')}_@{variables('modes_test')}.csv",
+                                            "type": "Expression"
+                                        }
+                                    }
+                                }
+                            ],
+                            "outputs": [
+                                {
+                                    "referenceName": "Synapse_ds_dev_daily_balances",
+                                    "type": "DatasetReference"
+                                }
+                            ]
+                        },
+                        {
+                            "name": "Daily_Balance_DatePath_copy1",
+                            "type": "Lookup",
+                            "dependsOn": [
+                                {
+                                    "activity": "DS_Daily_Balance_copy1",
+                                    "dependencyConditions": [
+                                        "Succeeded"
+                                    ]
+                                }
+                            ],
+                            "policy": {
+                                "timeout": "0.01:30:00",
+                                "retry": 2,
+                                "retryIntervalInSeconds": 60,
+                                "secureOutput": false,
+                                "secureInput": false
+                            },
+                            "userProperties": [],
+                            "typeProperties": {
+                                "source": {
+                                    "type": "SqlDWSource",
+                                    "sqlReaderQuery": {
+                                        "value": "select cast(dateadd(day,1,Dates) as varchar) Dates from \n(select distinct cast(createdDate as Date) as Dates from ods.trades\nwhere createdDate between '2022-01-01' and '2022-01-05') a\nwhere  format(Dates,'yyyy-MM-dd')= '@{variables('DailyBalanceTest_1')}'",
+                                        "type": "Expression"
+                                    },
+                                    "queryTimeout": "01:30:00",
+                                    "partitionOption": "None"
+                                },
+                                "dataset": {
+                                    "referenceName": "Synapse_Trades",
+                                    "type": "DatasetReference"
+                                },
+                                "firstRowOnly": true
+                            }
+                        },
+                        {
+                            "name": "Daily_Balance_Date_Variable_copy1",
+                            "type": "SetVariable",
+                            "dependsOn": [
+                                {
+                                    "activity": "Daily_Balance_DatePath_copy1",
+                                    "dependencyConditions": [
+                                        "Succeeded"
+                                    ]
+                                }
+                            ],
+                            "policy": {
+                                "secureOutput": false,
+                                "secureInput": false
+                            },
+                            "userProperties": [],
+                            "typeProperties": {
+                                "variableName": "DailyBalanceTest_1",
+                                "value": {
+                                    "value": "@activity('Daily_Balance_DatePath_copy1').output.firstRow.Dates",
+                                    "type": "Expression"
+                                }
+                            }
+                        }
+                    ],
+                    "timeout": "0.01:30:00"
+                }
+            },
+            {
+                "name": "Daily_Balance_Modes",
+                "type": "Lookup",
+                "dependsOn": [],
+                "policy": {
+                    "timeout": "0.01:30:00",
+                    "retry": 2,
+                    "retryIntervalInSeconds": 60,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "source": {
+                        "type": "SqlDWSource",
+                        "sqlReaderQuery": "select mod from [ds_dev].[PnL_modes_test]\n",
+                        "queryTimeout": "01:30:00",
+                        "partitionOption": "None"
+                    },
+                    "dataset": {
+                        "referenceName": "Synapse_Trades",
+                        "type": "DatasetReference"
+                    },
+                    "firstRowOnly": false
+                }
+            },
+            {
+                "name": "ForEach",
+                "type": "ForEach",
+                "dependsOn": [
+                    {
+                        "activity": "Daily_Balance_Modes",
+                        "dependencyConditions": [
+                            "Succeeded"
+                        ]
+                    }
+                ],
+                "userProperties": [],
+                "typeProperties": {
+                    "items": {
+                        "value": "@activity('Daily_Balance_Modes').output.value",
+                        "type": "Expression"
+                    },
+                    "activities": [
+                        {
+                            "name": "Daily_Balance_Mode_Variable_copy1_copy1",
+                            "type": "SetVariable",
+                            "dependsOn": [],
+                            "policy": {
+                                "secureOutput": false,
+                                "secureInput": false
+                            },
+                            "userProperties": [],
+                            "typeProperties": {
+                                "variableName": "modes_test",
+                                "value": {
+                                    "value": "@item().mod",
+                                    "type": "Expression"
+                                }
+                            }
+                        }
+                    ]
+                }
+            }
+        ],
+        "variables": {
+            "PnlDates": {
+                "type": "String"
+            },
+            "Pnl_Dates_Test": {
+                "type": "String"
+            },
+            "Daily_Balance_test": {
+                "type": "Array"
+            },
+            "Pnl_DatePath_Test": {
+                "type": "Array"
+            },
+            "Daily_balance_test_2": {
+                "type": "String"
+            },
+            "DailyBalanceTest_1": {
+                "type": "String"
+            },
+            "modes_test": {
+                "type": "String"
+            }
+        },
+        "folder": {
+            "name": "Test"
+        },
+        "annotations": [],
+        "lastPublishTime": "2024-06-10T12:18:41Z"
+    },
+    "type": "Microsoft.Synapse/workspaces/pipelines"
+}

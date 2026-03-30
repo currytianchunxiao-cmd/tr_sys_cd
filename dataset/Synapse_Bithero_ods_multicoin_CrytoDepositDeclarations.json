@@ -1,0 +1,73 @@
+{
+	"name": "Synapse_Bithero_ods_multicoin_CrytoDepositDeclarations",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Synapse BitHero",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "AzureSqlDWTable",
+		"schema": [
+			{
+				"name": "CryptoDepositId",
+				"type": "uniqueidentifier"
+			},
+			{
+				"name": "UserId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "Amount",
+				"type": "decimal",
+				"precision": 28,
+				"scale": 16
+			},
+			{
+				"name": "CurrencyId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "SenderFirstName",
+				"type": "nvarchar"
+			},
+			{
+				"name": "SenderLastName",
+				"type": "nvarchar"
+			},
+			{
+				"name": "Status",
+				"type": "nvarchar"
+			},
+			{
+				"name": "CreatedAt",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "ConfirmedAt",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "ConfirmedBy",
+				"type": "nvarchar"
+			},
+			{
+				"name": "Description",
+				"type": "nvarchar"
+			},
+			{
+				"name": "EtlDate",
+				"type": "datetime",
+				"precision": 23,
+				"scale": 3
+			}
+		],
+		"typeProperties": {
+			"schema": "ods_multicoin",
+			"table": "CryptoDepositDeclarations"
+		}
+	}
+}

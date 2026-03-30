@@ -1,0 +1,523 @@
+{
+	"name": "PL_INI_BitHero_User_Users",
+	"properties": {
+		"activities": [
+			{
+				"name": "ods_user_Users",
+				"type": "Copy",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.01:30:00",
+					"retry": 2,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "SqlServerSource",
+						"additionalColumns": [
+							{
+								"name": "EtlDate",
+								"value": {
+									"value": "@addhours(utcnow(),3)",
+									"type": "Expression"
+								}
+							}
+						],
+						"queryTimeout": "01:30:00",
+						"partitionOption": "None"
+					},
+					"sink": {
+						"type": "SqlDWSink",
+						"preCopyScript": "truncate table [ods_user].[Users]",
+						"allowCopyCommand": true,
+						"disableMetricsCollection": false
+					},
+					"enableStaging": true,
+					"stagingSettings": {
+						"linkedServiceName": {
+							"referenceName": "AzureDataLakeStorage_Btcturk",
+							"type": "LinkedServiceReference"
+						},
+						"path": "polybase"
+					},
+					"translator": {
+						"type": "TabularTranslator",
+						"mappings": [
+							{
+								"source": {
+									"name": "Id",
+									"type": "Int64"
+								},
+								"sink": {
+									"name": "Id",
+									"type": "Int64"
+								}
+							},
+							{
+								"source": {
+									"name": "EmailVerificationDate",
+									"type": "DateTime"
+								},
+								"sink": {
+									"name": "EmailVerificationDate",
+									"type": "DateTime"
+								}
+							},
+							{
+								"source": {
+									"name": "PhoneNumberVerificationDate",
+									"type": "DateTime"
+								},
+								"sink": {
+									"name": "PhoneNumberVerificationDate",
+									"type": "DateTime"
+								}
+							},
+							{
+								"source": {
+									"name": "FirstName",
+									"type": "String"
+								},
+								"sink": {
+									"name": "FirstName",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "LastName",
+									"type": "String"
+								},
+								"sink": {
+									"name": "LastName",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "CitizenshipNumber",
+									"type": "String"
+								},
+								"sink": {
+									"name": "CitizenshipNumber",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "DateOfBirth",
+									"type": "DateTime"
+								},
+								"sink": {
+									"name": "DateOfBirth",
+									"type": "DateTime"
+								}
+							},
+							{
+								"source": {
+									"name": "NationalityId",
+									"type": "Int32"
+								},
+								"sink": {
+									"name": "NationalityId",
+									"type": "Int32"
+								}
+							},
+							{
+								"source": {
+									"name": "IsDeleted",
+									"type": "Boolean"
+								},
+								"sink": {
+									"name": "IsDeleted",
+									"type": "Boolean"
+								}
+							},
+							{
+								"source": {
+									"name": "IsTurkishCitizen",
+									"type": "Boolean"
+								},
+								"sink": {
+									"name": "IsTurkishCitizen",
+									"type": "Boolean"
+								}
+							},
+							{
+								"source": {
+									"name": "CreatedBy",
+									"type": "String"
+								},
+								"sink": {
+									"name": "CreatedBy",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "UpdatedBy",
+									"type": "String"
+								},
+								"sink": {
+									"name": "UpdatedBy",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "CreatedAt",
+									"type": "DateTime"
+								},
+								"sink": {
+									"name": "CreatedAt",
+									"type": "DateTime"
+								}
+							},
+							{
+								"source": {
+									"name": "UpdatedAt",
+									"type": "DateTime"
+								},
+								"sink": {
+									"name": "UpdatedAt",
+									"type": "DateTime"
+								}
+							},
+							{
+								"source": {
+									"name": "IsRegistrationCompleted",
+									"type": "Boolean"
+								},
+								"sink": {
+									"name": "IsRegistrationCompleted",
+									"type": "Boolean"
+								}
+							},
+							{
+								"source": {
+									"name": "LastPasswordChangedAt",
+									"type": "DateTime"
+								},
+								"sink": {
+									"name": "LastPasswordChangedAt",
+									"type": "DateTime"
+								}
+							},
+							{
+								"source": {
+									"name": "Subscription",
+									"type": "Int32"
+								},
+								"sink": {
+									"name": "Subscription",
+									"type": "Int32"
+								}
+							},
+							{
+								"source": {
+									"name": "PhoneNumberCountryCode",
+									"type": "String"
+								},
+								"sink": {
+									"name": "PhoneNumberCountryCode",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "UserName",
+									"type": "String"
+								},
+								"sink": {
+									"name": "UserName",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "NormalizedUserName",
+									"type": "String"
+								},
+								"sink": {
+									"name": "NormalizedUserName",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "Email",
+									"type": "String"
+								},
+								"sink": {
+									"name": "Email",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "NormalizedEmail",
+									"type": "String"
+								},
+								"sink": {
+									"name": "NormalizedEmail",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "EmailConfirmed",
+									"type": "Boolean"
+								},
+								"sink": {
+									"name": "EmailConfirmed",
+									"type": "Boolean"
+								}
+							},
+							{
+								"source": {
+									"name": "PasswordHash",
+									"type": "String"
+								},
+								"sink": {
+									"name": "PasswordHash",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "SecurityStamp",
+									"type": "String"
+								},
+								"sink": {
+									"name": "SecurityStamp",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "ConcurrencyStamp",
+									"type": "String"
+								},
+								"sink": {
+									"name": "ConcurrencyStamp",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "PhoneNumber",
+									"type": "String"
+								},
+								"sink": {
+									"name": "PhoneNumber",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "PhoneNumberConfirmed",
+									"type": "Boolean"
+								},
+								"sink": {
+									"name": "PhoneNumberConfirmed",
+									"type": "Boolean"
+								}
+							},
+							{
+								"source": {
+									"name": "TwoFactorEnabled",
+									"type": "Boolean"
+								},
+								"sink": {
+									"name": "TwoFactorEnabled",
+									"type": "Boolean"
+								}
+							},
+							{
+								"source": {
+									"name": "LockoutEnd",
+									"type": "DateTimeOffset"
+								},
+								"sink": {
+									"name": "LockoutEnd",
+									"type": "DateTimeOffset"
+								}
+							},
+							{
+								"source": {
+									"name": "LockoutEnabled",
+									"type": "Boolean"
+								},
+								"sink": {
+									"name": "LockoutEnabled",
+									"type": "Boolean"
+								}
+							},
+							{
+								"source": {
+									"name": "AccessFailedCount",
+									"type": "Int32"
+								},
+								"sink": {
+									"name": "AccessFailedCount",
+									"type": "Int32"
+								}
+							},
+							{
+								"source": {
+									"name": "Status",
+									"type": "Int32"
+								},
+								"sink": {
+									"name": "Status",
+									"type": "Int32"
+								}
+							},
+							{
+								"source": {
+									"name": "KycCompletionDate",
+									"type": "DateTime"
+								},
+								"sink": {
+									"name": "KycCompletionDate",
+									"type": "DateTime"
+								}
+							},
+							{
+								"source": {
+									"name": "KycCompleted",
+									"type": "Boolean"
+								},
+								"sink": {
+									"name": "KycCompleted",
+									"type": "Boolean"
+								}
+							},
+							{
+								"source": {
+									"name": "IsTestUser",
+									"type": "Boolean"
+								},
+								"sink": {
+									"name": "IsTestUser",
+									"type": "Boolean"
+								}
+							},
+							{
+								"source": {
+									"name": "EtlDate",
+									"type": "String"
+								},
+								"sink": {
+									"name": "EtlDate",
+									"type": "DateTime"
+								}
+							},
+							{
+								"source": {
+									"name": "MkkRegistryNo",
+									"type": "String"
+								},
+								"sink": {
+									"name": "MkkRegistryNo",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "OccupationId",
+									"type": "Int32"
+								},
+								"sink": {
+									"name": "OccupationId",
+									"type": "Int32"
+								}
+							},
+							{
+								"source": {
+									"name": "Address",
+									"type": "String"
+								},
+								"sink": {
+									"name": "Address",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "HasDeposit",
+									"type": "Boolean"
+								},
+								"sink": {
+									"name": "HasDeposit",
+									"type": "Boolean"
+								}
+							},
+							{
+								"source": {
+									"name": "RegistrationIpAddress",
+									"type": "String"
+								},
+								"sink": {
+									"name": "RegistrationIpAddress",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "RegistrationAt",
+									"type": "DateTime"
+								},
+								"sink": {
+									"name": "RegistrationAt",
+									"type": "DateTime"
+								}
+							},
+							{
+								"source": {
+									"name": "LastLoginIpAddress",
+									"type": "String"
+								},
+								"sink": {
+									"name": "LastLoginIpAddress",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "LastLoginAt",
+									"type": "DateTime"
+								},
+								"sink": {
+									"name": "LastLoginAt",
+									"type": "DateTime"
+								}
+							}
+						]
+					}
+				},
+				"inputs": [
+					{
+						"referenceName": "BitHero_SqlDb_User_Users",
+						"type": "DatasetReference"
+					}
+				],
+				"outputs": [
+					{
+						"referenceName": "Synapse_BitHero_ods_user_Users",
+						"type": "DatasetReference"
+					}
+				]
+			}
+		],
+		"folder": {
+			"name": "BitHero/InitialODS"
+		},
+		"annotations": [],
+		"lastPublishTime": "2024-06-03T11:21:56Z"
+	},
+	"type": "Microsoft.Synapse/workspaces/pipelines"
+}

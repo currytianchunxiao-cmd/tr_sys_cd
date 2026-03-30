@@ -1,0 +1,91 @@
+{
+	"name": "Elya_SqlDb_Kyc_ExtractedIdentityDocumentData",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Elya_SqlDb_ElyaKyc",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "Hisse/Source/Elya SqlDb Kyc"
+		},
+		"annotations": [],
+		"type": "SqlServerTable",
+		"schema": [
+			{
+				"name": "Id",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "IdentityVerificationDocumentId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "FirstName",
+				"type": "nvarchar"
+			},
+			{
+				"name": "LastName",
+				"type": "nvarchar"
+			},
+			{
+				"name": "BirthDate",
+				"type": "nvarchar"
+			},
+			{
+				"name": "CountryCode",
+				"type": "nvarchar"
+			},
+			{
+				"name": "IdentityNumber",
+				"type": "nvarchar"
+			},
+			{
+				"name": "DocumentType",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "DocumentVersion",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "IsNfcScanned",
+				"type": "bit"
+			},
+			{
+				"name": "ExpiryDate",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "CreatedAt",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "CreatedBy",
+				"type": "nvarchar"
+			},
+			{
+				"name": "MotherName",
+				"type": "nvarchar"
+			},
+			{
+				"name": "FatherName",
+				"type": "nvarchar"
+			},
+			{
+				"name": "DocumentNumber",
+				"type": "nvarchar"
+			}
+		],
+		"typeProperties": {
+			"schema": "dbo",
+			"table": "ExtractedIdentityDocumentData"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

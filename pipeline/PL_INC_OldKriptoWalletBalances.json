@@ -1,0 +1,555 @@
+{
+    "name": "PL_INC_OldKriptoWalletBalances",
+    "properties": {
+        "activities": [
+            {
+                "name": "staging OldKriptoWalletBalances_cryptowallet",
+                "type": "Copy",
+                "dependsOn": [
+                    {
+                        "activity": "staging OldKriptoWalletBalances_bitcoin",
+                        "dependencyConditions": [
+                            "Succeeded"
+                        ]
+                    }
+                ],
+                "policy": {
+                    "timeout": "0.01:30:00",
+                    "retry": 2,
+                    "retryIntervalInSeconds": 60,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "source": {
+                        "type": "SqlServerSource",
+                        "sqlReaderQuery": "SELECT\n    'crypto-wallet-service-live' as ServerName,\n    case when A.symbol = 'ARC20USDT' then 'Arc20USDT' \n    when  A.symbol='TRC20USDT' then 'Trc20USDT' else A.Symbol end as Symbol,\n    SUM(DecimalAmount) Amount\nFROM\n    dbo.Utxos AS U WITH (NOLOCK)\n        INNER JOIN dbo.Assets A ON A.Id = U.AssetId\nWHERE\n      U.DecimalAmount >= A.MinimumSpendAmount\n  AND IsSpent = 0\nGROUP BY\n    A.Symbol",
+                        "queryTimeout": "01:30:00",
+                        "partitionOption": "None"
+                    },
+                    "sink": {
+                        "type": "SqlDWSink",
+                        "disableMetricsCollection": false
+                    },
+                    "enableStaging": true,
+                    "stagingSettings": {
+                        "linkedServiceName": {
+                            "referenceName": "AzureDataLakeStorage_Btcturk",
+                            "type": "LinkedServiceReference"
+                        },
+                        "path": "polybase",
+                        "enableCompression": true
+                    },
+                    "translator": {
+                        "type": "TabularTranslator",
+                        "mappings": [
+                            {
+                                "source": {
+                                    "name": "ServerName",
+                                    "type": "String",
+                                    "physicalType": "varchar"
+                                },
+                                "sink": {
+                                    "name": "ServerName",
+                                    "type": "String",
+                                    "physicalType": "nvarchar"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "Symbol",
+                                    "type": "String",
+                                    "physicalType": "nvarchar"
+                                },
+                                "sink": {
+                                    "name": "Symbol",
+                                    "type": "String",
+                                    "physicalType": "nvarchar"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "Amount",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 8,
+                                    "precision": 38
+                                },
+                                "sink": {
+                                    "name": "Amount",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 16,
+                                    "precision": 38
+                                }
+                            }
+                        ],
+                        "typeConversion": true,
+                        "typeConversionSettings": {
+                            "allowDataTruncation": true,
+                            "treatBooleanAsNumber": false
+                        }
+                    }
+                },
+                "inputs": [
+                    {
+                        "referenceName": "Kripto_SqlDb_CryptoWallet_Utxos",
+                        "type": "DatasetReference"
+                    }
+                ],
+                "outputs": [
+                    {
+                        "referenceName": "Synapse_staging_OldKriptoWalletBalances",
+                        "type": "DatasetReference"
+                    }
+                ]
+            },
+            {
+                "name": "staging OldKriptoWalletBalances_bitcoin",
+                "type": "Copy",
+                "dependsOn": [],
+                "policy": {
+                    "timeout": "0.01:30:00",
+                    "retry": 2,
+                    "retryIntervalInSeconds": 60,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "source": {
+                        "type": "AzureSqlSource",
+                        "sqlReaderQuery": "select \r\n    'bitcoin-service-live' as ServerName,\r\n    'BTC' Symbol,\r\n    SUM(O.SatoshiValue) / 100000000.00 as Amount\r\nfrom\r\n    dbo.Transactions T\r\n        INNER JOIN dbo.Outputs O on T.ID = O.TransactionID\r\n        Left JOIN dbo.Transactions Spent on Spent.TransactionHash = O.SpentWithTxHash\r\nwhere\r\n      (O.IsOurs = 1 and Spent = 0)\r\n  and (O.SatoshiValue / 100000000.00) > 0.0001",
+                        "queryTimeout": "01:30:00",
+                        "partitionOption": "None"
+                    },
+                    "sink": {
+                        "type": "SqlDWSink",
+                        "preCopyScript": "truncate table staging.OldKriptoWalletBalances;",
+                        "disableMetricsCollection": false
+                    },
+                    "enableStaging": true,
+                    "stagingSettings": {
+                        "linkedServiceName": {
+                            "referenceName": "AzureDataLakeStorage_Btcturk",
+                            "type": "LinkedServiceReference"
+                        },
+                        "path": "polybase",
+                        "enableCompression": true
+                    },
+                    "translator": {
+                        "type": "TabularTranslator",
+                        "mappings": [
+                            {
+                                "source": {
+                                    "name": "ServerName",
+                                    "type": "String",
+                                    "physicalType": "varchar"
+                                },
+                                "sink": {
+                                    "name": "ServerName",
+                                    "type": "String",
+                                    "physicalType": "nvarchar"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "Symbol",
+                                    "type": "String",
+                                    "physicalType": "varchar"
+                                },
+                                "sink": {
+                                    "name": "Symbol",
+                                    "type": "String",
+                                    "physicalType": "nvarchar"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "Amount",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 12,
+                                    "precision": 33
+                                },
+                                "sink": {
+                                    "name": "Amount",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 16,
+                                    "precision": 38
+                                }
+                            }
+                        ],
+                        "typeConversion": true,
+                        "typeConversionSettings": {
+                            "allowDataTruncation": true,
+                            "treatBooleanAsNumber": false
+                        }
+                    }
+                },
+                "inputs": [
+                    {
+                        "referenceName": "SqlDB_TransactionsBTC",
+                        "type": "DatasetReference"
+                    }
+                ],
+                "outputs": [
+                    {
+                        "referenceName": "Synapse_staging_OldKriptoWalletBalances",
+                        "type": "DatasetReference"
+                    }
+                ]
+            },
+            {
+                "name": "staging OldKriptoWalletBalances_erc20",
+                "type": "Copy",
+                "dependsOn": [
+                    {
+                        "activity": "staging OldKriptoWalletBalances_cryptowallet",
+                        "dependencyConditions": [
+                            "Succeeded"
+                        ]
+                    }
+                ],
+                "policy": {
+                    "timeout": "0.01:30:00",
+                    "retry": 2,
+                    "retryIntervalInSeconds": 60,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "source": {
+                        "type": "AzureSqlSource",
+                        "sqlReaderQuery": "SELECT\r\n    'erc20-service-live' as ServerName,\r\n    case when AAP.symbol = 'ARC20USDT' then 'Arc20USDT' \r\n    when  AAP.symbol='TRC20USDT' then 'Trc20USDT' else AAP.Symbol end as Symbol,\r\n    SUM(DecimalBalance) as Amount\r\nFROM\r\n    dbo.AddressAmountPairs AS AAP WITH (NOLOCK)\r\n        JOIN dbo.WalletConfigurations WC on AAP.Symbol = WC.CurrencySymbol\r\nWHERE\r\n    1=1\r\n  AND AddressType != 5\r\n  AND WC.[Key] = 'MinForwardAmount'\r\n  AND AAP.DecimalBalance > 0\r\n  AND AAP.DecimalBalance >= CAST(WC.Value as decimal)\r\n  AND Symbol not in ('POLY','NU','PLA','ALICE','OGALA')\r\ngroup by Symbol",
+                        "queryTimeout": "01:30:00",
+                        "partitionOption": "None"
+                    },
+                    "sink": {
+                        "type": "SqlDWSink",
+                        "disableMetricsCollection": false
+                    },
+                    "enableStaging": true,
+                    "stagingSettings": {
+                        "linkedServiceName": {
+                            "referenceName": "AzureDataLakeStorage_Btcturk",
+                            "type": "LinkedServiceReference"
+                        },
+                        "path": "polybase",
+                        "enableCompression": true
+                    },
+                    "translator": {
+                        "type": "TabularTranslator",
+                        "mappings": [
+                            {
+                                "source": {
+                                    "name": "ServerName",
+                                    "type": "String",
+                                    "physicalType": "varchar"
+                                },
+                                "sink": {
+                                    "name": "ServerName",
+                                    "type": "String",
+                                    "physicalType": "nvarchar"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "Symbol",
+                                    "type": "String",
+                                    "physicalType": "nvarchar"
+                                },
+                                "sink": {
+                                    "name": "Symbol",
+                                    "type": "String",
+                                    "physicalType": "nvarchar"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "Amount",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 6,
+                                    "precision": 38
+                                },
+                                "sink": {
+                                    "name": "Amount",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 16,
+                                    "precision": 38
+                                }
+                            }
+                        ],
+                        "typeConversion": true,
+                        "typeConversionSettings": {
+                            "allowDataTruncation": true,
+                            "treatBooleanAsNumber": false
+                        }
+                    }
+                },
+                "inputs": [
+                    {
+                        "referenceName": "Kripto_AzureSqlDb_Erc20_AddressAmountPairs",
+                        "type": "DatasetReference"
+                    }
+                ],
+                "outputs": [
+                    {
+                        "referenceName": "Synapse_staging_OldKriptoWalletBalances",
+                        "type": "DatasetReference"
+                    }
+                ]
+            },
+            {
+                "name": "staging OldKriptoWalletBalances_cryptowallet_others",
+                "type": "Copy",
+                "dependsOn": [
+                    {
+                        "activity": "staging OldKriptoWalletBalances_erc20",
+                        "dependencyConditions": [
+                            "Succeeded"
+                        ]
+                    }
+                ],
+                "policy": {
+                    "timeout": "0.01:30:00",
+                    "retry": 2,
+                    "retryIntervalInSeconds": 60,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "source": {
+                        "type": "SqlServerSource",
+                        "sqlReaderQuery": "SELECT\r\n    'crypto-wallet-service-live' as ServerName,\r\n    case when A.symbol = 'ARC20USDT' then 'Arc20USDT' \r\n    when  A.symbol='TRC20USDT' then 'Trc20USDT' else A.Symbol end as Symbol,\r\n    AAP.DecimalBalance as Amount\r\nFROM\r\n    dbo.AddressAmountPair AS AAP WITH (NOLOCK)\r\n        INNER JOIN Assets AS A WITH (NOLOCK) ON AAP.AssetId = A.Id\r\nWHERE\r\n      AAP.DecimalBalance > A.MinimumLimitForwardToChange\r\n  AND AAP.AddressType != 2\r\n  AND A.Network NOT IN (9)\r\n  AND A.Symbol NOT IN ('ADA', 'XTZ')\r\nORDER BY\r\n    AAP.DecimalBalance DESC",
+                        "queryTimeout": "01:30:00",
+                        "partitionOption": "None"
+                    },
+                    "sink": {
+                        "type": "SqlDWSink",
+                        "disableMetricsCollection": false
+                    },
+                    "enableStaging": true,
+                    "stagingSettings": {
+                        "linkedServiceName": {
+                            "referenceName": "AzureDataLakeStorage_Btcturk",
+                            "type": "LinkedServiceReference"
+                        },
+                        "path": "polybase",
+                        "enableCompression": true
+                    },
+                    "translator": {
+                        "type": "TabularTranslator",
+                        "mappings": [
+                            {
+                                "source": {
+                                    "name": "ServerName",
+                                    "type": "String",
+                                    "physicalType": "varchar"
+                                },
+                                "sink": {
+                                    "name": "ServerName",
+                                    "type": "String",
+                                    "physicalType": "nvarchar"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "Symbol",
+                                    "type": "String",
+                                    "physicalType": "nvarchar"
+                                },
+                                "sink": {
+                                    "name": "Symbol",
+                                    "type": "String",
+                                    "physicalType": "nvarchar"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "Amount",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 8,
+                                    "precision": 28
+                                },
+                                "sink": {
+                                    "name": "Amount",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 16,
+                                    "precision": 38
+                                }
+                            }
+                        ],
+                        "typeConversion": true,
+                        "typeConversionSettings": {
+                            "allowDataTruncation": true,
+                            "treatBooleanAsNumber": false
+                        }
+                    }
+                },
+                "inputs": [
+                    {
+                        "referenceName": "Kripto_SqlDb_CryptoWallet_AddressAmountPair",
+                        "type": "DatasetReference"
+                    }
+                ],
+                "outputs": [
+                    {
+                        "referenceName": "Synapse_staging_OldKriptoWalletBalances",
+                        "type": "DatasetReference"
+                    }
+                ]
+            },
+            {
+                "name": "model OldKriptoWalletBalances",
+                "type": "Copy",
+                "dependsOn": [
+                    {
+                        "activity": "staging OldKriptoWalletBalances_cryptowallet_others",
+                        "dependencyConditions": [
+                            "Succeeded"
+                        ]
+                    }
+                ],
+                "policy": {
+                    "timeout": "0.01:30:00",
+                    "retry": 2,
+                    "retryIntervalInSeconds": 60,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "source": {
+                        "type": "SqlDWSource",
+                        "additionalColumns": [
+                            {
+                                "name": "EtlDate",
+                                "value": {
+                                    "value": "@addhours(utcnow(),3)",
+                                    "type": "Expression"
+                                }
+                            }
+                        ],
+                        "sqlReaderQuery": "select cast(dateadd(hour,3,getdate()) as Date) as Date,\nob.ServerName,\nisnull(npf.MainCurrencySymbol,ob.Symbol) as Symbol,\nAmount from staging.OldKriptoWalletBalances ob left join\n(select distinct Symbol,MainCurrencySymbol  from [ods].[NetworkPaidFeesAll_View] ) npf on  ob.Symbol= npf.Symbol",
+                        "queryTimeout": "01:30:00",
+                        "partitionOption": "None"
+                    },
+                    "sink": {
+                        "type": "SqlDWSink",
+                        "preCopyScript": "delete from  [model].[OldKriptoWalletBalances] where date = cast(dateadd(hour,3,getdate()) as Date)",
+                        "disableMetricsCollection": false
+                    },
+                    "enableStaging": true,
+                    "stagingSettings": {
+                        "linkedServiceName": {
+                            "referenceName": "AzureDataLakeStorage_Btcturk",
+                            "type": "LinkedServiceReference"
+                        },
+                        "path": "polybase",
+                        "enableCompression": true
+                    },
+                    "translator": {
+                        "type": "TabularTranslator",
+                        "mappings": [
+                            {
+                                "source": {
+                                    "name": "Date",
+                                    "type": "DateTime",
+                                    "physicalType": "date"
+                                },
+                                "sink": {
+                                    "name": "Date",
+                                    "type": "DateTime",
+                                    "physicalType": "date"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "ServerName",
+                                    "type": "String",
+                                    "physicalType": "nvarchar"
+                                },
+                                "sink": {
+                                    "name": "ServerName",
+                                    "type": "String",
+                                    "physicalType": "nvarchar"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "Symbol",
+                                    "type": "String",
+                                    "physicalType": "nvarchar"
+                                },
+                                "sink": {
+                                    "name": "Symbol",
+                                    "type": "String",
+                                    "physicalType": "nvarchar"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "Amount",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 16,
+                                    "precision": 38
+                                },
+                                "sink": {
+                                    "name": "Amount",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 16,
+                                    "precision": 38
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "EtlDate",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "EtlDate",
+                                    "type": "DateTime",
+                                    "physicalType": "datetime"
+                                }
+                            }
+                        ],
+                        "typeConversion": true,
+                        "typeConversionSettings": {
+                            "allowDataTruncation": true,
+                            "treatBooleanAsNumber": false
+                        }
+                    }
+                },
+                "inputs": [
+                    {
+                        "referenceName": "Synapse_staging_OldKriptoWalletBalances",
+                        "type": "DatasetReference"
+                    }
+                ],
+                "outputs": [
+                    {
+                        "referenceName": "Synapse_model_OldKriptoWalletBalances",
+                        "type": "DatasetReference"
+                    }
+                ]
+            }
+        ],
+        "folder": {
+            "name": "Kripto/IncrementalData"
+        },
+        "annotations": [],
+        "lastPublishTime": "2024-07-08T14:01:42Z"
+    },
+    "type": "Microsoft.Synapse/workspaces/pipelines"
+}

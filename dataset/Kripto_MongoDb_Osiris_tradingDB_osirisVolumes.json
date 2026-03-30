@@ -1,0 +1,15 @@
+{
+	"name": "Kripto_MongoDb_Osiris_tradingDB_osirisVolumes",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Kripto_MongoDb_Osiris_tradingDB",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "MongoDbAtlasCollection",
+		"schema": [],
+		"typeProperties": {
+			"collection": "osirisVolumes"
+		}
+	}
+}

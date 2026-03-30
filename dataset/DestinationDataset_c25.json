@@ -1,0 +1,16 @@
+{
+	"name": "DestinationDataset_c25",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Synapse",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "AzureSqlDWTable",
+		"schema": [],
+		"typeProperties": {
+			"schema": "adhoc",
+			"table": "ITBTC-34511_datav2"
+		}
+	}
+}

@@ -1,0 +1,154 @@
+{
+	"name": "Synapse_Hisse_ods_fiat_ExchangeTransactions",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Synapse Hisse",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "AzureSqlDWTable",
+		"schema": [
+			{
+				"name": "Id",
+				"type": "uniqueidentifier"
+			},
+			{
+				"name": "GuaranteedRateId",
+				"type": "uniqueidentifier"
+			},
+			{
+				"name": "UserId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "UserAccountId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "BrokerageAccountId",
+				"type": "varchar"
+			},
+			{
+				"name": "Type",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "Status",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "StatusReason",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "NumeratorAmount",
+				"type": "decimal",
+				"precision": 18,
+				"scale": 8
+			},
+			{
+				"name": "NumeratorCurrencyId",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "DenominatorAmount",
+				"type": "decimal",
+				"precision": 18,
+				"scale": 8
+			},
+			{
+				"name": "DenominatorCurrencyId",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "TaxRate",
+				"type": "decimal",
+				"precision": 18,
+				"scale": 8
+			},
+			{
+				"name": "TaxAmount",
+				"type": "decimal",
+				"precision": 18,
+				"scale": 8
+			},
+			{
+				"name": "TaxCurrencyId",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "BlockageId",
+				"type": "varchar"
+			},
+			{
+				"name": "AmountBlockedDate",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "UserWalletTransactionId",
+				"type": "varchar"
+			},
+			{
+				"name": "IpAddress",
+				"type": "varchar"
+			},
+			{
+				"name": "IpAddressPort",
+				"type": "varchar"
+			},
+			{
+				"name": "CreatedAt",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "CreatedBy",
+				"type": "nvarchar"
+			},
+			{
+				"name": "UpdatedAt",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "UpdatedBy",
+				"type": "nvarchar"
+			},
+			{
+				"name": "IsDeleted",
+				"type": "bit"
+			},
+			{
+				"name": "IsYieldCancellationRequired",
+				"type": "bit"
+			},
+			{
+				"name": "UserFullName",
+				"type": "nvarchar"
+			},
+			{
+				"name": "SecondaryUniqueId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "EtlDate",
+				"type": "datetime2",
+				"scale": 7
+			}
+		],
+		"typeProperties": {
+			"schema": "ods_fiat",
+			"table": "ExchangeTransactions"
+		}
+	}
+}

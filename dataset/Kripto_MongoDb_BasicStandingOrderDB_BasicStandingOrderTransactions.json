@@ -1,0 +1,19 @@
+{
+	"name": "Kripto_MongoDb_BasicStandingOrderDB_BasicStandingOrderTransactions",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Kripto_MongoDb_BasicStandingOrderDB",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "Kripto/Source/Kripto MongoDb BasicStandingOrders"
+		},
+		"annotations": [],
+		"type": "MongoDbAtlasCollection",
+		"schema": [],
+		"typeProperties": {
+			"collection": "basicStandingOrderTransactions"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

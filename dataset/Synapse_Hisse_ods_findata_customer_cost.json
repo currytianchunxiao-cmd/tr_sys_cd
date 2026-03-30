@@ -1,0 +1,62 @@
+{
+	"name": "Synapse_Hisse_ods_findata_customer_cost",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Synapse Hisse",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "AzureSqlDWTable",
+		"schema": [
+			{
+				"name": "branch_id",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "acc_no",
+				"type": "varchar"
+			},
+			{
+				"name": "sec_type_id",
+				"type": "decimal",
+				"precision": 2,
+				"scale": 0
+			},
+			{
+				"name": "e_code",
+				"type": "varchar"
+			},
+			{
+				"name": "v_date",
+				"type": "date"
+			},
+			{
+				"name": "cost",
+				"type": "decimal",
+				"precision": 17,
+				"scale": 2
+			},
+			{
+				"name": "qty",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "version",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "EtlDate",
+				"type": "datetime",
+				"precision": 23,
+				"scale": 3
+			}
+		],
+		"typeProperties": {
+			"schema": "ods_findata",
+			"table": "customer_cost"
+		}
+	}
+}

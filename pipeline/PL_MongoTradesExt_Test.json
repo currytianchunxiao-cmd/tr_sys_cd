@@ -1,0 +1,173 @@
+{
+    "name": "PL_MongoTradesExt_Test",
+    "properties": {
+        "activities": [
+            {
+                "name": "EndDate",
+                "type": "Lookup",
+                "dependsOn": [],
+                "policy": {
+                    "timeout": "0.01:30:00",
+                    "retry": 2,
+                    "retryIntervalInSeconds": 30,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "source": {
+                        "type": "SqlDWSource",
+                        "sqlReaderQuery": "select \nCAST(DATEDIFF(s,'1970-01-01 00:00:00','2021-01-01 00:00:00') AS BIGINT)*1000 Tarih",
+                        "queryTimeout": "01:30:00",
+                        "partitionOption": "None"
+                    },
+                    "dataset": {
+                        "referenceName": "Synapse_WaterMarkTable",
+                        "type": "DatasetReference"
+                    }
+                }
+            },
+            {
+                "name": "Staging Mongo Trades Ext",
+                "type": "Copy",
+                "dependsOn": [
+                    {
+                        "activity": "EndDate",
+                        "dependencyConditions": [
+                            "Succeeded"
+                        ]
+                    }
+                ],
+                "policy": {
+                    "timeout": "0.01:30:00",
+                    "retry": 2,
+                    "retryIntervalInSeconds": 30,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "source": {
+                        "type": "MongoDbAtlasSource",
+                        "batchSize": 100,
+                        "filter": {
+                            "value": "{\"createdAt\":{$lt: {\"$date\":@{activity('EndDate').output.firstRow.Tarih}   }}  \n}",
+                            "type": "Expression"
+                        }
+                    },
+                    "sink": {
+                        "type": "SqlDWSink",
+                        "preCopyScript": "truncate table [staging].[Trades_Mongo_Ext_2020]",
+                        "allowCopyCommand": true,
+                        "disableMetricsCollection": false
+                    },
+                    "enableStaging": true,
+                    "stagingSettings": {
+                        "linkedServiceName": {
+                            "referenceName": "AzureDataLakeStorage_Btcturk",
+                            "type": "LinkedServiceReference"
+                        },
+                        "path": "polybase"
+                    },
+                    "enableSkipIncompatibleRow": false,
+                    "translator": {
+                        "type": "TabularTranslator",
+                        "mappings": [
+                            {
+                                "source": {
+                                    "path": "$['_id']"
+                                },
+                                "sink": {
+                                    "name": "Id"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "path": "$['createdAt']['$date']"
+                                },
+                                "sink": {
+                                    "name": "UpdatedDate",
+                                    "type": "Int64"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "path": "$['createdBy']"
+                                },
+                                "sink": {
+                                    "name": "UpdatedBy",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "path": "$['pairSymbol']"
+                                },
+                                "sink": {
+                                    "name": "Pairsymbol",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "path": "$['numeratorAmount']['$numberDecimal']"
+                                },
+                                "sink": {
+                                    "name": "numeratorAmount",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "path": "$['denominatorAmount']['$numberDecimal']"
+                                },
+                                "sink": {
+                                    "name": "denominatorAmount",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "path": "$['feeAmount']['$numberDecimal']"
+                                },
+                                "sink": {
+                                    "name": "feeAmount",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "path": "$['taxAmount']['$numberDecimal']"
+                                },
+                                "sink": {
+                                    "name": "taxAmount",
+                                    "type": "String"
+                                }
+                            }
+                        ],
+                        "collectionReference": "_id",
+                        "mapComplexValuesToString": false
+                    }
+                },
+                "inputs": [
+                    {
+                        "referenceName": "Kripto_MongoDb_Trading_Trades",
+                        "type": "DatasetReference"
+                    }
+                ],
+                "outputs": [
+                    {
+                        "referenceName": "Synapse_staging_Trades_Mongo_Ext_2020",
+                        "type": "DatasetReference"
+                    }
+                ]
+            }
+        ],
+        "folder": {
+            "name": "Test"
+        },
+        "annotations": [],
+        "lastPublishTime": "2024-06-07T08:42:02Z"
+    },
+    "type": "Microsoft.Synapse/workspaces/pipelines"
+}

@@ -1,0 +1,2664 @@
+{
+	"name": "PL_INC_All_Transactions",
+	"properties": {
+		"activities": [
+			{
+				"name": "ForEach_crypto-wallet-service-live",
+				"type": "ForEach",
+				"dependsOn": [
+					{
+						"activity": "Get_scprits_crypto-wallet-service-live",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"userProperties": [],
+				"typeProperties": {
+					"items": {
+						"value": "@activity('Get_scprits_crypto-wallet-service-live').output.value",
+						"type": "Expression"
+					},
+					"activities": [
+						{
+							"name": "If Condition1",
+							"type": "IfCondition",
+							"dependsOn": [],
+							"userProperties": [],
+							"typeProperties": {
+								"expression": {
+									"value": "@equals(item().TableName, 'EthLikeTransactions')",
+									"type": "Expression"
+								},
+								"ifFalseActivities": [
+									{
+										"name": "stg Transactions_copy1",
+										"type": "Copy",
+										"dependsOn": [],
+										"policy": {
+											"timeout": "0.01:30:00",
+											"retry": 0,
+											"retryIntervalInSeconds": 30,
+											"secureOutput": false,
+											"secureInput": false
+										},
+										"userProperties": [],
+										"typeProperties": {
+											"source": {
+												"type": "SqlServerSource",
+												"additionalColumns": [
+													{
+														"name": "DbName",
+														"value": {
+															"value": "@item().DbName",
+															"type": "Expression"
+														}
+													},
+													{
+														"name": "TableName",
+														"value": {
+															"value": "@item().TableName",
+															"type": "Expression"
+														}
+													}
+												],
+												"sqlReaderQuery": {
+													"value": "@{item().Query}\n  where [UpdatedDate] <= '@{activity('NewWaterMark').output.firstRow.NewLoadingDate}' \n   and [UpdatedDate] > '@{activity('OldWaterMark').output.firstRow.LastLoadingDate}'\n",
+													"type": "Expression"
+												},
+												"queryTimeout": "01:30:00",
+												"partitionOption": "None"
+											},
+											"sink": {
+												"type": "SqlDWSink",
+												"allowCopyCommand": true
+											},
+											"enableStaging": true,
+											"stagingSettings": {
+												"linkedServiceName": {
+													"referenceName": "AzureDataLakeStorage_Btcturk",
+													"type": "LinkedServiceReference"
+												},
+												"path": "polybase",
+												"enableCompression": true
+											},
+											"translator": {
+												"type": "TabularTranslator",
+												"mappings": [
+													{
+														"source": {
+															"name": "DbName",
+															"type": "String"
+														},
+														"sink": {
+															"name": "DbName",
+															"type": "String"
+														}
+													},
+													{
+														"source": {
+															"name": "TableName",
+															"type": "String"
+														},
+														"sink": {
+															"name": "TableName",
+															"type": "String"
+														}
+													},
+													{
+														"source": {
+															"name": "Id",
+															"type": "Int64"
+														},
+														"sink": {
+															"name": "Id",
+															"type": "String"
+														}
+													},
+													{
+														"source": {
+															"name": "TransactionHash",
+															"type": "String"
+														},
+														"sink": {
+															"name": "TransactionHash",
+															"type": "String"
+														}
+													},
+													{
+														"source": {
+															"name": "Amount",
+															"type": "Int64"
+														},
+														"sink": {
+															"name": "Amount",
+															"type": "Decimal"
+														}
+													},
+													{
+														"source": {
+															"name": "Fee",
+															"type": "Decimal"
+														},
+														"sink": {
+															"name": "Fee",
+															"type": "Decimal"
+														}
+													},
+													{
+														"source": {
+															"name": "From",
+															"type": "String"
+														},
+														"sink": {
+															"name": "From",
+															"type": "String"
+														}
+													},
+													{
+														"source": {
+															"name": "To",
+															"type": "String"
+														},
+														"sink": {
+															"name": "To",
+															"type": "String"
+														}
+													},
+													{
+														"source": {
+															"name": "Type",
+															"type": "Int32"
+														},
+														"sink": {
+															"name": "Type",
+															"type": "Int32"
+														}
+													},
+													{
+														"source": {
+															"name": "CreatedDate",
+															"type": "DateTime"
+														},
+														"sink": {
+															"name": "CreatedDate",
+															"type": "DateTime"
+														}
+													},
+													{
+														"source": {
+															"name": "UpdatedDate",
+															"type": "DateTime"
+														},
+														"sink": {
+															"name": "UpdatedDate",
+															"type": "DateTime"
+														}
+													},
+													{
+														"source": {
+															"name": "IsDeleted",
+															"type": "Boolean"
+														},
+														"sink": {
+															"name": "IsDeleted",
+															"type": "Boolean"
+														}
+													},
+													{
+														"source": {
+															"name": "NotificationDone",
+															"type": "Boolean"
+														},
+														"sink": {
+															"name": "NotificationDone",
+															"type": "Boolean"
+														}
+													},
+													{
+														"source": {
+															"name": "BlockNumber",
+															"type": "Int64"
+														},
+														"sink": {
+															"name": "BlockNumber",
+															"type": "Int64"
+														}
+													},
+													{
+														"source": {
+															"name": "AssetId",
+															"type": "Int32"
+														},
+														"sink": {
+															"name": "AssetId",
+															"type": "Int32"
+														}
+													},
+													{
+														"source": {
+															"name": "Confirmations",
+															"type": "Int32"
+														},
+														"sink": {
+															"name": "Confirmations",
+															"type": "Int32"
+														}
+													},
+													{
+														"source": {
+															"name": "BlockHash",
+															"type": "Int32"
+														},
+														"sink": {
+															"name": "BlockHash",
+															"type": "String"
+														}
+													},
+													{
+														"source": {
+															"name": "DecimalAmount",
+															"type": "Decimal"
+														},
+														"sink": {
+															"name": "DecimalAmount",
+															"type": "Decimal"
+														}
+													}
+												]
+											}
+										},
+										"inputs": [
+											{
+												"referenceName": "crypto_wallet_service_live_AlgorandTransactions",
+												"type": "DatasetReference"
+											}
+										],
+										"outputs": [
+											{
+												"referenceName": "Synapse_staging_transactions",
+												"type": "DatasetReference"
+											}
+										]
+									}
+								],
+								"ifTrueActivities": [
+									{
+										"name": "stg Transactions_copy2",
+										"type": "Copy",
+										"dependsOn": [],
+										"policy": {
+											"timeout": "0.01:30:00",
+											"retry": 0,
+											"retryIntervalInSeconds": 30,
+											"secureOutput": false,
+											"secureInput": false
+										},
+										"userProperties": [],
+										"typeProperties": {
+											"source": {
+												"type": "SqlServerSource",
+												"additionalColumns": [
+													{
+														"name": "DbName",
+														"value": {
+															"value": "@item().DbName",
+															"type": "Expression"
+														}
+													},
+													{
+														"name": "TableName",
+														"value": {
+															"value": "@item().TableName",
+															"type": "Expression"
+														}
+													}
+												],
+												"sqlReaderQuery": {
+													"value": "@{item().Query}\n  where [UpdatedAt] <= '@{activity('NewWaterMark').output.firstRow.NewLoadingDate}' \n   and [UpdatedAt] > '@{activity('OldWaterMark').output.firstRow.LastLoadingDate}'\n",
+													"type": "Expression"
+												},
+												"queryTimeout": "01:30:00",
+												"partitionOption": "None"
+											},
+											"sink": {
+												"type": "SqlDWSink",
+												"allowPolyBase": true,
+												"polyBaseSettings": {
+													"rejectValue": 0,
+													"rejectType": "value",
+													"useTypeDefault": true
+												}
+											},
+											"enableStaging": true,
+											"stagingSettings": {
+												"linkedServiceName": {
+													"referenceName": "AzureDataLakeStorage_Btcturk",
+													"type": "LinkedServiceReference"
+												},
+												"path": "polybase",
+												"enableCompression": true
+											},
+											"translator": {
+												"type": "TabularTranslator",
+												"mappings": [
+													{
+														"source": {
+															"name": "DbName",
+															"type": "String"
+														},
+														"sink": {
+															"name": "DbName",
+															"type": "String"
+														}
+													},
+													{
+														"source": {
+															"name": "TableName",
+															"type": "String"
+														},
+														"sink": {
+															"name": "TableName",
+															"type": "String"
+														}
+													},
+													{
+														"source": {
+															"name": "Id",
+															"type": "Int32"
+														},
+														"sink": {
+															"name": "Id",
+															"type": "String"
+														}
+													},
+													{
+														"source": {
+															"name": "TransactionHash",
+															"type": "String"
+														},
+														"sink": {
+															"name": "TransactionHash",
+															"type": "String"
+														}
+													},
+													{
+														"source": {
+															"name": "Amount",
+															"type": "Int32"
+														},
+														"sink": {
+															"name": "Amount",
+															"type": "Decimal"
+														}
+													},
+													{
+														"source": {
+															"name": "Fee",
+															"type": "Int32"
+														},
+														"sink": {
+															"name": "Fee",
+															"type": "Decimal"
+														}
+													},
+													{
+														"source": {
+															"name": "From",
+															"type": "String"
+														},
+														"sink": {
+															"name": "From",
+															"type": "String"
+														}
+													},
+													{
+														"source": {
+															"name": "To",
+															"type": "String"
+														},
+														"sink": {
+															"name": "To",
+															"type": "String"
+														}
+													},
+													{
+														"source": {
+															"name": "Type",
+															"type": "Int32"
+														},
+														"sink": {
+															"name": "Type",
+															"type": "Int32"
+														}
+													},
+													{
+														"source": {
+															"name": "CreatedDate",
+															"type": "DateTime"
+														},
+														"sink": {
+															"name": "CreatedDate",
+															"type": "DateTime"
+														}
+													},
+													{
+														"source": {
+															"name": "UpdatedDate",
+															"type": "DateTime"
+														},
+														"sink": {
+															"name": "UpdatedDate",
+															"type": "DateTime"
+														}
+													},
+													{
+														"source": {
+															"name": "IsDeleted",
+															"type": "Int32"
+														},
+														"sink": {
+															"name": "IsDeleted",
+															"type": "Boolean"
+														}
+													},
+													{
+														"source": {
+															"name": "NotificationDone",
+															"type": "Boolean"
+														},
+														"sink": {
+															"name": "NotificationDone",
+															"type": "Boolean"
+														}
+													},
+													{
+														"source": {
+															"name": "BlockNumber",
+															"type": "Int64"
+														},
+														"sink": {
+															"name": "BlockNumber",
+															"type": "Int64"
+														}
+													},
+													{
+														"source": {
+															"name": "AssetId",
+															"type": "Int32"
+														},
+														"sink": {
+															"name": "AssetId",
+															"type": "Int32"
+														}
+													},
+													{
+														"source": {
+															"name": "Confirmations",
+															"type": "Int32"
+														},
+														"sink": {
+															"name": "Confirmations",
+															"type": "Int32"
+														}
+													},
+													{
+														"source": {
+															"name": "BlockHash",
+															"type": "String"
+														},
+														"sink": {
+															"name": "BlockHash",
+															"type": "String"
+														}
+													},
+													{
+														"source": {
+															"name": "DecimalAmount",
+															"type": "Decimal"
+														},
+														"sink": {
+															"name": "DecimalAmount",
+															"type": "Decimal"
+														}
+													}
+												]
+											}
+										},
+										"inputs": [
+											{
+												"referenceName": "crypto_wallet_service_live_AlgorandTransactions",
+												"type": "DatasetReference"
+											}
+										],
+										"outputs": [
+											{
+												"referenceName": "Synapse_staging_transactions",
+												"type": "DatasetReference"
+											}
+										]
+									}
+								]
+							}
+						}
+					]
+				}
+			},
+			{
+				"name": "Get_scprits_crypto-wallet-service-live",
+				"type": "Lookup",
+				"dependsOn": [
+					{
+						"activity": "staging_transactions_truncate_script",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 2,
+					"retryIntervalInSeconds": 60,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "SqlDWSource",
+						"sqlReaderQuery": "select [DbName], \n[TableName],\n [Query]\nfrom [dbo].[Transactions_queries]\nwhere DbName='crypto-wallet-service-live'",
+						"queryTimeout": "02:00:00",
+						"partitionOption": "None"
+					},
+					"dataset": {
+						"referenceName": "Synapse_Countries",
+						"type": "DatasetReference"
+					},
+					"firstRowOnly": false
+				}
+			},
+			{
+				"name": "OldWaterMark",
+				"type": "Lookup",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.01:30:00",
+					"retry": 2,
+					"retryIntervalInSeconds": 60,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "SqlDWSource",
+						"sqlReaderQuery": "SELECT [SchemaName]\n      ,[TableName]\n      ,[LastLoadingDate]\n      ,CAST(LastLoadingDate AS DATE) AS LastLoadingDay\n  FROM [dbo].[WaterMark]\n where TableName = 'Transactions' and SchemaName = 'ods'",
+						"queryTimeout": "01:30:00",
+						"partitionOption": "None"
+					},
+					"dataset": {
+						"referenceName": "Synapse_WaterMarkTable",
+						"type": "DatasetReference"
+					}
+				}
+			},
+			{
+				"name": "NewWaterMark",
+				"type": "Lookup",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.01:30:00",
+					"retry": 2,
+					"retryIntervalInSeconds": 60,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "SqlDWSource",
+						"sqlReaderQuery": {
+							"value": "select DATEADD(Hour, 3, GETDATE()) AS NewLoadingDate ",
+							"type": "Expression"
+						},
+						"queryTimeout": "01:30:00",
+						"partitionOption": "None"
+					},
+					"dataset": {
+						"referenceName": "Synapse_WaterMarkTable",
+						"type": "DatasetReference"
+					}
+				}
+			},
+			{
+				"name": "staging_transactions_truncate_script",
+				"type": "Script",
+				"dependsOn": [
+					{
+						"activity": "OldWaterMark",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					},
+					{
+						"activity": "NewWaterMark",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.01:30:00",
+					"retry": 2,
+					"retryIntervalInSeconds": 60,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"linkedServiceName": {
+					"referenceName": "Synapse",
+					"type": "LinkedServiceReference"
+				},
+				"typeProperties": {
+					"scripts": [
+						{
+							"type": "Query",
+							"text": {
+								"value": "truncate table [staging].[Transactions];",
+								"type": "Expression"
+							}
+						}
+					],
+					"scriptBlockExecutionTimeout": "02:00:00"
+				}
+			},
+			{
+				"name": "Get_scprits_stellar-service-live",
+				"type": "Lookup",
+				"dependsOn": [
+					{
+						"activity": "staging_transactions_truncate_script",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 2,
+					"retryIntervalInSeconds": 60,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "SqlDWSource",
+						"sqlReaderQuery": "select[DbName], \n[TableName],\n [Query]\nfrom [dbo].[Transactions_queries]\nwhere DbName='stellar-service-live'",
+						"queryTimeout": "02:00:00",
+						"partitionOption": "None"
+					},
+					"dataset": {
+						"referenceName": "Synapse_Countries",
+						"type": "DatasetReference"
+					},
+					"firstRowOnly": false
+				}
+			},
+			{
+				"name": "Get_scprits_erc20-service-live",
+				"type": "Lookup",
+				"dependsOn": [
+					{
+						"activity": "staging_transactions_truncate_script",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 2,
+					"retryIntervalInSeconds": 60,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "SqlDWSource",
+						"sqlReaderQuery": "select [DbName], \n[TableName],\n [Query]\nfrom [dbo].[Transactions_queries]\nwhere DbName='erc20-service-live'",
+						"queryTimeout": "02:00:00",
+						"partitionOption": "None"
+					},
+					"dataset": {
+						"referenceName": "Synapse_Countries",
+						"type": "DatasetReference"
+					},
+					"firstRowOnly": false
+				}
+			},
+			{
+				"name": "Update WaterMarkTable",
+				"type": "SqlServerStoredProcedure",
+				"dependsOn": [
+					{
+						"activity": "ods_transactions_INC_Script",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.01:30:00",
+					"retry": 2,
+					"retryIntervalInSeconds": 60,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"storedProcedureName": "[dbo].[spUpdateWatermarkv2]",
+					"storedProcedureParameters": {
+						"lastLoadingDate": {
+							"value": {
+								"value": "@{activity('NewWaterMark').output.firstRow.NewLoadingDate}",
+								"type": "Expression"
+							},
+							"type": "DateTime"
+						},
+						"tableName": {
+							"value": {
+								"value": "@{activity('OldWaterMark').output.firstRow.TableName}",
+								"type": "Expression"
+							},
+							"type": "String"
+						},
+						"schemaName": {
+							"value": {
+								"value": "@{activity('OldWaterMark').output.firstRow.SchemaName}",
+								"type": "Expression"
+							},
+							"type": "String"
+						}
+					}
+				},
+				"linkedServiceName": {
+					"referenceName": "Synapse",
+					"type": "LinkedServiceReference"
+				}
+			},
+			{
+				"name": "ods_transactions_INC_Script",
+				"type": "Script",
+				"dependsOn": [
+					{
+						"activity": "ForEach_crypto-wallet-service-live",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					},
+					{
+						"activity": "ForEach_stellar-service-live",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					},
+					{
+						"activity": "ForEach_erc20-service-live",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					},
+					{
+						"activity": "ForEach_erc20-service-live-gimli",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					},
+					{
+						"activity": "ForEach_crypto-wallet-service-live-gimli",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					},
+					{
+						"activity": "ForEach_Waas",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.01:30:00",
+					"retry": 2,
+					"retryIntervalInSeconds": 60,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"linkedServiceName": {
+					"referenceName": "Synapse",
+					"type": "LinkedServiceReference"
+				},
+				"typeProperties": {
+					"scripts": [
+						{
+							"type": "Query",
+							"text": {
+								"value": "DELETE FROM [ods].[Transactions] \nFROM\n   [ods].[Transactions] o\n   INNER JOIN [staging].[Transactions] s\n      ON o.[Id] = s.[Id]\n      and o.[TableName] = s.[TableName]\n      and o.[DbName] = s.[DbName];\n\nINSERT INTO [ods].[Transactions]\nSELECT  [DbName]\n      ,[TableName]\n      ,[Id]\n      ,[TransactionHash]\n      ,[Amount]\n      ,[Fee]\n      ,[From]\n      ,[To]\n      ,[Type]\n      ,[CreatedDate]\n      ,[UpdatedDate]\n      ,[IsDeleted]\n      ,[NotificationDone]\n      ,[BlockNumber]\n      ,[AssetId]\n      ,[Confirmations]\n      ,[BlockHash]\n      ,[DecimalAmount]\n      ,cast(dateadd(hour,3,getdate()) as datetime) as [EtlDate]\n  FROM [staging].[Transactions];",
+								"type": "Expression"
+							}
+						}
+					],
+					"scriptBlockExecutionTimeout": "02:00:00"
+				}
+			},
+			{
+				"name": "ForEach_stellar-service-live",
+				"type": "ForEach",
+				"dependsOn": [
+					{
+						"activity": "Get_scprits_stellar-service-live",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"userProperties": [],
+				"typeProperties": {
+					"items": {
+						"value": "@activity('Get_scprits_stellar-service-live').output.value",
+						"type": "Expression"
+					},
+					"activities": [
+						{
+							"name": "stg Transactions",
+							"type": "Copy",
+							"dependsOn": [],
+							"policy": {
+								"timeout": "0.01:30:00",
+								"retry": 2,
+								"retryIntervalInSeconds": 60,
+								"secureOutput": false,
+								"secureInput": false
+							},
+							"userProperties": [],
+							"typeProperties": {
+								"source": {
+									"type": "AzureSqlSource",
+									"additionalColumns": [
+										{
+											"name": "DbName",
+											"value": {
+												"value": "@item().DbName",
+												"type": "Expression"
+											}
+										},
+										{
+											"name": "TableName",
+											"value": {
+												"value": "@item().TableName",
+												"type": "Expression"
+											}
+										}
+									],
+									"sqlReaderQuery": {
+										"value": "@{item().Query}\n  where [UpdatedAt] <= '@{activity('NewWaterMark').output.firstRow.NewLoadingDate}' \n   and [UpdatedAt] > '@{activity('OldWaterMark').output.firstRow.LastLoadingDate}'\n",
+										"type": "Expression"
+									},
+									"queryTimeout": "02:00:00",
+									"partitionOption": "None"
+								},
+								"sink": {
+									"type": "SqlDWSink",
+									"allowCopyCommand": true
+								},
+								"enableStaging": true,
+								"stagingSettings": {
+									"linkedServiceName": {
+										"referenceName": "AzureDataLakeStorage_Btcturk",
+										"type": "LinkedServiceReference"
+									},
+									"path": "polybase",
+									"enableCompression": true
+								},
+								"translator": {
+									"type": "TabularTranslator",
+									"mappings": [
+										{
+											"source": {
+												"name": "DbName",
+												"type": "String"
+											},
+											"sink": {
+												"name": "DbName",
+												"type": "String"
+											}
+										},
+										{
+											"source": {
+												"name": "TableName",
+												"type": "String"
+											},
+											"sink": {
+												"name": "TableName",
+												"type": "String"
+											}
+										},
+										{
+											"source": {
+												"name": "Id",
+												"type": "Int64"
+											},
+											"sink": {
+												"name": "Id",
+												"type": "String"
+											}
+										},
+										{
+											"source": {
+												"name": "TransactionHash",
+												"type": "String"
+											},
+											"sink": {
+												"name": "TransactionHash",
+												"type": "String"
+											}
+										},
+										{
+											"source": {
+												"name": "Amount",
+												"type": "Int64"
+											},
+											"sink": {
+												"name": "Amount",
+												"type": "Decimal"
+											}
+										},
+										{
+											"source": {
+												"name": "Fee",
+												"type": "Int64"
+											},
+											"sink": {
+												"name": "Fee",
+												"type": "Decimal"
+											}
+										},
+										{
+											"source": {
+												"name": "From",
+												"type": "String"
+											},
+											"sink": {
+												"name": "From",
+												"type": "String"
+											}
+										},
+										{
+											"source": {
+												"name": "To",
+												"type": "String"
+											},
+											"sink": {
+												"name": "To",
+												"type": "String"
+											}
+										},
+										{
+											"source": {
+												"name": "Type",
+												"type": "Int32"
+											},
+											"sink": {
+												"name": "Type",
+												"type": "Int32"
+											}
+										},
+										{
+											"source": {
+												"name": "CreatedDate",
+												"type": "DateTime"
+											},
+											"sink": {
+												"name": "CreatedDate",
+												"type": "DateTime"
+											}
+										},
+										{
+											"source": {
+												"name": "UpdatedDate",
+												"type": "DateTime"
+											},
+											"sink": {
+												"name": "UpdatedDate",
+												"type": "DateTime"
+											}
+										},
+										{
+											"source": {
+												"name": "IsDeleted",
+												"type": "Int32"
+											},
+											"sink": {
+												"name": "IsDeleted",
+												"type": "Boolean"
+											}
+										},
+										{
+											"source": {
+												"name": "NotificationDone",
+												"type": "Boolean"
+											},
+											"sink": {
+												"name": "NotificationDone",
+												"type": "Boolean"
+											}
+										},
+										{
+											"source": {
+												"name": "BlockNumber",
+												"type": "Int32"
+											},
+											"sink": {
+												"name": "BlockNumber",
+												"type": "Int64"
+											}
+										},
+										{
+											"source": {
+												"name": "AssetId",
+												"type": "Int32"
+											},
+											"sink": {
+												"name": "AssetId",
+												"type": "Int32"
+											}
+										},
+										{
+											"source": {
+												"name": "Confirmations",
+												"type": "Int32"
+											},
+											"sink": {
+												"name": "Confirmations",
+												"type": "Int32"
+											}
+										},
+										{
+											"source": {
+												"name": "BlockHash",
+												"type": "Int32"
+											},
+											"sink": {
+												"name": "BlockHash",
+												"type": "String"
+											}
+										},
+										{
+											"source": {
+												"name": "DecimalAmount",
+												"type": "Decimal"
+											},
+											"sink": {
+												"name": "DecimalAmount",
+												"type": "Decimal"
+											}
+										}
+									]
+								}
+							},
+							"inputs": [
+								{
+									"referenceName": "stellar_service_live_dbo_transactions",
+									"type": "DatasetReference"
+								}
+							],
+							"outputs": [
+								{
+									"referenceName": "Synapse_staging_transactions",
+									"type": "DatasetReference"
+								}
+							]
+						}
+					]
+				}
+			},
+			{
+				"name": "ForEach_erc20-service-live",
+				"type": "ForEach",
+				"dependsOn": [
+					{
+						"activity": "Get_scprits_erc20-service-live",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"userProperties": [],
+				"typeProperties": {
+					"items": {
+						"value": "@activity('Get_scprits_erc20-service-live').output.value",
+						"type": "Expression"
+					},
+					"activities": [
+						{
+							"name": "stg Transactions_copy3",
+							"type": "Copy",
+							"dependsOn": [],
+							"policy": {
+								"timeout": "0.01:30:00",
+								"retry": 2,
+								"retryIntervalInSeconds": 60,
+								"secureOutput": false,
+								"secureInput": false
+							},
+							"userProperties": [],
+							"typeProperties": {
+								"source": {
+									"type": "AzureSqlSource",
+									"additionalColumns": [
+										{
+											"name": "DbName",
+											"value": {
+												"value": "@item().DbName",
+												"type": "Expression"
+											}
+										},
+										{
+											"name": "TableName",
+											"value": {
+												"value": "@item().TableName",
+												"type": "Expression"
+											}
+										}
+									],
+									"sqlReaderQuery": {
+										"value": "@{item().Query}\n  where [UpdatedAt] <= '@{activity('NewWaterMark').output.firstRow.NewLoadingDate}' \n   and [UpdatedAt] > '@{activity('OldWaterMark').output.firstRow.LastLoadingDate}'\n",
+										"type": "Expression"
+									},
+									"queryTimeout": "02:00:00",
+									"partitionOption": "None"
+								},
+								"sink": {
+									"type": "SqlDWSink",
+									"allowCopyCommand": true
+								},
+								"enableStaging": true,
+								"stagingSettings": {
+									"linkedServiceName": {
+										"referenceName": "AzureDataLakeStorage_Btcturk",
+										"type": "LinkedServiceReference"
+									},
+									"path": "polybase",
+									"enableCompression": true
+								},
+								"translator": {
+									"type": "TabularTranslator",
+									"mappings": [
+										{
+											"source": {
+												"name": "DbName",
+												"type": "String"
+											},
+											"sink": {
+												"name": "DbName",
+												"type": "String"
+											}
+										},
+										{
+											"source": {
+												"name": "TableName",
+												"type": "String"
+											},
+											"sink": {
+												"name": "TableName",
+												"type": "String"
+											}
+										},
+										{
+											"source": {
+												"name": "Id",
+												"type": "Int64"
+											},
+											"sink": {
+												"name": "Id",
+												"type": "String"
+											}
+										},
+										{
+											"source": {
+												"name": "TransactionHash",
+												"type": "String"
+											},
+											"sink": {
+												"name": "TransactionHash",
+												"type": "String"
+											}
+										},
+										{
+											"source": {
+												"name": "Amount",
+												"type": "Decimal"
+											},
+											"sink": {
+												"name": "Amount",
+												"type": "Decimal"
+											}
+										},
+										{
+											"source": {
+												"name": "Fee",
+												"type": "Int32"
+											},
+											"sink": {
+												"name": "Fee",
+												"type": "Decimal"
+											}
+										},
+										{
+											"source": {
+												"name": "From",
+												"type": "String"
+											},
+											"sink": {
+												"name": "From",
+												"type": "String"
+											}
+										},
+										{
+											"source": {
+												"name": "To",
+												"type": "String"
+											},
+											"sink": {
+												"name": "To",
+												"type": "String"
+											}
+										},
+										{
+											"source": {
+												"name": "Type",
+												"type": "Int32"
+											},
+											"sink": {
+												"name": "Type",
+												"type": "Int32"
+											}
+										},
+										{
+											"source": {
+												"name": "CreatedDate",
+												"type": "DateTime"
+											},
+											"sink": {
+												"name": "CreatedDate",
+												"type": "DateTime"
+											}
+										},
+										{
+											"source": {
+												"name": "UpdatedDate",
+												"type": "DateTime"
+											},
+											"sink": {
+												"name": "UpdatedDate",
+												"type": "DateTime"
+											}
+										},
+										{
+											"source": {
+												"name": "IsDeleted",
+												"type": "Int32"
+											},
+											"sink": {
+												"name": "IsDeleted",
+												"type": "Boolean"
+											}
+										},
+										{
+											"source": {
+												"name": "NotificationDone",
+												"type": "Boolean"
+											},
+											"sink": {
+												"name": "NotificationDone",
+												"type": "Boolean"
+											}
+										},
+										{
+											"source": {
+												"name": "BlockNumber",
+												"type": "Int64"
+											},
+											"sink": {
+												"name": "BlockNumber",
+												"type": "Int64"
+											}
+										},
+										{
+											"source": {
+												"name": "AssetId",
+												"type": "Int32"
+											},
+											"sink": {
+												"name": "AssetId",
+												"type": "Int32"
+											}
+										},
+										{
+											"source": {
+												"name": "Confirmations",
+												"type": "Int32"
+											},
+											"sink": {
+												"name": "Confirmations",
+												"type": "Int32"
+											}
+										},
+										{
+											"source": {
+												"name": "BlockHash",
+												"type": "String"
+											},
+											"sink": {
+												"name": "BlockHash",
+												"type": "String"
+											}
+										},
+										{
+											"source": {
+												"name": "DecimalAmount",
+												"type": "Decimal"
+											},
+											"sink": {
+												"name": "DecimalAmount",
+												"type": "Decimal"
+											}
+										}
+									]
+								}
+							},
+							"inputs": [
+								{
+									"referenceName": "erc20_service_live_dbo_EthTransactions",
+									"type": "DatasetReference"
+								}
+							],
+							"outputs": [
+								{
+									"referenceName": "Synapse_staging_transactions",
+									"type": "DatasetReference"
+								}
+							]
+						}
+					]
+				}
+			},
+			{
+				"name": "Get_scprits_erc20-service-live-gimli",
+				"type": "Lookup",
+				"dependsOn": [
+					{
+						"activity": "staging_transactions_truncate_script",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 2,
+					"retryIntervalInSeconds": 60,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "SqlDWSource",
+						"sqlReaderQuery": "select [DbName], \n[TableName],\n [Query]\nfrom [dbo].[Transactions_queries]\nwhere DbName='erc20-service-live-gimli'",
+						"queryTimeout": "02:00:00",
+						"partitionOption": "None"
+					},
+					"dataset": {
+						"referenceName": "Synapse_Countries",
+						"type": "DatasetReference"
+					},
+					"firstRowOnly": false
+				}
+			},
+			{
+				"name": "ForEach_erc20-service-live-gimli",
+				"type": "ForEach",
+				"dependsOn": [
+					{
+						"activity": "Get_scprits_erc20-service-live-gimli",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"userProperties": [],
+				"typeProperties": {
+					"items": {
+						"value": "@activity('Get_scprits_erc20-service-live-gimli').output.value",
+						"type": "Expression"
+					},
+					"activities": [
+						{
+							"name": "stg Transactions_copy3_copy1",
+							"type": "Copy",
+							"dependsOn": [],
+							"policy": {
+								"timeout": "0.01:30:00",
+								"retry": 2,
+								"retryIntervalInSeconds": 60,
+								"secureOutput": false,
+								"secureInput": false
+							},
+							"userProperties": [],
+							"typeProperties": {
+								"source": {
+									"type": "AzureSqlSource",
+									"additionalColumns": [
+										{
+											"name": "DbName",
+											"value": {
+												"value": "@item().DbName",
+												"type": "Expression"
+											}
+										},
+										{
+											"name": "TableName",
+											"value": {
+												"value": "@item().TableName",
+												"type": "Expression"
+											}
+										}
+									],
+									"sqlReaderQuery": {
+										"value": "@{item().Query}\n  where [UpdatedAt] <= '@{activity('NewWaterMark').output.firstRow.NewLoadingDate}' \n   and [UpdatedAt] > '@{activity('OldWaterMark').output.firstRow.LastLoadingDate}'\n",
+										"type": "Expression"
+									},
+									"queryTimeout": "02:00:00",
+									"partitionOption": "None"
+								},
+								"sink": {
+									"type": "SqlDWSink",
+									"allowCopyCommand": true
+								},
+								"enableStaging": true,
+								"stagingSettings": {
+									"linkedServiceName": {
+										"referenceName": "AzureDataLakeStorage_Btcturk",
+										"type": "LinkedServiceReference"
+									},
+									"path": "polybase",
+									"enableCompression": true
+								},
+								"translator": {
+									"type": "TabularTranslator",
+									"mappings": [
+										{
+											"source": {
+												"name": "DbName",
+												"type": "String"
+											},
+											"sink": {
+												"name": "DbName",
+												"type": "String"
+											}
+										},
+										{
+											"source": {
+												"name": "TableName",
+												"type": "String"
+											},
+											"sink": {
+												"name": "TableName",
+												"type": "String"
+											}
+										},
+										{
+											"source": {
+												"name": "Id",
+												"type": "Int64"
+											},
+											"sink": {
+												"name": "Id",
+												"type": "String"
+											}
+										},
+										{
+											"source": {
+												"name": "TransactionHash",
+												"type": "String"
+											},
+											"sink": {
+												"name": "TransactionHash",
+												"type": "String"
+											}
+										},
+										{
+											"source": {
+												"name": "Amount",
+												"type": "Decimal"
+											},
+											"sink": {
+												"name": "Amount",
+												"type": "Decimal"
+											}
+										},
+										{
+											"source": {
+												"name": "Fee",
+												"type": "Int32"
+											},
+											"sink": {
+												"name": "Fee",
+												"type": "Decimal"
+											}
+										},
+										{
+											"source": {
+												"name": "From",
+												"type": "String"
+											},
+											"sink": {
+												"name": "From",
+												"type": "String"
+											}
+										},
+										{
+											"source": {
+												"name": "To",
+												"type": "String"
+											},
+											"sink": {
+												"name": "To",
+												"type": "String"
+											}
+										},
+										{
+											"source": {
+												"name": "Type",
+												"type": "Int32"
+											},
+											"sink": {
+												"name": "Type",
+												"type": "Int32"
+											}
+										},
+										{
+											"source": {
+												"name": "CreatedDate",
+												"type": "DateTime"
+											},
+											"sink": {
+												"name": "CreatedDate",
+												"type": "DateTime"
+											}
+										},
+										{
+											"source": {
+												"name": "UpdatedDate",
+												"type": "DateTime"
+											},
+											"sink": {
+												"name": "UpdatedDate",
+												"type": "DateTime"
+											}
+										},
+										{
+											"source": {
+												"name": "IsDeleted",
+												"type": "Int32"
+											},
+											"sink": {
+												"name": "IsDeleted",
+												"type": "Boolean"
+											}
+										},
+										{
+											"source": {
+												"name": "NotificationDone",
+												"type": "Boolean"
+											},
+											"sink": {
+												"name": "NotificationDone",
+												"type": "Boolean"
+											}
+										},
+										{
+											"source": {
+												"name": "BlockNumber",
+												"type": "Int64"
+											},
+											"sink": {
+												"name": "BlockNumber",
+												"type": "Int64"
+											}
+										},
+										{
+											"source": {
+												"name": "AssetId",
+												"type": "Int32"
+											},
+											"sink": {
+												"name": "AssetId",
+												"type": "Int32"
+											}
+										},
+										{
+											"source": {
+												"name": "Confirmations",
+												"type": "Int32"
+											},
+											"sink": {
+												"name": "Confirmations",
+												"type": "Int32"
+											}
+										},
+										{
+											"source": {
+												"name": "BlockHash",
+												"type": "String"
+											},
+											"sink": {
+												"name": "BlockHash",
+												"type": "String"
+											}
+										},
+										{
+											"source": {
+												"name": "DecimalAmount",
+												"type": "Decimal"
+											},
+											"sink": {
+												"name": "DecimalAmount",
+												"type": "Decimal"
+											}
+										}
+									]
+								}
+							},
+							"inputs": [
+								{
+									"referenceName": "erc20_service_live_gimli_EthTransactions",
+									"type": "DatasetReference"
+								}
+							],
+							"outputs": [
+								{
+									"referenceName": "Synapse_staging_transactions",
+									"type": "DatasetReference"
+								}
+							]
+						}
+					]
+				}
+			},
+			{
+				"name": "Get_scprits_crypto-wallet-service-live-gimli",
+				"type": "Lookup",
+				"dependsOn": [
+					{
+						"activity": "staging_transactions_truncate_script",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 2,
+					"retryIntervalInSeconds": 60,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "SqlDWSource",
+						"sqlReaderQuery": "select [DbName], \n[TableName],\n [Query]\nfrom [dbo].[Transactions_queries]\nwhere DbName='crypto-wallet-service-live-gimli'",
+						"queryTimeout": "02:00:00",
+						"partitionOption": "None"
+					},
+					"dataset": {
+						"referenceName": "Synapse_Countries",
+						"type": "DatasetReference"
+					},
+					"firstRowOnly": false
+				}
+			},
+			{
+				"name": "ForEach_crypto-wallet-service-live-gimli",
+				"type": "ForEach",
+				"dependsOn": [
+					{
+						"activity": "Get_scprits_crypto-wallet-service-live-gimli",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"userProperties": [],
+				"typeProperties": {
+					"items": {
+						"value": "@activity('Get_scprits_crypto-wallet-service-live-gimli').output.value",
+						"type": "Expression"
+					},
+					"activities": [
+						{
+							"name": "If Condition1_copy1",
+							"type": "IfCondition",
+							"dependsOn": [],
+							"userProperties": [],
+							"typeProperties": {
+								"expression": {
+									"value": "@equals(item().TableName, 'EthLikeTransactions')",
+									"type": "Expression"
+								},
+								"ifFalseActivities": [
+									{
+										"name": "stg Transactions_copy1_copy1",
+										"type": "Copy",
+										"dependsOn": [],
+										"policy": {
+											"timeout": "0.01:30:00",
+											"retry": 0,
+											"retryIntervalInSeconds": 30,
+											"secureOutput": false,
+											"secureInput": false
+										},
+										"userProperties": [],
+										"typeProperties": {
+											"source": {
+												"type": "SqlServerSource",
+												"additionalColumns": [
+													{
+														"name": "DbName",
+														"value": {
+															"value": "@item().DbName",
+															"type": "Expression"
+														}
+													},
+													{
+														"name": "TableName",
+														"value": {
+															"value": "@item().TableName",
+															"type": "Expression"
+														}
+													}
+												],
+												"sqlReaderQuery": {
+													"value": "@{item().Query}\n  where [UpdatedDate] <= '@{activity('NewWaterMark').output.firstRow.NewLoadingDate}' \n   and [UpdatedDate] > '@{activity('OldWaterMark').output.firstRow.LastLoadingDate}'\n",
+													"type": "Expression"
+												},
+												"queryTimeout": "02:00:00",
+												"partitionOption": "None"
+											},
+											"sink": {
+												"type": "SqlDWSink",
+												"allowCopyCommand": true
+											},
+											"enableStaging": true,
+											"stagingSettings": {
+												"linkedServiceName": {
+													"referenceName": "AzureDataLakeStorage_Btcturk",
+													"type": "LinkedServiceReference"
+												},
+												"path": "polybase",
+												"enableCompression": true
+											},
+											"translator": {
+												"type": "TabularTranslator",
+												"mappings": [
+													{
+														"source": {
+															"name": "DbName",
+															"type": "String"
+														},
+														"sink": {
+															"name": "DbName",
+															"type": "String"
+														}
+													},
+													{
+														"source": {
+															"name": "TableName",
+															"type": "String"
+														},
+														"sink": {
+															"name": "TableName",
+															"type": "String"
+														}
+													},
+													{
+														"source": {
+															"name": "Id",
+															"type": "Int64"
+														},
+														"sink": {
+															"name": "Id",
+															"type": "String"
+														}
+													},
+													{
+														"source": {
+															"name": "TransactionHash",
+															"type": "String"
+														},
+														"sink": {
+															"name": "TransactionHash",
+															"type": "String"
+														}
+													},
+													{
+														"source": {
+															"name": "Amount",
+															"type": "Int64"
+														},
+														"sink": {
+															"name": "Amount",
+															"type": "Decimal"
+														}
+													},
+													{
+														"source": {
+															"name": "Fee",
+															"type": "Decimal"
+														},
+														"sink": {
+															"name": "Fee",
+															"type": "Decimal"
+														}
+													},
+													{
+														"source": {
+															"name": "From",
+															"type": "String"
+														},
+														"sink": {
+															"name": "From",
+															"type": "String"
+														}
+													},
+													{
+														"source": {
+															"name": "To",
+															"type": "String"
+														},
+														"sink": {
+															"name": "To",
+															"type": "String"
+														}
+													},
+													{
+														"source": {
+															"name": "Type",
+															"type": "Int32"
+														},
+														"sink": {
+															"name": "Type",
+															"type": "Int32"
+														}
+													},
+													{
+														"source": {
+															"name": "CreatedDate",
+															"type": "DateTime"
+														},
+														"sink": {
+															"name": "CreatedDate",
+															"type": "DateTime"
+														}
+													},
+													{
+														"source": {
+															"name": "UpdatedDate",
+															"type": "DateTime"
+														},
+														"sink": {
+															"name": "UpdatedDate",
+															"type": "DateTime"
+														}
+													},
+													{
+														"source": {
+															"name": "IsDeleted",
+															"type": "Boolean"
+														},
+														"sink": {
+															"name": "IsDeleted",
+															"type": "Boolean"
+														}
+													},
+													{
+														"source": {
+															"name": "NotificationDone",
+															"type": "Boolean"
+														},
+														"sink": {
+															"name": "NotificationDone",
+															"type": "Boolean"
+														}
+													},
+													{
+														"source": {
+															"name": "BlockNumber",
+															"type": "Int64"
+														},
+														"sink": {
+															"name": "BlockNumber",
+															"type": "Int64"
+														}
+													},
+													{
+														"source": {
+															"name": "AssetId",
+															"type": "Int32"
+														},
+														"sink": {
+															"name": "AssetId",
+															"type": "Int32"
+														}
+													},
+													{
+														"source": {
+															"name": "Confirmations",
+															"type": "Int32"
+														},
+														"sink": {
+															"name": "Confirmations",
+															"type": "Int32"
+														}
+													},
+													{
+														"source": {
+															"name": "BlockHash",
+															"type": "Int32"
+														},
+														"sink": {
+															"name": "BlockHash",
+															"type": "String"
+														}
+													},
+													{
+														"source": {
+															"name": "DecimalAmount",
+															"type": "Decimal"
+														},
+														"sink": {
+															"name": "DecimalAmount",
+															"type": "Decimal"
+														}
+													}
+												]
+											}
+										},
+										"inputs": [
+											{
+												"referenceName": "crypto_wallet_service_live_gimli_AlgorandTransactions",
+												"type": "DatasetReference"
+											}
+										],
+										"outputs": [
+											{
+												"referenceName": "Synapse_staging_transactions",
+												"type": "DatasetReference"
+											}
+										]
+									}
+								],
+								"ifTrueActivities": [
+									{
+										"name": "stg Transactions_copy2_copy1",
+										"type": "Copy",
+										"dependsOn": [],
+										"policy": {
+											"timeout": "0.01:30:00",
+											"retry": 0,
+											"retryIntervalInSeconds": 30,
+											"secureOutput": false,
+											"secureInput": false
+										},
+										"userProperties": [],
+										"typeProperties": {
+											"source": {
+												"type": "SqlServerSource",
+												"additionalColumns": [
+													{
+														"name": "DbName",
+														"value": {
+															"value": "@item().DbName",
+															"type": "Expression"
+														}
+													},
+													{
+														"name": "TableName",
+														"value": {
+															"value": "@item().TableName",
+															"type": "Expression"
+														}
+													}
+												],
+												"sqlReaderQuery": {
+													"value": "@{item().Query}\n  where [UpdatedAt] <= '@{activity('NewWaterMark').output.firstRow.NewLoadingDate}' \n   and [UpdatedAt] > '@{activity('OldWaterMark').output.firstRow.LastLoadingDate}'\n",
+													"type": "Expression"
+												},
+												"queryTimeout": "01:30:00",
+												"partitionOption": "None"
+											},
+											"sink": {
+												"type": "SqlDWSink",
+												"allowPolyBase": true,
+												"polyBaseSettings": {
+													"rejectValue": 0,
+													"rejectType": "value",
+													"useTypeDefault": true
+												}
+											},
+											"enableStaging": true,
+											"stagingSettings": {
+												"linkedServiceName": {
+													"referenceName": "AzureDataLakeStorage_Btcturk",
+													"type": "LinkedServiceReference"
+												},
+												"path": "polybase",
+												"enableCompression": true
+											},
+											"translator": {
+												"type": "TabularTranslator",
+												"mappings": [
+													{
+														"source": {
+															"name": "DbName",
+															"type": "String"
+														},
+														"sink": {
+															"name": "DbName",
+															"type": "String"
+														}
+													},
+													{
+														"source": {
+															"name": "TableName",
+															"type": "String"
+														},
+														"sink": {
+															"name": "TableName",
+															"type": "String"
+														}
+													},
+													{
+														"source": {
+															"name": "Id",
+															"type": "Int32"
+														},
+														"sink": {
+															"name": "Id",
+															"type": "String"
+														}
+													},
+													{
+														"source": {
+															"name": "TransactionHash",
+															"type": "String"
+														},
+														"sink": {
+															"name": "TransactionHash",
+															"type": "String"
+														}
+													},
+													{
+														"source": {
+															"name": "Amount",
+															"type": "Int32"
+														},
+														"sink": {
+															"name": "Amount",
+															"type": "Decimal"
+														}
+													},
+													{
+														"source": {
+															"name": "Fee",
+															"type": "Int32"
+														},
+														"sink": {
+															"name": "Fee",
+															"type": "Decimal"
+														}
+													},
+													{
+														"source": {
+															"name": "From",
+															"type": "String"
+														},
+														"sink": {
+															"name": "From",
+															"type": "String"
+														}
+													},
+													{
+														"source": {
+															"name": "To",
+															"type": "String"
+														},
+														"sink": {
+															"name": "To",
+															"type": "String"
+														}
+													},
+													{
+														"source": {
+															"name": "Type",
+															"type": "Int32"
+														},
+														"sink": {
+															"name": "Type",
+															"type": "Int32"
+														}
+													},
+													{
+														"source": {
+															"name": "CreatedDate",
+															"type": "DateTime"
+														},
+														"sink": {
+															"name": "CreatedDate",
+															"type": "DateTime"
+														}
+													},
+													{
+														"source": {
+															"name": "UpdatedDate",
+															"type": "DateTime"
+														},
+														"sink": {
+															"name": "UpdatedDate",
+															"type": "DateTime"
+														}
+													},
+													{
+														"source": {
+															"name": "IsDeleted",
+															"type": "Int32"
+														},
+														"sink": {
+															"name": "IsDeleted",
+															"type": "Boolean"
+														}
+													},
+													{
+														"source": {
+															"name": "NotificationDone",
+															"type": "Boolean"
+														},
+														"sink": {
+															"name": "NotificationDone",
+															"type": "Boolean"
+														}
+													},
+													{
+														"source": {
+															"name": "BlockNumber",
+															"type": "Int64"
+														},
+														"sink": {
+															"name": "BlockNumber",
+															"type": "Int64"
+														}
+													},
+													{
+														"source": {
+															"name": "AssetId",
+															"type": "Int32"
+														},
+														"sink": {
+															"name": "AssetId",
+															"type": "Int32"
+														}
+													},
+													{
+														"source": {
+															"name": "Confirmations",
+															"type": "Int32"
+														},
+														"sink": {
+															"name": "Confirmations",
+															"type": "Int32"
+														}
+													},
+													{
+														"source": {
+															"name": "BlockHash",
+															"type": "String"
+														},
+														"sink": {
+															"name": "BlockHash",
+															"type": "String"
+														}
+													},
+													{
+														"source": {
+															"name": "DecimalAmount",
+															"type": "Decimal"
+														},
+														"sink": {
+															"name": "DecimalAmount",
+															"type": "Decimal"
+														}
+													}
+												]
+											}
+										},
+										"inputs": [
+											{
+												"referenceName": "crypto_wallet_service_live_gimli_AlgorandTransactions",
+												"type": "DatasetReference"
+											}
+										],
+										"outputs": [
+											{
+												"referenceName": "Synapse_staging_transactions",
+												"type": "DatasetReference"
+											}
+										]
+									}
+								]
+							}
+						}
+					]
+				}
+			},
+			{
+				"name": "Get_scprits_Kripto_SqlDb_Waas",
+				"type": "Lookup",
+				"dependsOn": [
+					{
+						"activity": "staging_transactions_truncate_script",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 2,
+					"retryIntervalInSeconds": 60,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "SqlDWSource",
+						"sqlReaderQuery": "select[DbName], \n[TableName],\n [Query]\nfrom [dbo].[Transactions_queries]\nwhere DbName='Kripto_SqlDb_Waas'",
+						"queryTimeout": "02:00:00",
+						"partitionOption": "None"
+					},
+					"dataset": {
+						"referenceName": "Synapse_Countries",
+						"type": "DatasetReference"
+					},
+					"firstRowOnly": false
+				}
+			},
+			{
+				"name": "ForEach_Waas",
+				"type": "ForEach",
+				"dependsOn": [
+					{
+						"activity": "Get_scprits_Kripto_SqlDb_Waas",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"userProperties": [],
+				"typeProperties": {
+					"items": {
+						"value": "@activity('Get_scprits_Kripto_SqlDb_Waas').output.value",
+						"type": "Expression"
+					},
+					"activities": [
+						{
+							"name": "stg Transactions_waas",
+							"type": "Copy",
+							"dependsOn": [],
+							"policy": {
+								"timeout": "0.01:30:00",
+								"retry": 2,
+								"retryIntervalInSeconds": 60,
+								"secureOutput": false,
+								"secureInput": false
+							},
+							"userProperties": [],
+							"typeProperties": {
+								"source": {
+									"type": "AzureSqlSource",
+									"additionalColumns": [
+										{
+											"name": "DbName",
+											"value": {
+												"value": "@item().DbName",
+												"type": "Expression"
+											}
+										},
+										{
+											"name": "TableName",
+											"value": {
+												"value": "@item().TableName",
+												"type": "Expression"
+											}
+										}
+									],
+									"sqlReaderQuery": {
+										"value": "\n@{item().Query}\n  where [UpdatedAt] <= '@{activity('NewWaterMark').output.firstRow.NewLoadingDate}' \n   and [UpdatedAt] > '@{activity('OldWaterMark').output.firstRow.LastLoadingDate}'",
+										"type": "Expression"
+									},
+									"queryTimeout": "02:00:00",
+									"partitionOption": "None"
+								},
+								"sink": {
+									"type": "SqlDWSink",
+									"writeBehavior": "Insert"
+								},
+								"enableStaging": true,
+								"stagingSettings": {
+									"linkedServiceName": {
+										"referenceName": "AzureDataLakeStorage_Btcturk",
+										"type": "LinkedServiceReference"
+									},
+									"path": "polybase",
+									"enableCompression": true
+								},
+								"translator": {
+									"type": "TabularTranslator",
+									"mappings": [
+										{
+											"source": {
+												"name": "DbName",
+												"type": "String"
+											},
+											"sink": {
+												"name": "DbName",
+												"type": "String",
+												"physicalType": "varchar"
+											}
+										},
+										{
+											"source": {
+												"name": "TableName",
+												"type": "String"
+											},
+											"sink": {
+												"name": "TableName",
+												"type": "String",
+												"physicalType": "varchar"
+											}
+										},
+										{
+											"source": {
+												"name": "Id",
+												"type": "String",
+												"physicalType": "varchar"
+											},
+											"sink": {
+												"name": "Id",
+												"type": "String",
+												"physicalType": "nvarchar"
+											}
+										},
+										{
+											"source": {
+												"name": "TransactionHash",
+												"type": "String",
+												"physicalType": "varchar"
+											},
+											"sink": {
+												"name": "TransactionHash",
+												"type": "String",
+												"physicalType": "nvarchar"
+											}
+										},
+										{
+											"source": {
+												"name": "Amount",
+												"type": "Decimal",
+												"physicalType": "decimal",
+												"scale": 8,
+												"precision": 28
+											},
+											"sink": {
+												"name": "Amount",
+												"type": "Decimal",
+												"physicalType": "decimal",
+												"scale": 4,
+												"precision": 30
+											}
+										},
+										{
+											"source": {
+												"name": "Fee",
+												"type": "Decimal",
+												"physicalType": "decimal",
+												"scale": 8,
+												"precision": 28
+											},
+											"sink": {
+												"name": "Fee",
+												"type": "Decimal",
+												"physicalType": "decimal",
+												"scale": 6,
+												"precision": 18
+											}
+										},
+										{
+											"source": {
+												"name": "From",
+												"type": "String",
+												"physicalType": "nvarchar"
+											},
+											"sink": {
+												"name": "From",
+												"type": "String",
+												"physicalType": "nvarchar"
+											}
+										},
+										{
+											"source": {
+												"name": "To",
+												"type": "String",
+												"physicalType": "nvarchar"
+											},
+											"sink": {
+												"name": "To",
+												"type": "String",
+												"physicalType": "nvarchar"
+											}
+										},
+										{
+											"source": {
+												"name": "Type",
+												"type": "Int32",
+												"physicalType": "int"
+											},
+											"sink": {
+												"name": "Type",
+												"type": "Int32",
+												"physicalType": "int"
+											}
+										},
+										{
+											"source": {
+												"name": "CreatedDate",
+												"type": "DateTime",
+												"physicalType": "datetime2"
+											},
+											"sink": {
+												"name": "CreatedDate",
+												"type": "DateTime",
+												"physicalType": "datetime2"
+											}
+										},
+										{
+											"source": {
+												"name": "UpdatedDate",
+												"type": "DateTime",
+												"physicalType": "datetime2"
+											},
+											"sink": {
+												"name": "UpdatedDate",
+												"type": "DateTime",
+												"physicalType": "datetime2"
+											}
+										},
+										{
+											"source": {
+												"name": "IsDeleted",
+												"type": "Int32",
+												"physicalType": "int"
+											},
+											"sink": {
+												"name": "IsDeleted",
+												"type": "Boolean",
+												"physicalType": "bit"
+											}
+										},
+										{
+											"source": {
+												"name": "NotificationDone",
+												"type": "Int32",
+												"physicalType": "int"
+											},
+											"sink": {
+												"name": "NotificationDone",
+												"type": "Boolean",
+												"physicalType": "bit"
+											}
+										},
+										{
+											"source": {
+												"name": "BlockNumber",
+												"type": "Int64",
+												"physicalType": "bigint"
+											},
+											"sink": {
+												"name": "BlockNumber",
+												"type": "Int64",
+												"physicalType": "bigint"
+											}
+										},
+										{
+											"source": {
+												"name": "AssetId",
+												"type": "Int16",
+												"physicalType": "smallint"
+											},
+											"sink": {
+												"name": "AssetId",
+												"type": "Int32",
+												"physicalType": "int"
+											}
+										},
+										{
+											"source": {
+												"name": "Confirmations",
+												"type": "Int32",
+												"physicalType": "int"
+											},
+											"sink": {
+												"name": "Confirmations",
+												"type": "Int32",
+												"physicalType": "int"
+											}
+										},
+										{
+											"source": {
+												"name": "BlockHash",
+												"type": "String",
+												"physicalType": "varchar"
+											},
+											"sink": {
+												"name": "BlockHash",
+												"type": "String",
+												"physicalType": "nvarchar"
+											}
+										},
+										{
+											"source": {
+												"name": "DecimalAmount",
+												"type": "Int32",
+												"physicalType": "int"
+											},
+											"sink": {
+												"name": "DecimalAmount",
+												"type": "Decimal",
+												"physicalType": "decimal",
+												"scale": 6,
+												"precision": 18
+											}
+										}
+									],
+									"typeConversion": true,
+									"typeConversionSettings": {
+										"allowDataTruncation": true,
+										"treatBooleanAsNumber": false
+									}
+								}
+							},
+							"inputs": [
+								{
+									"referenceName": "Kripto_SqlDb_Waas_Deposit",
+									"type": "DatasetReference"
+								}
+							],
+							"outputs": [
+								{
+									"referenceName": "Synapse_staging_transactions",
+									"type": "DatasetReference"
+								}
+							]
+						}
+					]
+				}
+			}
+		],
+		"variables": {
+			"xxxx": {
+				"type": "String"
+			},
+			"TableName": {
+				"type": "String"
+			},
+			"var_btcturk_json": {
+				"type": "String"
+			},
+			"var_date": {
+				"type": "String"
+			},
+			"Test": {
+				"type": "Integer"
+			},
+			"counter": {
+				"type": "Integer",
+				"defaultValue": 1
+			},
+			"temp": {
+				"type": "Integer",
+				"defaultValue": 0
+			}
+		},
+		"folder": {
+			"name": "Kripto/IncrementalData"
+		},
+		"annotations": [],
+		"lastPublishTime": "2024-07-24T14:48:12Z"
+	},
+	"type": "Microsoft.Synapse/workspaces/pipelines"
+}

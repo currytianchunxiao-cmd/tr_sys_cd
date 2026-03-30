@@ -1,0 +1,73 @@
+{
+	"name": "Kripto_PnL_SqlDb_PnlCalculation_staging_WalletPnLAverage",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Kripto_PnL_SqlDb_PnlCalculation",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "SqlServerTable",
+		"schema": [
+			{
+				"name": "Date",
+				"type": "date"
+			},
+			{
+				"name": "UserId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "CurrencyId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "Amount",
+				"type": "decimal",
+				"precision": 28,
+				"scale": 16
+			},
+			{
+				"name": "PriceTry",
+				"type": "decimal",
+				"precision": 38,
+				"scale": 16
+			},
+			{
+				"name": "PriceUsdt",
+				"type": "decimal",
+				"precision": 38,
+				"scale": 16
+			},
+			{
+				"name": "AverageTryCost",
+				"type": "decimal",
+				"precision": 28,
+				"scale": 16
+			},
+			{
+				"name": "AverageUsdtCost",
+				"type": "decimal",
+				"precision": 28,
+				"scale": 16
+			},
+			{
+				"name": "AveragePnLTry",
+				"type": "decimal",
+				"precision": 38,
+				"scale": 16
+			},
+			{
+				"name": "AveragePnLUsdt",
+				"type": "decimal",
+				"precision": 38,
+				"scale": 16
+			}
+		],
+		"typeProperties": {
+			"schema": "staging",
+			"table": "WalletPnLAverage"
+		}
+	}
+}

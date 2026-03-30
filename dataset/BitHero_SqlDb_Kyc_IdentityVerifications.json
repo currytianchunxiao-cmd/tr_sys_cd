@@ -1,0 +1,128 @@
+{
+	"name": "BitHero_SqlDb_Kyc_IdentityVerifications",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "BitHero_SqlDb_MultiCoin",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "BitHero/Source/BitHero_SqlDb_Kyc"
+		},
+		"annotations": [],
+		"type": "SqlServerTable",
+		"schema": [
+			{
+				"name": "Id",
+				"type": "varchar"
+			},
+			{
+				"name": "UserId",
+				"type": "nvarchar"
+			},
+			{
+				"name": "ProviderName",
+				"type": "nvarchar"
+			},
+			{
+				"name": "ProviderTransactionDate",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "ExpiredAt",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "Status",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "ProviderTransactionReferenceId",
+				"type": "nvarchar"
+			},
+			{
+				"name": "RedirectUrl",
+				"type": "nvarchar"
+			},
+			{
+				"name": "FirstName",
+				"type": "nvarchar"
+			},
+			{
+				"name": "LastName",
+				"type": "nvarchar"
+			},
+			{
+				"name": "BirthDate",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "IpAddress",
+				"type": "nvarchar"
+			},
+			{
+				"name": "IdentityNumber",
+				"type": "nvarchar"
+			},
+			{
+				"name": "MotherName",
+				"type": "nvarchar"
+			},
+			{
+				"name": "FatherName",
+				"type": "nvarchar"
+			},
+			{
+				"name": "IdCardDocumentNumber",
+				"type": "nvarchar"
+			},
+			{
+				"name": "IdCardExpiryDate",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "Culture",
+				"type": "nvarchar"
+			},
+			{
+				"name": "ClientId",
+				"type": "nvarchar"
+			},
+			{
+				"name": "IsDeleted",
+				"type": "bit"
+			},
+			{
+				"name": "CreatedAt",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "UpdatedAt",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "CreatedBy",
+				"type": "nvarchar"
+			},
+			{
+				"name": "UpdatedBy",
+				"type": "nvarchar"
+			},
+			{
+				"name": "RowVersion",
+				"type": "timestamp"
+			}
+		],
+		"typeProperties": {
+			"schema": "kyc",
+			"table": "IdentityVerifications"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

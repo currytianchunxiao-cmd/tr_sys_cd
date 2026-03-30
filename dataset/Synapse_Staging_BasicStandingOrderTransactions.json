@@ -1,0 +1,66 @@
+{
+	"name": "Synapse_Staging_BasicStandingOrderTransactions",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Synapse",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "Kripto/Target/Synapse_staging"
+		},
+		"annotations": [],
+		"type": "AzureSqlDWTable",
+		"schema": [
+			{
+				"name": "Id",
+				"type": "nvarchar"
+			},
+			{
+				"name": "BasicStandingOrderId",
+				"type": "nvarchar"
+			},
+			{
+				"name": "BasicOrderTransactionId",
+				"type": "nvarchar"
+			},
+			{
+				"name": "Status",
+				"type": "nvarchar"
+			},
+			{
+				"name": "DenominatorAmount",
+				"type": "nvarchar"
+			},
+			{
+				"name": "NumeratorAmount",
+				"type": "nvarchar"
+			},
+			{
+				"name": "Price",
+				"type": "nvarchar"
+			},
+			{
+				"name": "CreatedDate",
+				"type": "nvarchar"
+			},
+			{
+				"name": "CreatedBy",
+				"type": "nvarchar"
+			},
+			{
+				"name": "UserId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "FrequencyType",
+				"type": "nvarchar"
+			}
+		],
+		"typeProperties": {
+			"schema": "staging",
+			"table": "BasicStandingOrderTransactions"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

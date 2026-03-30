@@ -1,0 +1,13 @@
+{
+	"name": "Elya_SqlDb_Finprocs_EquityOrderCommissionAmounts",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Elya_SqlDb_Finprocs",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "SqlServerTable",
+		"schema": []
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

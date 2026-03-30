@@ -1,0 +1,269 @@
+{
+	"name": "Synapse_Hisse_staging_transfer_equity",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Synapse Hisse",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "AzureSqlDWTable",
+		"schema": [
+			{
+				"name": "id_no",
+				"type": "decimal",
+				"precision": 6,
+				"scale": 0
+			},
+			{
+				"name": "cust_id",
+				"type": "decimal",
+				"precision": 10,
+				"scale": 0
+			},
+			{
+				"name": "cust_id2",
+				"type": "decimal",
+				"precision": 10,
+				"scale": 0
+			},
+			{
+				"name": "branch_id",
+				"type": "decimal",
+				"precision": 10,
+				"scale": 0
+			},
+			{
+				"name": "branch_id2",
+				"type": "decimal",
+				"precision": 10,
+				"scale": 0
+			},
+			{
+				"name": "acc_no",
+				"type": "decimal",
+				"precision": 10,
+				"scale": 0
+			},
+			{
+				"name": "acc_no2",
+				"type": "decimal",
+				"precision": 10,
+				"scale": 0
+			},
+			{
+				"name": "sec_type_id",
+				"type": "decimal",
+				"precision": 2,
+				"scale": 0
+			},
+			{
+				"name": "e_code",
+				"type": "varchar"
+			},
+			{
+				"name": "qty",
+				"type": "decimal",
+				"precision": 21,
+				"scale": 6
+			},
+			{
+				"name": "inst_id",
+				"type": "decimal",
+				"precision": 4,
+				"scale": 0
+			},
+			{
+				"name": "type",
+				"type": "tinyint",
+				"precision": 3
+			},
+			{
+				"name": "xaction1",
+				"type": "decimal",
+				"precision": 3,
+				"scale": 0
+			},
+			{
+				"name": "xaction2",
+				"type": "decimal",
+				"precision": 3,
+				"scale": 0
+			},
+			{
+				"name": "acc_id1",
+				"type": "decimal",
+				"precision": 6,
+				"scale": 0
+			},
+			{
+				"name": "v_date1",
+				"type": "smalldatetime",
+				"precision": 16,
+				"scale": 0
+			},
+			{
+				"name": "voucher_id1",
+				"type": "decimal",
+				"precision": 6,
+				"scale": 0
+			},
+			{
+				"name": "version1",
+				"type": "varchar"
+			},
+			{
+				"name": "acc_id2",
+				"type": "decimal",
+				"precision": 6,
+				"scale": 0
+			},
+			{
+				"name": "v_date2",
+				"type": "smalldatetime",
+				"precision": 16,
+				"scale": 0
+			},
+			{
+				"name": "voucher_id2",
+				"type": "decimal",
+				"precision": 6,
+				"scale": 0
+			},
+			{
+				"name": "version2",
+				"type": "varchar"
+			},
+			{
+				"name": "description",
+				"type": "varchar"
+			},
+			{
+				"name": "user_id",
+				"type": "smallint",
+				"precision": 5
+			},
+			{
+				"name": "opp_custno",
+				"type": "varchar"
+			},
+			{
+				"name": "opp_custname",
+				"type": "varchar"
+			},
+			{
+				"name": "bordro_id",
+				"type": "decimal",
+				"precision": 17,
+				"scale": 2
+			},
+			{
+				"name": "bsmv",
+				"type": "decimal",
+				"precision": 17,
+				"scale": 2
+			},
+			{
+				"name": "comm",
+				"type": "decimal",
+				"precision": 17,
+				"scale": 2
+			},
+			{
+				"name": "bsmv_cust",
+				"type": "decimal",
+				"precision": 17,
+				"scale": 2
+			},
+			{
+				"name": "bsmv_inst",
+				"type": "decimal",
+				"precision": 17,
+				"scale": 2
+			},
+			{
+				"name": "channel_code",
+				"type": "varchar"
+			},
+			{
+				"name": "amt",
+				"type": "decimal",
+				"precision": 19,
+				"scale": 2
+			},
+			{
+				"name": "isl_type",
+				"type": "smallint",
+				"precision": 5
+			},
+			{
+				"name": "cost",
+				"type": "decimal",
+				"precision": 17,
+				"scale": 2
+			},
+			{
+				"name": "own_check",
+				"type": "tinyint",
+				"precision": 3
+			},
+			{
+				"name": "tax_no2",
+				"type": "varchar"
+			},
+			{
+				"name": "ownership",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "tc_kimlik_no",
+				"type": "varchar"
+			},
+			{
+				"name": "opp_custsurname",
+				"type": "varchar"
+			},
+			{
+				"name": "heritage",
+				"type": "tinyint",
+				"precision": 3
+			},
+			{
+				"name": "amount_type",
+				"type": "tinyint",
+				"precision": 3
+			},
+			{
+				"name": "acquisition_date",
+				"type": "smalldatetime",
+				"precision": 16,
+				"scale": 0
+			},
+			{
+				"name": "cashId",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "persBranchId",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "xaction_date",
+				"type": "datetime",
+				"precision": 23,
+				"scale": 3
+			},
+			{
+				"name": "isFraction",
+				"type": "tinyint",
+				"precision": 3
+			}
+		],
+		"typeProperties": {
+			"schema": "staging",
+			"table": "transfer_equity"
+		}
+	}
+}

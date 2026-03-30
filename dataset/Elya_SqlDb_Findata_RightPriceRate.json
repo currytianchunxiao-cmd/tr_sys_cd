@@ -1,0 +1,17 @@
+{
+	"name": "Elya_SqlDb_Findata_RightPriceRate",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Elya_SqlDb_Findata",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "SqlServerTable",
+		"schema": [],
+		"typeProperties": {
+			"schema": "dbo",
+			"table": "RightPriceRate"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

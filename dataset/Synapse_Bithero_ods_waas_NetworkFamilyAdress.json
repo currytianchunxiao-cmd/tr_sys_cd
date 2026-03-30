@@ -1,0 +1,96 @@
+{
+	"name": "Synapse_Bithero_ods_waas_NetworkFamilyAdress",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Synapse BitHero",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "AzureSqlDWTable",
+		"schema": [
+			{
+				"name": "Id",
+				"type": "nvarchar"
+			},
+			{
+				"name": "NetworkFamilyId",
+				"type": "smallint",
+				"precision": 5
+			},
+			{
+				"name": "AccountId",
+				"type": "nvarchar"
+			},
+			{
+				"name": "VaultId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "CustomerRefId",
+				"type": "nvarchar"
+			},
+			{
+				"name": "Address",
+				"type": "nvarchar"
+			},
+			{
+				"name": "Memo",
+				"type": "nvarchar"
+			},
+			{
+				"name": "Type",
+				"type": "varchar"
+			},
+			{
+				"name": "Index",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "Script",
+				"type": "nvarchar"
+			},
+			{
+				"name": "RemoteReference",
+				"type": "nvarchar"
+			},
+			{
+				"name": "ExternalId",
+				"type": "nvarchar"
+			},
+			{
+				"name": "ScriptPubKeyType",
+				"type": "varchar"
+			},
+			{
+				"name": "CreatedAt",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "CreatedBy",
+				"type": "nvarchar"
+			},
+			{
+				"name": "UpdatedAt",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "UpdatedBy",
+				"type": "nvarchar"
+			},
+			{
+				"name": "EtlDate",
+				"type": "datetime",
+				"precision": 23,
+				"scale": 3
+			}
+		],
+		"typeProperties": {
+			"schema": "ods_waas",
+			"table": "NetworkFamilyAddress"
+		}
+	}
+}

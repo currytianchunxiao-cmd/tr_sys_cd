@@ -1,0 +1,56 @@
+{
+	"name": "Elya_SqlDb_Findata_IntXactionComm",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Elya_SqlDb_Findata",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "SqlServerTable",
+		"schema": [
+			{
+				"name": "branch_id",
+				"type": "decimal",
+				"precision": 4,
+				"scale": 0
+			},
+			{
+				"name": "acc_no",
+				"type": "varchar"
+			},
+			{
+				"name": "rate",
+				"type": "decimal",
+				"precision": 15,
+				"scale": 7
+			},
+			{
+				"name": "xaction_type_id",
+				"type": "decimal",
+				"precision": 3,
+				"scale": 0
+			},
+			{
+				"name": "bsmv_inc",
+				"type": "tinyint",
+				"precision": 3
+			},
+			{
+				"name": "checker_code",
+				"type": "smallint",
+				"precision": 5
+			},
+			{
+				"name": "constant_comm",
+				"type": "decimal",
+				"precision": 17,
+				"scale": 2
+			}
+		],
+		"typeProperties": {
+			"schema": "dbo",
+			"table": "int_xaction_comm"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

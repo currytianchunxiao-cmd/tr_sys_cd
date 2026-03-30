@@ -1,0 +1,592 @@
+{
+	"name": "PL_INC_Hisse_Fiat_ExchangeRates",
+	"properties": {
+		"activities": [
+			{
+				"name": "LU_Tarih",
+				"type": "Lookup",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.01:30:00",
+					"retry": 2,
+					"retryIntervalInSeconds": 60,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "AzureSqlSource",
+						"sqlReaderQuery": "select cast(getdate()-3 as date) BeginDate, cast(getdate() as date) EndDate",
+						"queryTimeout": "01:30:00",
+						"partitionOption": "None"
+					},
+					"dataset": {
+						"referenceName": "SqlDB_Currencies",
+						"type": "DatasetReference"
+					}
+				}
+			},
+			{
+				"name": "staging_ExchangeRates",
+				"type": "Copy",
+				"dependsOn": [
+					{
+						"activity": "LU_Tarih",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.01:30:00",
+					"retry": 2,
+					"retryIntervalInSeconds": 60,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "SqlServerSource",
+						"sqlReaderQuery": "SELECT \t[Id],\n\t[NumeratorCurrencyId],\n\t[DenominatorCurrencyId],\n\t[Ask],\n\t[Bid],\n\t[TimeStamp],\n\t[Provider],\n\t[CreatedAt],\n\t[CreatedBy],\n\t[UpdatedAt],\n\t[UpdatedBy],\n\t[IsDeleted],\n\t[InboundAsk],\n\t[InboundBid],\n\t[BuyForwardPoints],\n\t[BuyMargin],\n\t[BuyAdditionalSpread],\n\t[SellForwardPoints],\n\t[SellMargin],\n\t[SellAdditionalSpread],\n\t[ExpiresAt]\n  FROM [dbo].[ExchangeRates]\n  where [UpdatedAt] between '@{activity('LU_Tarih').output.firstRow.BeginDate}' and '@{activity('LU_Tarih').output.firstRow.EndDate}'",
+						"queryTimeout": "02:00:00",
+						"partitionOption": "None"
+					},
+					"sink": {
+						"type": "SqlDWSink",
+						"preCopyScript": "truncate table staging.ExchangeRates",
+						"allowCopyCommand": true,
+						"disableMetricsCollection": false
+					},
+					"enableStaging": true,
+					"stagingSettings": {
+						"linkedServiceName": {
+							"referenceName": "AzureDataLakeStorage_Btcturk",
+							"type": "LinkedServiceReference"
+						},
+						"path": "polybase"
+					},
+					"translator": {
+						"type": "TabularTranslator",
+						"mappings": [
+							{
+								"source": {
+									"name": "Id",
+									"type": "Guid"
+								},
+								"sink": {
+									"name": "Id",
+									"type": "Guid"
+								}
+							},
+							{
+								"source": {
+									"name": "NumeratorCurrencyId",
+									"type": "Int32"
+								},
+								"sink": {
+									"name": "NumeratorCurrencyId",
+									"type": "Int32"
+								}
+							},
+							{
+								"source": {
+									"name": "DenominatorCurrencyId",
+									"type": "Int32"
+								},
+								"sink": {
+									"name": "DenominatorCurrencyId",
+									"type": "Int32"
+								}
+							},
+							{
+								"source": {
+									"name": "Ask",
+									"type": "Decimal"
+								},
+								"sink": {
+									"name": "Ask",
+									"type": "Decimal"
+								}
+							},
+							{
+								"source": {
+									"name": "Bid",
+									"type": "Decimal"
+								},
+								"sink": {
+									"name": "Bid",
+									"type": "Decimal"
+								}
+							},
+							{
+								"source": {
+									"name": "TimeStamp",
+									"type": "DateTime"
+								},
+								"sink": {
+									"name": "TimeStamp",
+									"type": "DateTime"
+								}
+							},
+							{
+								"source": {
+									"name": "Provider",
+									"type": "String"
+								},
+								"sink": {
+									"name": "Provider",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "CreatedAt",
+									"type": "DateTime"
+								},
+								"sink": {
+									"name": "CreatedAt",
+									"type": "DateTime"
+								}
+							},
+							{
+								"source": {
+									"name": "CreatedBy",
+									"type": "String"
+								},
+								"sink": {
+									"name": "CreatedBy",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "UpdatedAt",
+									"type": "DateTime"
+								},
+								"sink": {
+									"name": "UpdatedAt",
+									"type": "DateTime"
+								}
+							},
+							{
+								"source": {
+									"name": "UpdatedBy",
+									"type": "String"
+								},
+								"sink": {
+									"name": "UpdatedBy",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "IsDeleted",
+									"type": "Boolean"
+								},
+								"sink": {
+									"name": "IsDeleted",
+									"type": "Boolean"
+								}
+							},
+							{
+								"source": {
+									"name": "InboundAsk",
+									"type": "Decimal"
+								},
+								"sink": {
+									"name": "InboundAsk",
+									"type": "Decimal"
+								}
+							},
+							{
+								"source": {
+									"name": "InboundBid",
+									"type": "Decimal"
+								},
+								"sink": {
+									"name": "InboundBid",
+									"type": "Decimal"
+								}
+							},
+							{
+								"source": {
+									"name": "BuyForwardPoints",
+									"type": "Decimal"
+								},
+								"sink": {
+									"name": "BuyForwardPoints",
+									"type": "Decimal"
+								}
+							},
+							{
+								"source": {
+									"name": "BuyMargin",
+									"type": "Decimal"
+								},
+								"sink": {
+									"name": "BuyMargin",
+									"type": "Decimal"
+								}
+							},
+							{
+								"source": {
+									"name": "BuyAdditionalSpread",
+									"type": "Decimal"
+								},
+								"sink": {
+									"name": "BuyAdditionalSpread",
+									"type": "Decimal"
+								}
+							},
+							{
+								"source": {
+									"name": "SellForwardPoints",
+									"type": "Decimal"
+								},
+								"sink": {
+									"name": "SellForwardPoints",
+									"type": "Decimal"
+								}
+							},
+							{
+								"source": {
+									"name": "SellMargin",
+									"type": "Decimal"
+								},
+								"sink": {
+									"name": "SellMargin",
+									"type": "Decimal"
+								}
+							},
+							{
+								"source": {
+									"name": "SellAdditionalSpread",
+									"type": "Decimal"
+								},
+								"sink": {
+									"name": "SellAdditionalSpread",
+									"type": "Decimal"
+								}
+							},
+							{
+								"source": {
+									"name": "ExpiresAt",
+									"type": "DateTime"
+								},
+								"sink": {
+									"name": "ExpiresAt",
+									"type": "DateTime"
+								}
+							}
+						]
+					}
+				},
+				"inputs": [
+					{
+						"referenceName": "Elya_SqlDb_Fiat_ExchangeRates",
+						"type": "DatasetReference"
+					}
+				],
+				"outputs": [
+					{
+						"referenceName": "Synapse_Hisse_staging_ExchangeRates",
+						"type": "DatasetReference"
+					}
+				]
+			},
+			{
+				"name": "ods_fiat_ExchangeRates",
+				"type": "Copy",
+				"dependsOn": [
+					{
+						"activity": "staging_ExchangeRates",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.01:30:00",
+					"retry": 2,
+					"retryIntervalInSeconds": 60,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "SqlDWSource",
+						"additionalColumns": [
+							{
+								"name": "EtlDate",
+								"value": {
+									"value": "@addhours(utcnow(),3)",
+									"type": "Expression"
+								}
+							}
+						],
+						"queryTimeout": "01:30:00",
+						"partitionOption": "None"
+					},
+					"sink": {
+						"type": "SqlDWSink",
+						"preCopyScript": "delete from [ods_fiat].[ExchangeRates]\n  where [Id] in (select Id from [staging].[ExchangeRates])\n",
+						"allowCopyCommand": true,
+						"disableMetricsCollection": false
+					},
+					"enableStaging": true,
+					"stagingSettings": {
+						"linkedServiceName": {
+							"referenceName": "AzureDataLakeStorage_Btcturk",
+							"type": "LinkedServiceReference"
+						},
+						"path": "polybase"
+					},
+					"translator": {
+						"type": "TabularTranslator",
+						"mappings": [
+							{
+								"source": {
+									"name": "Id",
+									"type": "Guid"
+								},
+								"sink": {
+									"name": "Id",
+									"type": "Guid"
+								}
+							},
+							{
+								"source": {
+									"name": "NumeratorCurrencyId",
+									"type": "Int32"
+								},
+								"sink": {
+									"name": "NumeratorCurrencyId",
+									"type": "Int32"
+								}
+							},
+							{
+								"source": {
+									"name": "DenominatorCurrencyId",
+									"type": "Int32"
+								},
+								"sink": {
+									"name": "DenominatorCurrencyId",
+									"type": "Int32"
+								}
+							},
+							{
+								"source": {
+									"name": "Ask",
+									"type": "Decimal"
+								},
+								"sink": {
+									"name": "Ask",
+									"type": "Decimal"
+								}
+							},
+							{
+								"source": {
+									"name": "Bid",
+									"type": "Decimal"
+								},
+								"sink": {
+									"name": "Bid",
+									"type": "Decimal"
+								}
+							},
+							{
+								"source": {
+									"name": "TimeStamp",
+									"type": "DateTime"
+								},
+								"sink": {
+									"name": "TimeStamp",
+									"type": "DateTime"
+								}
+							},
+							{
+								"source": {
+									"name": "Provider",
+									"type": "String"
+								},
+								"sink": {
+									"name": "Provider",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "CreatedAt",
+									"type": "DateTime"
+								},
+								"sink": {
+									"name": "CreatedAt",
+									"type": "DateTime"
+								}
+							},
+							{
+								"source": {
+									"name": "CreatedBy",
+									"type": "String"
+								},
+								"sink": {
+									"name": "CreatedBy",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "UpdatedAt",
+									"type": "DateTime"
+								},
+								"sink": {
+									"name": "UpdatedAt",
+									"type": "DateTime"
+								}
+							},
+							{
+								"source": {
+									"name": "UpdatedBy",
+									"type": "String"
+								},
+								"sink": {
+									"name": "UpdatedBy",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "IsDeleted",
+									"type": "Boolean"
+								},
+								"sink": {
+									"name": "IsDeleted",
+									"type": "Boolean"
+								}
+							},
+							{
+								"source": {
+									"name": "InboundAsk",
+									"type": "Decimal"
+								},
+								"sink": {
+									"name": "InboundAsk",
+									"type": "Decimal"
+								}
+							},
+							{
+								"source": {
+									"name": "InboundBid",
+									"type": "Decimal"
+								},
+								"sink": {
+									"name": "InboundBid",
+									"type": "Decimal"
+								}
+							},
+							{
+								"source": {
+									"name": "BuyForwardPoints",
+									"type": "Decimal"
+								},
+								"sink": {
+									"name": "BuyForwardPoints",
+									"type": "Decimal"
+								}
+							},
+							{
+								"source": {
+									"name": "BuyMargin",
+									"type": "Decimal"
+								},
+								"sink": {
+									"name": "BuyMargin",
+									"type": "Decimal"
+								}
+							},
+							{
+								"source": {
+									"name": "BuyAdditionalSpread",
+									"type": "Decimal"
+								},
+								"sink": {
+									"name": "BuyAdditionalSpread",
+									"type": "Decimal"
+								}
+							},
+							{
+								"source": {
+									"name": "SellForwardPoints",
+									"type": "Decimal"
+								},
+								"sink": {
+									"name": "SellForwardPoints",
+									"type": "Decimal"
+								}
+							},
+							{
+								"source": {
+									"name": "SellMargin",
+									"type": "Decimal"
+								},
+								"sink": {
+									"name": "SellMargin",
+									"type": "Decimal"
+								}
+							},
+							{
+								"source": {
+									"name": "SellAdditionalSpread",
+									"type": "Decimal"
+								},
+								"sink": {
+									"name": "SellAdditionalSpread",
+									"type": "Decimal"
+								}
+							},
+							{
+								"source": {
+									"name": "ExpiresAt",
+									"type": "DateTime"
+								},
+								"sink": {
+									"name": "ExpiresAt",
+									"type": "DateTime"
+								}
+							},
+							{
+								"source": {
+									"name": "EtlDate",
+									"type": "String"
+								},
+								"sink": {
+									"name": "EtlDate",
+									"type": "DateTime"
+								}
+							}
+						]
+					}
+				},
+				"inputs": [
+					{
+						"referenceName": "Synapse_Hisse_staging_ExchangeRates",
+						"type": "DatasetReference"
+					}
+				],
+				"outputs": [
+					{
+						"referenceName": "Synapse_Hisse_ods_fiat_ExchangeRates",
+						"type": "DatasetReference"
+					}
+				]
+			}
+		],
+		"folder": {
+			"name": "Hisse/IncrementalODS"
+		},
+		"annotations": []
+	}
+}

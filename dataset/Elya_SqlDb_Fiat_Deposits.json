@@ -1,0 +1,140 @@
+{
+	"name": "Elya_SqlDb_Fiat_Deposits",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Elya_SqlDb_ElyaFiat",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "Hisse/Source/Elya SqlDb Fiat"
+		},
+		"annotations": [],
+		"type": "SqlServerTable",
+		"schema": [
+			{
+				"name": "Id",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "Amount",
+				"type": "decimal",
+				"precision": 18,
+				"scale": 2
+			},
+			{
+				"name": "ReceiptId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "BankReceiptNo",
+				"type": "nvarchar"
+			},
+			{
+				"name": "UserId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "UserAccountId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "BrokerageAccountId",
+				"type": "varchar"
+			},
+			{
+				"name": "CitizenshipNumber",
+				"type": "varchar"
+			},
+			{
+				"name": "TaxIdentificationNumber",
+				"type": "varchar"
+			},
+			{
+				"name": "CurrencySymbol",
+				"type": "varchar"
+			},
+			{
+				"name": "BankTransferType",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "ReceiverBankName",
+				"type": "nvarchar"
+			},
+			{
+				"name": "ReceiverBankCode",
+				"type": "nvarchar"
+			},
+			{
+				"name": "DepositBankAccountId",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "ReceiverIban",
+				"type": "varchar"
+			},
+			{
+				"name": "SenderBankName",
+				"type": "nvarchar"
+			},
+			{
+				"name": "SenderIban",
+				"type": "varchar"
+			},
+			{
+				"name": "SenderName",
+				"type": "nvarchar"
+			},
+			{
+				"name": "SenderBankCode",
+				"type": "varchar"
+			},
+			{
+				"name": "BankTimestamp",
+				"type": "varchar"
+			},
+			{
+				"name": "BankTransactionDateTime",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "IpAddress",
+				"type": "varchar"
+			},
+			{
+				"name": "CreatedAt",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "CreatedBy",
+				"type": "nvarchar"
+			},
+			{
+				"name": "UpdatedAt",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "UpdatedBy",
+				"type": "nvarchar"
+			},
+			{
+				"name": "IsDeleted",
+				"type": "bit"
+			}
+		],
+		"typeProperties": {
+			"schema": "dbo",
+			"table": "Deposits"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

@@ -1,0 +1,26 @@
+{
+	"name": "Synapse_pnl_ErrorUsers",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Synapse",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "Kripto/Target/Synapse_pnl"
+		},
+		"annotations": [],
+		"type": "AzureSqlDWTable",
+		"schema": [
+			{
+				"name": "UserId",
+				"type": "bigint",
+				"precision": 19
+			}
+		],
+		"typeProperties": {
+			"schema": "pnl",
+			"table": "ErrorUsers"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

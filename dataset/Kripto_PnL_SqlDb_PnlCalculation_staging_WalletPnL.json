@@ -1,0 +1,171 @@
+{
+	"name": "Kripto_PnL_SqlDb_PnlCalculation_staging_WalletPnL",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Kripto_PnL_SqlDb_PnlCalculation",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "SqlServerTable",
+		"schema": [
+			{
+				"name": "Id",
+				"type": "varchar"
+			},
+			{
+				"name": "WalletId",
+				"type": "varchar"
+			},
+			{
+				"name": "Date",
+				"type": "date"
+			},
+			{
+				"name": "UserId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "CurrencyId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "Amount",
+				"type": "decimal",
+				"precision": 38,
+				"scale": 16
+			},
+			{
+				"name": "BalanceTry",
+				"type": "decimal",
+				"precision": 38,
+				"scale": 16
+			},
+			{
+				"name": "BalanceUsdt",
+				"type": "decimal",
+				"precision": 38,
+				"scale": 16
+			},
+			{
+				"name": "BalanceBtc",
+				"type": "decimal",
+				"precision": 38,
+				"scale": 16
+			},
+			{
+				"name": "TotalCostTry",
+				"type": "decimal",
+				"precision": 38,
+				"scale": 16
+			},
+			{
+				"name": "TotalCostUsdt",
+				"type": "decimal",
+				"precision": 38,
+				"scale": 16
+			},
+			{
+				"name": "TotalCostBtc",
+				"type": "decimal",
+				"precision": 38,
+				"scale": 16
+			},
+			{
+				"name": "DailyRealizedPnLTry",
+				"type": "decimal",
+				"precision": 38,
+				"scale": 16
+			},
+			{
+				"name": "DailyRealizedPnLUsdt",
+				"type": "decimal",
+				"precision": 38,
+				"scale": 16
+			},
+			{
+				"name": "DailyRealizedPnLBtc",
+				"type": "decimal",
+				"precision": 38,
+				"scale": 16
+			},
+			{
+				"name": "DailyEstimatedPnLTry",
+				"type": "decimal",
+				"precision": 38,
+				"scale": 16
+			},
+			{
+				"name": "DailyEstimatedPnLUsdt",
+				"type": "decimal",
+				"precision": 38,
+				"scale": 16
+			},
+			{
+				"name": "DailyEstimatedPnLBtc",
+				"type": "decimal",
+				"precision": 38,
+				"scale": 16
+			},
+			{
+				"name": "OverallRealizedPnLTry",
+				"type": "decimal",
+				"precision": 38,
+				"scale": 16
+			},
+			{
+				"name": "OverallRealizedPnLUsdt",
+				"type": "decimal",
+				"precision": 38,
+				"scale": 16
+			},
+			{
+				"name": "OverallRealizedPnLBtc",
+				"type": "decimal",
+				"precision": 38,
+				"scale": 16
+			},
+			{
+				"name": "Day2DayOverallPnLTry",
+				"type": "decimal",
+				"precision": 38,
+				"scale": 16
+			},
+			{
+				"name": "Day2DayOverallPnLUsdt",
+				"type": "decimal",
+				"precision": 38,
+				"scale": 16
+			},
+			{
+				"name": "Day2DayOverallPnLBtc",
+				"type": "decimal",
+				"precision": 38,
+				"scale": 16
+			},
+			{
+				"name": "OverallPnLTry",
+				"type": "decimal",
+				"precision": 38,
+				"scale": 16
+			},
+			{
+				"name": "OverallPnLUsdt",
+				"type": "decimal",
+				"precision": 38,
+				"scale": 16
+			},
+			{
+				"name": "OverallPnLBtc",
+				"type": "decimal",
+				"precision": 38,
+				"scale": 16
+			}
+		],
+		"typeProperties": {
+			"schema": "staging",
+			"table": "WalletPnL"
+		}
+	}
+}

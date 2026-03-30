@@ -1,0 +1,45 @@
+{
+	"name": "Synapse_ods_MstrRaporYetki",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Synapse",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "Kripto/Target/Synapse_ods"
+		},
+		"annotations": [],
+		"type": "AzureSqlDWTable",
+		"schema": [
+			{
+				"name": "CreatedDate",
+				"type": "date"
+			},
+			{
+				"name": "Project",
+				"type": "nvarchar"
+			},
+			{
+				"name": "Klasör",
+				"type": "nvarchar"
+			},
+			{
+				"name": "Report",
+				"type": "nvarchar"
+			},
+			{
+				"name": "Groups",
+				"type": "nvarchar"
+			},
+			{
+				"name": "Users",
+				"type": "nvarchar"
+			}
+		],
+		"typeProperties": {
+			"schema": "ods",
+			"table": "MstrRaporYetki"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

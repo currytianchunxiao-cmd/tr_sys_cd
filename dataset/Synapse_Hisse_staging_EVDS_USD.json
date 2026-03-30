@@ -1,0 +1,29 @@
+{
+	"name": "Synapse_Hisse_staging_EVDS_USD",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Synapse Hisse",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "Hisse/Target/Synapse_Hisse_staging"
+		},
+		"annotations": [],
+		"type": "AzureSqlDWTable",
+		"schema": [
+			{
+				"name": "TrDate",
+				"type": "nvarchar"
+			},
+			{
+				"name": "Value_json",
+				"type": "nvarchar"
+			}
+		],
+		"typeProperties": {
+			"schema": "staging",
+			"table": "EVDS_USD"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

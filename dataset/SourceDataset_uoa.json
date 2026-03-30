@@ -1,0 +1,33 @@
+{
+	"name": "SourceDataset_uoa",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "AzureBlobStorage",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "DelimitedText",
+		"typeProperties": {
+			"location": {
+				"type": "AzureBlobStorageLocation",
+				"fileName": "ITBTC-35631_data.csv",
+				"folderPath": "DataScience/DWH/Adhocs",
+				"container": "btcturkfsproddwh"
+			},
+			"columnDelimiter": ",",
+			"escapeChar": "\\",
+			"firstRowAsHeader": true,
+			"quoteChar": "\""
+		},
+		"schema": [
+			{
+				"name": "Sıra No",
+				"type": "String"
+			},
+			{
+				"name": "AD SOYAD",
+				"type": "String"
+			}
+		]
+	}
+}

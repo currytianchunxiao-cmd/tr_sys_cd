@@ -1,0 +1,162 @@
+{
+	"name": "Elya_SqlDb_Findata_TermDepositHeader",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Elya_SqlDb_Findata",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "SqlServerTable",
+		"schema": [
+			{
+				"name": "termDepositId",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "depositDate",
+				"type": "smalldatetime",
+				"precision": 16,
+				"scale": 0
+			},
+			{
+				"name": "returnDate",
+				"type": "smalldatetime",
+				"precision": 16,
+				"scale": 0
+			},
+			{
+				"name": "tDate",
+				"type": "smalldatetime",
+				"precision": 16,
+				"scale": 0
+			},
+			{
+				"name": "depositTime",
+				"type": "smalldatetime",
+				"precision": 16,
+				"scale": 0
+			},
+			{
+				"name": "portfolioType",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "bankCustomerRelation",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "bankAccNo",
+				"type": "varchar"
+			},
+			{
+				"name": "cashType",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "returnType",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "returnRate",
+				"type": "decimal",
+				"precision": 20,
+				"scale": 10
+			},
+			{
+				"name": "interestRate",
+				"type": "decimal",
+				"precision": 15,
+				"scale": 10
+			},
+			{
+				"name": "customerInterestRate",
+				"type": "decimal",
+				"precision": 15,
+				"scale": 10
+			},
+			{
+				"name": "stopageRate",
+				"type": "decimal",
+				"precision": 20,
+				"scale": 10
+			},
+			{
+				"name": "totalDepositAmount",
+				"type": "decimal",
+				"precision": 17,
+				"scale": 2
+			},
+			{
+				"name": "totalGrossReturnAmount",
+				"type": "decimal",
+				"precision": 17,
+				"scale": 2
+			},
+			{
+				"name": "totalCalculatedReturnAmount",
+				"type": "decimal",
+				"precision": 17,
+				"scale": 2
+			},
+			{
+				"name": "totalStopageAmount",
+				"type": "decimal",
+				"precision": 17,
+				"scale": 2
+			},
+			{
+				"name": "totalInterestAmount",
+				"type": "decimal",
+				"precision": 17,
+				"scale": 2
+			},
+			{
+				"name": "customerToInstitutionAmount",
+				"type": "decimal",
+				"precision": 17,
+				"scale": 2
+			},
+			{
+				"name": "daysInAYear",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "profitPreference",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "status",
+				"type": "smallint",
+				"precision": 5
+			},
+			{
+				"name": "userId",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "updateDate",
+				"type": "smalldatetime",
+				"precision": 16,
+				"scale": 0
+			},
+			{
+				"name": "version",
+				"type": "int",
+				"precision": 10
+			}
+		],
+		"typeProperties": {
+			"schema": "dbo",
+			"table": "TermDepositHeader"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

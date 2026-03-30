@@ -1,0 +1,96 @@
+{
+	"name": "Synapse_ods_PaymentRequestsDASH",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Synapse",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "Kripto/Target/Synapse_ods"
+		},
+		"annotations": [],
+		"type": "AzureSqlDWTable",
+		"schema": [
+			{
+				"name": "Id",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "BrokerId",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "AssetId",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "ReceiverAddress",
+				"type": "nvarchar"
+			},
+			{
+				"name": "BrokerReference",
+				"type": "nvarchar"
+			},
+			{
+				"name": "Amount",
+				"type": "decimal",
+				"precision": 30,
+				"scale": 8
+			},
+			{
+				"name": "TransactionHash",
+				"type": "nvarchar"
+			},
+			{
+				"name": "NotificationDone",
+				"type": "bit"
+			},
+			{
+				"name": "IsSpent",
+				"type": "bit"
+			},
+			{
+				"name": "Nonce",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "Status",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "CreateDate",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "UpdatedDate",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "IsDeleted",
+				"type": "bit"
+			},
+			{
+				"name": "Notice",
+				"type": "nvarchar"
+			},
+			{
+				"name": "Fee",
+				"type": "decimal",
+				"precision": 30,
+				"scale": 8
+			}
+		],
+		"typeProperties": {
+			"schema": "ods",
+			"table": "PaymentRequestsDASH"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

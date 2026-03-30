@@ -1,0 +1,67 @@
+{
+	"name": "Synapse_ods_TransactionsBTC",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Synapse",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "Kripto/Target/Synapse_ods"
+		},
+		"annotations": [],
+		"type": "AzureSqlDWTable",
+		"schema": [
+			{
+				"name": "ID",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "CreatedAt",
+				"type": "datetime",
+				"precision": 23,
+				"scale": 3
+			},
+			{
+				"name": "Confirmations",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "Fees",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "NotificationSource",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "InitialVerificationSource",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "FinalVerificationSource",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "Size",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "Type",
+				"type": "int",
+				"precision": 10
+			}
+		],
+		"typeProperties": {
+			"schema": "ods",
+			"table": "TransactionsBTC"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

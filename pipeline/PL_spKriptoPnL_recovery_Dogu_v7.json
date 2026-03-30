@@ -1,0 +1,39 @@
+{
+	"name": "PL_spKriptoPnL_recovery_Dogu_v7",
+	"properties": {
+		"activities": [
+			{
+				"name": "spKriptoPnL_recovery_dogu_v7",
+				"type": "SqlServerStoredProcedure",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.12:30:00",
+					"retry": 2,
+					"retryIntervalInSeconds": 60,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"storedProcedureName": "pnl.spKriptoPnL_recovery_dogu_v7",
+					"storedProcedureParameters": {
+						"beginDate": {
+							"value": "2024-07-27"
+						},
+						"endDate": {
+							"value": "2024-07-28"
+						}
+					}
+				},
+				"linkedServiceName": {
+					"referenceName": "Synapse",
+					"type": "LinkedServiceReference"
+				}
+			}
+		],
+		"folder": {
+			"name": "Test"
+		},
+		"annotations": []
+	}
+}

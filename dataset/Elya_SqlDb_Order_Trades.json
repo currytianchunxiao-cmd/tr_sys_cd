@@ -1,0 +1,119 @@
+{
+	"name": "Elya_SqlDb_Order_Trades",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Elya_SqlDb_ElyaOrder",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "Hisse/Source/Elya SqlDb Order"
+		},
+		"annotations": [],
+		"type": "SqlServerTable",
+		"schema": [
+			{
+				"name": "Id",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "AssetSymbol",
+				"type": "nvarchar"
+			},
+			{
+				"name": "BrokerageOrderEventId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "MarketReferenceId",
+				"type": "nvarchar"
+			},
+			{
+				"name": "BrokerageAccountId",
+				"type": "varchar"
+			},
+			{
+				"name": "BrokerageType",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "OrderId",
+				"type": "varchar"
+			},
+			{
+				"name": "FilledAt",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "Amount",
+				"type": "decimal",
+				"precision": 28,
+				"scale": 16
+			},
+			{
+				"name": "Price",
+				"type": "decimal",
+				"precision": 28,
+				"scale": 16
+			},
+			{
+				"name": "Quantity",
+				"type": "decimal",
+				"precision": 28,
+				"scale": 16
+			},
+			{
+				"name": "CommissionRate",
+				"type": "decimal",
+				"precision": 28,
+				"scale": 16
+			},
+			{
+				"name": "CommissionAmount",
+				"type": "decimal",
+				"precision": 28,
+				"scale": 16
+			},
+			{
+				"name": "OrderSide",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "OrderType",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "CreatedBy",
+				"type": "nvarchar"
+			},
+			{
+				"name": "UpdatedBy",
+				"type": "nvarchar"
+			},
+			{
+				"name": "CreatedAt",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "UpdatedAt",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "IsDeleted",
+				"type": "bit"
+			}
+		],
+		"typeProperties": {
+			"schema": "dbo",
+			"table": "Trades"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

@@ -1,0 +1,132 @@
+{
+	"name": "Synapse_Hisse_ods_fiat_ExchangeRates",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Synapse Hisse",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "AzureSqlDWTable",
+		"schema": [
+			{
+				"name": "Id",
+				"type": "uniqueidentifier"
+			},
+			{
+				"name": "NumeratorCurrencyId",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "DenominatorCurrencyId",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "Ask",
+				"type": "decimal",
+				"precision": 18,
+				"scale": 4
+			},
+			{
+				"name": "Bid",
+				"type": "decimal",
+				"precision": 18,
+				"scale": 4
+			},
+			{
+				"name": "TimeStamp",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "Provider",
+				"type": "varchar"
+			},
+			{
+				"name": "CreatedAt",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "CreatedBy",
+				"type": "nvarchar"
+			},
+			{
+				"name": "UpdatedAt",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "UpdatedBy",
+				"type": "nvarchar"
+			},
+			{
+				"name": "IsDeleted",
+				"type": "bit"
+			},
+			{
+				"name": "InboundAsk",
+				"type": "decimal",
+				"precision": 18,
+				"scale": 4
+			},
+			{
+				"name": "InboundBid",
+				"type": "decimal",
+				"precision": 18,
+				"scale": 4
+			},
+			{
+				"name": "BuyForwardPoints",
+				"type": "decimal",
+				"precision": 19,
+				"scale": 16
+			},
+			{
+				"name": "BuyMargin",
+				"type": "decimal",
+				"precision": 18,
+				"scale": 4
+			},
+			{
+				"name": "BuyAdditionalSpread",
+				"type": "decimal",
+				"precision": 18,
+				"scale": 4
+			},
+			{
+				"name": "SellForwardPoints",
+				"type": "decimal",
+				"precision": 19,
+				"scale": 16
+			},
+			{
+				"name": "SellMargin",
+				"type": "decimal",
+				"precision": 18,
+				"scale": 4
+			},
+			{
+				"name": "SellAdditionalSpread",
+				"type": "decimal",
+				"precision": 18,
+				"scale": 4
+			},
+			{
+				"name": "ExpiresAt",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "EtlDate",
+				"type": "datetime2",
+				"scale": 7
+			}
+		],
+		"typeProperties": {
+			"schema": "ods_fiat",
+			"table": "ExchangeRates"
+		}
+	}
+}

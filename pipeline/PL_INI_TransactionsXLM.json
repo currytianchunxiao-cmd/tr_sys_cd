@@ -1,0 +1,273 @@
+{
+    "name": "PL_INI_TransactionsXLM",
+    "properties": {
+        "activities": [
+            {
+                "name": "ods TransactionsXLM",
+                "type": "Copy",
+                "dependsOn": [],
+                "policy": {
+                    "timeout": "0.01:30:00",
+                    "retry": 2,
+                    "retryIntervalInSeconds": 60,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "source": {
+                        "type": "AzureSqlSource",
+                        "additionalColumns": [
+                            {
+                                "name": "EtlDate",
+                                "value": {
+                                    "value": "@addhours(utcnow(),3)",
+                                    "type": "Expression"
+                                }
+                            }
+                        ],
+                        "queryTimeout": "01:30:00",
+                        "partitionOption": "None"
+                    },
+                    "sink": {
+                        "type": "SqlDWSink",
+                        "preCopyScript": "truncate table ods.TransactionsXLM;",
+                        "disableMetricsCollection": false
+                    },
+                    "enableStaging": true,
+                    "stagingSettings": {
+                        "linkedServiceName": {
+                            "referenceName": "AzureDataLakeStorage_Btcturk",
+                            "type": "LinkedServiceReference"
+                        },
+                        "path": "polybase",
+                        "enableCompression": true
+                    },
+                    "translator": {
+                        "type": "TabularTranslator",
+                        "mappings": [
+                            {
+                                "source": {
+                                    "name": "Id",
+                                    "type": "Int64"
+                                },
+                                "sink": {
+                                    "name": "Id",
+                                    "type": "Int64"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "CreatedAt",
+                                    "type": "DateTime"
+                                },
+                                "sink": {
+                                    "name": "CreatedAt",
+                                    "type": "DateTime"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "FeePaid",
+                                    "type": "Int64"
+                                },
+                                "sink": {
+                                    "name": "FeePaid",
+                                    "type": "Int64"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "IsEnable",
+                                    "type": "Boolean"
+                                },
+                                "sink": {
+                                    "name": "IsEnable",
+                                    "type": "Boolean"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "Ledger",
+                                    "type": "Int64"
+                                },
+                                "sink": {
+                                    "name": "Ledger",
+                                    "type": "Int64"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "Memo",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "Memo",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "MemoType",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "MemoType",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "NetworkCreatedAt",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "NetworkCreatedAt",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "OperationCount",
+                                    "type": "Int32"
+                                },
+                                "sink": {
+                                    "name": "OperationCount",
+                                    "type": "Int32"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "PagingToken",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "PagingToken",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "SourceAccount",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "SourceAccount",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "SourceAccountSequence",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "SourceAccountSequence",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "TransactionId",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "TransactionId",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "TransactionType",
+                                    "type": "Int32"
+                                },
+                                "sink": {
+                                    "name": "TransactionType",
+                                    "type": "Int32"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "UpdatedAt",
+                                    "type": "DateTime"
+                                },
+                                "sink": {
+                                    "name": "UpdatedAt",
+                                    "type": "DateTime"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "Amount",
+                                    "type": "Int64"
+                                },
+                                "sink": {
+                                    "name": "Amount",
+                                    "type": "Int64"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "IsNotificationDone",
+                                    "type": "Boolean"
+                                },
+                                "sink": {
+                                    "name": "IsNotificationDone",
+                                    "type": "Boolean"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "Xlm",
+                                    "type": "Decimal"
+                                },
+                                "sink": {
+                                    "name": "Xlm",
+                                    "type": "Decimal"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "Status",
+                                    "type": "Int32"
+                                },
+                                "sink": {
+                                    "name": "Status",
+                                    "type": "Int32"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "EtlDate",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "EtlDate",
+                                    "type": "DateTime"
+                                }
+                            }
+                        ]
+                    }
+                },
+                "inputs": [
+                    {
+                        "referenceName": "SqlDB_TransactionsXLM",
+                        "type": "DatasetReference"
+                    }
+                ],
+                "outputs": [
+                    {
+                        "referenceName": "Synapse_ods_TransactionsXLM",
+                        "type": "DatasetReference"
+                    }
+                ]
+            }
+        ],
+        "folder": {
+            "name": "Kripto/InitialODSData"
+        },
+        "annotations": [],
+        "lastPublishTime": "2023-07-26T13:02:00Z"
+    },
+    "type": "Microsoft.Synapse/workspaces/pipelines"
+}

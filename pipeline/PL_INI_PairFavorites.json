@@ -1,0 +1,249 @@
+{
+    "name": "PL_INI_PairFavorites",
+    "properties": {
+        "activities": [
+            {
+                "name": "staging_PairFavorites",
+                "type": "Copy",
+                "dependsOn": [],
+                "policy": {
+                    "timeout": "0.01:30:00",
+                    "retry": 2,
+                    "retryIntervalInSeconds": 60,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "source": {
+                        "type": "MongoDbAtlasSource",
+                        "batchSize": 100
+                    },
+                    "sink": {
+                        "type": "SqlDWSink",
+                        "preCopyScript": "truncate table staging.PairFavorites",
+                        "allowCopyCommand": true,
+                        "disableMetricsCollection": false
+                    },
+                    "enableStaging": true,
+                    "stagingSettings": {
+                        "linkedServiceName": {
+                            "referenceName": "AzureDataLakeStorage_Btcturk",
+                            "type": "LinkedServiceReference"
+                        },
+                        "path": "polybase"
+                    },
+                    "translator": {
+                        "type": "TabularTranslator",
+                        "mappings": [
+                            {
+                                "source": {
+                                    "path": "['_id']['$oid']"
+                                },
+                                "sink": {
+                                    "name": "FavoriteId",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "path": "['pair']"
+                                },
+                                "sink": {
+                                    "name": "Pair",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "path": "['createdAt']['$date']"
+                                },
+                                "sink": {
+                                    "name": "UpdatedAt",
+                                    "type": "Int64"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "path": "$['_id']['$oid']"
+                                },
+                                "sink": {
+                                    "name": "Id",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "path": "$['userId']"
+                                },
+                                "sink": {
+                                    "name": "UserId",
+                                    "type": "Int64"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "path": "$['createdAt']['$date']"
+                                },
+                                "sink": {
+                                    "name": "CreatedAt",
+                                    "type": "Int64"
+                                }
+                            }
+                        ],
+                        "collectionReference": "$['favorites']",
+                        "mapComplexValuesToString": false
+                    }
+                },
+                "inputs": [
+                    {
+                        "referenceName": "Kripto_MongoDb_UserFavoriteDB_PairFavorites",
+                        "type": "DatasetReference"
+                    }
+                ],
+                "outputs": [
+                    {
+                        "referenceName": "Synapse_staging_PairFavorites",
+                        "type": "DatasetReference"
+                    }
+                ]
+            },
+            {
+                "name": "ods_PairFavorites",
+                "type": "Copy",
+                "dependsOn": [
+                    {
+                        "activity": "staging_PairFavorites",
+                        "dependencyConditions": [
+                            "Succeeded"
+                        ]
+                    }
+                ],
+                "policy": {
+                    "timeout": "0.01:30:00",
+                    "retry": 2,
+                    "retryIntervalInSeconds": 60,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "source": {
+                        "type": "SqlDWSource",
+                        "sqlReaderQuery": {
+                            "value": "SELECT [Id]\n      ,[UserId]\n      , DATEADD(MILLISECOND, [CreatedAt] % 1000, DATEADD(SECOND, [CreatedAt] / 1000, CAST('1970-01-01' as datetime2(3)))) as [CreatedDate] \n      ,[FavoriteId]\n      ,[Pair]\n      , DATEADD(MILLISECOND, [UpdatedAt] % 1000, DATEADD(SECOND, [UpdatedAt] / 1000, CAST('1970-01-01' as datetime2(3)))) as [UpdatedDate] \n  FROM [staging].[PairFavorites]",
+                            "type": "Expression"
+                        },
+                        "queryTimeout": "01:30:00",
+                        "partitionOption": "None"
+                    },
+                    "sink": {
+                        "type": "SqlDWSink",
+                        "preCopyScript": {
+                            "value": "Truncate table ods.PairFavorites",
+                            "type": "Expression"
+                        },
+                        "allowPolyBase": true,
+                        "polyBaseSettings": {
+                            "rejectValue": 0,
+                            "rejectType": "value",
+                            "useTypeDefault": false
+                        },
+                        "disableMetricsCollection": false
+                    },
+                    "enableStaging": true,
+                    "stagingSettings": {
+                        "linkedServiceName": {
+                            "referenceName": "AzureDataLakeStorage_Btcturk",
+                            "type": "LinkedServiceReference"
+                        },
+                        "path": "polybase"
+                    },
+                    "translator": {
+                        "type": "TabularTranslator",
+                        "mappings": [
+                            {
+                                "source": {
+                                    "name": "Id",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "Id",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "UserId",
+                                    "type": "Int64"
+                                },
+                                "sink": {
+                                    "name": "UserId",
+                                    "type": "Int64"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "CreatedDate",
+                                    "type": "DateTime"
+                                },
+                                "sink": {
+                                    "name": "CreatedDate",
+                                    "type": "DateTime"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "FavoriteId",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "FavoriteId",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "Pair",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "Pair",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "UpdatedDate",
+                                    "type": "DateTime"
+                                },
+                                "sink": {
+                                    "name": "UpdatedDate",
+                                    "type": "DateTime"
+                                }
+                            }
+                        ]
+                    }
+                },
+                "inputs": [
+                    {
+                        "referenceName": "Synapse_staging_PairFavorites",
+                        "type": "DatasetReference"
+                    }
+                ],
+                "outputs": [
+                    {
+                        "referenceName": "Synapse_ods_PairFavorites",
+                        "type": "DatasetReference"
+                    }
+                ]
+            }
+        ],
+        "folder": {
+            "name": "Kripto/InitialODSData"
+        },
+        "annotations": [],
+        "lastPublishTime": "2024-06-07T13:34:36Z"
+    },
+    "type": "Microsoft.Synapse/workspaces/pipelines"
+}

@@ -1,0 +1,98 @@
+{
+	"name": "Test_yilmaz",
+	"properties": {
+		"activities": [
+			{
+				"name": "delete_old_data_copy1",
+				"type": "Script",
+				"state": "Inactive",
+				"onInactiveMarkAs": "Succeeded",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 2,
+					"retryIntervalInSeconds": 60,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"linkedServiceName": {
+					"referenceName": "Synapse",
+					"type": "LinkedServiceReference"
+				},
+				"typeProperties": {
+					"scripts": [
+						{
+							"type": "Query",
+							"text": {
+								"value": "-- Set variables for controlling the date range\nDECLARE @StartDate DATE = '2017-03-01';\nDECLARE @EndDate DATE = '2025-03-03'; -- Today's date\nDECLARE @CurrentDate DATE = @StartDate;\nDECLARE @NextMonth DATE;\n\n-- Loop through each month and insert data\nWHILE @CurrentDate <= @EndDate\nBEGIN\n    -- Calculate the first day of next month\n    SET @NextMonth = DATEADD(MONTH, 1, @CurrentDate);\n    \n    -- Insert data for the current month\n    INSERT INTO [pnl].[KriptoPnL_v2]\n    SELECT *\n    FROM [pnl].[KriptoPnL]\n    WHERE [Date] >= @CurrentDate\n      AND [Date] < @NextMonth;\n    \n    -- Print statement for tracking progress (optional)\n    PRINT 'Inserted data for month starting: ' + CONVERT(VARCHAR(10), @CurrentDate, 120);\n    \n    -- Move to next month\n    SET @CurrentDate = @NextMonth;\nEND\n\n",
+								"type": "Expression"
+							}
+						}
+					],
+					"scriptBlockExecutionTimeout": "02:00:00"
+				}
+			},
+			{
+				"name": "pnl_update",
+				"type": "Script",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 2,
+					"retryIntervalInSeconds": 60,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"linkedServiceName": {
+					"referenceName": "Synapse",
+					"type": "LinkedServiceReference"
+				},
+				"typeProperties": {
+					"scripts": [
+						{
+							"type": "Query",
+							"text": {
+								"value": "exec [pnl].[spWalletPnL_temp] '2024-07-28', '2024-07-31';\nexec [pnl].[spOverallRealizedPnL] '2024-07-28', '2024-07-31';\nexec [pnl].[spWalletPnL] '2024-07-28', '2024-07-31';",
+								"type": "Expression"
+							}
+						}
+					],
+					"scriptBlockExecutionTimeout": "02:00:00"
+				}
+			}
+		],
+		"variables": {
+			"xxxx": {
+				"type": "String"
+			},
+			"TableName": {
+				"type": "String"
+			},
+			"var_btcturk_json": {
+				"type": "String"
+			},
+			"var_date": {
+				"type": "String"
+			},
+			"Test": {
+				"type": "Integer"
+			},
+			"counter": {
+				"type": "Integer",
+				"defaultValue": 1
+			},
+			"temp": {
+				"type": "Integer",
+				"defaultValue": 0
+			}
+		},
+		"folder": {
+			"name": "Test"
+		},
+		"annotations": [],
+		"lastPublishTime": "2024-07-24T14:48:12Z"
+	},
+	"type": "Microsoft.Synapse/workspaces/pipelines"
+}

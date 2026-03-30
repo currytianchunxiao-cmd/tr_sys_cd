@@ -1,0 +1,82 @@
+{
+	"name": "Elya_SqlDb_User_UserEmploymentInfo",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Elya_SqlDb_ElyaUser",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "Hisse/Source/Elya SqlDb User"
+		},
+		"annotations": [],
+		"type": "SqlServerTable",
+		"schema": [
+			{
+				"name": "Id",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "EmploymentStatusId",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "LevelOfEducationId",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "EmploymentSectorId",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "JobTitleId",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "OccupationId",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "UserId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "IsDefaultOptionUsed",
+				"type": "bit"
+			},
+			{
+				"name": "IsDeleted",
+				"type": "bit"
+			},
+			{
+				"name": "CreatedBy",
+				"type": "nvarchar"
+			},
+			{
+				"name": "UpdatedBy",
+				"type": "nvarchar"
+			},
+			{
+				"name": "CreatedAt",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "UpdatedAt",
+				"type": "datetime2",
+				"scale": 7
+			}
+		],
+		"typeProperties": {
+			"schema": "user",
+			"table": "UserEmploymentInfo"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

@@ -1,0 +1,174 @@
+{
+	"name": "Kripto_AzureSqlDb_Fiat_Receipts",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Kripto_AzureSqlDb_Fiat",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "Kripto/Source/Kripto AzureSqlDb Fiat"
+		},
+		"annotations": [],
+		"type": "AzureSqlTable",
+		"schema": [
+			{
+				"name": "Id",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "SenderName",
+				"type": "nvarchar"
+			},
+			{
+				"name": "Quantity",
+				"type": "decimal",
+				"precision": 28,
+				"scale": 16
+			},
+			{
+				"name": "IdNumber",
+				"type": "nvarchar"
+			},
+			{
+				"name": "TaxNumber",
+				"type": "nvarchar"
+			},
+			{
+				"name": "Description",
+				"type": "nvarchar"
+			},
+			{
+				"name": "MoneyTransferType",
+				"type": "smallint",
+				"precision": 5
+			},
+			{
+				"name": "BankTransferType",
+				"type": "smallint",
+				"precision": 5
+			},
+			{
+				"name": "ReceiverIban",
+				"type": "nvarchar"
+			},
+			{
+				"name": "ReceiverCode",
+				"type": "nvarchar"
+			},
+			{
+				"name": "ReceiverBank",
+				"type": "nvarchar"
+			},
+			{
+				"name": "SenderIban",
+				"type": "nvarchar"
+			},
+			{
+				"name": "SenderBank",
+				"type": "nvarchar"
+			},
+			{
+				"name": "ReceiptNo",
+				"type": "nvarchar"
+			},
+			{
+				"name": "TransactionDateTime",
+				"type": "datetime",
+				"precision": 23,
+				"scale": 3
+			},
+			{
+				"name": "TimeStamp",
+				"type": "nvarchar"
+			},
+			{
+				"name": "CreateDate",
+				"type": "datetime",
+				"precision": 23,
+				"scale": 3
+			},
+			{
+				"name": "CreatedBy",
+				"type": "nvarchar"
+			},
+			{
+				"name": "ReceiverBankCode",
+				"type": "smallint",
+				"precision": 5
+			},
+			{
+				"name": "Data",
+				"type": "nvarchar"
+			},
+			{
+				"name": "IsRefund",
+				"type": "tinyint",
+				"precision": 3
+			},
+			{
+				"name": "UpdatedDate",
+				"type": "datetime",
+				"precision": 23,
+				"scale": 3
+			},
+			{
+				"name": "UpdatedBy",
+				"type": "nvarchar"
+			},
+			{
+				"name": "OutgoingBank",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "OutgoingDate",
+				"type": "datetime",
+				"precision": 23,
+				"scale": 3
+			},
+			{
+				"name": "OutgoingIban",
+				"type": "varchar"
+			},
+			{
+				"name": "Currency",
+				"type": "varchar"
+			},
+			{
+				"name": "IsDeleted",
+				"type": "smallint",
+				"precision": 5
+			},
+			{
+				"name": "IsAutoRefund",
+				"type": "bit"
+			},
+			{
+				"name": "SenderBankCode",
+				"type": "nvarchar"
+			},
+			{
+				"name": "OperatorExplanation",
+				"type": "nvarchar"
+			},
+			{
+				"name": "OutgoingName",
+				"type": "nvarchar"
+			},
+			{
+				"name": "SecondaryUniqueId",
+				"type": "varchar"
+			},
+			{
+				"name": "ExternalValidationRequestId",
+				"type": "nvarchar"
+			}
+		],
+		"typeProperties": {
+			"schema": "dbo",
+			"table": "Receipts"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

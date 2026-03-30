@@ -1,0 +1,271 @@
+{
+    "name": "PL_HISSE_INC_EVDS_USD",
+    "properties": {
+        "activities": [
+            {
+                "name": "EVDS Web Service",
+                "type": "WebActivity",
+                "dependsOn": [
+                    {
+                        "activity": "LU_Date",
+                        "dependencyConditions": [
+                            "Succeeded"
+                        ]
+                    }
+                ],
+                "policy": {
+                    "timeout": "0.01:30:00",
+                    "retry": 2,
+                    "retryIntervalInSeconds": 60,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "method": "GET",
+                    "headers": {
+                        "key": "mLs8ZXYC7n"
+                    },
+                    "datasets": [
+                        {
+                            "referenceName": "AzureBlobStorage_Web_EVDS_USD_csv",
+                            "type": "DatasetReference"
+                        }
+                    ],
+                    "url": {
+                        "value": "@concat('https://evds2.tcmb.gov.tr/service/evds/series=TP.DK.USD.A-&startDate=',activity('LU_Date').output.firstRow.TrDate,'&endDate=',activity('LU_Date').output.firstRow.TrDate,'&type=json')",
+                        "type": "Expression"
+                    },
+                    "connectVia": {
+                        "referenceName": "AutoResolveIntegrationRuntime",
+                        "type": "IntegrationRuntimeReference"
+                    }
+                }
+            },
+            {
+                "name": "Variable Json",
+                "type": "SetVariable",
+                "dependsOn": [
+                    {
+                        "activity": "EVDS Web Service",
+                        "dependencyConditions": [
+                            "Succeeded"
+                        ]
+                    }
+                ],
+                "policy": {
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "variableName": "var_json",
+                    "value": {
+                        "value": "@string(activity('EVDS Web Service').output)",
+                        "type": "Expression"
+                    }
+                }
+            },
+            {
+                "name": "staging_evds_usd",
+                "type": "Copy",
+                "dependsOn": [
+                    {
+                        "activity": "Variable Json",
+                        "dependencyConditions": [
+                            "Succeeded"
+                        ]
+                    },
+                    {
+                        "activity": "Variable Date",
+                        "dependencyConditions": [
+                            "Succeeded"
+                        ]
+                    }
+                ],
+                "policy": {
+                    "timeout": "0.01:30:00",
+                    "retry": 2,
+                    "retryIntervalInSeconds": 60,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "source": {
+                        "type": "DelimitedTextSource",
+                        "additionalColumns": [
+                            {
+                                "name": "MyColumn",
+                                "value": {
+                                    "value": "@variables('var_json')",
+                                    "type": "Expression"
+                                }
+                            },
+                            {
+                                "name": "MyColumnDate",
+                                "value": {
+                                    "value": "@variables('var_date')",
+                                    "type": "Expression"
+                                }
+                            }
+                        ],
+                        "storeSettings": {
+                            "type": "AzureBlobStorageReadSettings",
+                            "recursive": true,
+                            "enablePartitionDiscovery": false
+                        },
+                        "formatSettings": {
+                            "type": "DelimitedTextReadSettings"
+                        }
+                    },
+                    "sink": {
+                        "type": "SqlDWSink",
+                        "preCopyScript": "truncate table staging.EVDS_USD;",
+                        "writeBehavior": "Insert",
+                        "sqlWriterUseTableLock": false,
+                        "disableMetricsCollection": false
+                    },
+                    "enableStaging": false,
+                    "translator": {
+                        "type": "TabularTranslator",
+                        "mappings": [
+                            {
+                                "source": {
+                                    "name": "MyColumnDate",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "TrDate",
+                                    "type": "String",
+                                    "physicalType": "nvarchar"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "MyColumn",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "Value_json",
+                                    "type": "String",
+                                    "physicalType": "nvarchar"
+                                }
+                            }
+                        ],
+                        "typeConversion": true,
+                        "typeConversionSettings": {
+                            "allowDataTruncation": true,
+                            "treatBooleanAsNumber": false
+                        }
+                    }
+                },
+                "inputs": [
+                    {
+                        "referenceName": "AzureBlobStorage_Web_EVDS_USD_csv",
+                        "type": "DatasetReference"
+                    }
+                ],
+                "outputs": [
+                    {
+                        "referenceName": "Synapse_Hisse_staging_EVDS_USD",
+                        "type": "DatasetReference"
+                    }
+                ]
+            },
+            {
+                "name": "LU_Date",
+                "type": "Lookup",
+                "dependsOn": [],
+                "policy": {
+                    "timeout": "0.01:30:00",
+                    "retry": 2,
+                    "retryIntervalInSeconds": 60,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "source": {
+                        "type": "SqlDWSource",
+                        "sqlReaderQuery": "select cast(convert(varchar, getdate()-1, 34) as char) as TrDate,\r\ncast(getdate()-1 as date) Date",
+                        "queryTimeout": "01:30:00",
+                        "partitionOption": "None"
+                    },
+                    "dataset": {
+                        "referenceName": "Synapse_staging_EVDS_USD",
+                        "type": "DatasetReference"
+                    }
+                }
+            },
+            {
+                "name": "Variable Date",
+                "type": "SetVariable",
+                "dependsOn": [
+                    {
+                        "activity": "EVDS Web Service",
+                        "dependencyConditions": [
+                            "Succeeded"
+                        ]
+                    }
+                ],
+                "policy": {
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "variableName": "var_date",
+                    "value": {
+                        "value": "@string(activity('LU_Date').output.firstRow.Date)",
+                        "type": "Expression"
+                    }
+                }
+            },
+            {
+                "name": "ods_spEVDS_USD",
+                "type": "SqlServerStoredProcedure",
+                "dependsOn": [
+                    {
+                        "activity": "staging_evds_usd",
+                        "dependencyConditions": [
+                            "Succeeded"
+                        ]
+                    }
+                ],
+                "policy": {
+                    "timeout": "0.01:30:00",
+                    "retry": 2,
+                    "retryIntervalInSeconds": 60,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "storedProcedureName": "[ods].[spEVDS_USD]"
+                },
+                "linkedServiceName": {
+                    "referenceName": "Synapse Hisse",
+                    "type": "LinkedServiceReference"
+                }
+            }
+        ],
+        "variables": {
+            "var_json": {
+                "type": "String"
+            },
+            "var_date": {
+                "type": "String"
+            },
+            "str_date": {
+                "type": "String"
+            }
+        },
+        "folder": {
+            "name": "Hisse"
+        },
+        "annotations": [],
+        "lastPublishTime": "2024-06-10T11:51:41Z"
+    },
+    "type": "Microsoft.Synapse/workspaces/pipelines"
+}

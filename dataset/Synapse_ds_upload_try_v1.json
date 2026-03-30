@@ -1,0 +1,134 @@
+{
+	"name": "Synapse_ds_upload_try_v1",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Synapse",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "Kripto/Target/Synapse_data_science"
+		},
+		"annotations": [],
+		"type": "AzureSqlDWTable",
+		"schema": [
+			{
+				"name": "UserId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "PairId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "OrderTypeId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "CreateddateId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "TradeCount",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "OrderCount",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "TryVolume",
+				"type": "float",
+				"precision": 15
+			},
+			{
+				"name": "FeeAmount",
+				"type": "float",
+				"precision": 15
+			},
+			{
+				"name": "Source",
+				"type": "varchar"
+			},
+			{
+				"name": "ChannelId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "Createddate",
+				"type": "varchar"
+			},
+			{
+				"name": "FirstSalesDate",
+				"type": "varchar"
+			},
+			{
+				"name": "LastSalesDate",
+				"type": "varchar"
+			},
+			{
+				"name": "Prv_LastSalesDate",
+				"type": "varchar"
+			},
+			{
+				"name": "TryFee",
+				"type": "float",
+				"precision": 15
+			},
+			{
+				"name": "UsdVolume",
+				"type": "float",
+				"precision": 15
+			},
+			{
+				"name": "UsdFee",
+				"type": "float",
+				"precision": 15
+			},
+			{
+				"name": "TradingAmount",
+				"type": "float",
+				"precision": 15
+			},
+			{
+				"name": "TradingValue_TRY",
+				"type": "float",
+				"precision": 15
+			},
+			{
+				"name": "LastMonthAmount_TRY",
+				"type": "float",
+				"precision": 15
+			},
+			{
+				"name": "FeeType",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "ComissionLevel",
+				"type": "varchar"
+			},
+			{
+				"name": "UserType22",
+				"type": "varchar"
+			},
+			{
+				"name": "OrderClient",
+				"type": "bigint",
+				"precision": 19
+			}
+		],
+		"typeProperties": {
+			"schema": "dc",
+			"table": "upload_try_v1"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

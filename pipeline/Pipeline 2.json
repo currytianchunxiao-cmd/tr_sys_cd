@@ -1,0 +1,42 @@
+{
+    "name": "Pipeline 2",
+    "properties": {
+        "activities": [
+            {
+                "name": "Script1",
+                "type": "Script",
+                "dependsOn": [],
+                "policy": {
+                    "timeout": "0.01:30:00",
+                    "retry": 2,
+                    "retryIntervalInSeconds": 30,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "linkedServiceName": {
+                    "referenceName": "Synapse",
+                    "type": "LinkedServiceReference"
+                },
+                "typeProperties": {
+                    "scripts": [
+                        {
+                            "type": "Query",
+                            "text": {
+                                "value": "select * into [pnl].[WalletPnl_deleted] from [pnl].[WalletPnL]\n  where userid in (Select UserId from pnl.ErrorUsers);\n\n  delete from [pnl].[WalletPnL]\n  where userid in (Select UserId from pnl.ErrorUsers);",
+                                "type": "Expression"
+                            }
+                        }
+                    ],
+                    "scriptBlockExecutionTimeout": "02:00:00"
+                }
+            }
+        ],
+        "folder": {
+            "name": "Test"
+        },
+        "annotations": [],
+        "lastPublishTime": "2024-03-20T13:25:25Z"
+    },
+    "type": "Microsoft.Synapse/workspaces/pipelines"
+}

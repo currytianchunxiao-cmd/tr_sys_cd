@@ -1,0 +1,16 @@
+{
+	"name": "DestinationDataset_gtw",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Synapse BitHero",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "AzureSqlDWTable",
+		"schema": [],
+		"typeProperties": {
+			"schema": "adhoc",
+			"table": "ITBTC-34699_data"
+		}
+	}
+}

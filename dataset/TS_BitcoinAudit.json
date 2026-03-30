@@ -1,0 +1,19 @@
+{
+	"name": "TS_BitcoinAudit",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "traderbtcaccounting",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "Kripto/Source/Audit Table Storage"
+		},
+		"annotations": [],
+		"type": "AzureTable",
+		"schema": [],
+		"typeProperties": {
+			"tableName": "BitcoinAudit"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

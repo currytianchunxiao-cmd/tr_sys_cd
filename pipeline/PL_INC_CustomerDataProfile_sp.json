@@ -1,0 +1,124 @@
+{
+    "name": "PL_INC_CustomerDataProfile_sp",
+    "properties": {
+        "activities": [
+            {
+                "name": "LU_Tarih",
+                "type": "Lookup",
+                "dependsOn": [],
+                "policy": {
+                    "timeout": "0.01:30:00",
+                    "retry": 2,
+                    "retryIntervalInSeconds": 60,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "source": {
+                        "type": "AzureSqlSource",
+                        "sqlReaderQuery": "select cast(getdate()-3 as date) BeginDate, cast(getdate() as date) EndDate",
+                        "queryTimeout": "01:30:00",
+                        "partitionOption": "None"
+                    },
+                    "dataset": {
+                        "referenceName": "SqlDB_Currencies",
+                        "type": "DatasetReference"
+                    }
+                }
+            },
+            {
+                "name": "sp model_spCustomerDataProfileTrades",
+                "type": "SqlPoolStoredProcedure",
+                "dependsOn": [
+                    {
+                        "activity": "LU_Tarih",
+                        "dependencyConditions": [
+                            "Succeeded"
+                        ]
+                    }
+                ],
+                "policy": {
+                    "timeout": "0.01:30:00",
+                    "retry": 2,
+                    "retryIntervalInSeconds": 60,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "sqlPool": {
+                    "referenceName": "sqlbtcturkprod",
+                    "type": "SqlPoolReference"
+                },
+                "typeProperties": {
+                    "storedProcedureName": "[model].[spCustomerDataProfileTrades]",
+                    "storedProcedureParameters": {
+                        "beginDate": {
+                            "value": {
+                                "value": "@activity('LU_Tarih').output.firstRow.BeginDate",
+                                "type": "Expression"
+                            },
+                            "type": "DateTime"
+                        },
+                        "endDate": {
+                            "value": {
+                                "value": "@activity('LU_Tarih').output.firstRow.EndDate",
+                                "type": "Expression"
+                            },
+                            "type": "DateTime"
+                        }
+                    }
+                }
+            },
+            {
+                "name": "sp model_spCustomerDataProfile_UpdateInsertNew",
+                "type": "SqlPoolStoredProcedure",
+                "dependsOn": [
+                    {
+                        "activity": "LU_Tarih",
+                        "dependencyConditions": [
+                            "Succeeded"
+                        ]
+                    }
+                ],
+                "policy": {
+                    "timeout": "0.01:30:00",
+                    "retry": 2,
+                    "retryIntervalInSeconds": 60,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "sqlPool": {
+                    "referenceName": "sqlbtcturkprod",
+                    "type": "SqlPoolReference"
+                },
+                "typeProperties": {
+                    "storedProcedureName": "[model].[spCustomerDataProfile_UpdateInsertNew]",
+                    "storedProcedureParameters": {
+                        "beginDate": {
+                            "value": {
+                                "value": "@activity('LU_Tarih').output.firstRow.BeginDate",
+                                "type": "Expression"
+                            },
+                            "type": "DateTime"
+                        },
+                        "endDate": {
+                            "value": {
+                                "value": "@activity('LU_Tarih').output.firstRow.EndDate",
+                                "type": "Expression"
+                            },
+                            "type": "DateTime"
+                        }
+                    }
+                }
+            }
+        ],
+        "folder": {
+            "name": "Kripto/IncrementalData"
+        },
+        "annotations": [],
+        "lastPublishTime": "2023-07-26T13:06:27Z"
+    },
+    "type": "Microsoft.Synapse/workspaces/pipelines"
+}

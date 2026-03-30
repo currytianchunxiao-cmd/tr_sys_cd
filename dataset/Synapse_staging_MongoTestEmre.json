@@ -1,0 +1,164 @@
+{
+	"name": "Synapse_staging_MongoTestEmre",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Synapse",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "Kripto/Target/Synapse_staging"
+		},
+		"annotations": [],
+		"type": "AzureSqlDWTable",
+		"schema": [
+			{
+				"name": "Id",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "OrderId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "TradeResultId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "NumeratorBalanceId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "DenominatorBalanceId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "FeeBalanceId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "TaxBalanceId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "Price",
+				"type": "decimal",
+				"precision": 28,
+				"scale": 16
+			},
+			{
+				"name": "CreatedDate",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "CreatedBy",
+				"type": "nvarchar"
+			},
+			{
+				"name": "UpdatedDate",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "UpdatedBy",
+				"type": "nvarchar"
+			},
+			{
+				"name": "PairId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "UserId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "OrderParentId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "BrokerId",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "FeePercentage",
+				"type": "decimal",
+				"precision": 28,
+				"scale": 16
+			},
+			{
+				"name": "TaxPercentage",
+				"type": "decimal",
+				"precision": 28,
+				"scale": 16
+			},
+			{
+				"name": "OrderType",
+				"type": "smallint",
+				"precision": 5
+			},
+			{
+				"name": "FeeType",
+				"type": "smallint",
+				"precision": 5
+			},
+			{
+				"name": "Amount",
+				"type": "decimal",
+				"precision": 28,
+				"scale": 16
+			},
+			{
+				"name": "OrderPrice",
+				"type": "decimal",
+				"precision": 28,
+				"scale": 16
+			},
+			{
+				"name": "TryVolume",
+				"type": "decimal",
+				"precision": 28,
+				"scale": 16
+			},
+			{
+				"name": "numeratorAmount",
+				"type": "decimal",
+				"precision": 28,
+				"scale": 16
+			},
+			{
+				"name": "denominatorAmount",
+				"type": "decimal",
+				"precision": 28,
+				"scale": 16
+			},
+			{
+				"name": "feeAmount",
+				"type": "decimal",
+				"precision": 28,
+				"scale": 16
+			},
+			{
+				"name": "taxAmount",
+				"type": "decimal",
+				"precision": 28,
+				"scale": 16
+			}
+		],
+		"typeProperties": {
+			"schema": "staging",
+			"table": "Mongo_Trades_E"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

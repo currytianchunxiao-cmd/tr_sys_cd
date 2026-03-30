@@ -1,0 +1,387 @@
+{
+	"name": "PL_Job_Kripto_Hisse",
+	"properties": {
+		"activities": [
+			{
+				"name": "PL_INC_HisseTradesSummary",
+				"type": "ExecutePipeline",
+				"dependsOn": [],
+				"policy": {
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"pipeline": {
+						"referenceName": "PL_INC_HisseTradesSummary",
+						"type": "PipelineReference"
+					},
+					"waitOnCompletion": true
+				}
+			},
+			{
+				"name": "sqlbtcturkprod_datamart_spFactTradeTransSummaryByUser",
+				"type": "SqlPoolStoredProcedure",
+				"dependsOn": [
+					{
+						"activity": "LU_Tarih",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.01:30:00",
+					"retry": 2,
+					"retryIntervalInSeconds": 60,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"sqlPool": {
+					"referenceName": "sqlbtcturkprod",
+					"type": "SqlPoolReference"
+				},
+				"typeProperties": {
+					"storedProcedureName": "[datamart].[spFactTradeTransSummaryByUser]",
+					"storedProcedureParameters": {
+						"beginDate": {
+							"value": {
+								"value": "@activity('LU_Tarih').output.firstRow.BeginDate",
+								"type": "Expression"
+							},
+							"type": "DateTime"
+						},
+						"endDate": {
+							"value": {
+								"value": "@activity('LU_Tarih').output.firstRow.EndDate",
+								"type": "Expression"
+							},
+							"type": "DateTime"
+						}
+					}
+				}
+			},
+			{
+				"name": "LU_Tarih",
+				"type": "Lookup",
+				"dependsOn": [
+					{
+						"activity": "PL_INC_HisseTradesSummary",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.01:30:00",
+					"retry": 2,
+					"retryIntervalInSeconds": 60,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "AzureSqlSource",
+						"sqlReaderQuery": "select cast(getdate()-3 as date) BeginDate, cast(getdate() as date) EndDate",
+						"queryTimeout": "01:30:00",
+						"partitionOption": "None"
+					},
+					"dataset": {
+						"referenceName": "SqlDB_Currencies",
+						"type": "DatasetReference"
+					}
+				}
+			},
+			{
+				"name": "sp_datamart_spFactCommissionLevelsbyUsers",
+				"type": "SqlPoolStoredProcedure",
+				"dependsOn": [
+					{
+						"activity": "sqlbtcturkprod_datamart_spFactTradeTransSummaryByUser",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.01:30:00",
+					"retry": 2,
+					"retryIntervalInSeconds": 60,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"sqlPool": {
+					"referenceName": "sqlbtcturkprod",
+					"type": "SqlPoolReference"
+				},
+				"typeProperties": {
+					"storedProcedureName": "[datamart].[spFactCommissionLevelsbyUsers]",
+					"storedProcedureParameters": {
+						"beginDate": {
+							"value": {
+								"value": "@activity('LU_Tarih').output.firstRow.BeginDate",
+								"type": "Expression"
+							},
+							"type": "DateTime"
+						},
+						"endDate": {
+							"value": {
+								"value": "@activity('LU_Tarih').output.firstRow.EndDate",
+								"type": "Expression"
+							},
+							"type": "DateTime"
+						}
+					}
+				}
+			},
+			{
+				"name": "sqlbtcturkprod_datamart_spFactTradeTransSummaryByDate",
+				"type": "SqlPoolStoredProcedure",
+				"dependsOn": [
+					{
+						"activity": "sqlbtcturkprod_datamart_spFactTradeTransSummaryByUser",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.01:30:00",
+					"retry": 2,
+					"retryIntervalInSeconds": 60,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"sqlPool": {
+					"referenceName": "sqlbtcturkprod",
+					"type": "SqlPoolReference"
+				},
+				"typeProperties": {
+					"storedProcedureName": "[datamart].[spFactTradeTransSummaryByDate]",
+					"storedProcedureParameters": {
+						"beginDate": {
+							"value": {
+								"value": "@activity('LU_Tarih').output.firstRow.BeginDate",
+								"type": "Expression"
+							},
+							"type": "DateTime"
+						},
+						"endDate": {
+							"value": {
+								"value": "@activity('LU_Tarih').output.firstRow.EndDate",
+								"type": "Expression"
+							},
+							"type": "DateTime"
+						}
+					}
+				}
+			},
+			{
+				"name": "sqlbtcturkprod_datamart_spFactTradeTransSum_Inst",
+				"type": "SqlPoolStoredProcedure",
+				"dependsOn": [
+					{
+						"activity": "sqlbtcturkprod_datamart_spFactTradeTransSummaryByUser",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.01:30:00",
+					"retry": 2,
+					"retryIntervalInSeconds": 60,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"sqlPool": {
+					"referenceName": "sqlbtcturkprod",
+					"type": "SqlPoolReference"
+				},
+				"typeProperties": {
+					"storedProcedureName": "[datamart].[spFactTradeTransSummaryByInstitutionalUser]",
+					"storedProcedureParameters": {
+						"beginDate": {
+							"value": {
+								"value": "@activity('LU_Tarih').output.firstRow.BeginDate",
+								"type": "Expression"
+							},
+							"type": "DateTime"
+						},
+						"endDate": {
+							"value": {
+								"value": "@activity('LU_Tarih').output.firstRow.EndDate",
+								"type": "Expression"
+							},
+							"type": "DateTime"
+						}
+					}
+				}
+			},
+			{
+				"name": "PL_INC_Hisse_ods_CommissionLevels",
+				"type": "ExecutePipeline",
+				"dependsOn": [
+					{
+						"activity": "sp_datamart_spFactCommissionLevelsbyUsers",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"pipeline": {
+						"referenceName": "PL_INC_Hisse_ods_CommissionLevels",
+						"type": "PipelineReference"
+					},
+					"waitOnCompletion": true
+				}
+			},
+			{
+				"name": "sp model_spFactTransSummaryByUsers",
+				"type": "SqlPoolStoredProcedure",
+				"dependsOn": [
+					{
+						"activity": "sp model_spFactCommissionLevels",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.01:30:00",
+					"retry": 2,
+					"retryIntervalInSeconds": 60,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"sqlPool": {
+					"referenceName": "sqlhisseprod",
+					"type": "SqlPoolReference"
+				},
+				"typeProperties": {
+					"storedProcedureName": "[model].[spFactTransSummaryByUsers]",
+					"storedProcedureParameters": {
+						"beginDate": {
+							"value": {
+								"value": "@activity('LU_Tarih').output.firstRow.BeginDate",
+								"type": "Expression"
+							},
+							"type": "DateTime"
+						},
+						"endDate": {
+							"value": {
+								"value": "@activity('LU_Tarih').output.firstRow.EndDate",
+								"type": "Expression"
+							},
+							"type": "DateTime"
+						}
+					}
+				}
+			},
+			{
+				"name": "sp model_spFactCommissionLevels",
+				"type": "SqlPoolStoredProcedure",
+				"dependsOn": [
+					{
+						"activity": "PL_INC_Hisse_ods_CommissionLevels",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.01:30:00",
+					"retry": 2,
+					"retryIntervalInSeconds": 60,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"sqlPool": {
+					"referenceName": "sqlhisseprod",
+					"type": "SqlPoolReference"
+				},
+				"typeProperties": {
+					"storedProcedureName": "[model].[spFactCommissionLevels]",
+					"storedProcedureParameters": {
+						"beginDate": {
+							"value": {
+								"value": "@activity('LU_Tarih').output.firstRow.BeginDate",
+								"type": "Expression"
+							},
+							"type": "DateTime"
+						},
+						"endDate": {
+							"value": {
+								"value": "@activity('LU_Tarih').output.firstRow.EndDate",
+								"type": "Expression"
+							},
+							"type": "DateTime"
+						}
+					}
+				}
+			},
+			{
+				"name": "PL_INC_HisseTradesSummary1",
+				"type": "ExecutePipeline",
+				"state": "Inactive",
+				"onInactiveMarkAs": "Succeeded",
+				"dependsOn": [
+					{
+						"activity": "sp model_spFactTransSummaryByUsers",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"pipeline": {
+						"referenceName": "PL_INC_HisseTradesSummary",
+						"type": "PipelineReference"
+					},
+					"waitOnCompletion": true
+				}
+			},
+			{
+				"name": "PL_INC_HisseTransSummaryByUsers",
+				"type": "ExecutePipeline",
+				"dependsOn": [
+					{
+						"activity": "sp model_spFactTransSummaryByUsers",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"pipeline": {
+						"referenceName": "PL_INC_HisseTransSummaryByUsers",
+						"type": "PipelineReference"
+					},
+					"waitOnCompletion": true
+				}
+			}
+		],
+		"annotations": [],
+		"lastPublishTime": "2024-07-10T08:05:42Z"
+	},
+	"type": "Microsoft.Synapse/workspaces/pipelines"
+}

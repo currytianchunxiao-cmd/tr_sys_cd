@@ -1,0 +1,394 @@
+{
+    "name": "PL_INI_Global_Rtl_Broker_BrokerCurrencies",
+    "properties": {
+        "activities": [
+            {
+                "name": "ods_global_rtl BrokerCurrencies",
+                "type": "Copy",
+                "dependsOn": [],
+                "policy": {
+                    "timeout": "0.01:30:00",
+                    "retry": 2,
+                    "retryIntervalInSeconds": 30,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "source": {
+                        "type": "SqlServerSource",
+                        "additionalColumns": [
+                            {
+                                "name": "EtlDate",
+                                "value": {
+                                    "value": "@addhours(utcnow(),3)",
+                                    "type": "Expression"
+                                }
+                            }
+                        ],
+                        "queryTimeout": "01:30:00",
+                        "partitionOption": "None"
+                    },
+                    "sink": {
+                        "type": "SqlDWSink",
+                        "preCopyScript": "TRUNCATE table [ods_global_rtl].[BrokerCurrencies]",
+                        "allowCopyCommand": true,
+                        "disableMetricsCollection": false
+                    },
+                    "enableStaging": true,
+                    "stagingSettings": {
+                        "linkedServiceName": {
+                            "referenceName": "AzureDataLakeStorage_Btcturk",
+                            "type": "LinkedServiceReference"
+                        },
+                        "path": "polybase",
+                        "enableCompression": true
+                    },
+                    "translator": {
+                        "type": "TabularTranslator",
+                        "mappings": [
+                            {
+                                "source": {
+                                    "name": "Id",
+                                    "type": "Int64"
+                                },
+                                "sink": {
+                                    "name": "Id",
+                                    "type": "Int64"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "CurrencyId",
+                                    "type": "Int64"
+                                },
+                                "sink": {
+                                    "name": "CurrencyId",
+                                    "type": "Int64"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "BrokerId",
+                                    "type": "Int32"
+                                },
+                                "sink": {
+                                    "name": "BrokerId",
+                                    "type": "Int32"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "Name",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "Name",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "Symbol",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "Symbol",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "Type",
+                                    "type": "Int32"
+                                },
+                                "sink": {
+                                    "name": "Type",
+                                    "type": "Int32"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "MinConfirmCount",
+                                    "type": "Int32"
+                                },
+                                "sink": {
+                                    "name": "MinConfirmCount",
+                                    "type": "Int32"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "Precision",
+                                    "type": "Int32"
+                                },
+                                "sink": {
+                                    "name": "Precision",
+                                    "type": "Int32"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "IsEnabled",
+                                    "type": "Boolean"
+                                },
+                                "sink": {
+                                    "name": "IsEnabled",
+                                    "type": "Boolean"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "MinWithdrawalAmount",
+                                    "type": "Decimal"
+                                },
+                                "sink": {
+                                    "name": "MinWithdrawalAmount",
+                                    "type": "Decimal"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "MinDepositAmount",
+                                    "type": "Decimal"
+                                },
+                                "sink": {
+                                    "name": "MinDepositAmount",
+                                    "type": "Decimal"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "IsAddressRenewable",
+                                    "type": "Boolean"
+                                },
+                                "sink": {
+                                    "name": "IsAddressRenewable",
+                                    "type": "Boolean"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "HasMemoTag",
+                                    "type": "Boolean"
+                                },
+                                "sink": {
+                                    "name": "HasMemoTag",
+                                    "type": "Boolean"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "AddressMinLen",
+                                    "type": "Int32"
+                                },
+                                "sink": {
+                                    "name": "AddressMinLen",
+                                    "type": "Int32"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "AddressMaxLen",
+                                    "type": "Int32"
+                                },
+                                "sink": {
+                                    "name": "AddressMaxLen",
+                                    "type": "Int32"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "TagName",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "TagName",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "TagMinLen",
+                                    "type": "Int32"
+                                },
+                                "sink": {
+                                    "name": "TagMinLen",
+                                    "type": "Int32"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "TagMaxLen",
+                                    "type": "Int32"
+                                },
+                                "sink": {
+                                    "name": "TagMaxLen",
+                                    "type": "Int32"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "Color",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "Color",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "WithdrawalDisabled",
+                                    "type": "Boolean"
+                                },
+                                "sink": {
+                                    "name": "WithdrawalDisabled",
+                                    "type": "Boolean"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "DepositDisabled",
+                                    "type": "Boolean"
+                                },
+                                "sink": {
+                                    "name": "DepositDisabled",
+                                    "type": "Boolean"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "GetAutoAddressDisabled",
+                                    "type": "Boolean"
+                                },
+                                "sink": {
+                                    "name": "GetAutoAddressDisabled",
+                                    "type": "Boolean"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "EnabledEnvironments",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "EnabledEnvironments",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "IsNew",
+                                    "type": "Boolean"
+                                },
+                                "sink": {
+                                    "name": "IsNew",
+                                    "type": "Boolean"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "isPartialWithdrawalEnabled",
+                                    "type": "Boolean"
+                                },
+                                "sink": {
+                                    "name": "isPartialWithdrawalEnabled",
+                                    "type": "Boolean"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "ShowInDeposit",
+                                    "type": "Boolean"
+                                },
+                                "sink": {
+                                    "name": "ShowInDeposit",
+                                    "type": "Boolean"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "ShowInWithdraw",
+                                    "type": "Boolean"
+                                },
+                                "sink": {
+                                    "name": "ShowInWithdraw",
+                                    "type": "Boolean"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "IsTestCurrency",
+                                    "type": "Boolean"
+                                },
+                                "sink": {
+                                    "name": "IsTestCurrency",
+                                    "type": "Boolean"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "IsAirdrop",
+                                    "type": "Boolean"
+                                },
+                                "sink": {
+                                    "name": "IsAirdrop",
+                                    "type": "Boolean"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "RemoteReferenceId",
+                                    "type": "Int32"
+                                },
+                                "sink": {
+                                    "name": "RemoteReferenceId",
+                                    "type": "Int32"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "CreatedDate",
+                                    "type": "DateTime"
+                                },
+                                "sink": {
+                                    "name": "CreatedDate",
+                                    "type": "DateTime"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "EtlDate",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "EtlDate",
+                                    "type": "DateTime"
+                                }
+                            }
+                        ]
+                    }
+                },
+                "inputs": [
+                    {
+                        "referenceName": "Global_Rtl_SqlDb_Broker_BrokerCurrencies",
+                        "type": "DatasetReference"
+                    }
+                ],
+                "outputs": [
+                    {
+                        "referenceName": "Synapse_ods_global_rtl_BrokerCurrencies",
+                        "type": "DatasetReference"
+                    }
+                ]
+            }
+        ],
+        "folder": {
+            "name": "Kripto/Global_Retail/Initial_ods"
+        },
+        "annotations": [],
+        "lastPublishTime": "2024-06-27T12:41:51Z"
+    },
+    "type": "Microsoft.Synapse/workspaces/pipelines"
+}

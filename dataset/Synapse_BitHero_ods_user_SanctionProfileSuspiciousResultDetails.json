@@ -1,0 +1,36 @@
+{
+	"name": "Synapse_BitHero_ods_user_SanctionProfileSuspiciousResultDetails",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Synapse BitHero",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "AzureSqlDWTable",
+		"schema": [
+			{
+				"name": "Id",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "SanctionProfileSuspiciousResultId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "SanctionProfileUId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "MatchedFieldKey",
+				"type": "varchar"
+			}
+		],
+		"typeProperties": {
+			"schema": "ods_user",
+			"table": "SanctionProfileSuspiciousResultDetails"
+		}
+	}
+}

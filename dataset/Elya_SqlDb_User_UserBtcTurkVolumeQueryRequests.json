@@ -1,0 +1,63 @@
+{
+	"name": "Elya_SqlDb_User_UserBtcTurkVolumeQueryRequests",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Elya_SqlDb_ElyaUser",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "Hisse/Source/Elya SqlDb User"
+		},
+		"annotations": [],
+		"type": "SqlServerTable",
+		"schema": [
+			{
+				"name": "Id",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "UserId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "QueryStartDate",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "QueryEndDate",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "CreatedAt",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "CreatedBy",
+				"type": "nvarchar"
+			},
+			{
+				"name": "UpdatedAt",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "UpdatedBy",
+				"type": "nvarchar"
+			},
+			{
+				"name": "IsDeleted",
+				"type": "bit"
+			}
+		],
+		"typeProperties": {
+			"schema": "user",
+			"table": "UserBtcTurkVolumeQueryRequests"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

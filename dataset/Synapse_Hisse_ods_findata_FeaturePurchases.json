@@ -1,0 +1,17 @@
+{
+	"name": "Synapse_Hisse_ods_findata_FeaturePurchases",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Synapse Hisse",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "AzureSqlDWTable",
+		"schema": [],
+		"typeProperties": {
+			"schema": "ods_findata",
+			"table": "FeaturePurchases"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

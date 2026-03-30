@@ -1,0 +1,67 @@
+{
+	"name": "Synapse_ods_EthAddressERC20",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Synapse",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "AzureSqlDWTable",
+		"schema": [
+			{
+				"name": "Id",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "Address",
+				"type": "nvarchar"
+			},
+			{
+				"name": "WalletIndex",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "BrokerId",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "IsUsedBefore",
+				"type": "bit"
+			},
+			{
+				"name": "AddressType",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "CreatedDate",
+				"type": "datetime",
+				"precision": 23,
+				"scale": 3
+			},
+			{
+				"name": "BrokerReference",
+				"type": "nvarchar"
+			},
+			{
+				"name": "EthBalance",
+				"type": "decimal",
+				"precision": 30,
+				"scale": 18
+			},
+			{
+				"name": "EtlDate",
+				"type": "datetime",
+				"precision": 23,
+				"scale": 3
+			}
+		],
+		"typeProperties": {
+			"schema": "ods",
+			"table": "EthAddressERC20"
+		}
+	}
+}

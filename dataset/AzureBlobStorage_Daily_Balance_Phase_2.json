@@ -1,0 +1,50 @@
+{
+	"name": "AzureBlobStorage_Daily_Balance_Phase_2",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "AzureBlobStorage",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "Kripto/Source/BlobStorage"
+		},
+		"annotations": [],
+		"type": "Parquet",
+		"typeProperties": {
+			"location": {
+				"type": "AzureBlobStorageLocation",
+				"fileName": "balance_daily_2024-02-26.parquet",
+				"folderPath": "DataScience/Prod/PnL/main/daily_balance_daily_parquet",
+				"container": "btcturkfsproddwh"
+			},
+			"compressionCodec": "snappy"
+		},
+		"schema": [
+			{
+				"name": "Date",
+				"type": "DATE"
+			},
+			{
+				"name": "UserId",
+				"type": "INT64"
+			},
+			{
+				"name": "CurrencyID",
+				"type": "INT64"
+			},
+			{
+				"name": "Amount",
+				"type": "DOUBLE"
+			},
+			{
+				"name": "TotalCostTRY",
+				"type": "DOUBLE"
+			},
+			{
+				"name": "TotalCostUSDT",
+				"type": "DOUBLE"
+			}
+		]
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

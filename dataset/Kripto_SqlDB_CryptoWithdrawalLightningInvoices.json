@@ -1,0 +1,95 @@
+{
+	"name": "Kripto_SqlDB_CryptoWithdrawalLightningInvoices",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "SqlDB",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "AzureSqlTable",
+		"schema": [
+			{
+				"name": "Id",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "UserId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "CryptoDetailId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "LightningInvoice",
+				"type": "nvarchar"
+			},
+			{
+				"name": "PaymentHash",
+				"type": "nvarchar"
+			},
+			{
+				"name": "Status",
+				"type": "nvarchar"
+			},
+			{
+				"name": "FailureMessage",
+				"type": "nvarchar"
+			},
+			{
+				"name": "RowVersion",
+				"type": "timestamp"
+			},
+			{
+				"name": "CreatedAt",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "CreatedBy",
+				"type": "nvarchar"
+			},
+			{
+				"name": "UpdatedAt",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "UpdatedBy",
+				"type": "nvarchar"
+			},
+			{
+				"name": "ExpiresAt",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "TransactionHash",
+				"type": "nvarchar"
+			},
+			{
+				"name": "ExternalId",
+				"type": "nvarchar"
+			},
+			{
+				"name": "FeeAmount",
+				"type": "decimal",
+				"precision": 28,
+				"scale": 16
+			},
+			{
+				"name": "EstimatedFeeAmount",
+				"type": "decimal",
+				"precision": 28,
+				"scale": 16
+			}
+		],
+		"typeProperties": {
+			"schema": "dbo",
+			"table": "CryptoWithdrawalLightningInvoices"
+		}
+	}
+}

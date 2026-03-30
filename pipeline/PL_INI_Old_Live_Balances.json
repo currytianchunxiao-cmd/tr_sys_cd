@@ -1,0 +1,403 @@
+{
+	"name": "PL_INI_Old_Live_Balances",
+	"properties": {
+		"activities": [
+			{
+				"name": "ods_old_live",
+				"type": "Copy",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.01:30:00",
+					"retry": 2,
+					"retryIntervalInSeconds": 60,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "SqlServerSource",
+						"additionalColumns": [
+							{
+								"name": "EtlDate",
+								"value": {
+									"value": "@addhours(utcnow(),3)",
+									"type": "Expression"
+								}
+							}
+						],
+						"queryTimeout": "01:30:00",
+						"partitionOption": "None"
+					},
+					"sink": {
+						"type": "SqlDWSink",
+						"preCopyScript": "TRUNCATE table [ods_old_live].[Balances]",
+						"allowCopyCommand": true,
+						"disableMetricsCollection": false
+					},
+					"enableStaging": true,
+					"stagingSettings": {
+						"linkedServiceName": {
+							"referenceName": "AzureDataLakeStorage_Btcturk",
+							"type": "LinkedServiceReference"
+						},
+						"path": "polybase"
+					},
+					"translator": {
+						"type": "TabularTranslator",
+						"mappings": [
+							{
+								"source": {
+									"name": "Id",
+									"type": "Int64"
+								},
+								"sink": {
+									"name": "Id",
+									"type": "Int64"
+								}
+							},
+							{
+								"source": {
+									"name": "CustomerId",
+									"type": "Int64"
+								},
+								"sink": {
+									"name": "CustomerId",
+									"type": "Int64"
+								}
+							},
+							{
+								"source": {
+									"name": "Amount",
+									"type": "Decimal"
+								},
+								"sink": {
+									"name": "Amount",
+									"type": "Decimal"
+								}
+							},
+							{
+								"source": {
+									"name": "Status",
+									"type": "Int32"
+								},
+								"sink": {
+									"name": "Status",
+									"type": "Int32"
+								}
+							},
+							{
+								"source": {
+									"name": "Type",
+									"type": "Int32"
+								},
+								"sink": {
+									"name": "Type",
+									"type": "Int32"
+								}
+							},
+							{
+								"source": {
+									"name": "Currency",
+									"type": "Int32"
+								},
+								"sink": {
+									"name": "Currency",
+									"type": "Int32"
+								}
+							},
+							{
+								"source": {
+									"name": "CurrencyBalance",
+									"type": "Decimal"
+								},
+								"sink": {
+									"name": "CurrencyBalance",
+									"type": "Decimal"
+								}
+							},
+							{
+								"source": {
+									"name": "BtcBalance",
+									"type": "Decimal"
+								},
+								"sink": {
+									"name": "BtcBalance",
+									"type": "Decimal"
+								}
+							},
+							{
+								"source": {
+									"name": "CreatedDate",
+									"type": "DateTime"
+								},
+								"sink": {
+									"name": "CreatedDate",
+									"type": "DateTime"
+								}
+							},
+							{
+								"source": {
+									"name": "CreatedBy",
+									"type": "String"
+								},
+								"sink": {
+									"name": "CreatedBy",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "UpdatedDate",
+									"type": "DateTime"
+								},
+								"sink": {
+									"name": "UpdatedDate",
+									"type": "DateTime"
+								}
+							},
+							{
+								"source": {
+									"name": "UpdatedBy",
+									"type": "String"
+								},
+								"sink": {
+									"name": "UpdatedBy",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "OrderSummaryId",
+									"type": "String"
+								},
+								"sink": {
+									"name": "OrderSummaryId",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "BtcPrice",
+									"type": "Decimal"
+								},
+								"sink": {
+									"name": "BtcPrice",
+									"type": "Decimal"
+								}
+							},
+							{
+								"source": {
+									"name": "BtcAmount",
+									"type": "Decimal"
+								},
+								"sink": {
+									"name": "BtcAmount",
+									"type": "Decimal"
+								}
+							},
+							{
+								"source": {
+									"name": "OrderMethod",
+									"type": "Int32"
+								},
+								"sink": {
+									"name": "OrderMethod",
+									"type": "Int32"
+								}
+							},
+							{
+								"source": {
+									"name": "FeePercentage",
+									"type": "Decimal"
+								},
+								"sink": {
+									"name": "FeePercentage",
+									"type": "Decimal"
+								}
+							},
+							{
+								"source": {
+									"name": "TxHash",
+									"type": "String"
+								},
+								"sink": {
+									"name": "TxHash",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "AddressReciever",
+									"type": "String"
+								},
+								"sink": {
+									"name": "AddressReciever",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "BtcConfirmCount",
+									"type": "Int32"
+								},
+								"sink": {
+									"name": "BtcConfirmCount",
+									"type": "Int32"
+								}
+							},
+							{
+								"source": {
+									"name": "VerificationCode",
+									"type": "String"
+								},
+								"sink": {
+									"name": "VerificationCode",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "ExtId",
+									"type": "String"
+								},
+								"sink": {
+									"name": "ExtId",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "DepositCode",
+									"type": "String"
+								},
+								"sink": {
+									"name": "DepositCode",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "IbanNo",
+									"type": "String"
+								},
+								"sink": {
+									"name": "IbanNo",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "BankName",
+									"type": "String"
+								},
+								"sink": {
+									"name": "BankName",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "BankAccountId",
+									"type": "Int32"
+								},
+								"sink": {
+									"name": "BankAccountId",
+									"type": "Int32"
+								}
+							},
+							{
+								"source": {
+									"name": "RelatedOpId",
+									"type": "Int64"
+								},
+								"sink": {
+									"name": "RelatedOpId",
+									"type": "Int64"
+								}
+							},
+							{
+								"source": {
+									"name": "Discriminator",
+									"type": "String"
+								},
+								"sink": {
+									"name": "Discriminator",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "FeeBalanceId",
+									"type": "Int64"
+								},
+								"sink": {
+									"name": "FeeBalanceId",
+									"type": "Int64"
+								}
+							},
+							{
+								"source": {
+									"name": "PayoutMethod",
+									"type": "Int32"
+								},
+								"sink": {
+									"name": "PayoutMethod",
+									"type": "Int32"
+								}
+							},
+							{
+								"source": {
+									"name": "PayoutProcessDetail",
+									"type": "String"
+								},
+								"sink": {
+									"name": "PayoutProcessDetail",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "TaxBalanceId",
+									"type": "Int64"
+								},
+								"sink": {
+									"name": "TaxBalanceId",
+									"type": "Int64"
+								}
+							},
+							{
+								"source": {
+									"name": "EtlDate",
+									"type": "String"
+								},
+								"sink": {
+									"name": "EtlDate",
+									"type": "DateTime"
+								}
+							}
+						]
+					}
+				},
+				"inputs": [
+					{
+						"referenceName": "Kripto_SqlDb_btcturk_live_balances",
+						"type": "DatasetReference"
+					}
+				],
+				"outputs": [
+					{
+						"referenceName": "Synapse_ods_old_live_balances",
+						"type": "DatasetReference"
+					}
+				]
+			}
+		],
+		"folder": {
+			"name": "template_PL"
+		},
+		"annotations": [],
+		"lastPublishTime": "2024-06-27T12:41:51Z"
+	},
+	"type": "Microsoft.Synapse/workspaces/pipelines"
+}

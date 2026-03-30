@@ -1,0 +1,39 @@
+{
+	"name": "Synapse_Hisse_ods_findata_eft_bank",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Synapse Hisse",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "AzureSqlDWTable",
+		"schema": [
+			{
+				"name": "bank_no",
+				"type": "decimal",
+				"precision": 4,
+				"scale": 0
+			},
+			{
+				"name": "bank_name",
+				"type": "varchar"
+			},
+			{
+				"name": "status",
+				"type": "tinyint",
+				"precision": 3
+			},
+			{
+				"name": "EtlDate",
+				"type": "datetime",
+				"precision": 23,
+				"scale": 3
+			}
+		],
+		"typeProperties": {
+			"schema": "ods_findata",
+			"table": "eft_bank"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

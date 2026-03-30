@@ -1,0 +1,94 @@
+{
+	"name": "Kripto_Hft_SqlDb_Tradeware_Global_CorpTrans_CryptoWithdrawals",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Kripto_Hft_SqlDb_Tradeware_CorpTrans",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "SqlServerTable",
+		"schema": [
+			{
+				"name": "Id",
+				"type": "varchar"
+			},
+			{
+				"name": "AccountId",
+				"type": "varchar"
+			},
+			{
+				"name": "Amount",
+				"type": "decimal",
+				"precision": 28,
+				"scale": 16
+			},
+			{
+				"name": "FeeAmount",
+				"type": "decimal",
+				"precision": 28,
+				"scale": 16
+			},
+			{
+				"name": "CryptoAssetId",
+				"type": "varchar"
+			},
+			{
+				"name": "Address",
+				"type": "nvarchar"
+			},
+			{
+				"name": "MemoTag",
+				"type": "nvarchar"
+			},
+			{
+				"name": "Status",
+				"type": "smallint",
+				"precision": 5
+			},
+			{
+				"name": "TransactionHash",
+				"type": "nvarchar"
+			},
+			{
+				"name": "RowVersion",
+				"type": "timestamp"
+			},
+			{
+				"name": "CreatedAt",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "CreatedBy",
+				"type": "nvarchar"
+			},
+			{
+				"name": "UpdatedAt",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "UpdatedBy",
+				"type": "nvarchar"
+			},
+			{
+				"name": "RemoteReferenceId",
+				"type": "varchar"
+			},
+			{
+				"name": "ExternalTransactionId",
+				"type": "varchar"
+			},
+			{
+				"name": "BalanceId",
+				"type": "bigint",
+				"precision": 19
+			}
+		],
+		"typeProperties": {
+			"schema": "dbo",
+			"table": "CryptoWithdrawals"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

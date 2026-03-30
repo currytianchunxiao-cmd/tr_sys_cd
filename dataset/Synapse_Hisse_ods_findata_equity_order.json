@@ -1,0 +1,292 @@
+{
+	"name": "Synapse_Hisse_ods_findata_equity_order",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Synapse Hisse",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "AzureSqlDWTable",
+		"schema": [
+			{
+				"name": "branch_id",
+				"type": "decimal",
+				"precision": 4,
+				"scale": 0
+			},
+			{
+				"name": "oh_date",
+				"type": "smalldatetime",
+				"precision": 16,
+				"scale": 0
+			},
+			{
+				"name": "oh_id",
+				"type": "decimal",
+				"precision": 6,
+				"scale": 0
+			},
+			{
+				"name": "seq_no",
+				"type": "tinyint",
+				"precision": 3
+			},
+			{
+				"name": "parent_date",
+				"type": "smalldatetime",
+				"precision": 16,
+				"scale": 0
+			},
+			{
+				"name": "parent_no",
+				"type": "decimal",
+				"precision": 6,
+				"scale": 0
+			},
+			{
+				"name": "type",
+				"type": "char"
+			},
+			{
+				"name": "status",
+				"type": "char"
+			},
+			{
+				"name": "o_date",
+				"type": "datetime",
+				"precision": 23,
+				"scale": 3
+			},
+			{
+				"name": "st_date",
+				"type": "smalldatetime",
+				"precision": 16,
+				"scale": 0
+			},
+			{
+				"name": "end_date",
+				"type": "smalldatetime",
+				"precision": 16,
+				"scale": 0
+			},
+			{
+				"name": "session",
+				"type": "decimal",
+				"precision": 1,
+				"scale": 0
+			},
+			{
+				"name": "qty",
+				"type": "decimal",
+				"precision": 21,
+				"scale": 6
+			},
+			{
+				"name": "rlz_qty",
+				"type": "decimal",
+				"precision": 21,
+				"scale": 6
+			},
+			{
+				"name": "canc_date",
+				"type": "smalldatetime",
+				"precision": 16,
+				"scale": 0
+			},
+			{
+				"name": "limit_price",
+				"type": "decimal",
+				"precision": 21,
+				"scale": 6
+			},
+			{
+				"name": "sec_type_id",
+				"type": "decimal",
+				"precision": 2,
+				"scale": 0
+			},
+			{
+				"name": "e_code",
+				"type": "varchar"
+			},
+			{
+				"name": "timestamp",
+				"type": "datetime",
+				"precision": 23,
+				"scale": 3
+			},
+			{
+				"name": "note",
+				"type": "varchar"
+			},
+			{
+				"name": "inst_id",
+				"type": "decimal",
+				"precision": 4,
+				"scale": 0
+			},
+			{
+				"name": "blokage",
+				"type": "decimal",
+				"precision": 17,
+				"scale": 2
+			},
+			{
+				"name": "aciga_satis",
+				"type": "tinyint",
+				"precision": 3
+			},
+			{
+				"name": "imkb_no",
+				"type": "varchar"
+			},
+			{
+				"name": "h_ordering_type",
+				"type": "char"
+			},
+			{
+				"name": "h_acc_no",
+				"type": "varchar"
+			},
+			{
+				"name": "h_cust_id",
+				"type": "decimal",
+				"precision": 10,
+				"scale": 0
+			},
+			{
+				"name": "h_repr_id",
+				"type": "smallint",
+				"precision": 5
+			},
+			{
+				"name": "h_user_code",
+				"type": "smallint",
+				"precision": 5
+			},
+			{
+				"name": "h_return_date",
+				"type": "datetime",
+				"precision": 23,
+				"scale": 3
+			},
+			{
+				"name": "h_checker_code",
+				"type": "smallint",
+				"precision": 5
+			},
+			{
+				"name": "h_loc_branch_id",
+				"type": "decimal",
+				"precision": 4,
+				"scale": 0
+			},
+			{
+				"name": "h_channel_code",
+				"type": "varchar"
+			},
+			{
+				"name": "h_ip",
+				"type": "varchar"
+			},
+			{
+				"name": "h_sub_channel",
+				"type": "varchar"
+			},
+			{
+				"name": "modifier_ip",
+				"type": "varchar"
+			},
+			{
+				"name": "modifier_channel",
+				"type": "varchar"
+			},
+			{
+				"name": "modifier",
+				"type": "varchar"
+			},
+			{
+				"name": "emir_yontemi",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "emir_turu",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "mk_tur",
+				"type": "varchar"
+			},
+			{
+				"name": "gorunen_miktar",
+				"type": "decimal",
+				"precision": 21,
+				"scale": 6
+			},
+			{
+				"name": "fiyat_sabiti",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "h_hedef_ip",
+				"type": "varchar"
+			},
+			{
+				"name": "vendor_name",
+				"type": "varchar"
+			},
+			{
+				"name": "app_name",
+				"type": "varchar"
+			},
+			{
+				"name": "quote_id",
+				"type": "decimal",
+				"precision": 6,
+				"scale": 0
+			},
+			{
+				"name": "old_quote_id",
+				"type": "decimal",
+				"precision": 6,
+				"scale": 0
+			},
+			{
+				"name": "comm_rate",
+				"type": "decimal",
+				"precision": 15,
+				"scale": 7
+			},
+			{
+				"name": "platformName",
+				"type": "varchar"
+			},
+			{
+				"name": "comm_amount",
+				"type": "decimal",
+				"precision": 21,
+				"scale": 2
+			},
+			{
+				"name": "bsmv_amount",
+				"type": "decimal",
+				"precision": 21,
+				"scale": 2
+			},
+			{
+				"name": "EtlDate",
+				"type": "datetime",
+				"precision": 23,
+				"scale": 3
+			}
+		],
+		"typeProperties": {
+			"schema": "ods_findata",
+			"table": "equity_order"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

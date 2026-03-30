@@ -1,0 +1,161 @@
+{
+	"name": "Synapse_Hisse_ods_findata_TermDepositDetail",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Synapse Hisse",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "AzureSqlDWTable",
+		"schema": [
+			{
+				"name": "termDepositId",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "branchId",
+				"type": "decimal",
+				"precision": 4,
+				"scale": 0
+			},
+			{
+				"name": "portfolioId",
+				"type": "varchar"
+			},
+			{
+				"name": "customerInterestRate",
+				"type": "decimal",
+				"precision": 15,
+				"scale": 10
+			},
+			{
+				"name": "depositAmount",
+				"type": "decimal",
+				"precision": 17,
+				"scale": 2
+			},
+			{
+				"name": "grossReturnAmount",
+				"type": "decimal",
+				"precision": 17,
+				"scale": 2
+			},
+			{
+				"name": "calculatedReturnAmount",
+				"type": "decimal",
+				"precision": 17,
+				"scale": 2
+			},
+			{
+				"name": "stopageAmount",
+				"type": "decimal",
+				"precision": 17,
+				"scale": 2
+			},
+			{
+				"name": "interestAmount",
+				"type": "decimal",
+				"precision": 17,
+				"scale": 2
+			},
+			{
+				"name": "bsmvAmount",
+				"type": "decimal",
+				"precision": 17,
+				"scale": 2
+			},
+			{
+				"name": "returnTime",
+				"type": "smalldatetime",
+				"precision": 16,
+				"scale": 0
+			},
+			{
+				"name": "cancelTime",
+				"type": "smalldatetime",
+				"precision": 16,
+				"scale": 0
+			},
+			{
+				"name": "status",
+				"type": "smallint",
+				"precision": 5
+			},
+			{
+				"name": "depositAccId",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "depositVDate",
+				"type": "smalldatetime",
+				"precision": 16,
+				"scale": 0
+			},
+			{
+				"name": "depositVId",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "returnAccId",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "returnVDate",
+				"type": "smalldatetime",
+				"precision": 16,
+				"scale": 0
+			},
+			{
+				"name": "returnVId",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "userId",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "updateDate",
+				"type": "smalldatetime",
+				"precision": 16,
+				"scale": 0
+			},
+			{
+				"name": "version",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "lastActionType",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "ipAddress",
+				"type": "varchar"
+			},
+			{
+				"name": "originalDepositAmount",
+				"type": "decimal",
+				"precision": 17,
+				"scale": 2
+			},
+			{
+				"name": "EtlDate",
+				"type": "datetime",
+				"precision": 23,
+				"scale": 3
+			}
+		],
+		"typeProperties": {
+			"schema": "ods_findata",
+			"table": "TermDepositDetail"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

@@ -1,0 +1,29 @@
+{
+	"name": "Synapse_model_DimCalendar_Recursive",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Synapse",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "Kripto/Target/Synapse_model"
+		},
+		"annotations": [],
+		"type": "AzureSqlDWTable",
+		"schema": [
+			{
+				"name": "CalendarDate",
+				"type": "date"
+			},
+			{
+				"name": "Date_Recursive",
+				"type": "date"
+			}
+		],
+		"typeProperties": {
+			"schema": "model",
+			"table": "DimCalendar_Recursive"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

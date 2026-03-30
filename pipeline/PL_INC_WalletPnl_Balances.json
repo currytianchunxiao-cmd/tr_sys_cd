@@ -1,0 +1,123 @@
+{
+    "name": "PL_INC_WalletPnl_Balances",
+    "properties": {
+        "activities": [
+            {
+                "name": "pnl_pnl_temp",
+                "type": "Copy",
+                "dependsOn": [],
+                "policy": {
+                    "timeout": "0.01:30:00",
+                    "retry": 2,
+                    "retryIntervalInSeconds": 30,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "source": {
+                        "type": "ParquetSource",
+                        "storeSettings": {
+                            "type": "AzureBlobStorageReadSettings",
+                            "recursive": true,
+                            "enablePartitionDiscovery": false
+                        },
+                        "formatSettings": {
+                            "type": "ParquetReadSettings"
+                        }
+                    },
+                    "sink": {
+                        "type": "SqlDWSink",
+                        "preCopyScript": {
+                            "value": "truncate table [pnl].[PnL_temp]",
+                            "type": "Expression"
+                        },
+                        "allowCopyCommand": true
+                    },
+                    "enableStaging": false,
+                    "translator": {
+                        "type": "TabularTranslator",
+                        "mappings": [
+                            {
+                                "source": {
+                                    "name": "Date",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "Date",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "UserId",
+                                    "type": "Int64"
+                                },
+                                "sink": {
+                                    "name": "UserId",
+                                    "type": "Int64"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "CurrencyID",
+                                    "type": "Int64"
+                                },
+                                "sink": {
+                                    "name": "CurrencyId",
+                                    "type": "Int64"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "PnLTRY",
+                                    "type": "Double"
+                                },
+                                "sink": {
+                                    "name": "PnLTRY",
+                                    "type": "Double"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "PnLUSDT",
+                                    "type": "Double"
+                                },
+                                "sink": {
+                                    "name": "PnLUSDT",
+                                    "type": "Double"
+                                }
+                            }
+                        ]
+                    }
+                },
+                "inputs": [
+                    {
+                        "referenceName": "AzureBlobStorage_pnl_Phase_2",
+                        "type": "DatasetReference"
+                    }
+                ],
+                "outputs": [
+                    {
+                        "referenceName": "Synapse_pnl_pnl_temp",
+                        "type": "DatasetReference"
+                    }
+                ]
+            }
+        ],
+        "variables": {
+            "DailyBalanceDate": {
+                "type": "String"
+            },
+            "DailyPnlDate": {
+                "type": "String"
+            }
+        },
+        "folder": {
+            "name": "Kripto/PnL"
+        },
+        "annotations": [],
+        "lastPublishTime": "2024-06-10T11:49:54Z"
+    },
+    "type": "Microsoft.Synapse/workspaces/pipelines"
+}

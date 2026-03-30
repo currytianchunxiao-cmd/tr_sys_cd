@@ -1,0 +1,1506 @@
+{
+	"name": "PL_Job_Kripto_PnL",
+	"properties": {
+		"activities": [
+			{
+				"name": "PL_INC_PnL_ods_tables",
+				"type": "ExecutePipeline",
+				"dependsOn": [
+					{
+						"activity": "sp dbo_spSetWaterMarkTable",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"pipeline": {
+						"referenceName": "PL_INC_PnL_ods_tables",
+						"type": "PipelineReference"
+					},
+					"waitOnCompletion": true
+				}
+			},
+			{
+				"name": "sp dbo_spSetWaterMarkTable",
+				"type": "SqlPoolStoredProcedure",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.01:30:00",
+					"retry": 2,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"sqlPool": {
+					"referenceName": "sqlbtcturkprod",
+					"type": "SqlPoolReference"
+				},
+				"typeProperties": {
+					"storedProcedureName": "dbo.[spSetWaterMarkTable]"
+				}
+			},
+			{
+				"name": "LU_Tarih",
+				"type": "Lookup",
+				"dependsOn": [
+					{
+						"activity": "PL_INC_PnL_ods_tables",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.01:30:00",
+					"retry": 2,
+					"retryIntervalInSeconds": 60,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "AzureSqlSource",
+						"sqlReaderQuery": "select cast(dateadd(hour,3,getdate()-1) as date) BeginDate, cast(dateadd(hour,3,getdate()) as date) EndDate\n, cast(dateadd(hour,3,getdate()-1) as date) TransactionEndDate",
+						"queryTimeout": "01:30:00",
+						"partitionOption": "None"
+					},
+					"dataset": {
+						"referenceName": "SqlDB_Currencies",
+						"type": "DatasetReference"
+					}
+				}
+			},
+			{
+				"name": "sp model_spFactCoingeckoCurrencyPrices",
+				"type": "SqlPoolStoredProcedure",
+				"dependsOn": [
+					{
+						"activity": "sp model_spDimCoingeckoCurrencies",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.01:30:00",
+					"retry": 2,
+					"retryIntervalInSeconds": 60,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"sqlPool": {
+					"referenceName": "sqlbtcturkprod",
+					"type": "SqlPoolReference"
+				},
+				"typeProperties": {
+					"storedProcedureName": "[model].[spFactCoingeckoCurrencyPrices]"
+				}
+			},
+			{
+				"name": "sp model_spAveragePairPricesbyMinute",
+				"type": "SqlPoolStoredProcedure",
+				"dependsOn": [
+					{
+						"activity": "LU_Tarih",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.01:30:00",
+					"retry": 2,
+					"retryIntervalInSeconds": 60,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"sqlPool": {
+					"referenceName": "sqlbtcturkprod",
+					"type": "SqlPoolReference"
+				},
+				"typeProperties": {
+					"storedProcedureName": "[model].[spAveragePairPricesbyMinute]",
+					"storedProcedureParameters": {
+						"beginDate": {
+							"value": {
+								"value": "@activity('LU_Tarih').output.firstRow.BeginDate",
+								"type": "Expression"
+							},
+							"type": "DateTime"
+						},
+						"endDate": {
+							"value": {
+								"value": "@activity('LU_Tarih').output.firstRow.EndDate",
+								"type": "Expression"
+							},
+							"type": "DateTime"
+						}
+					}
+				}
+			},
+			{
+				"name": "sp model_spDimCoingeckoCurrencies",
+				"type": "SqlPoolStoredProcedure",
+				"dependsOn": [
+					{
+						"activity": "LU_Tarih",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.01:30:00",
+					"retry": 15,
+					"retryIntervalInSeconds": 300,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"sqlPool": {
+					"referenceName": "sqlbtcturkprod",
+					"type": "SqlPoolReference"
+				},
+				"typeProperties": {
+					"storedProcedureName": "[model].[spDimCoingeckoCurrencies]"
+				}
+			},
+			{
+				"name": "sp model_spAverageCurrencyPricesbyMinute",
+				"type": "SqlPoolStoredProcedure",
+				"dependsOn": [
+					{
+						"activity": "sp model_spAveragePairPricesbyMinute",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.01:30:00",
+					"retry": 2,
+					"retryIntervalInSeconds": 60,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"sqlPool": {
+					"referenceName": "sqlbtcturkprod",
+					"type": "SqlPoolReference"
+				},
+				"typeProperties": {
+					"storedProcedureName": "[model].[spAverageCurrencyPricesbyMinute]",
+					"storedProcedureParameters": {
+						"beginDate": {
+							"value": {
+								"value": "@activity('LU_Tarih').output.firstRow.BeginDate",
+								"type": "Expression"
+							},
+							"type": "DateTime"
+						},
+						"endDate": {
+							"value": {
+								"value": "@activity('LU_Tarih').output.firstRow.EndDate",
+								"type": "Expression"
+							},
+							"type": "DateTime"
+						}
+					}
+				}
+			},
+			{
+				"name": "sp pnl_spPnLTransaciton",
+				"type": "SqlPoolStoredProcedure",
+				"dependsOn": [
+					{
+						"activity": "sp model_spAverageCurrencyPricesbyMinute",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					},
+					{
+						"activity": "sp model_spFactCoingeckoCurrencyPrices",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.01:30:00",
+					"retry": 2,
+					"retryIntervalInSeconds": 60,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"sqlPool": {
+					"referenceName": "sqlbtcturkprod",
+					"type": "SqlPoolReference"
+				},
+				"typeProperties": {
+					"storedProcedureName": "[pnl].[spPnL_Transactions]",
+					"storedProcedureParameters": {
+						"begin": {
+							"value": {
+								"value": "@activity('LU_Tarih').output.firstRow.BeginDate",
+								"type": "Expression"
+							},
+							"type": "DateTime"
+						},
+						"end": {
+							"value": {
+								"value": "@activity('LU_Tarih').output.firstRow.TransactionEndDate",
+								"type": "Expression"
+							},
+							"type": "DateTime"
+						}
+					}
+				}
+			},
+			{
+				"name": "pnl_spWalletPnLAverage",
+				"type": "SqlPoolStoredProcedure",
+				"dependsOn": [
+					{
+						"activity": "sp model_spAverageCurrencyPricesbyMinute",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					},
+					{
+						"activity": "sp model_spFactCoingeckoCurrencyPrices",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.01:30:00",
+					"retry": 2,
+					"retryIntervalInSeconds": 60,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"sqlPool": {
+					"referenceName": "sqlbtcturkprod",
+					"type": "SqlPoolReference"
+				},
+				"typeProperties": {
+					"storedProcedureName": "[pnl].[spWalletPnLAverage]",
+					"storedProcedureParameters": {
+						"Date": {
+							"value": {
+								"value": "@activity('LU_Tarih').output.firstRow.BeginDate",
+								"type": "Expression"
+							},
+							"type": "DateTime"
+						}
+					}
+				}
+			},
+			{
+				"name": "PL_INC_PnlCalculation_dev_WalletPnLAverage_2",
+				"type": "ExecutePipeline",
+				"dependsOn": [
+					{
+						"activity": "pnl_spWalletPnLAverage",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"pipeline": {
+						"referenceName": "PL_INC_PnlCalculation_dev_WalletPnLAverage_2",
+						"type": "PipelineReference"
+					},
+					"waitOnCompletion": true
+				}
+			},
+			{
+				"name": "pnl_spWalletPnL_temp",
+				"type": "SqlPoolStoredProcedure",
+				"dependsOn": [
+					{
+						"activity": "pnl_spKriptoPnL",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.01:30:00",
+					"retry": 2,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"sqlPool": {
+					"referenceName": "sqlbtcturkprod",
+					"type": "SqlPoolReference"
+				},
+				"typeProperties": {
+					"storedProcedureName": "[pnl].[spWalletPnL_temp]",
+					"storedProcedureParameters": {
+						"begindate": {
+							"value": {
+								"value": "@activity('LU_Tarih').output.firstRow.BeginDate",
+								"type": "Expression"
+							},
+							"type": "DateTime"
+						},
+						"enddate": {
+							"value": {
+								"value": "@activity('LU_Tarih').output.firstRow.TransactionEndDate",
+								"type": "Expression"
+							},
+							"type": "DateTime"
+						}
+					}
+				}
+			},
+			{
+				"name": "pnl_spOverallRealizedPnL",
+				"type": "SqlPoolStoredProcedure",
+				"dependsOn": [
+					{
+						"activity": "pnl_spKriptoPnL",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.01:30:00",
+					"retry": 2,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"sqlPool": {
+					"referenceName": "sqlbtcturkprod",
+					"type": "SqlPoolReference"
+				},
+				"typeProperties": {
+					"storedProcedureName": "[pnl].[spOverallRealizedPnL]",
+					"storedProcedureParameters": {
+						"begindate": {
+							"value": {
+								"value": "@activity('LU_Tarih').output.firstRow.BeginDate",
+								"type": "Expression"
+							},
+							"type": "DateTime"
+						},
+						"enddate": {
+							"value": {
+								"value": "@activity('LU_Tarih').output.firstRow.TransactionEndDate",
+								"type": "Expression"
+							},
+							"type": "DateTime"
+						}
+					}
+				}
+			},
+			{
+				"name": "pnl_spWalletPnL",
+				"type": "SqlPoolStoredProcedure",
+				"dependsOn": [
+					{
+						"activity": "pnl_spWalletPnL_temp",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					},
+					{
+						"activity": "pnl_spOverallRealizedPnL",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.01:30:00",
+					"retry": 2,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"sqlPool": {
+					"referenceName": "sqlbtcturkprod",
+					"type": "SqlPoolReference"
+				},
+				"typeProperties": {
+					"storedProcedureName": "[pnl].[spWalletPnL]",
+					"storedProcedureParameters": {
+						"begindate": {
+							"value": {
+								"value": "@activity('LU_Tarih').output.firstRow.BeginDate",
+								"type": "Expression"
+							},
+							"type": "DateTime"
+						},
+						"enddate": {
+							"value": {
+								"value": "@activity('LU_Tarih').output.firstRow.TransactionEndDate",
+								"type": "Expression"
+							},
+							"type": "DateTime"
+						}
+					}
+				}
+			},
+			{
+				"name": "pnl_spBalanceDifferences",
+				"type": "SqlPoolStoredProcedure",
+				"dependsOn": [
+					{
+						"activity": "pnl_spWalletPnL_temp",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.01:30:00",
+					"retry": 2,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"sqlPool": {
+					"referenceName": "sqlbtcturkprod",
+					"type": "SqlPoolReference"
+				},
+				"typeProperties": {
+					"storedProcedureName": "[pnl].[spBalanceDifferences]",
+					"storedProcedureParameters": {
+						"date": {
+							"value": {
+								"value": "@activity('LU_Tarih').output.firstRow.TransactionEndDate",
+								"type": "Expression"
+							},
+							"type": "DateTime"
+						}
+					}
+				}
+			},
+			{
+				"name": "pnl_spKriptoPnL",
+				"type": "SqlPoolStoredProcedure",
+				"dependsOn": [
+					{
+						"activity": "sp pnl_spPnLTransaciton",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.01:30:00",
+					"retry": 2,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"sqlPool": {
+					"referenceName": "sqlbtcturkprod",
+					"type": "SqlPoolReference"
+				},
+				"typeProperties": {
+					"storedProcedureName": "[pnl].[spKriptoPnL]",
+					"storedProcedureParameters": {
+						"Current_Date": {
+							"value": {
+								"value": "@activity('LU_Tarih').output.firstRow.TransactionEndDate",
+								"type": "Expression"
+							},
+							"type": "Datetime"
+						}
+					}
+				}
+			},
+			{
+				"name": "U_PL_INC_PnlCalculation_WalletPnLAverage",
+				"type": "Until",
+				"dependsOn": [
+					{
+						"activity": "pnl_spWalletPnLAverage",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"userProperties": [],
+				"typeProperties": {
+					"expression": {
+						"value": "@or(equals('Succeeded', coalesce(activity('PL_INC_PnlCalculation_WalletPnLAverage').status, '')), equals(5, variables('counter')))",
+						"type": "Expression"
+					},
+					"activities": [
+						{
+							"name": "PL_INC_PnlCalculation_WalletPnLAverage",
+							"type": "ExecutePipeline",
+							"dependsOn": [],
+							"policy": {
+								"secureInput": false
+							},
+							"userProperties": [],
+							"typeProperties": {
+								"pipeline": {
+									"referenceName": "PL_INC_PnlCalculation_WalletPnLAverage",
+									"type": "PipelineReference"
+								},
+								"waitOnCompletion": true
+							}
+						},
+						{
+							"name": "NB_PL_Average_Fail_Notification_Sending",
+							"type": "SynapseNotebook",
+							"dependsOn": [
+								{
+									"activity": "PL_INC_PnlCalculation_WalletPnLAverage",
+									"dependencyConditions": [
+										"Failed"
+									]
+								}
+							],
+							"policy": {
+								"timeout": "0.01:30:00",
+								"retry": 0,
+								"retryIntervalInSeconds": 30,
+								"secureOutput": false,
+								"secureInput": false
+							},
+							"userProperties": [],
+							"typeProperties": {
+								"notebook": {
+									"referenceName": "NB_PL_Fail_Notification_Sending",
+									"type": "NotebookReference"
+								},
+								"parameters": {
+									"pl_name": {
+										"value": "PL_INC_PnlCalculation_WalletPnLAverage",
+										"type": "string"
+									},
+									"error_message": {
+										"value": {
+											"value": "@activity('PL_INC_PnlCalculation_WalletPnLAverage').error.message",
+											"type": "Expression"
+										},
+										"type": "string"
+									}
+								},
+								"snapshot": true,
+								"sparkPool": {
+									"referenceName": "SmallSpark",
+									"type": "BigDataPoolReference"
+								},
+								"executorSize": "Small",
+								"conf": {
+									"spark.dynamicAllocation.enabled": null,
+									"spark.dynamicAllocation.minExecutors": null,
+									"spark.dynamicAllocation.maxExecutors": null
+								},
+								"driverSize": "Small",
+								"numExecutors": null
+							}
+						},
+						{
+							"name": "Average_Increment",
+							"type": "SetVariable",
+							"dependsOn": [
+								{
+									"activity": "NB_PL_Average_Fail_Notification_Sending",
+									"dependencyConditions": [
+										"Succeeded"
+									]
+								}
+							],
+							"policy": {
+								"secureOutput": false,
+								"secureInput": false
+							},
+							"userProperties": [],
+							"typeProperties": {
+								"variableName": "temp",
+								"value": {
+									"value": "@add(variables('counter'),1)",
+									"type": "Expression"
+								}
+							}
+						},
+						{
+							"name": "Average_Set_Counter",
+							"type": "SetVariable",
+							"dependsOn": [
+								{
+									"activity": "Average_Increment",
+									"dependencyConditions": [
+										"Succeeded"
+									]
+								}
+							],
+							"policy": {
+								"secureOutput": false,
+								"secureInput": false
+							},
+							"userProperties": [],
+							"typeProperties": {
+								"variableName": "counter",
+								"value": {
+									"value": "@variables('temp')",
+									"type": "Expression"
+								}
+							}
+						}
+					],
+					"timeout": "0.05:30:00"
+				}
+			},
+			{
+				"name": "pnl_spWalletPnL_v2",
+				"type": "SqlPoolStoredProcedure",
+				"dependsOn": [
+					{
+						"activity": "pnl_spKriptoPnL",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.01:30:00",
+					"retry": 2,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"sqlPool": {
+					"referenceName": "sqlbtcturkprod",
+					"type": "SqlPoolReference"
+				},
+				"typeProperties": {
+					"storedProcedureName": "[pnl].[spWalletPnL_v2]",
+					"storedProcedureParameters": {
+						"date": {
+							"value": {
+								"value": "@activity('LU_Tarih').output.firstRow.TransactionEndDate",
+								"type": "Expression"
+							},
+							"type": "DateTime"
+						}
+					}
+				}
+			},
+			{
+				"name": "PL_Kripto_Model_DimCoingecko_Control",
+				"type": "ExecutePipeline",
+				"dependsOn": [
+					{
+						"activity": "sp model_spDimCoingeckoCurrencies",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"pipeline": {
+						"referenceName": "PL_Kripto_Model_DimCoingecko_Control",
+						"type": "PipelineReference"
+					},
+					"waitOnCompletion": true
+				}
+			},
+			{
+				"name": "PnlCalculation_pnl_WalletPnL",
+				"type": "Copy",
+				"dependsOn": [
+					{
+						"activity": "pnl_spWalletPnL_dev",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.01:30:00",
+					"retry": 2,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "SqlDWSource",
+						"sqlReaderQuery": {
+							"value": "SELECT wp.[Id]\n      ,wp.[WalletId]\n      ,wp.[Date]\n      ,wp.[UserId]\n      ,wp.[CurrencyId]\n      ,wp.[Amount]\n      ,wp.[BalanceTry]\n      ,wp.[BalanceUsdt]\n      ,wp.[BalanceBtc]\n      ,wp.[TotalCostTry]\n      ,wp.[TotalCostUsdt]\n      ,wp.[TotalCostBtc]\n      ,wp.[DailyRealizedPnLTry]\n      ,wp.[DailyRealizedPnLUsdt]\n      ,wp.[DailyRealizedPnLBtc]\n      ,wp.[DailyEstimatedPnLTry]\n      ,wp.[DailyEstimatedPnLUsdt]\n      ,wp.[DailyEstimatedPnLBtc]\n      ,wp.[OverallRealizedPnLTry]\n      ,wp.[OverallRealizedPnLUsdt]\n      ,wp.[OverallRealizedPnLBtc]\n      ,wp.[Day2DayOverallPnLTry]\n      ,wp.[Day2DayOverallPnLUsdt]\n      ,wp.[Day2DayOverallPnLBtc]\n      ,wp.[OverallPnLTry]\n      ,wp.[OverallPnLUsdt]\n      ,wp.[OverallPnLBtc]\n      ,wp.[OverallTotalCostTry]\n      ,wp.[OverallTotalCostUsdt]\n      ,wp.[OverallTotalCostBtc]\n      ,wp.[OverallTotalSellTry]\n      ,wp.[OverallTotalSellUsdt]\n      ,wp.[OverallTotalSellBtc]\n  FROM [pnl].[WalletPnL_dev] wp\n  where wp.[Date] between '@{activity('LU_Tarih').output.firstRow.BeginDate}' and '@{activity('LU_Tarih').output.firstRow.TransactionEndDate}'",
+							"type": "Expression"
+						},
+						"queryTimeout": "01:30:00",
+						"partitionOption": "None"
+					},
+					"sink": {
+						"type": "SqlServerSink",
+						"preCopyScript": {
+							"value": "delete\nfrom [pnl].[WalletPnL] \nwhere [Date] between '@{activity('LU_Tarih').output.firstRow.BeginDate}' and '@{activity('LU_Tarih').output.firstRow.TransactionEndDate}'",
+							"type": "Expression"
+						},
+						"writeBehavior": "insert",
+						"sqlWriterUseTableLock": false
+					},
+					"enableStaging": false,
+					"translator": {
+						"type": "TabularTranslator",
+						"mappings": [
+							{
+								"source": {
+									"name": "Id",
+									"type": "String",
+									"physicalType": "varchar"
+								},
+								"sink": {
+									"name": "Id",
+									"type": "String",
+									"physicalType": "varchar"
+								}
+							},
+							{
+								"source": {
+									"name": "WalletId",
+									"type": "String",
+									"physicalType": "varchar"
+								},
+								"sink": {
+									"name": "WalletId",
+									"type": "String",
+									"physicalType": "varchar"
+								}
+							},
+							{
+								"source": {
+									"name": "Date",
+									"type": "DateTime",
+									"physicalType": "date"
+								},
+								"sink": {
+									"name": "Date",
+									"type": "DateTime",
+									"physicalType": "date"
+								}
+							},
+							{
+								"source": {
+									"name": "UserId",
+									"type": "Int64",
+									"physicalType": "bigint"
+								},
+								"sink": {
+									"name": "UserId",
+									"type": "Int64",
+									"physicalType": "bigint"
+								}
+							},
+							{
+								"source": {
+									"name": "CurrencyId",
+									"type": "Int64",
+									"physicalType": "bigint"
+								},
+								"sink": {
+									"name": "CurrencyId",
+									"type": "Int64",
+									"physicalType": "bigint"
+								}
+							},
+							{
+								"source": {
+									"name": "Amount",
+									"type": "Decimal",
+									"physicalType": "decimal",
+									"scale": 16,
+									"precision": 38
+								},
+								"sink": {
+									"name": "Amount",
+									"type": "Decimal",
+									"physicalType": "decimal",
+									"scale": 16,
+									"precision": 38
+								}
+							},
+							{
+								"source": {
+									"name": "BalanceTry",
+									"type": "Decimal",
+									"physicalType": "decimal",
+									"scale": 16,
+									"precision": 38
+								},
+								"sink": {
+									"name": "BalanceTry",
+									"type": "Decimal",
+									"physicalType": "decimal",
+									"scale": 16,
+									"precision": 38
+								}
+							},
+							{
+								"source": {
+									"name": "BalanceUsdt",
+									"type": "Decimal",
+									"physicalType": "decimal",
+									"scale": 16,
+									"precision": 38
+								},
+								"sink": {
+									"name": "BalanceUsdt",
+									"type": "Decimal",
+									"physicalType": "decimal",
+									"scale": 16,
+									"precision": 38
+								}
+							},
+							{
+								"source": {
+									"name": "BalanceBtc",
+									"type": "Decimal",
+									"physicalType": "decimal",
+									"scale": 16,
+									"precision": 38
+								},
+								"sink": {
+									"name": "BalanceBtc",
+									"type": "Decimal",
+									"physicalType": "decimal",
+									"scale": 16,
+									"precision": 38
+								}
+							},
+							{
+								"source": {
+									"name": "TotalCostTry",
+									"type": "Decimal",
+									"physicalType": "decimal",
+									"scale": 16,
+									"precision": 38
+								},
+								"sink": {
+									"name": "TotalCostTry",
+									"type": "Decimal",
+									"physicalType": "decimal",
+									"scale": 16,
+									"precision": 38
+								}
+							},
+							{
+								"source": {
+									"name": "TotalCostUsdt",
+									"type": "Decimal",
+									"physicalType": "decimal",
+									"scale": 16,
+									"precision": 38
+								},
+								"sink": {
+									"name": "TotalCostUsdt",
+									"type": "Decimal",
+									"physicalType": "decimal",
+									"scale": 16,
+									"precision": 38
+								}
+							},
+							{
+								"source": {
+									"name": "TotalCostBtc",
+									"type": "Decimal",
+									"physicalType": "decimal",
+									"scale": 16,
+									"precision": 38
+								},
+								"sink": {
+									"name": "TotalCostBtc",
+									"type": "Decimal",
+									"physicalType": "decimal",
+									"scale": 16,
+									"precision": 38
+								}
+							},
+							{
+								"source": {
+									"name": "DailyRealizedPnLTry",
+									"type": "Decimal",
+									"physicalType": "decimal",
+									"scale": 16,
+									"precision": 38
+								},
+								"sink": {
+									"name": "DailyRealizedPnLTry",
+									"type": "Decimal",
+									"physicalType": "decimal",
+									"scale": 16,
+									"precision": 38
+								}
+							},
+							{
+								"source": {
+									"name": "DailyRealizedPnLUsdt",
+									"type": "Decimal",
+									"physicalType": "decimal",
+									"scale": 16,
+									"precision": 38
+								},
+								"sink": {
+									"name": "DailyRealizedPnLUsdt",
+									"type": "Decimal",
+									"physicalType": "decimal",
+									"scale": 16,
+									"precision": 38
+								}
+							},
+							{
+								"source": {
+									"name": "DailyRealizedPnLBtc",
+									"type": "Decimal",
+									"physicalType": "decimal",
+									"scale": 16,
+									"precision": 38
+								},
+								"sink": {
+									"name": "DailyRealizedPnLBtc",
+									"type": "Decimal",
+									"physicalType": "decimal",
+									"scale": 16,
+									"precision": 38
+								}
+							},
+							{
+								"source": {
+									"name": "DailyEstimatedPnLTry",
+									"type": "Decimal",
+									"physicalType": "decimal",
+									"scale": 16,
+									"precision": 38
+								},
+								"sink": {
+									"name": "DailyEstimatedPnLTry",
+									"type": "Decimal",
+									"physicalType": "decimal",
+									"scale": 16,
+									"precision": 38
+								}
+							},
+							{
+								"source": {
+									"name": "DailyEstimatedPnLUsdt",
+									"type": "Decimal",
+									"physicalType": "decimal",
+									"scale": 16,
+									"precision": 38
+								},
+								"sink": {
+									"name": "DailyEstimatedPnLUsdt",
+									"type": "Decimal",
+									"physicalType": "decimal",
+									"scale": 16,
+									"precision": 38
+								}
+							},
+							{
+								"source": {
+									"name": "DailyEstimatedPnLBtc",
+									"type": "Decimal",
+									"physicalType": "decimal",
+									"scale": 16,
+									"precision": 38
+								},
+								"sink": {
+									"name": "DailyEstimatedPnLBtc",
+									"type": "Decimal",
+									"physicalType": "decimal",
+									"scale": 16,
+									"precision": 38
+								}
+							},
+							{
+								"source": {
+									"name": "OverallRealizedPnLTry",
+									"type": "Decimal",
+									"physicalType": "decimal",
+									"scale": 16,
+									"precision": 38
+								},
+								"sink": {
+									"name": "OverallRealizedPnLTry",
+									"type": "Decimal",
+									"physicalType": "decimal",
+									"scale": 16,
+									"precision": 38
+								}
+							},
+							{
+								"source": {
+									"name": "OverallRealizedPnLUsdt",
+									"type": "Decimal",
+									"physicalType": "decimal",
+									"scale": 16,
+									"precision": 38
+								},
+								"sink": {
+									"name": "OverallRealizedPnLUsdt",
+									"type": "Decimal",
+									"physicalType": "decimal",
+									"scale": 16,
+									"precision": 38
+								}
+							},
+							{
+								"source": {
+									"name": "OverallRealizedPnLBtc",
+									"type": "Decimal",
+									"physicalType": "decimal",
+									"scale": 16,
+									"precision": 38
+								},
+								"sink": {
+									"name": "OverallRealizedPnLBtc",
+									"type": "Decimal",
+									"physicalType": "decimal",
+									"scale": 16,
+									"precision": 38
+								}
+							},
+							{
+								"source": {
+									"name": "Day2DayOverallPnLTry",
+									"type": "Decimal",
+									"physicalType": "decimal",
+									"scale": 16,
+									"precision": 38
+								},
+								"sink": {
+									"name": "Day2DayOverallPnLTry",
+									"type": "Decimal",
+									"physicalType": "decimal",
+									"scale": 16,
+									"precision": 38
+								}
+							},
+							{
+								"source": {
+									"name": "Day2DayOverallPnLUsdt",
+									"type": "Decimal",
+									"physicalType": "decimal",
+									"scale": 16,
+									"precision": 38
+								},
+								"sink": {
+									"name": "Day2DayOverallPnLUsdt",
+									"type": "Decimal",
+									"physicalType": "decimal",
+									"scale": 16,
+									"precision": 38
+								}
+							},
+							{
+								"source": {
+									"name": "Day2DayOverallPnLBtc",
+									"type": "Decimal",
+									"physicalType": "decimal",
+									"scale": 16,
+									"precision": 38
+								},
+								"sink": {
+									"name": "Day2DayOverallPnLBtc",
+									"type": "Decimal",
+									"physicalType": "decimal",
+									"scale": 16,
+									"precision": 38
+								}
+							},
+							{
+								"source": {
+									"name": "OverallPnLTry",
+									"type": "Decimal",
+									"physicalType": "decimal",
+									"scale": 16,
+									"precision": 38
+								},
+								"sink": {
+									"name": "OverallPnLTry",
+									"type": "Decimal",
+									"physicalType": "decimal",
+									"scale": 16,
+									"precision": 38
+								}
+							},
+							{
+								"source": {
+									"name": "OverallPnLUsdt",
+									"type": "Decimal",
+									"physicalType": "decimal",
+									"scale": 16,
+									"precision": 38
+								},
+								"sink": {
+									"name": "OverallPnLUsdt",
+									"type": "Decimal",
+									"physicalType": "decimal",
+									"scale": 16,
+									"precision": 38
+								}
+							},
+							{
+								"source": {
+									"name": "OverallPnLBtc",
+									"type": "Decimal",
+									"physicalType": "decimal",
+									"scale": 16,
+									"precision": 38
+								},
+								"sink": {
+									"name": "OverallPnLBtc",
+									"type": "Decimal",
+									"physicalType": "decimal",
+									"scale": 16,
+									"precision": 38
+								}
+							},
+							{
+								"source": {
+									"name": "OverallTotalCostTry",
+									"type": "Decimal",
+									"physicalType": "decimal",
+									"scale": 16,
+									"precision": 38
+								},
+								"sink": {
+									"name": "OverallTotalCostTry",
+									"type": "Decimal",
+									"physicalType": "decimal",
+									"scale": 16,
+									"precision": 38
+								}
+							},
+							{
+								"source": {
+									"name": "OverallTotalCostUsdt",
+									"type": "Decimal",
+									"physicalType": "decimal",
+									"scale": 16,
+									"precision": 38
+								},
+								"sink": {
+									"name": "OverallTotalCostUsdt",
+									"type": "Decimal",
+									"physicalType": "decimal",
+									"scale": 16,
+									"precision": 38
+								}
+							},
+							{
+								"source": {
+									"name": "OverallTotalCostBtc",
+									"type": "Decimal",
+									"physicalType": "decimal",
+									"scale": 16,
+									"precision": 38
+								},
+								"sink": {
+									"name": "OverallTotalCostBtc",
+									"type": "Decimal",
+									"physicalType": "decimal",
+									"scale": 16,
+									"precision": 38
+								}
+							},
+							{
+								"source": {
+									"name": "OverallTotalSellTry",
+									"type": "Decimal",
+									"physicalType": "decimal",
+									"scale": 16,
+									"precision": 38
+								},
+								"sink": {
+									"name": "OverallTotalSellTry",
+									"type": "Decimal",
+									"physicalType": "decimal",
+									"scale": 16,
+									"precision": 38
+								}
+							},
+							{
+								"source": {
+									"name": "OverallTotalSellUsdt",
+									"type": "Decimal",
+									"physicalType": "decimal",
+									"scale": 16,
+									"precision": 38
+								},
+								"sink": {
+									"name": "OverallTotalSellUsdt",
+									"type": "Decimal",
+									"physicalType": "decimal",
+									"scale": 16,
+									"precision": 38
+								}
+							},
+							{
+								"source": {
+									"name": "OverallTotalSellBtc",
+									"type": "Decimal",
+									"physicalType": "decimal",
+									"scale": 16,
+									"precision": 38
+								},
+								"sink": {
+									"name": "OverallTotalSellBtc",
+									"type": "Decimal",
+									"physicalType": "decimal",
+									"scale": 16,
+									"precision": 38
+								}
+							}
+						],
+						"typeConversion": true,
+						"typeConversionSettings": {
+							"allowDataTruncation": true,
+							"treatBooleanAsNumber": false
+						}
+					}
+				},
+				"inputs": [
+					{
+						"referenceName": "Synapse_pnl_WalletPnL_dev",
+						"type": "DatasetReference"
+					}
+				],
+				"outputs": [
+					{
+						"referenceName": "PnlCalculation_dev_SqlDb_WalletPnL",
+						"type": "DatasetReference"
+					}
+				]
+			},
+			{
+				"name": "pnl_spWalletPnL_dev",
+				"type": "SqlPoolStoredProcedure",
+				"dependsOn": [
+					{
+						"activity": "pnl_spWalletPnL",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.01:30:00",
+					"retry": 2,
+					"retryIntervalInSeconds": 60,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"sqlPool": {
+					"referenceName": "sqlbtcturkprod",
+					"type": "SqlPoolReference"
+				},
+				"typeProperties": {
+					"storedProcedureName": "[pnl].[spWalletPnL_dev]",
+					"storedProcedureParameters": {
+						"begindate": {
+							"value": {
+								"value": "@activity('LU_Tarih').output.firstRow.BeginDate",
+								"type": "Expression"
+							},
+							"type": "DateTime"
+						},
+						"enddate": {
+							"value": {
+								"value": "@activity('LU_Tarih').output.firstRow.TransactionEndDate",
+								"type": "Expression"
+							},
+							"type": "DateTime"
+						}
+					}
+				}
+			},
+			{
+				"name": "U_PL_INC_PnLCalculation_WalletPnL",
+				"type": "Until",
+				"dependsOn": [
+					{
+						"activity": "pnl_spWalletPnL",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"userProperties": [],
+				"typeProperties": {
+					"expression": {
+						"value": "@or(equals('Succeeded', coalesce(activity('PL_INC_PnLCalculation_WalletPnL').status, '')), equals(5, variables('counter')))",
+						"type": "Expression"
+					},
+					"activities": [
+						{
+							"name": "PL_INC_PnLCalculation_WalletPnL",
+							"type": "ExecutePipeline",
+							"dependsOn": [],
+							"policy": {
+								"secureInput": false
+							},
+							"userProperties": [],
+							"typeProperties": {
+								"pipeline": {
+									"referenceName": "PL_INC_PnLCalculation_WalletPnL",
+									"type": "PipelineReference"
+								},
+								"waitOnCompletion": true
+							}
+						},
+						{
+							"name": "NB_PL_Fail_Notification_Sending",
+							"type": "SynapseNotebook",
+							"dependsOn": [
+								{
+									"activity": "PL_INC_PnLCalculation_WalletPnL",
+									"dependencyConditions": [
+										"Failed"
+									]
+								}
+							],
+							"policy": {
+								"timeout": "0.01:30:00",
+								"retry": 0,
+								"retryIntervalInSeconds": 30,
+								"secureOutput": false,
+								"secureInput": false
+							},
+							"userProperties": [],
+							"typeProperties": {
+								"notebook": {
+									"referenceName": "NB_PL_Fail_Notification_Sending",
+									"type": "NotebookReference"
+								},
+								"parameters": {
+									"pl_name": {
+										"value": "PL_INC_PnLCalculation_WalletPnL",
+										"type": "string"
+									},
+									"error_message": {
+										"value": {
+											"value": "@activity('PL_INC_PnLCalculation_WalletPnL').error.message",
+											"type": "Expression"
+										},
+										"type": "string"
+									}
+								},
+								"snapshot": true,
+								"sparkPool": {
+									"referenceName": "SmallSpark",
+									"type": "BigDataPoolReference"
+								},
+								"executorSize": "Small",
+								"conf": {
+									"spark.dynamicAllocation.enabled": null,
+									"spark.dynamicAllocation.minExecutors": null,
+									"spark.dynamicAllocation.maxExecutors": null
+								},
+								"driverSize": "Small",
+								"numExecutors": null
+							}
+						},
+						{
+							"name": "Increment",
+							"type": "SetVariable",
+							"dependsOn": [
+								{
+									"activity": "NB_PL_Fail_Notification_Sending",
+									"dependencyConditions": [
+										"Succeeded"
+									]
+								}
+							],
+							"policy": {
+								"secureOutput": false,
+								"secureInput": false
+							},
+							"userProperties": [],
+							"typeProperties": {
+								"variableName": "temp",
+								"value": {
+									"value": "@add(variables('counter'),1)",
+									"type": "Expression"
+								}
+							}
+						},
+						{
+							"name": "Set_Counter",
+							"type": "SetVariable",
+							"dependsOn": [
+								{
+									"activity": "Increment",
+									"dependencyConditions": [
+										"Succeeded"
+									]
+								}
+							],
+							"policy": {
+								"secureOutput": false,
+								"secureInput": false
+							},
+							"userProperties": [],
+							"typeProperties": {
+								"variableName": "counter",
+								"value": {
+									"value": "@variables('temp')",
+									"type": "Expression"
+								}
+							}
+						}
+					],
+					"timeout": "0.05:30:00"
+				}
+			}
+		],
+		"variables": {
+			"counter": {
+				"type": "Integer",
+				"defaultValue": 0
+			},
+			"temp": {
+				"type": "Integer",
+				"defaultValue": 0
+			}
+		},
+		"folder": {
+			"name": "Kripto"
+		},
+		"annotations": []
+	}
+}

@@ -1,0 +1,29 @@
+{
+	"name": "Synapse_Hisse_model_DimCalendar_LastMonth",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Synapse Hisse",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "Hisse/Target/Synapse Hisse model"
+		},
+		"annotations": [],
+		"type": "AzureSqlDWTable",
+		"schema": [
+			{
+				"name": "CalendarDate",
+				"type": "date"
+			},
+			{
+				"name": "LMcalendardate",
+				"type": "date"
+			}
+		],
+		"typeProperties": {
+			"schema": "model",
+			"table": "DimCalendar_LastMonth"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

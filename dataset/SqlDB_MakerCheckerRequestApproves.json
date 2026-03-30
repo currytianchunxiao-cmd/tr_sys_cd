@@ -1,0 +1,54 @@
+{
+	"name": "SqlDB_MakerCheckerRequestApproves",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "SqlDB",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "Kripto/Source/SqlDB"
+		},
+		"annotations": [],
+		"type": "AzureSqlTable",
+		"schema": [
+			{
+				"name": "Id",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "RequestId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "StepId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "ApprovalUserId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "CreatedAt",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "IsApproved",
+				"type": "bit"
+			},
+			{
+				"name": "Note",
+				"type": "nvarchar"
+			}
+		],
+		"typeProperties": {
+			"schema": "dbo",
+			"table": "MakerCheckerRequestApproves"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

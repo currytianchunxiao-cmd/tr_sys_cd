@@ -1,0 +1,29 @@
+{
+	"name": "Synapse_Hisse_model_DimCalendar_RecursiveYear",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Synapse Hisse",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "Hisse/Target/Synapse Hisse model"
+		},
+		"annotations": [],
+		"type": "AzureSqlDWTable",
+		"schema": [
+			{
+				"name": "calendaryear",
+				"type": "varchar"
+			},
+			{
+				"name": "Year_Recursive",
+				"type": "varchar"
+			}
+		],
+		"typeProperties": {
+			"schema": "model",
+			"table": "DimCalendar_RecursiveYear"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

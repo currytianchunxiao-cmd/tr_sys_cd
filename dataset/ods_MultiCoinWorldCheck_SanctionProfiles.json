@@ -1,0 +1,154 @@
+{
+	"name": "ods_MultiCoinWorldCheck_SanctionProfiles",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "BitHero_SqlDb_MultiCoinWorldCheck",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "SqlServerTable",
+		"schema": [
+			{
+				"name": "Id",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "UId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "Lastname",
+				"type": "nvarchar"
+			},
+			{
+				"name": "Firstname",
+				"type": "nvarchar"
+			},
+			{
+				"name": "LowQualityAliases",
+				"type": "nvarchar"
+			},
+			{
+				"name": "AlternativeSpelling",
+				"type": "nvarchar"
+			},
+			{
+				"name": "Category",
+				"type": "nvarchar"
+			},
+			{
+				"name": "Title",
+				"type": "nvarchar"
+			},
+			{
+				"name": "Subcategory",
+				"type": "nvarchar"
+			},
+			{
+				"name": "Position",
+				"type": "nvarchar"
+			},
+			{
+				"name": "Age",
+				"type": "nvarchar"
+			},
+			{
+				"name": "PlaceOfBirth",
+				"type": "nvarchar"
+			},
+			{
+				"name": "Deceased",
+				"type": "nvarchar"
+			},
+			{
+				"name": "Passports",
+				"type": "nvarchar"
+			},
+			{
+				"name": "SocialSecurityNumber",
+				"type": "nvarchar"
+			},
+			{
+				"name": "Locations",
+				"type": "nvarchar"
+			},
+			{
+				"name": "Countries",
+				"type": "nvarchar"
+			},
+			{
+				"name": "Citizenship",
+				"type": "nvarchar"
+			},
+			{
+				"name": "Companies",
+				"type": "nvarchar"
+			},
+			{
+				"name": "EI",
+				"type": "nvarchar"
+			},
+			{
+				"name": "LinkedTo",
+				"type": "nvarchar"
+			},
+			{
+				"name": "UpdateCategory",
+				"type": "nvarchar"
+			},
+			{
+				"name": "Entered",
+				"type": "nvarchar"
+			},
+			{
+				"name": "Updated",
+				"type": "nvarchar"
+			},
+			{
+				"name": "Editor",
+				"type": "nvarchar"
+			},
+			{
+				"name": "AgeDate",
+				"type": "nvarchar"
+			},
+			{
+				"name": "PepRoles",
+				"type": "nvarchar"
+			},
+			{
+				"name": "PepStatus",
+				"type": "nvarchar"
+			},
+			{
+				"name": "SpecialInterestCategories",
+				"type": "nvarchar"
+			},
+			{
+				"name": "ScanSanctionDeletedAt",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "CreatedAt",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "UpdatedAt",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "IsDeleted",
+				"type": "bit"
+			}
+		],
+		"typeProperties": {
+			"schema": "dbo",
+			"table": "SanctionProfiles"
+		}
+	}
+}

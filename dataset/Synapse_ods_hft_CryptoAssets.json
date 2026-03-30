@@ -1,0 +1,135 @@
+{
+	"name": "Synapse_ods_hft_CryptoAssets",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Synapse",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "AzureSqlDWTable",
+		"schema": [
+			{
+				"name": "Id",
+				"type": "varchar"
+			},
+			{
+				"name": "RemoteReferenceId",
+				"type": "varchar"
+			},
+			{
+				"name": "CryptoNetworkId",
+				"type": "varchar"
+			},
+			{
+				"name": "BrokerCurrencyId",
+				"type": "varchar"
+			},
+			{
+				"name": "FeeCurrencyId",
+				"type": "varchar"
+			},
+			{
+				"name": "Name",
+				"type": "nvarchar"
+			},
+			{
+				"name": "Symbol",
+				"type": "nvarchar"
+			},
+			{
+				"name": "FeeCoefficient",
+				"type": "decimal",
+				"precision": 28,
+				"scale": 16
+			},
+			{
+				"name": "WithdrawalEnabled",
+				"type": "bit"
+			},
+			{
+				"name": "DepositEnabled",
+				"type": "bit"
+			},
+			{
+				"name": "MinConfirmCount",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "IsAddressRenewable",
+				"type": "bit"
+			},
+			{
+				"name": "HasMemoTag",
+				"type": "bit"
+			},
+			{
+				"name": "MinWithdrawalAmount",
+				"type": "decimal",
+				"precision": 28,
+				"scale": 16
+			},
+			{
+				"name": "MaxWithdrawalAmount",
+				"type": "decimal",
+				"precision": 28,
+				"scale": 16
+			},
+			{
+				"name": "MinDepositAmount",
+				"type": "decimal",
+				"precision": 28,
+				"scale": 16
+			},
+			{
+				"name": "TransferFeeAmount",
+				"type": "decimal",
+				"precision": 28,
+				"scale": 16
+			},
+			{
+				"name": "TagName",
+				"type": "nvarchar"
+			},
+			{
+				"name": "TagMinLen",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "TagMaxLen",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "CreatedAt",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "CreatedBy",
+				"type": "nvarchar"
+			},
+			{
+				"name": "UpdatedAt",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "UpdatedBy",
+				"type": "nvarchar"
+			},
+			{
+				"name": "EtlDate",
+				"type": "datetime",
+				"precision": 23,
+				"scale": 3
+			}
+		],
+		"typeProperties": {
+			"schema": "ods_hft",
+			"table": "CryptoAssets"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

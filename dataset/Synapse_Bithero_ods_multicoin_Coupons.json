@@ -1,0 +1,16 @@
+{
+	"name": "Synapse_Bithero_ods_multicoin_Coupons",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Synapse BitHero",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "AzureSqlDWTable",
+		"schema": [],
+		"typeProperties": {
+			"schema": "ods_multicoin",
+			"table": "Coupon"
+		}
+	}
+}

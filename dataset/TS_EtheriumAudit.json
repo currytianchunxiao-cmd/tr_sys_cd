@@ -1,0 +1,19 @@
+{
+	"name": "TS_EtheriumAudit",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "traderbtcaccounting",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "Kripto/Source/Audit Table Storage"
+		},
+		"annotations": [],
+		"type": "AzureTable",
+		"schema": [],
+		"typeProperties": {
+			"tableName": "EthereumAudit"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

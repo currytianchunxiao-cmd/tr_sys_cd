@@ -1,0 +1,324 @@
+{
+	"name": "PL_INI_Gimli_Utxos",
+	"properties": {
+		"activities": [
+			{
+				"name": "ods Gimli_Utxos",
+				"type": "Copy",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.01:30:00",
+					"retry": 2,
+					"retryIntervalInSeconds": 60,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "SqlServerSource",
+						"additionalColumns": [
+							{
+								"name": "EtlDate",
+								"value": {
+									"value": "@addhours(utcnow(),3)",
+									"type": "Expression"
+								}
+							}
+						],
+						"queryTimeout": "02:00:00",
+						"partitionOption": "None"
+					},
+					"sink": {
+						"type": "SqlDWSink",
+						"preCopyScript": "truncate table ods_gimli.Utxos;",
+						"allowCopyCommand": true,
+						"disableMetricsCollection": false
+					},
+					"enableStaging": true,
+					"stagingSettings": {
+						"linkedServiceName": {
+							"referenceName": "AzureDataLakeStorage_Btcturk",
+							"type": "LinkedServiceReference"
+						},
+						"path": "polybase",
+						"enableCompression": true
+					},
+					"translator": {
+						"type": "TabularTranslator",
+						"mappings": [
+							{
+								"source": {
+									"name": "Id",
+									"type": "Int64"
+								},
+								"sink": {
+									"name": "Id",
+									"type": "Int64"
+								}
+							},
+							{
+								"source": {
+									"name": "CryptoCode",
+									"type": "String"
+								},
+								"sink": {
+									"name": "CryptoCode",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "TransactionHash",
+									"type": "String"
+								},
+								"sink": {
+									"name": "TransactionHash",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "BlockHash",
+									"type": "String"
+								},
+								"sink": {
+									"name": "BlockHash",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "Height",
+									"type": "Int64"
+								},
+								"sink": {
+									"name": "Height",
+									"type": "Int64"
+								}
+							},
+							{
+								"source": {
+									"name": "Confirmations",
+									"type": "Int32"
+								},
+								"sink": {
+									"name": "Confirmations",
+									"type": "Int32"
+								}
+							},
+							{
+								"source": {
+									"name": "Timestamp",
+									"type": "DateTime"
+								},
+								"sink": {
+									"name": "Timestamp",
+									"type": "DateTime"
+								}
+							},
+							{
+								"source": {
+									"name": "DerivationStrategy",
+									"type": "String"
+								},
+								"sink": {
+									"name": "DerivationStrategy",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "KeyPath",
+									"type": "String"
+								},
+								"sink": {
+									"name": "KeyPath",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "ScriptPubKey",
+									"type": "String"
+								},
+								"sink": {
+									"name": "ScriptPubKey",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "Address",
+									"type": "String"
+								},
+								"sink": {
+									"name": "Address",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "Amount",
+									"type": "Int64"
+								},
+								"sink": {
+									"name": "Amount",
+									"type": "Int64"
+								}
+							},
+							{
+								"source": {
+									"name": "Vout",
+									"type": "Int64"
+								},
+								"sink": {
+									"name": "Vout",
+									"type": "Int64"
+								}
+							},
+							{
+								"source": {
+									"name": "UniqueAssetId",
+									"type": "String"
+								},
+								"sink": {
+									"name": "UniqueAssetId",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "AssetId",
+									"type": "Int32"
+								},
+								"sink": {
+									"name": "AssetId",
+									"type": "Int32"
+								}
+							},
+							{
+								"source": {
+									"name": "Feature",
+									"type": "Int32"
+								},
+								"sink": {
+									"name": "Feature",
+									"type": "Int32"
+								}
+							},
+							{
+								"source": {
+									"name": "IsSpent",
+									"type": "Boolean"
+								},
+								"sink": {
+									"name": "IsSpent",
+									"type": "Boolean"
+								}
+							},
+							{
+								"source": {
+									"name": "DecimalAmount",
+									"type": "Decimal"
+								},
+								"sink": {
+									"name": "DecimalAmount",
+									"type": "Decimal"
+								}
+							},
+							{
+								"source": {
+									"name": "SpentWithTxHash",
+									"type": "String"
+								},
+								"sink": {
+									"name": "SpentWithTxHash",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "IsChange",
+									"type": "Boolean"
+								},
+								"sink": {
+									"name": "IsChange",
+									"type": "Boolean"
+								}
+							},
+							{
+								"source": {
+									"name": "BrokerId",
+									"type": "Int32"
+								},
+								"sink": {
+									"name": "BrokerId",
+									"type": "Int32"
+								}
+							},
+							{
+								"source": {
+									"name": "BrokerWalletId",
+									"type": "Int32"
+								},
+								"sink": {
+									"name": "BrokerWalletId",
+									"type": "Int32"
+								}
+							},
+							{
+								"source": {
+									"name": "Notice",
+									"type": "String"
+								},
+								"sink": {
+									"name": "Notice",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "SpentAt",
+									"type": "DateTime"
+								},
+								"sink": {
+									"name": "SpentAt",
+									"type": "DateTime"
+								}
+							},
+							{
+								"source": {
+									"name": "EtlDate",
+									"type": "String"
+								},
+								"sink": {
+									"name": "EtlDate",
+									"type": "DateTime"
+								}
+							}
+						]
+					}
+				},
+				"inputs": [
+					{
+						"referenceName": "SqlDB_gimli_Utxos",
+						"type": "DatasetReference"
+					}
+				],
+				"outputs": [
+					{
+						"referenceName": "Synapse_ods_gimli_Utxos",
+						"type": "DatasetReference"
+					}
+				]
+			}
+		],
+		"folder": {
+			"name": "Kripto/InitialODSData"
+		},
+		"annotations": [],
+		"lastPublishTime": "2024-03-26T11:24:58Z"
+	},
+	"type": "Microsoft.Synapse/workspaces/pipelines"
+}

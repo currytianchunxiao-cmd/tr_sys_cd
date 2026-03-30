@@ -1,0 +1,313 @@
+{
+	"name": "PL_INI_Waas_WalletBalance",
+	"properties": {
+		"activities": [
+			{
+				"name": "ods_schema_table",
+				"type": "Copy",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.01:30:00",
+					"retry": 2,
+					"retryIntervalInSeconds": 60,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "AzureSqlSource",
+						"additionalColumns": [
+							{
+								"name": "EtlDate",
+								"value": {
+									"value": "@addhours(utcnow(),3)",
+									"type": "Expression"
+								}
+							}
+						],
+						"queryTimeout": "02:00:00",
+						"partitionOption": "None"
+					},
+					"sink": {
+						"type": "SqlDWSink",
+						"preCopyScript": "TRUNCATE table [ods_waas].[WalletBalance]",
+						"allowCopyCommand": true,
+						"disableMetricsCollection": false
+					},
+					"enableStaging": true,
+					"stagingSettings": {
+						"linkedServiceName": {
+							"referenceName": "AzureDataLakeStorage_Btcturk",
+							"type": "LinkedServiceReference"
+						},
+						"path": "polybase"
+					},
+					"translator": {
+						"type": "TabularTranslator",
+						"mappings": [
+							{
+								"source": {
+									"name": "Id",
+									"type": "String"
+								},
+								"sink": {
+									"name": "Id",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "NetworkId",
+									"type": "Int16"
+								},
+								"sink": {
+									"name": "NetworkId",
+									"type": "Int16"
+								}
+							},
+							{
+								"source": {
+									"name": "NetworkFamilyId",
+									"type": "Int16"
+								},
+								"sink": {
+									"name": "NetworkFamilyId",
+									"type": "Int16"
+								}
+							},
+							{
+								"source": {
+									"name": "CurrencyId",
+									"type": "Int16"
+								},
+								"sink": {
+									"name": "CurrencyId",
+									"type": "Int16"
+								}
+							},
+							{
+								"source": {
+									"name": "AssetId",
+									"type": "Int16"
+								},
+								"sink": {
+									"name": "AssetId",
+									"type": "Int16"
+								}
+							},
+							{
+								"source": {
+									"name": "AccountId",
+									"type": "String"
+								},
+								"sink": {
+									"name": "AccountId",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "VaultId",
+									"type": "Int64"
+								},
+								"sink": {
+									"name": "VaultId",
+									"type": "Int64"
+								}
+							},
+							{
+								"source": {
+									"name": "WalletId",
+									"type": "String"
+								},
+								"sink": {
+									"name": "WalletId",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "AddressId",
+									"type": "String"
+								},
+								"sink": {
+									"name": "AddressId",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "Address",
+									"type": "String"
+								},
+								"sink": {
+									"name": "Address",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "Memo",
+									"type": "String"
+								},
+								"sink": {
+									"name": "Memo",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "AddressType",
+									"type": "String"
+								},
+								"sink": {
+									"name": "AddressType",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "BalanceValue",
+									"type": "Decimal"
+								},
+								"sink": {
+									"name": "BalanceValue",
+									"type": "Decimal"
+								}
+							},
+							{
+								"source": {
+									"name": "BalanceAtomicValue",
+									"type": "String"
+								},
+								"sink": {
+									"name": "BalanceAtomicValue",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "BalanceDecimals",
+									"type": "Int32"
+								},
+								"sink": {
+									"name": "BalanceDecimals",
+									"type": "Int32"
+								}
+							},
+							{
+								"source": {
+									"name": "WithdrawalBalanceValue",
+									"type": "Decimal"
+								},
+								"sink": {
+									"name": "WithdrawalBalanceValue",
+									"type": "Decimal"
+								}
+							},
+							{
+								"source": {
+									"name": "WithdrawalBalanceAtomicValue",
+									"type": "String"
+								},
+								"sink": {
+									"name": "WithdrawalBalanceAtomicValue",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "WithdrawalBalanceDecimals",
+									"type": "Int32"
+								},
+								"sink": {
+									"name": "WithdrawalBalanceDecimals",
+									"type": "Int32"
+								}
+							},
+							{
+								"source": {
+									"name": "CreatedAt",
+									"type": "DateTime"
+								},
+								"sink": {
+									"name": "CreatedAt",
+									"type": "DateTime"
+								}
+							},
+							{
+								"source": {
+									"name": "CreatedBy",
+									"type": "String"
+								},
+								"sink": {
+									"name": "CreatedBy",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "UpdatedAt",
+									"type": "DateTime"
+								},
+								"sink": {
+									"name": "UpdatedAt",
+									"type": "DateTime"
+								}
+							},
+							{
+								"source": {
+									"name": "UpdatedBy",
+									"type": "String"
+								},
+								"sink": {
+									"name": "UpdatedBy",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "RowVersion",
+									"type": "Byte[]"
+								},
+								"sink": {
+									"name": "RowVersion",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "EtlDate",
+									"type": "String"
+								},
+								"sink": {
+									"name": "EtlDate",
+									"type": "DateTime"
+								}
+							}
+						]
+					}
+				},
+				"inputs": [
+					{
+						"referenceName": "Kripto_SqlDb_Waas_WalletBalance",
+						"type": "DatasetReference"
+					}
+				],
+				"outputs": [
+					{
+						"referenceName": "Synapse_ods_waas_WalletBalance",
+						"type": "DatasetReference"
+					}
+				]
+			}
+		],
+		"folder": {
+			"name": "Kripto/InitialODSData"
+		},
+		"annotations": [],
+		"lastPublishTime": "2024-06-27T12:41:51Z"
+	},
+	"type": "Microsoft.Synapse/workspaces/pipelines"
+}

@@ -1,0 +1,49 @@
+{
+	"name": "AzureBlobStorage_DataScience_hisse_volumes_file",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "AzureBlobStorage",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "Hisse/Source/DataScience"
+		},
+		"annotations": [],
+		"type": "DelimitedText",
+		"typeProperties": {
+			"location": {
+				"type": "AzureBlobStorageLocation",
+				"fileName": "volumes_file.csv",
+				"folderPath": "DataScience/Prod/Volumes_Hisse_Csv/file",
+				"container": "btcturkfsproddwh"
+			},
+			"columnDelimiter": ",",
+			"escapeChar": "\\",
+			"firstRowAsHeader": true,
+			"quoteChar": "\""
+		},
+		"schema": [
+			{
+				"name": "ParticipantCode",
+				"type": "String"
+			},
+			{
+				"name": "ParticipantName",
+				"type": "String"
+			},
+			{
+				"name": "TradedValue",
+				"type": "String"
+			},
+			{
+				"name": "TradedValuePerc",
+				"type": "String"
+			},
+			{
+				"name": "Date",
+				"type": "String"
+			}
+		]
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

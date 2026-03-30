@@ -1,0 +1,54 @@
+{
+	"name": "Synapse_Hisse_ods_user_BrokerageLevelOfEducations",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Synapse Hisse",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "Hisse/Target/Synapse_Hisse_ods"
+		},
+		"annotations": [],
+		"type": "AzureSqlDWTable",
+		"schema": [
+			{
+				"name": "Id",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "BrokerageId",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "BrokerageValue",
+				"type": "nvarchar"
+			},
+			{
+				"name": "LevelOfEducationId",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "CreatedAt",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "UpdatedAt",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "IsDeleted",
+				"type": "bit"
+			}
+		],
+		"typeProperties": {
+			"schema": "ods_user",
+			"table": "BrokerageLevelOfEducations"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

@@ -1,0 +1,193 @@
+{
+	"name": "PL_INI_BitHero_Multicoin_CrytoDepositDeclarations",
+	"properties": {
+		"activities": [
+			{
+				"name": "ods_multicoin_CrytoDepositDeclarations",
+				"type": "Copy",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.01:30:00",
+					"retry": 2,
+					"retryIntervalInSeconds": 60,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "SqlServerSource",
+						"additionalColumns": [
+							{
+								"name": "EtlDate",
+								"value": {
+									"value": "@addhours(utcnow(),3)",
+									"type": "Expression"
+								}
+							}
+						],
+						"queryTimeout": "01:30:00",
+						"partitionOption": "None"
+					},
+					"sink": {
+						"type": "SqlDWSink",
+						"preCopyScript": "truncate table [ods_multicoin].[CryptoDepositDeclarations]",
+						"allowCopyCommand": true,
+						"disableMetricsCollection": false
+					},
+					"enableStaging": true,
+					"stagingSettings": {
+						"linkedServiceName": {
+							"referenceName": "AzureBlobStorage",
+							"type": "LinkedServiceReference"
+						},
+						"path": "polybase"
+					},
+					"translator": {
+						"type": "TabularTranslator",
+						"mappings": [
+							{
+								"source": {
+									"name": "CryptoDepositId",
+									"type": "Guid"
+								},
+								"sink": {
+									"name": "CryptoDepositId",
+									"type": "Guid"
+								}
+							},
+							{
+								"source": {
+									"name": "UserId",
+									"type": "Int64"
+								},
+								"sink": {
+									"name": "UserId",
+									"type": "Int64"
+								}
+							},
+							{
+								"source": {
+									"name": "Amount",
+									"type": "Decimal"
+								},
+								"sink": {
+									"name": "Amount",
+									"type": "Decimal"
+								}
+							},
+							{
+								"source": {
+									"name": "CurrencyId",
+									"type": "Int64"
+								},
+								"sink": {
+									"name": "CurrencyId",
+									"type": "Int64"
+								}
+							},
+							{
+								"source": {
+									"name": "SenderFirstName",
+									"type": "String"
+								},
+								"sink": {
+									"name": "SenderFirstName",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "SenderLastName",
+									"type": "String"
+								},
+								"sink": {
+									"name": "SenderLastName",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "Status",
+									"type": "Int32"
+								},
+								"sink": {
+									"name": "Status",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "CreatedAt",
+									"type": "DateTime"
+								},
+								"sink": {
+									"name": "CreatedAt",
+									"type": "DateTime"
+								}
+							},
+							{
+								"source": {
+									"name": "ConfirmedAt",
+									"type": "DateTime"
+								},
+								"sink": {
+									"name": "ConfirmedAt",
+									"type": "DateTime"
+								}
+							},
+							{
+								"source": {
+									"name": "ConfirmedBy",
+									"type": "String"
+								},
+								"sink": {
+									"name": "ConfirmedBy",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "Description",
+									"type": "String"
+								},
+								"sink": {
+									"name": "Description",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "EtlDate",
+									"type": "String"
+								},
+								"sink": {
+									"name": "EtlDate",
+									"type": "DateTime"
+								}
+							}
+						]
+					}
+				},
+				"inputs": [
+					{
+						"referenceName": "BitHero_SqlDb_Multicoin_CrytoDepositDeclarations",
+						"type": "DatasetReference"
+					}
+				],
+				"outputs": [
+					{
+						"referenceName": "Synapse_Bithero_ods_multicoin_CrytoDepositDeclarations",
+						"type": "DatasetReference"
+					}
+				]
+			}
+		],
+		"folder": {
+			"name": "BitHero/InitialODS"
+		},
+		"annotations": [],
+		"lastPublishTime": "2024-06-03T12:08:03Z"
+	},
+	"type": "Microsoft.Synapse/workspaces/pipelines"
+}

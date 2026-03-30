@@ -1,0 +1,20 @@
+{
+	"name": "BitHero_SqlDb_Multicoin_Currencies",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "BitHero_SqlDb_MultiCoin",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "BitHero/Source/BitHero_SqlDb_Multicoin"
+		},
+		"annotations": [],
+		"type": "SqlServerTable",
+		"schema": [],
+		"typeProperties": {
+			"schema": "dbo",
+			"table": "Currencies"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

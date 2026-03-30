@@ -1,0 +1,58 @@
+{
+	"name": "Kripto_SqlDb_Waas_AssetTickerPrice",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Kripto_SqlDb_Waas",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "AzureSqlTable",
+		"schema": [
+			{
+				"name": "AssetId",
+				"type": "smallint",
+				"precision": 5
+			},
+			{
+				"name": "AssetSymbol",
+				"type": "nvarchar"
+			},
+			{
+				"name": "DenominatorSymbol",
+				"type": "nvarchar"
+			},
+			{
+				"name": "Price",
+				"type": "decimal",
+				"precision": 28,
+				"scale": 8
+			},
+			{
+				"name": "CreatedAt",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "CreatedBy",
+				"type": "nvarchar"
+			},
+			{
+				"name": "UpdatedAt",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "UpdatedBy",
+				"type": "nvarchar"
+			},
+			{
+				"name": "RowVersion",
+				"type": "timestamp"
+			}
+		],
+		"typeProperties": {
+			"schema": "dbo",
+			"table": "AssetTickerPrice"
+		}
+	}
+}

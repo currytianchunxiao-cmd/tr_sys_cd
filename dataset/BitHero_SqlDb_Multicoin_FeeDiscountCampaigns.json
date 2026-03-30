@@ -1,0 +1,105 @@
+{
+	"name": "BitHero_SqlDb_Multicoin_FeeDiscountCampaigns",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "BitHero_SqlDb_MultiCoin",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "BitHero/Source/BitHero_SqlDb_Multicoin"
+		},
+		"annotations": [],
+		"type": "SqlServerTable",
+		"schema": [
+			{
+				"name": "Id",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "Name",
+				"type": "nvarchar"
+			},
+			{
+				"name": "Description",
+				"type": "nvarchar"
+			},
+			{
+				"name": "CampaignPageUrl",
+				"type": "nvarchar"
+			},
+			{
+				"name": "IsUserSpecific",
+				"type": "bit"
+			},
+			{
+				"name": "StartDate",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "EndDate",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "DiscountDuration",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "DiscountDurationType",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "DiscountPercentage",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "DiscountHeaderResourceKey",
+				"type": "nvarchar"
+			},
+			{
+				"name": "DiscountInfoResourceKey",
+				"type": "nvarchar"
+			},
+			{
+				"name": "DiscountDetailResourceKey",
+				"type": "nvarchar"
+			},
+			{
+				"name": "IsActive",
+				"type": "bit"
+			},
+			{
+				"name": "IsDeleted",
+				"type": "bit"
+			},
+			{
+				"name": "CreatedAt",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "CreatedBy",
+				"type": "nvarchar"
+			},
+			{
+				"name": "UpdatedAt",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "UpdatedBy",
+				"type": "nvarchar"
+			}
+		],
+		"typeProperties": {
+			"schema": "dbo",
+			"table": "FeeDiscountCampaigns"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

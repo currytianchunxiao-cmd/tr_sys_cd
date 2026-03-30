@@ -1,0 +1,369 @@
+{
+    "name": "PL_INI_BitHero_Uservolumes_DefaultFeeLevels",
+    "properties": {
+        "activities": [
+            {
+                "name": "Staging DefaultFeeLevels",
+                "type": "Copy",
+                "dependsOn": [],
+                "policy": {
+                    "timeout": "0.01:30:00",
+                    "retry": 2,
+                    "retryIntervalInSeconds": 60,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "source": {
+                        "type": "MongoDbAtlasSource",
+                        "batchSize": 100
+                    },
+                    "sink": {
+                        "type": "SqlDWSink",
+                        "preCopyScript": "truncate table [staging].[DefaultFeeLevels];",
+                        "allowCopyCommand": true,
+                        "disableMetricsCollection": false
+                    },
+                    "enableStaging": true,
+                    "stagingSettings": {
+                        "linkedServiceName": {
+                            "referenceName": "AzureDataLakeStorage_Btcturk",
+                            "type": "LinkedServiceReference"
+                        },
+                        "path": "polybase"
+                    },
+                    "enableSkipIncompatibleRow": false,
+                    "translator": {
+                        "type": "TabularTranslator",
+                        "mappings": [
+                            {
+                                "source": {
+                                    "path": "$['_id']['$oid']"
+                                },
+                                "sink": {
+                                    "name": "Id",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "path": "$['createdBy']"
+                                },
+                                "sink": {
+                                    "name": "CreatedBy",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "path": "$['createdDate']['$date']"
+                                },
+                                "sink": {
+                                    "name": "CreatedDate",
+                                    "type": "Int64"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "path": "$['feeType']"
+                                },
+                                "sink": {
+                                    "name": "FeeType",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "path": "$['level']"
+                                },
+                                "sink": {
+                                    "name": "Level",
+                                    "type": "Int64"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "path": "$['makerFeePercentage']"
+                                },
+                                "sink": {
+                                    "name": "MakerFeePercentage",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "path": "$['maxVolume']"
+                                },
+                                "sink": {
+                                    "name": "MaxVolume",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "path": "$['minVolume']"
+                                },
+                                "sink": {
+                                    "name": "MinVolume",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "path": "$['name']"
+                                },
+                                "sink": {
+                                    "name": "Name",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "path": "$['takerFeePercentage']"
+                                },
+                                "sink": {
+                                    "name": "TakerFeePercentage",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "path": "$['updatedBy']"
+                                },
+                                "sink": {
+                                    "name": "UpdatedBy",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "path": "$['updatedDate']['$date']"
+                                },
+                                "sink": {
+                                    "name": "UpdatedDate",
+                                    "type": "Int64"
+                                }
+                            }
+                        ],
+                        "collectionReference": "",
+                        "mapComplexValuesToString": false
+                    }
+                },
+                "inputs": [
+                    {
+                        "referenceName": "BitHero_MongoDb_UserVolumesDB_DefaultFeeLevels",
+                        "type": "DatasetReference"
+                    }
+                ],
+                "outputs": [
+                    {
+                        "referenceName": "Synapse_BitHero_staging_DefaultFeeLevels_Mongo",
+                        "type": "DatasetReference"
+                    }
+                ]
+            },
+            {
+                "name": "Ods DefaultFeeLevels",
+                "type": "Copy",
+                "dependsOn": [
+                    {
+                        "activity": "Staging DefaultFeeLevels",
+                        "dependencyConditions": [
+                            "Succeeded"
+                        ]
+                    }
+                ],
+                "policy": {
+                    "timeout": "0.01:30:00",
+                    "retry": 2,
+                    "retryIntervalInSeconds": 60,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "source": {
+                        "type": "SqlDWSource",
+                        "sqlReaderQuery": "SELECT  [Id]\n      ,[FeeType]\n      ,[Level]\n      ,[CreatedBy]\n      ,DATEADD(MILLISECOND, [CreatedDate] % 1000, DATEADD(SECOND, [CreatedDate] / 1000, CAST('1970-01-01' as datetime2(3)))) as [CreatedDate]\n      ,CONVERT(NUMERIC(28, 0), CAST([MakerFeePercentage] AS FLOAT)) as [MakerFeePercentage]\n      ,CAST([MaxVolume] AS FLOAT) as [MaxVolume]\n      ,CONVERT(NUMERIC(28, 0), CAST([MinVolume] AS FLOAT)) as [MinVolume]\n      ,[Name]\n      ,CONVERT(NUMERIC(28, 0), CAST([TakerFeePercentage] AS FLOAT)) as [TakerFeePercentage]\n      ,[UpdatedBy]\n      ,DATEADD(MILLISECOND, [UpdatedDate] % 1000, DATEADD(SECOND, [UpdatedDate] / 1000, CAST('1970-01-01' as datetime2(3)))) as [UpdatedDate]\n      ,cast(dateadd(hour,3,getdate()) as datetime) as EtlDate\n  FROM [staging].[DefaultFeeLevels]",
+                        "queryTimeout": "01:30:00",
+                        "partitionOption": "None"
+                    },
+                    "sink": {
+                        "type": "SqlDWSink",
+                        "preCopyScript": "truncate table [ods_uservolumes].[DefaultFeeLevels];",
+                        "allowPolyBase": true,
+                        "polyBaseSettings": {
+                            "rejectValue": 0,
+                            "rejectType": "value",
+                            "useTypeDefault": false
+                        },
+                        "disableMetricsCollection": false
+                    },
+                    "enableStaging": true,
+                    "stagingSettings": {
+                        "linkedServiceName": {
+                            "referenceName": "AzureDataLakeStorage_Btcturk",
+                            "type": "LinkedServiceReference"
+                        },
+                        "path": "polybase"
+                    },
+                    "enableSkipIncompatibleRow": false,
+                    "translator": {
+                        "type": "TabularTranslator",
+                        "mappings": [
+                            {
+                                "source": {
+                                    "name": "Id",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "Id",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "FeeType",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "FeeType",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "Level",
+                                    "type": "Int64"
+                                },
+                                "sink": {
+                                    "name": "Level",
+                                    "type": "Int64"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "CreatedBy",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "CreatedBy",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "CreatedDate",
+                                    "type": "DateTime"
+                                },
+                                "sink": {
+                                    "name": "CreatedDate",
+                                    "type": "DateTime"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "MakerFeePercentage",
+                                    "type": "Decimal"
+                                },
+                                "sink": {
+                                    "name": "MakerFeePercentage",
+                                    "type": "Decimal"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "MaxVolume",
+                                    "type": "Decimal"
+                                },
+                                "sink": {
+                                    "name": "MaxVolume",
+                                    "type": "Decimal"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "MinVolume",
+                                    "type": "Decimal"
+                                },
+                                "sink": {
+                                    "name": "MinVolume",
+                                    "type": "Decimal"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "Name",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "Name",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "TakerFeePercentage",
+                                    "type": "Decimal"
+                                },
+                                "sink": {
+                                    "name": "TakerFeePercentage",
+                                    "type": "Decimal"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "UpdatedBy",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "UpdatedBy",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "UpdatedDate",
+                                    "type": "DateTime"
+                                },
+                                "sink": {
+                                    "name": "UpdatedDate",
+                                    "type": "DateTime"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "EtlDate",
+                                    "type": "DateTime"
+                                },
+                                "sink": {
+                                    "name": "EtlDate",
+                                    "type": "DateTime"
+                                }
+                            }
+                        ]
+                    }
+                },
+                "inputs": [
+                    {
+                        "referenceName": "Synapse_BitHero_staging_DefaultFeeLevels_Mongo",
+                        "type": "DatasetReference"
+                    }
+                ],
+                "outputs": [
+                    {
+                        "referenceName": "Synapse_Bithero_ods_uservolumes_DefaultFeeLevels",
+                        "type": "DatasetReference"
+                    }
+                ]
+            }
+        ],
+        "folder": {
+            "name": "BitHero/InitialODS"
+        },
+        "annotations": [],
+        "lastPublishTime": "2024-06-03T12:59:04Z"
+    },
+    "type": "Microsoft.Synapse/workspaces/pipelines"
+}

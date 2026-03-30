@@ -1,0 +1,109 @@
+{
+	"name": "Bihero_SqlDb_Multicoin_Coupon",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "BitHero_SqlDb_MultiCoin",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "SqlServerTable",
+		"schema": [
+			{
+				"name": "Id",
+				"type": "uniqueidentifier"
+			},
+			{
+				"name": "Name",
+				"type": "nvarchar"
+			},
+			{
+				"name": "Description",
+				"type": "nvarchar"
+			},
+			{
+				"name": "CouponType",
+				"type": "tinyint",
+				"precision": 3
+			},
+			{
+				"name": "CouponCode",
+				"type": "nvarchar"
+			},
+			{
+				"name": "Prefix",
+				"type": "nvarchar"
+			},
+			{
+				"name": "OnlyForNewUsers",
+				"type": "bit"
+			},
+			{
+				"name": "StartDate",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "EndDate",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "CouponEarningType",
+				"type": "tinyint",
+				"precision": 3
+			},
+			{
+				"name": "FeeDiscountCampaignId",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "AddBalanceCurrencyId",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "AddBalanceAmount",
+				"type": "decimal",
+				"precision": 28,
+				"scale": 16
+			},
+			{
+				"name": "CouponCount",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "RowVersion",
+				"type": "timestamp"
+			},
+			{
+				"name": "CreatedBy",
+				"type": "nvarchar"
+			},
+			{
+				"name": "CreatedAt",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "UpdatedBy",
+				"type": "nvarchar"
+			},
+			{
+				"name": "UpdatedAt",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "CouponUserType",
+				"type": "tinyint",
+				"precision": 3
+			}
+		],
+		"typeProperties": {
+			"schema": "dbo",
+			"table": "Coupons"
+		}
+	}
+}

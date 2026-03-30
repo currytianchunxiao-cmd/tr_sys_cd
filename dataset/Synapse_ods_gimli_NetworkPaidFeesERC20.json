@@ -1,0 +1,111 @@
+{
+	"name": "Synapse_ods_gimli_NetworkPaidFeesERC20",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Synapse",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "AzureSqlDWTable",
+		"schema": [
+			{
+				"name": "Id",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "TxHash",
+				"type": "nvarchar"
+			},
+			{
+				"name": "FeeValue",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "DecimalFeeValue",
+				"type": "decimal",
+				"precision": 30,
+				"scale": 18
+			},
+			{
+				"name": "Sender",
+				"type": "nvarchar"
+			},
+			{
+				"name": "Receiver",
+				"type": "nvarchar"
+			},
+			{
+				"name": "CreatedDate",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "Timestamp",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "BlockNumber",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "DecimalAmount",
+				"type": "decimal",
+				"precision": 30,
+				"scale": 18
+			},
+			{
+				"name": "Confirmations",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "Gas",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "GasPrice",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "GasUsed",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "AssetSymbol",
+				"type": "nvarchar"
+			},
+			{
+				"name": "StringAmount",
+				"type": "nvarchar"
+			},
+			{
+				"name": "TransactionType",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "PaidFeeType",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "EtlDate",
+				"type": "datetime",
+				"precision": 23,
+				"scale": 3
+			}
+		],
+		"typeProperties": {
+			"schema": "ods_gimli",
+			"table": "NetworkPaidFeesERC20"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

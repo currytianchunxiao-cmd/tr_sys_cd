@@ -1,0 +1,479 @@
+{
+    "name": "PL_Job_Hft_Global",
+    "properties": {
+        "activities": [
+            {
+                "name": "PL_INC_Hft_Global_Orders",
+                "type": "ExecutePipeline",
+                "dependsOn": [],
+                "policy": {
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "pipeline": {
+                        "referenceName": "PL_INC_Hft_Global_Orders",
+                        "type": "PipelineReference"
+                    },
+                    "waitOnCompletion": true
+                }
+            },
+            {
+                "name": "sp model_spDimHftCurrencies",
+                "type": "SqlPoolStoredProcedure",
+                "dependsOn": [
+                    {
+                        "activity": "PL_ods_hft_global_INC",
+                        "dependencyConditions": [
+                            "Completed"
+                        ]
+                    }
+                ],
+                "policy": {
+                    "timeout": "0.01:30:00",
+                    "retry": 2,
+                    "retryIntervalInSeconds": 60,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "sqlPool": {
+                    "referenceName": "sqlbtcturkprod",
+                    "type": "SqlPoolReference"
+                },
+                "typeProperties": {
+                    "storedProcedureName": "[model].[spDimHftCurrencies]"
+                }
+            },
+            {
+                "name": "sp model_spDimHftPairs",
+                "type": "SqlPoolStoredProcedure",
+                "dependsOn": [
+                    {
+                        "activity": "PL_ods_hft_global_INC",
+                        "dependencyConditions": [
+                            "Completed"
+                        ]
+                    }
+                ],
+                "policy": {
+                    "timeout": "0.01:30:00",
+                    "retry": 2,
+                    "retryIntervalInSeconds": 60,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "sqlPool": {
+                    "referenceName": "sqlbtcturkprod",
+                    "type": "SqlPoolReference"
+                },
+                "typeProperties": {
+                    "storedProcedureName": "[model].[spDimHftPairs]"
+                }
+            },
+            {
+                "name": "sp model_spDimHftCorporateAccounts",
+                "type": "SqlPoolStoredProcedure",
+                "dependsOn": [
+                    {
+                        "activity": "PL_ods_hft_global_INC",
+                        "dependencyConditions": [
+                            "Completed"
+                        ]
+                    }
+                ],
+                "policy": {
+                    "timeout": "0.01:30:00",
+                    "retry": 2,
+                    "retryIntervalInSeconds": 60,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "sqlPool": {
+                    "referenceName": "sqlbtcturkprod",
+                    "type": "SqlPoolReference"
+                },
+                "typeProperties": {
+                    "storedProcedureName": "[model].[spDimHftCorporateAccounts]"
+                }
+            },
+            {
+                "name": "sp model_spFactHftCommissionLevels",
+                "type": "SqlPoolStoredProcedure",
+                "dependsOn": [
+                    {
+                        "activity": "LU_Tarih",
+                        "dependencyConditions": [
+                            "Succeeded"
+                        ]
+                    }
+                ],
+                "policy": {
+                    "timeout": "0.01:30:00",
+                    "retry": 2,
+                    "retryIntervalInSeconds": 60,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "sqlPool": {
+                    "referenceName": "sqlbtcturkprod",
+                    "type": "SqlPoolReference"
+                },
+                "typeProperties": {
+                    "storedProcedureName": "[model].[spFactHftCommissionLevels]",
+                    "storedProcedureParameters": {
+                        "beginDate": {
+                            "value": {
+                                "value": "@activity('LU_Tarih').output.firstRow.BeginDate",
+                                "type": "Expression"
+                            },
+                            "type": "DateTime"
+                        },
+                        "endDate": {
+                            "value": {
+                                "value": "@activity('LU_Tarih').output.firstRow.EndDate",
+                                "type": "Expression"
+                            },
+                            "type": "DateTime"
+                        }
+                    }
+                }
+            },
+            {
+                "name": "LU_Tarih",
+                "type": "Lookup",
+                "dependsOn": [
+                    {
+                        "activity": "sp model_spDimHftCurrencies",
+                        "dependencyConditions": [
+                            "Succeeded"
+                        ]
+                    },
+                    {
+                        "activity": "sp model_spDimHftPairs",
+                        "dependencyConditions": [
+                            "Succeeded"
+                        ]
+                    },
+                    {
+                        "activity": "sp model_spDimHftCorporateAccounts",
+                        "dependencyConditions": [
+                            "Succeeded"
+                        ]
+                    }
+                ],
+                "policy": {
+                    "timeout": "0.01:30:00",
+                    "retry": 2,
+                    "retryIntervalInSeconds": 60,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "source": {
+                        "type": "AzureSqlSource",
+                        "sqlReaderQuery": "select cast(getdate()-3 as date) BeginDate, cast(getdate() as date) EndDate",
+                        "queryTimeout": "01:30:00",
+                        "partitionOption": "None"
+                    },
+                    "dataset": {
+                        "referenceName": "SqlDB_Currencies",
+                        "type": "DatasetReference"
+                    }
+                }
+            },
+            {
+                "name": "sp model_spFactHftVolumebyPairs",
+                "type": "SqlPoolStoredProcedure",
+                "dependsOn": [
+                    {
+                        "activity": "sp model_spFactHftCommissionLevels",
+                        "dependencyConditions": [
+                            "Succeeded"
+                        ]
+                    }
+                ],
+                "policy": {
+                    "timeout": "0.01:30:00",
+                    "retry": 2,
+                    "retryIntervalInSeconds": 60,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "sqlPool": {
+                    "referenceName": "sqlbtcturkprod",
+                    "type": "SqlPoolReference"
+                },
+                "typeProperties": {
+                    "storedProcedureName": "[model].[spFactHftVolumebyPairs]",
+                    "storedProcedureParameters": {
+                        "beginDate": {
+                            "value": {
+                                "value": "@activity('LU_Tarih').output.firstRow.BeginDate",
+                                "type": "Expression"
+                            },
+                            "type": "DateTime"
+                        },
+                        "endDate": {
+                            "value": {
+                                "value": "@activity('LU_Tarih').output.firstRow.EndDate",
+                                "type": "Expression"
+                            },
+                            "type": "DateTime"
+                        }
+                    }
+                }
+            },
+            {
+                "name": "sp model_spFactHftBrokerTrades",
+                "type": "SqlPoolStoredProcedure",
+                "dependsOn": [
+                    {
+                        "activity": "sp model_spFactHftCommissionLevels",
+                        "dependencyConditions": [
+                            "Succeeded"
+                        ]
+                    }
+                ],
+                "policy": {
+                    "timeout": "0.01:30:00",
+                    "retry": 2,
+                    "retryIntervalInSeconds": 60,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "sqlPool": {
+                    "referenceName": "sqlbtcturkprod",
+                    "type": "SqlPoolReference"
+                },
+                "typeProperties": {
+                    "storedProcedureName": "[model].[spFactHftBrokerTrades]",
+                    "storedProcedureParameters": {
+                        "beginDate": {
+                            "value": {
+                                "value": "@activity('LU_Tarih').output.firstRow.BeginDate",
+                                "type": "Expression"
+                            },
+                            "type": "DateTime"
+                        },
+                        "endDate": {
+                            "value": {
+                                "value": "@activity('LU_Tarih').output.firstRow.EndDate",
+                                "type": "Expression"
+                            },
+                            "type": "DateTime"
+                        }
+                    }
+                }
+            },
+            {
+                "name": "sp model_spFactHftBalances",
+                "type": "SqlPoolStoredProcedure",
+                "dependsOn": [
+                    {
+                        "activity": "sp model_spFactHftCommissionLevels",
+                        "dependencyConditions": [
+                            "Succeeded"
+                        ]
+                    }
+                ],
+                "policy": {
+                    "timeout": "0.01:30:00",
+                    "retry": 2,
+                    "retryIntervalInSeconds": 60,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "sqlPool": {
+                    "referenceName": "sqlbtcturkprod",
+                    "type": "SqlPoolReference"
+                },
+                "typeProperties": {
+                    "storedProcedureName": "[model].[spFactHftBalances]",
+                    "storedProcedureParameters": {
+                        "beginDate": {
+                            "value": {
+                                "value": "@activity('LU_Tarih').output.firstRow.BeginDate",
+                                "type": "Expression"
+                            },
+                            "type": "DateTime"
+                        },
+                        "endDate": {
+                            "value": {
+                                "value": "@activity('LU_Tarih').output.firstRow.EndDate",
+                                "type": "Expression"
+                            },
+                            "type": "DateTime"
+                        }
+                    }
+                }
+            },
+            {
+                "name": "sp model_spFactHftAccountWallets",
+                "type": "SqlPoolStoredProcedure",
+                "dependsOn": [
+                    {
+                        "activity": "sp model_spFactHftCommissionLevels",
+                        "dependencyConditions": [
+                            "Succeeded"
+                        ]
+                    }
+                ],
+                "policy": {
+                    "timeout": "0.01:30:00",
+                    "retry": 2,
+                    "retryIntervalInSeconds": 60,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "sqlPool": {
+                    "referenceName": "sqlbtcturkprod",
+                    "type": "SqlPoolReference"
+                },
+                "typeProperties": {
+                    "storedProcedureName": "[model].[spFactHftAccountWallets]"
+                }
+            },
+            {
+                "name": "sp model_spFactHftDepositWithdrawals",
+                "type": "SqlPoolStoredProcedure",
+                "dependsOn": [
+                    {
+                        "activity": "sp model_spFactHftCommissionLevels",
+                        "dependencyConditions": [
+                            "Succeeded"
+                        ]
+                    }
+                ],
+                "policy": {
+                    "timeout": "0.01:30:00",
+                    "retry": 2,
+                    "retryIntervalInSeconds": 60,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "sqlPool": {
+                    "referenceName": "sqlbtcturkprod",
+                    "type": "SqlPoolReference"
+                },
+                "typeProperties": {
+                    "storedProcedureName": "[model].[spFactHftDepositWithdrawals]",
+                    "storedProcedureParameters": {
+                        "beginDate": {
+                            "value": {
+                                "value": "@activity('LU_Tarih').output.firstRow.BeginDate",
+                                "type": "Expression"
+                            },
+                            "type": "DateTime"
+                        },
+                        "endDate": {
+                            "value": {
+                                "value": "@activity('LU_Tarih').output.firstRow.EndDate",
+                                "type": "Expression"
+                            },
+                            "type": "DateTime"
+                        }
+                    }
+                }
+            },
+            {
+                "name": "sp model_spFactVolumebyPairs",
+                "type": "SqlPoolStoredProcedure",
+                "dependsOn": [
+                    {
+                        "activity": "sp model_spFactHftCommissionLevels",
+                        "dependencyConditions": [
+                            "Succeeded"
+                        ]
+                    }
+                ],
+                "policy": {
+                    "timeout": "0.01:30:00",
+                    "retry": 2,
+                    "retryIntervalInSeconds": 60,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "sqlPool": {
+                    "referenceName": "sqlbtcturkprod",
+                    "type": "SqlPoolReference"
+                },
+                "typeProperties": {
+                    "storedProcedureName": "[model].[spFactVolumebyPairs]",
+                    "storedProcedureParameters": {
+                        "beginDate": {
+                            "value": {
+                                "value": "@activity('LU_Tarih').output.firstRow.BeginDate",
+                                "type": "Expression"
+                            },
+                            "type": "DateTime"
+                        },
+                        "endDate": {
+                            "value": {
+                                "value": "@activity('LU_Tarih').output.firstRow.EndDate",
+                                "type": "Expression"
+                            },
+                            "type": "DateTime"
+                        }
+                    }
+                }
+            },
+            {
+                "name": "PL_ods_hft_global_INI",
+                "type": "ExecutePipeline",
+                "dependsOn": [],
+                "policy": {
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "pipeline": {
+                        "referenceName": "PL_ods_hft_global_INI",
+                        "type": "PipelineReference"
+                    },
+                    "waitOnCompletion": true
+                }
+            },
+            {
+                "name": "PL_ods_hft_global_INC",
+                "type": "ExecutePipeline",
+                "dependsOn": [
+                    {
+                        "activity": "PL_ods_hft_global_INI",
+                        "dependencyConditions": [
+                            "Succeeded"
+                        ]
+                    }
+                ],
+                "policy": {
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "pipeline": {
+                        "referenceName": "PL_ods_hft_global_INC",
+                        "type": "PipelineReference"
+                    },
+                    "waitOnCompletion": true
+                }
+            }
+        ],
+        "concurrency": 1,
+        "folder": {
+            "name": "Kripto/Hft Global"
+        },
+        "annotations": [],
+        "lastPublishTime": "2024-07-29T07:54:18Z"
+    },
+    "type": "Microsoft.Synapse/workspaces/pipelines"
+}

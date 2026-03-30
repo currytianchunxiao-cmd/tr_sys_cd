@@ -1,0 +1,81 @@
+{
+    "name": "PL_Hisse_API_BorsaIstanbul",
+    "properties": {
+        "activities": [
+            {
+                "name": "hisse_api",
+                "type": "SynapseNotebook",
+                "dependsOn": [
+                    {
+                        "activity": "get_date",
+                        "dependencyConditions": [
+                            "Succeeded"
+                        ]
+                    }
+                ],
+                "policy": {
+                    "timeout": "0.01:30:00",
+                    "retry": 2,
+                    "retryIntervalInSeconds": 30,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "notebook": {
+                        "referenceName": "Hisse_API_BorsaIstanbul",
+                        "type": "NotebookReference"
+                    },
+                    "parameters": {
+                        "last_date": {
+                            "value": {
+                                "value": "@activity('get_date').output.firstRow.last_date",
+                                "type": "Expression"
+                            },
+                            "type": "string"
+                        }
+                    },
+                    "snapshot": true,
+                    "sparkPool": {
+                        "referenceName": "SmallSpark",
+                        "type": "BigDataPoolReference"
+                    },
+                    "executorSize": "Small",
+                    "conf": {
+                        "spark.dynamicAllocation.enabled": true
+                    },
+                    "driverSize": "Small"
+                }
+            },
+            {
+                "name": "get_date",
+                "type": "Lookup",
+                "dependsOn": [],
+                "policy": {
+                    "timeout": "0.01:30:00",
+                    "retry": 2,
+                    "retryIntervalInSeconds": 30,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "source": {
+                        "type": "SqlDWSource",
+                        "sqlReaderQuery": "select CONVERT(VARCHAR(10), MAX(date), 23) last_date \n        from [ods].[VolumesbyHisseExchanges]",
+                        "queryTimeout": "01:30:00",
+                        "partitionOption": "None"
+                    },
+                    "dataset": {
+                        "referenceName": "Synapse_Hisse_ods_VolumesbyHisseExchanges",
+                        "type": "DatasetReference"
+                    }
+                }
+            }
+        ],
+        "folder": {
+            "name": "Hisse/API"
+        },
+        "annotations": []
+    }
+}

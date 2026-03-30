@@ -1,0 +1,38 @@
+{
+	"name": "Elya_SqlDb_User_UserLogins",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Elya_SqlDb_ElyaUser",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "Hisse/Source/Elya SqlDb User"
+		},
+		"annotations": [],
+		"type": "SqlServerTable",
+		"schema": [
+			{
+				"name": "LoginProvider",
+				"type": "nvarchar"
+			},
+			{
+				"name": "ProviderKey",
+				"type": "nvarchar"
+			},
+			{
+				"name": "ProviderDisplayName",
+				"type": "nvarchar"
+			},
+			{
+				"name": "UserId",
+				"type": "bigint",
+				"precision": 19
+			}
+		],
+		"typeProperties": {
+			"schema": "user",
+			"table": "UserLogins"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

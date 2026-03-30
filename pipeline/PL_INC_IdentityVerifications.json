@@ -1,0 +1,819 @@
+{
+	"name": "PL_INC_IdentityVerifications",
+	"properties": {
+		"activities": [
+			{
+				"name": "ods_IdentityVerifications",
+				"type": "Copy",
+				"dependsOn": [
+					{
+						"activity": "staging_IdentityVerifications",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.01:30:00",
+					"retry": 2,
+					"retryIntervalInSeconds": 60,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "SqlDWSource",
+						"additionalColumns": [
+							{
+								"name": "EtlDate",
+								"value": {
+									"value": "@addhours(utcnow(),3)",
+									"type": "Expression"
+								}
+							}
+						],
+						"queryTimeout": "01:30:00",
+						"partitionOption": "None"
+					},
+					"sink": {
+						"type": "SqlDWSink",
+						"preCopyScript": "DELETE\nFROM [ods].[IdentityVerifications]\nwhere id in (select id from [staging].[IdentityVerifications])",
+						"allowCopyCommand": true,
+						"disableMetricsCollection": false
+					},
+					"enableStaging": true,
+					"stagingSettings": {
+						"linkedServiceName": {
+							"referenceName": "AzureDataLakeStorage_Btcturk",
+							"type": "LinkedServiceReference"
+						},
+						"path": "polybase",
+						"enableCompression": true
+					},
+					"translator": {
+						"type": "TabularTranslator",
+						"mappings": [
+							{
+								"source": {
+									"name": "Id",
+									"type": "String"
+								},
+								"sink": {
+									"name": "Id",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "UserId",
+									"type": "Int64"
+								},
+								"sink": {
+									"name": "UserId",
+									"type": "Int64"
+								}
+							},
+							{
+								"source": {
+									"name": "ProviderName",
+									"type": "String"
+								},
+								"sink": {
+									"name": "ProviderName",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "ProviderTransactionDate",
+									"type": "DateTime"
+								},
+								"sink": {
+									"name": "ProviderTransactionDate",
+									"type": "DateTime"
+								}
+							},
+							{
+								"source": {
+									"name": "RedirectUrlExpireDate",
+									"type": "DateTime"
+								},
+								"sink": {
+									"name": "RedirectUrlExpireDate",
+									"type": "DateTime"
+								}
+							},
+							{
+								"source": {
+									"name": "CreatedAt",
+									"type": "DateTime"
+								},
+								"sink": {
+									"name": "CreatedAt",
+									"type": "DateTime"
+								}
+							},
+							{
+								"source": {
+									"name": "UpdatedAt",
+									"type": "DateTime"
+								},
+								"sink": {
+									"name": "UpdatedAt",
+									"type": "DateTime"
+								}
+							},
+							{
+								"source": {
+									"name": "CreatedBy",
+									"type": "String"
+								},
+								"sink": {
+									"name": "CreatedBy",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "UpdatedBy",
+									"type": "String"
+								},
+								"sink": {
+									"name": "UpdatedBy",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "Status",
+									"type": "Int32"
+								},
+								"sink": {
+									"name": "Status",
+									"type": "Int32"
+								}
+							},
+							{
+								"source": {
+									"name": "ProviderTransactionReference",
+									"type": "String"
+								},
+								"sink": {
+									"name": "ProviderTransactionReference",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "RedirectUrl",
+									"type": "String"
+								},
+								"sink": {
+									"name": "RedirectUrl",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "ClientSuccessUrl",
+									"type": "String"
+								},
+								"sink": {
+									"name": "ClientSuccessUrl",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "ClientErrorUrl",
+									"type": "String"
+								},
+								"sink": {
+									"name": "ClientErrorUrl",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "FirstName",
+									"type": "String"
+								},
+								"sink": {
+									"name": "FirstName",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "LastName",
+									"type": "String"
+								},
+								"sink": {
+									"name": "LastName",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "BirthDate",
+									"type": "DateTime"
+								},
+								"sink": {
+									"name": "BirthDate",
+									"type": "DateTime"
+								}
+							},
+							{
+								"source": {
+									"name": "PhoneNumber",
+									"type": "String"
+								},
+								"sink": {
+									"name": "PhoneNumber",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "CountryId",
+									"type": "Int64"
+								},
+								"sink": {
+									"name": "CountryId",
+									"type": "Int64"
+								}
+							},
+							{
+								"source": {
+									"name": "City",
+									"type": "String"
+								},
+								"sink": {
+									"name": "City",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "District",
+									"type": "String"
+								},
+								"sink": {
+									"name": "District",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "PostalCode",
+									"type": "String"
+								},
+								"sink": {
+									"name": "PostalCode",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "IpAddress",
+									"type": "String"
+								},
+								"sink": {
+									"name": "IpAddress",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "CallbackUrl",
+									"type": "String"
+								},
+								"sink": {
+									"name": "CallbackUrl",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "IsProviderFlowDrivenBySdk",
+									"type": "Boolean"
+								},
+								"sink": {
+									"name": "IsProviderFlowDrivenBySdk",
+									"type": "Boolean"
+								}
+							},
+							{
+								"source": {
+									"name": "IdentityNumber",
+									"type": "String"
+								},
+								"sink": {
+									"name": "IdentityNumber",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "LanguageCode",
+									"type": "String"
+								},
+								"sink": {
+									"name": "LanguageCode",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "ClientId",
+									"type": "String"
+								},
+								"sink": {
+									"name": "ClientId",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "EtlDate",
+									"type": "String"
+								},
+								"sink": {
+									"name": "EtlDate",
+									"type": "DateTime"
+								}
+							}
+						]
+					}
+				},
+				"inputs": [
+					{
+						"referenceName": "Synapse_staging_IdentityVerifications",
+						"type": "DatasetReference"
+					}
+				],
+				"outputs": [
+					{
+						"referenceName": "Synapse_ods_IdentityVerifications",
+						"type": "DatasetReference"
+					}
+				]
+			},
+			{
+				"name": "staging_IdentityVerifications",
+				"type": "Copy",
+				"dependsOn": [
+					{
+						"activity": "OldWaterMark",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					},
+					{
+						"activity": "NewWaterMark",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.01:30:00",
+					"retry": 2,
+					"retryIntervalInSeconds": 60,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "SqlServerSource",
+						"sqlReaderQuery": {
+							"value": "SELECT [Id]\n      ,[UserId]\n      ,[ProviderName]\n      ,[ProviderTransactionDate]\n      ,[RedirectUrlExpireDate]\n      ,[CreatedAt]\n      ,[UpdatedAt]\n      ,[CreatedBy]\n      ,[UpdatedBy]\n      ,[Status]\n      ,[ProviderTransactionReference]\n      ,[RedirectUrl]\n      ,[ClientSuccessUrl]\n      ,[ClientErrorUrl]\n      ,[FirstName]\n      ,[LastName]\n      ,[BirthDate]\n      ,[PhoneNumber]\n      ,[CountryId]\n      ,[City]\n      ,[District]\n      ,[PostalCode]\n      ,[IpAddress]\n      ,[CallbackUrl]\n      ,[IsProviderFlowDrivenBySdk]\n      ,[IdentityNumber]\n      ,[LanguageCode]\n      ,[ClientId]\nFROM [dbo].[IdentityVerifications]\nwhere ([UpdatedAt] <= '@{activity('NewWaterMark').output.firstRow.NewLoadingDate}' \n   and [UpdatedAt] > '@{activity('OldWaterMark').output.firstRow.LastLoadingDate}' )",
+							"type": "Expression"
+						},
+						"queryTimeout": "01:30:00",
+						"partitionOption": "None"
+					},
+					"sink": {
+						"type": "SqlDWSink",
+						"preCopyScript": "TRUNCATE table [staging].[IdentityVerifications]",
+						"allowCopyCommand": true,
+						"disableMetricsCollection": false
+					},
+					"enableStaging": true,
+					"stagingSettings": {
+						"linkedServiceName": {
+							"referenceName": "AzureDataLakeStorage_Btcturk",
+							"type": "LinkedServiceReference"
+						},
+						"path": "polybase"
+					},
+					"translator": {
+						"type": "TabularTranslator",
+						"mappings": [
+							{
+								"source": {
+									"name": "Id",
+									"type": "String"
+								},
+								"sink": {
+									"name": "Id",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "UserId",
+									"type": "Int64"
+								},
+								"sink": {
+									"name": "UserId",
+									"type": "Int64"
+								}
+							},
+							{
+								"source": {
+									"name": "ProviderName",
+									"type": "String"
+								},
+								"sink": {
+									"name": "ProviderName",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "ProviderTransactionDate",
+									"type": "DateTime"
+								},
+								"sink": {
+									"name": "ProviderTransactionDate",
+									"type": "DateTime"
+								}
+							},
+							{
+								"source": {
+									"name": "RedirectUrlExpireDate",
+									"type": "DateTime"
+								},
+								"sink": {
+									"name": "RedirectUrlExpireDate",
+									"type": "DateTime"
+								}
+							},
+							{
+								"source": {
+									"name": "CreatedAt",
+									"type": "DateTime"
+								},
+								"sink": {
+									"name": "CreatedAt",
+									"type": "DateTime"
+								}
+							},
+							{
+								"source": {
+									"name": "UpdatedAt",
+									"type": "DateTime"
+								},
+								"sink": {
+									"name": "UpdatedAt",
+									"type": "DateTime"
+								}
+							},
+							{
+								"source": {
+									"name": "CreatedBy",
+									"type": "String"
+								},
+								"sink": {
+									"name": "CreatedBy",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "UpdatedBy",
+									"type": "String"
+								},
+								"sink": {
+									"name": "UpdatedBy",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "Status",
+									"type": "Int32"
+								},
+								"sink": {
+									"name": "Status",
+									"type": "Int32"
+								}
+							},
+							{
+								"source": {
+									"name": "ProviderTransactionReference",
+									"type": "String"
+								},
+								"sink": {
+									"name": "ProviderTransactionReference",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "RedirectUrl",
+									"type": "String"
+								},
+								"sink": {
+									"name": "RedirectUrl",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "ClientSuccessUrl",
+									"type": "String"
+								},
+								"sink": {
+									"name": "ClientSuccessUrl",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "ClientErrorUrl",
+									"type": "String"
+								},
+								"sink": {
+									"name": "ClientErrorUrl",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "FirstName",
+									"type": "String"
+								},
+								"sink": {
+									"name": "FirstName",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "LastName",
+									"type": "String"
+								},
+								"sink": {
+									"name": "LastName",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "BirthDate",
+									"type": "DateTime"
+								},
+								"sink": {
+									"name": "BirthDate",
+									"type": "DateTime"
+								}
+							},
+							{
+								"source": {
+									"name": "PhoneNumber",
+									"type": "String"
+								},
+								"sink": {
+									"name": "PhoneNumber",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "CountryId",
+									"type": "Int64"
+								},
+								"sink": {
+									"name": "CountryId",
+									"type": "Int64"
+								}
+							},
+							{
+								"source": {
+									"name": "City",
+									"type": "String"
+								},
+								"sink": {
+									"name": "City",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "District",
+									"type": "String"
+								},
+								"sink": {
+									"name": "District",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "PostalCode",
+									"type": "String"
+								},
+								"sink": {
+									"name": "PostalCode",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "IpAddress",
+									"type": "String"
+								},
+								"sink": {
+									"name": "IpAddress",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "CallbackUrl",
+									"type": "String"
+								},
+								"sink": {
+									"name": "CallbackUrl",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "IsProviderFlowDrivenBySdk",
+									"type": "Boolean"
+								},
+								"sink": {
+									"name": "IsProviderFlowDrivenBySdk",
+									"type": "Boolean"
+								}
+							},
+							{
+								"source": {
+									"name": "IdentityNumber",
+									"type": "String"
+								},
+								"sink": {
+									"name": "IdentityNumber",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "LanguageCode",
+									"type": "String"
+								},
+								"sink": {
+									"name": "LanguageCode",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "ClientId",
+									"type": "String"
+								},
+								"sink": {
+									"name": "ClientId",
+									"type": "String"
+								}
+							}
+						]
+					}
+				},
+				"inputs": [
+					{
+						"referenceName": "Kripto_SqlDb_Kyc_IdentityVerifications",
+						"type": "DatasetReference"
+					}
+				],
+				"outputs": [
+					{
+						"referenceName": "Synapse_staging_IdentityVerifications",
+						"type": "DatasetReference"
+					}
+				]
+			},
+			{
+				"name": "OldWaterMark",
+				"type": "Lookup",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.01:30:00",
+					"retry": 2,
+					"retryIntervalInSeconds": 60,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "SqlDWSource",
+						"sqlReaderQuery": "SELECT [SchemaName]\n      ,[TableName]\n      ,[LastLoadingDate]\n  FROM [dbo].[WaterMark]\n where TableName = 'IdentityVerifications' and SchemaName = 'ods'",
+						"queryTimeout": "01:30:00",
+						"partitionOption": "None"
+					},
+					"dataset": {
+						"referenceName": "Synapse_WaterMarkTable",
+						"type": "DatasetReference"
+					}
+				}
+			},
+			{
+				"name": "NewWaterMark",
+				"type": "Lookup",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.01:30:00",
+					"retry": 2,
+					"retryIntervalInSeconds": 60,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "SqlDWSource",
+						"sqlReaderQuery": "select GETDATE() NewLoadingDate",
+						"queryTimeout": "01:30:00",
+						"partitionOption": "None"
+					},
+					"dataset": {
+						"referenceName": "Synapse_WaterMarkTable",
+						"type": "DatasetReference"
+					}
+				}
+			},
+			{
+				"name": "Update WaterMarkTable",
+				"type": "SqlServerStoredProcedure",
+				"dependsOn": [
+					{
+						"activity": "ods_IdentityVerifications",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.01:30:00",
+					"retry": 2,
+					"retryIntervalInSeconds": 60,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"storedProcedureName": "[dbo].[spUpdateWatermarkv2]",
+					"storedProcedureParameters": {
+						"lastLoadingDate": {
+							"value": {
+								"value": "@{activity('NewWaterMark').output.firstRow.NewLoadingDate}",
+								"type": "Expression"
+							},
+							"type": "DateTime"
+						},
+						"tableName": {
+							"value": {
+								"value": "@{activity('OldWaterMark').output.firstRow.TableName}",
+								"type": "Expression"
+							},
+							"type": "String"
+						},
+						"schemaName": {
+							"value": {
+								"value": "@{activity('OldWaterMark').output.firstRow.SchemaName}",
+								"type": "Expression"
+							},
+							"type": "String"
+						}
+					}
+				},
+				"linkedServiceName": {
+					"referenceName": "Synapse",
+					"type": "LinkedServiceReference"
+				}
+			}
+		],
+		"folder": {
+			"name": "Kripto/IncrementalData"
+		},
+		"annotations": [],
+		"lastPublishTime": "2024-06-27T12:41:51Z"
+	},
+	"type": "Microsoft.Synapse/workspaces/pipelines"
+}

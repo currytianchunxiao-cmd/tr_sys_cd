@@ -1,0 +1,79 @@
+{
+	"name": "SqlDB_TransactionsLTC",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "jirxpaehkp_litecoin_service_live",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "Kripto/Source/SqlDB"
+		},
+		"annotations": [],
+		"type": "AzureSqlTable",
+		"schema": [
+			{
+				"name": "ID",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "CreatedAt",
+				"type": "datetime",
+				"precision": 23,
+				"scale": 3
+			},
+			{
+				"name": "TransactionHash",
+				"type": "nvarchar"
+			},
+			{
+				"name": "BlockHash",
+				"type": "nvarchar"
+			},
+			{
+				"name": "Confirmations",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "Fees",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "NotificationSource",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "InitialVerificationSource",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "FinalVerificationSource",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "PublicNote",
+				"type": "nvarchar"
+			},
+			{
+				"name": "Size",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "Type",
+				"type": "int",
+				"precision": 10
+			}
+		],
+		"typeProperties": {
+			"schema": "dbo",
+			"table": "Transactions"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

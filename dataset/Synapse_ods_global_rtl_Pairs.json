@@ -1,0 +1,165 @@
+{
+	"name": "Synapse_ods_global_rtl_Pairs",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Synapse",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "AzureSqlDWTable",
+		"schema": [
+			{
+				"name": "Id",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "NumeratorId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "DenominatorId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "PairSymbol",
+				"type": "nvarchar"
+			},
+			{
+				"name": "NumeratorPrecision",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "DenominatorPrecision",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "MinExchangeValue",
+				"type": "decimal",
+				"precision": 28,
+				"scale": 16
+			},
+			{
+				"name": "IsEnable",
+				"type": "bit"
+			},
+			{
+				"name": "NumeratorSymbol",
+				"type": "nvarchar"
+			},
+			{
+				"name": "DenominatorSymbol",
+				"type": "nvarchar"
+			},
+			{
+				"name": "HasFraction",
+				"type": "bit"
+			},
+			{
+				"name": "BrokerId",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "NumeratorType",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "NumeratorName",
+				"type": "nvarchar"
+			},
+			{
+				"name": "DenominatorType",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "DenominatorName",
+				"type": "nvarchar"
+			},
+			{
+				"name": "Order",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "TickSize",
+				"type": "decimal",
+				"precision": 28,
+				"scale": 16
+			},
+			{
+				"name": "MinPrice",
+				"type": "decimal",
+				"precision": 28,
+				"scale": 16
+			},
+			{
+				"name": "MaxPrice",
+				"type": "decimal",
+				"precision": 28,
+				"scale": 16
+			},
+			{
+				"name": "IsEnabledPro",
+				"type": "bit"
+			},
+			{
+				"name": "Market",
+				"type": "bit"
+			},
+			{
+				"name": "Limit",
+				"type": "bit"
+			},
+			{
+				"name": "StopMarket",
+				"type": "bit"
+			},
+			{
+				"name": "StopLimit",
+				"type": "bit"
+			},
+			{
+				"name": "DisplayFormat",
+				"type": "nvarchar"
+			},
+			{
+				"name": "DisplayPrecision",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "CommissionFromNumerator",
+				"type": "bit"
+			},
+			{
+				"name": "EnabledEnvironments",
+				"type": "nvarchar"
+			},
+			{
+				"name": "IsNew",
+				"type": "bit"
+			},
+			{
+				"name": "IsTestPair",
+				"type": "bit"
+			},
+			{
+				"name": "EtlDate",
+				"type": "datetime",
+				"precision": 23,
+				"scale": 3
+			}
+		],
+		"typeProperties": {
+			"schema": "ods_global_rtl",
+			"table": "Pairs"
+		}
+	}
+}

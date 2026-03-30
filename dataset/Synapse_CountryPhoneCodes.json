@@ -1,0 +1,20 @@
+{
+	"name": "Synapse_CountryPhoneCodes",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Synapse",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "Kripto/Target/Synapse_ods"
+		},
+		"annotations": [],
+		"type": "AzureSqlDWTable",
+		"schema": [],
+		"typeProperties": {
+			"schema": "ods",
+			"table": "CountryPhoneCodes"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

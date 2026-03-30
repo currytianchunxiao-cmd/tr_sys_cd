@@ -1,0 +1,263 @@
+{
+    "name": "PL_INI_NetworkPaidFeesERC20",
+    "properties": {
+        "activities": [
+            {
+                "name": "ods NetworkPaidFeesERC20",
+                "type": "Copy",
+                "dependsOn": [],
+                "policy": {
+                    "timeout": "0.01:30:00",
+                    "retry": 2,
+                    "retryIntervalInSeconds": 60,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "source": {
+                        "type": "AzureSqlSource",
+                        "additionalColumns": [
+                            {
+                                "name": "EtlDate",
+                                "value": {
+                                    "value": "@addhours(utcnow(),3)",
+                                    "type": "Expression"
+                                }
+                            }
+                        ],
+                        "queryTimeout": "01:30:00",
+                        "partitionOption": "None"
+                    },
+                    "sink": {
+                        "type": "SqlDWSink",
+                        "preCopyScript": "truncate table ods.NetworkPaidFeesERC20;",
+                        "disableMetricsCollection": false
+                    },
+                    "enableStaging": true,
+                    "stagingSettings": {
+                        "linkedServiceName": {
+                            "referenceName": "AzureDataLakeStorage_Btcturk",
+                            "type": "LinkedServiceReference"
+                        },
+                        "path": "polybase",
+                        "enableCompression": true
+                    },
+                    "translator": {
+                        "type": "TabularTranslator",
+                        "mappings": [
+                            {
+                                "source": {
+                                    "name": "Id",
+                                    "type": "Int64"
+                                },
+                                "sink": {
+                                    "name": "Id",
+                                    "type": "Int64"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "TxHash",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "TxHash",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "FeeValue",
+                                    "type": "Int64"
+                                },
+                                "sink": {
+                                    "name": "FeeValue",
+                                    "type": "Int64"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "DecimalFeeValue",
+                                    "type": "Decimal"
+                                },
+                                "sink": {
+                                    "name": "DecimalFeeValue",
+                                    "type": "Decimal"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "Sender",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "Sender",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "Receiver",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "Receiver",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "CreatedDate",
+                                    "type": "DateTime"
+                                },
+                                "sink": {
+                                    "name": "CreatedDate",
+                                    "type": "DateTime"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "Timestamp",
+                                    "type": "DateTime"
+                                },
+                                "sink": {
+                                    "name": "Timestamp",
+                                    "type": "DateTime"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "BlockNumber",
+                                    "type": "Int64"
+                                },
+                                "sink": {
+                                    "name": "BlockNumber",
+                                    "type": "Int64"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "DecimalAmount",
+                                    "type": "Decimal"
+                                },
+                                "sink": {
+                                    "name": "DecimalAmount",
+                                    "type": "Decimal"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "Confirmations",
+                                    "type": "Int64"
+                                },
+                                "sink": {
+                                    "name": "Confirmations",
+                                    "type": "Int64"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "Gas",
+                                    "type": "Int64"
+                                },
+                                "sink": {
+                                    "name": "Gas",
+                                    "type": "Int64"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "GasPrice",
+                                    "type": "Int64"
+                                },
+                                "sink": {
+                                    "name": "GasPrice",
+                                    "type": "Int64"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "GasUsed",
+                                    "type": "Int64"
+                                },
+                                "sink": {
+                                    "name": "GasUsed",
+                                    "type": "Int64"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "AssetSymbol",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "AssetSymbol",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "StringAmount",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "StringAmount",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "TransactionType",
+                                    "type": "Int32"
+                                },
+                                "sink": {
+                                    "name": "TransactionType",
+                                    "type": "Int32"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "PaidFeeType",
+                                    "type": "Int32"
+                                },
+                                "sink": {
+                                    "name": "PaidFeeType",
+                                    "type": "Int32"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "EtlDate",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "EtlDate",
+                                    "type": "DateTime"
+                                }
+                            }
+                        ]
+                    }
+                },
+                "inputs": [
+                    {
+                        "referenceName": "SqlDB_NetworkPaidFeesERC20",
+                        "type": "DatasetReference"
+                    }
+                ],
+                "outputs": [
+                    {
+                        "referenceName": "Synapse_ods_NetworkPaidFeesERC20",
+                        "type": "DatasetReference"
+                    }
+                ]
+            }
+        ],
+        "folder": {
+            "name": "Kripto/InitialODSData"
+        },
+        "annotations": [],
+        "lastPublishTime": "2024-03-26T11:24:58Z"
+    },
+    "type": "Microsoft.Synapse/workspaces/pipelines"
+}

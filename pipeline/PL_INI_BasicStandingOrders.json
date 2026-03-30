@@ -1,0 +1,461 @@
+{
+    "name": "PL_INI_BasicStandingOrders",
+    "properties": {
+        "activities": [
+            {
+                "name": "Staging BasicStandingOrders",
+                "type": "Copy",
+                "dependsOn": [],
+                "policy": {
+                    "timeout": "0.01:30:00",
+                    "retry": 2,
+                    "retryIntervalInSeconds": 60,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "source": {
+                        "type": "MongoDbAtlasSource",
+                        "batchSize": 100
+                    },
+                    "sink": {
+                        "type": "SqlDWSink",
+                        "preCopyScript": "truncate table [staging].[BasicStandingOrders];",
+                        "allowCopyCommand": true,
+                        "disableMetricsCollection": false
+                    },
+                    "enableStaging": true,
+                    "stagingSettings": {
+                        "linkedServiceName": {
+                            "referenceName": "AzureDataLakeStorage_Btcturk",
+                            "type": "LinkedServiceReference"
+                        },
+                        "path": "polybase"
+                    },
+                    "translator": {
+                        "type": "TabularTranslator",
+                        "mappings": [
+                            {
+                                "source": {
+                                    "path": "$['_id']['$oid']"
+                                },
+                                "sink": {
+                                    "name": "Id",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "path": "$['userId']"
+                                },
+                                "sink": {
+                                    "name": "UserId",
+                                    "type": "Int64"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "path": "$['amount']['$numberDecimal']"
+                                },
+                                "sink": {
+                                    "name": "Amount",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "path": "$['startDate']['$date']"
+                                },
+                                "sink": {
+                                    "name": "StartDate",
+                                    "type": "Int64"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "path": "$['lastExecutedDate']['$date']"
+                                },
+                                "sink": {
+                                    "name": "LastExecutedDate",
+                                    "type": "Int64"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "path": "$['nextExecutionDate']['$date']"
+                                },
+                                "sink": {
+                                    "name": "NextExecutionDate",
+                                    "type": "Int64"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "path": "$['notifyViaSms']"
+                                },
+                                "sink": {
+                                    "name": "NotifyViaSms",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "path": "$['notifyViaEmail']"
+                                },
+                                "sink": {
+                                    "name": "NotifyViaEmail",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "path": "$['notifyViaPush']"
+                                },
+                                "sink": {
+                                    "name": "NotifyViaPush",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "path": "$['status']"
+                                },
+                                "sink": {
+                                    "name": "Status",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "path": "$['frequencyType']"
+                                },
+                                "sink": {
+                                    "name": "FrequencyType",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "path": "$['createdDate']['$date']"
+                                },
+                                "sink": {
+                                    "name": "CreatedDate",
+                                    "type": "Int64"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "path": "$['createdBy']"
+                                },
+                                "sink": {
+                                    "name": "CreatedBy",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "path": "$['updatedDate']['$date']"
+                                },
+                                "sink": {
+                                    "name": "UpdatedDate",
+                                    "type": "Int64"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "path": "$['updatedBy']"
+                                },
+                                "sink": {
+                                    "name": "UpdatedBy",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "path": "$['occurrence']"
+                                },
+                                "sink": {
+                                    "name": "Occurance",
+                                    "type": "Int16"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "path": "$['totalPurchasedNumeratorAmount']['$numberDecimal']"
+                                },
+                                "sink": {
+                                    "name": "TotalPurchasedNumeratorAmount",
+                                    "type": "String"
+                                }
+                            }
+                        ],
+                        "collectionReference": ""
+                    }
+                },
+                "inputs": [
+                    {
+                        "referenceName": "Kripto_MongoDb_BasicStandingOrderDB_BasicStandingOrders",
+                        "type": "DatasetReference"
+                    }
+                ],
+                "outputs": [
+                    {
+                        "referenceName": "Synapse_Staging_BasicStandingOrders",
+                        "type": "DatasetReference"
+                    }
+                ]
+            },
+            {
+                "name": "Ods BasicStandingOrders",
+                "type": "Copy",
+                "dependsOn": [
+                    {
+                        "activity": "Staging BasicStandingOrders",
+                        "dependencyConditions": [
+                            "Succeeded"
+                        ]
+                    }
+                ],
+                "policy": {
+                    "timeout": "0.01:30:00",
+                    "retry": 2,
+                    "retryIntervalInSeconds": 60,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "source": {
+                        "type": "SqlDWSource",
+                        "sqlReaderQuery": "SELECT [Id]\n      ,[UserId]\n      ,CONVERT(NUMERIC(28, 16), CAST([Amount] AS FLOAT)) as [Amount]\n      ,case when dateadd(ms, [StartDate]%(3600*24*1000), dateadd(day, [StartDate]/(3600*24*1000), '1970-01-01 00:00:00.0'))>'2099-12-31' then '2099-12-31'\n\t  else dateadd(ms, [StartDate]%(3600*24*1000), dateadd(day, [StartDate]/(3600*24*1000), '1970-01-01 00:00:00.0')) end as [StartDate]\n\t  ,case when dateadd(ms, [LastExecutedDate]%(3600*24*1000), dateadd(day, [LastExecutedDate]/(3600*24*1000), '1970-01-01 00:00:00.0'))>'2099-12-31' then '2099-12-31'\n\t  else dateadd(ms, [LastExecutedDate]%(3600*24*1000), dateadd(day, [LastExecutedDate]/(3600*24*1000), '1970-01-01 00:00:00.0')) end as [LastExecutedDate]\n\t  ,case when dateadd(ms, [NextExecutionDate]%(3600*24*1000), dateadd(day, [NextExecutionDate]/(3600*24*1000), '1970-01-01 00:00:00.0'))>'2099-12-31' then '2099-12-31'\n\t  else dateadd(ms, [NextExecutionDate]%(3600*24*1000), dateadd(day, [NextExecutionDate]/(3600*24*1000), '1970-01-01 00:00:00.0')) end as [NextExecutionDate]\n      ,[NotifyViaSms]\n      ,[NotifyViaEmail]\n      ,[NotifyViaPush]\n      ,[Status]\n      ,[FrequencyType]\n      ,dateadd(ms, [CreatedDate]%(3600*24*1000), dateadd(day, [CreatedDate]/(3600*24*1000), '1970-01-01 00:00:00.0')) as [CreatedDate]\n      ,[CreatedBy]\n      ,dateadd(ms, [UpdatedDate]%(3600*24*1000), dateadd(day, [UpdatedDate]/(3600*24*1000), '1970-01-01 00:00:00.0')) as [UpdatedDate]\n      ,[UpdatedBy]\n      ,[Occurance]\n      ,CONVERT(NUMERIC(28, 16), CAST([TotalPurchasedNumeratorAmount] AS FLOAT)) as [TotalPurchasedNumeratorAmount]\n      ,cast(dateadd(hour,3,getdate()) as datetime) as EtlDate\n  FROM [staging].[BasicStandingOrders]",
+                        "queryTimeout": "01:30:00",
+                        "partitionOption": "None"
+                    },
+                    "sink": {
+                        "type": "SqlDWSink",
+                        "preCopyScript": "truncate table [ods].[BasicStandingOrders];",
+                        "allowPolyBase": true,
+                        "polyBaseSettings": {
+                            "rejectValue": 0,
+                            "rejectType": "value",
+                            "useTypeDefault": false
+                        },
+                        "disableMetricsCollection": false
+                    },
+                    "enableStaging": true,
+                    "stagingSettings": {
+                        "linkedServiceName": {
+                            "referenceName": "AzureDataLakeStorage_Btcturk",
+                            "type": "LinkedServiceReference"
+                        },
+                        "path": "polybase"
+                    },
+                    "translator": {
+                        "type": "TabularTranslator",
+                        "mappings": [
+                            {
+                                "source": {
+                                    "name": "Id",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "Id",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "UserId",
+                                    "type": "Int64"
+                                },
+                                "sink": {
+                                    "name": "UserId",
+                                    "type": "Int64"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "Amount",
+                                    "type": "Decimal"
+                                },
+                                "sink": {
+                                    "name": "Amount",
+                                    "type": "Decimal"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "StartDate",
+                                    "type": "DateTime"
+                                },
+                                "sink": {
+                                    "name": "StartDate",
+                                    "type": "DateTime"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "LastExecutedDate",
+                                    "type": "DateTime"
+                                },
+                                "sink": {
+                                    "name": "LastExecutedDate",
+                                    "type": "DateTime"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "NextExecutionDate",
+                                    "type": "DateTime"
+                                },
+                                "sink": {
+                                    "name": "NextExecutionDate",
+                                    "type": "DateTime"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "NotifyViaSms",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "NotifyViaSms",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "NotifyViaEmail",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "NotifyViaEmail",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "NotifyViaPush",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "NotifyViaPush",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "Status",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "Status",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "FrequencyType",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "FrequencyType",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "CreatedDate",
+                                    "type": "DateTime"
+                                },
+                                "sink": {
+                                    "name": "CreatedDate",
+                                    "type": "DateTime"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "CreatedBy",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "CreatedBy",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "UpdatedDate",
+                                    "type": "DateTime"
+                                },
+                                "sink": {
+                                    "name": "UpdatedDate",
+                                    "type": "DateTime"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "UpdatedBy",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "UpdatedBy",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "Occurance",
+                                    "type": "Int16"
+                                },
+                                "sink": {
+                                    "name": "Occurance",
+                                    "type": "Int16"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "TotalPurchasedNumeratorAmount",
+                                    "type": "Decimal"
+                                },
+                                "sink": {
+                                    "name": "TotalPurchasedNumeratorAmount",
+                                    "type": "Decimal"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "EtlDate",
+                                    "type": "DateTime"
+                                },
+                                "sink": {
+                                    "name": "EtlDate",
+                                    "type": "DateTime"
+                                }
+                            }
+                        ]
+                    }
+                },
+                "inputs": [
+                    {
+                        "referenceName": "Synapse_Staging_BasicStandingOrders",
+                        "type": "DatasetReference"
+                    }
+                ],
+                "outputs": [
+                    {
+                        "referenceName": "Synapse_ods_BasicStandingOrders",
+                        "type": "DatasetReference"
+                    }
+                ]
+            }
+        ],
+        "folder": {
+            "name": "Kripto/InitialODSData"
+        },
+        "annotations": [],
+        "lastPublishTime": "2024-06-07T13:31:43Z"
+    },
+    "type": "Microsoft.Synapse/workspaces/pipelines"
+}

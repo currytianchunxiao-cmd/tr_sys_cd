@@ -1,0 +1,61 @@
+{
+	"name": "SourceDataset_5a6",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "AzureBlobStorage",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "DelimitedText",
+		"typeProperties": {
+			"location": {
+				"type": "AzureBlobStorageLocation",
+				"fileName": "ITBTC-34909_data.csv",
+				"folderPath": "DataScience/Dev/Binancetr_Api/file",
+				"container": "btcturkfsproddwh"
+			},
+			"columnDelimiter": ",",
+			"escapeChar": "\\",
+			"firstRowAsHeader": true,
+			"quoteChar": "\""
+		},
+		"schema": [
+			{
+				"name": "ID",
+				"type": "String"
+			},
+			{
+				"name": "Ad Soyad",
+				"type": "String"
+			},
+			{
+				"name": "TCKN ",
+				"type": "String"
+			},
+			{
+				"name": "Hesap Açılış Tarihi ",
+				"type": "String"
+			},
+			{
+				"name": "Adress",
+				"type": "String"
+			},
+			{
+				"name": "Adres Adı",
+				"type": "String"
+			},
+			{
+				"name": "Kripto İşlem ID ",
+				"type": "String"
+			},
+			{
+				"name": "From Adress",
+				"type": "String"
+			},
+			{
+				"name": "To Adress",
+				"type": "String"
+			}
+		]
+	}
+}

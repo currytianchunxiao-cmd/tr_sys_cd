@@ -1,0 +1,66 @@
+{
+	"name": "Synapse_Hisse_ods_fiat_DepositBankAccounts",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Synapse Hisse",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "Hisse/Target/Synapse_Hisse_ods"
+		},
+		"annotations": [],
+		"type": "AzureSqlDWTable",
+		"schema": [
+			{
+				"name": "Id",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "BankId",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "CurrencyId",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "RecipientName",
+				"type": "nvarchar"
+			},
+			{
+				"name": "IsEftAllowed",
+				"type": "bit"
+			},
+			{
+				"name": "IsRemittanceAllowed",
+				"type": "bit"
+			},
+			{
+				"name": "IsPrivilegedDepositBank",
+				"type": "bit"
+			},
+			{
+				"name": "CreatedAt",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "UpdatedAt",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "IsDeleted",
+				"type": "bit"
+			}
+		],
+		"typeProperties": {
+			"schema": "ods_fiat",
+			"table": "DepositBankAccounts"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

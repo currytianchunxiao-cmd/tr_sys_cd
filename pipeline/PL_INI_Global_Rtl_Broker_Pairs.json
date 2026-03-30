@@ -1,0 +1,394 @@
+{
+    "name": "PL_INI_Global_Rtl_Broker_Pairs",
+    "properties": {
+        "activities": [
+            {
+                "name": "ods_global_rtl_Pairs",
+                "type": "Copy",
+                "dependsOn": [],
+                "policy": {
+                    "timeout": "0.01:30:00",
+                    "retry": 2,
+                    "retryIntervalInSeconds": 30,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "source": {
+                        "type": "SqlServerSource",
+                        "additionalColumns": [
+                            {
+                                "name": "EtlDate",
+                                "value": {
+                                    "value": "@addhours(utcnow(),3)",
+                                    "type": "Expression"
+                                }
+                            }
+                        ],
+                        "queryTimeout": "01:30:00",
+                        "partitionOption": "None"
+                    },
+                    "sink": {
+                        "type": "SqlDWSink",
+                        "preCopyScript": "TRUNCATE table [ods_global_rtl].[Pairs]",
+                        "allowCopyCommand": true,
+                        "disableMetricsCollection": false
+                    },
+                    "enableStaging": true,
+                    "stagingSettings": {
+                        "linkedServiceName": {
+                            "referenceName": "AzureDataLakeStorage_Btcturk",
+                            "type": "LinkedServiceReference"
+                        },
+                        "path": "polybase",
+                        "enableCompression": true
+                    },
+                    "translator": {
+                        "type": "TabularTranslator",
+                        "mappings": [
+                            {
+                                "source": {
+                                    "name": "Id",
+                                    "type": "Int64"
+                                },
+                                "sink": {
+                                    "name": "Id",
+                                    "type": "Int64"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "NumeratorId",
+                                    "type": "Int64"
+                                },
+                                "sink": {
+                                    "name": "NumeratorId",
+                                    "type": "Int64"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "DenominatorId",
+                                    "type": "Int64"
+                                },
+                                "sink": {
+                                    "name": "DenominatorId",
+                                    "type": "Int64"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "PairSymbol",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "PairSymbol",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "NumeratorPrecision",
+                                    "type": "Int32"
+                                },
+                                "sink": {
+                                    "name": "NumeratorPrecision",
+                                    "type": "Int32"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "DenominatorPrecision",
+                                    "type": "Int32"
+                                },
+                                "sink": {
+                                    "name": "DenominatorPrecision",
+                                    "type": "Int32"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "MinExchangeValue",
+                                    "type": "Decimal"
+                                },
+                                "sink": {
+                                    "name": "MinExchangeValue",
+                                    "type": "Decimal"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "IsEnable",
+                                    "type": "Boolean"
+                                },
+                                "sink": {
+                                    "name": "IsEnable",
+                                    "type": "Boolean"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "NumeratorSymbol",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "NumeratorSymbol",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "DenominatorSymbol",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "DenominatorSymbol",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "HasFraction",
+                                    "type": "Boolean"
+                                },
+                                "sink": {
+                                    "name": "HasFraction",
+                                    "type": "Boolean"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "BrokerId",
+                                    "type": "Int32"
+                                },
+                                "sink": {
+                                    "name": "BrokerId",
+                                    "type": "Int32"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "NumeratorType",
+                                    "type": "Int32"
+                                },
+                                "sink": {
+                                    "name": "NumeratorType",
+                                    "type": "Int32"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "NumeratorName",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "NumeratorName",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "DenominatorType",
+                                    "type": "Int32"
+                                },
+                                "sink": {
+                                    "name": "DenominatorType",
+                                    "type": "Int32"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "DenominatorName",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "DenominatorName",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "Order",
+                                    "type": "Int32"
+                                },
+                                "sink": {
+                                    "name": "Order",
+                                    "type": "Int32"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "TickSize",
+                                    "type": "Decimal"
+                                },
+                                "sink": {
+                                    "name": "TickSize",
+                                    "type": "Decimal"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "MinPrice",
+                                    "type": "Decimal"
+                                },
+                                "sink": {
+                                    "name": "MinPrice",
+                                    "type": "Decimal"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "MaxPrice",
+                                    "type": "Decimal"
+                                },
+                                "sink": {
+                                    "name": "MaxPrice",
+                                    "type": "Decimal"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "IsEnabledPro",
+                                    "type": "Boolean"
+                                },
+                                "sink": {
+                                    "name": "IsEnabledPro",
+                                    "type": "Boolean"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "Market",
+                                    "type": "Boolean"
+                                },
+                                "sink": {
+                                    "name": "Market",
+                                    "type": "Boolean"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "Limit",
+                                    "type": "Boolean"
+                                },
+                                "sink": {
+                                    "name": "Limit",
+                                    "type": "Boolean"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "StopMarket",
+                                    "type": "Boolean"
+                                },
+                                "sink": {
+                                    "name": "StopMarket",
+                                    "type": "Boolean"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "StopLimit",
+                                    "type": "Boolean"
+                                },
+                                "sink": {
+                                    "name": "StopLimit",
+                                    "type": "Boolean"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "DisplayFormat",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "DisplayFormat",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "DisplayPrecision",
+                                    "type": "Int32"
+                                },
+                                "sink": {
+                                    "name": "DisplayPrecision",
+                                    "type": "Int32"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "CommissionFromNumerator",
+                                    "type": "Boolean"
+                                },
+                                "sink": {
+                                    "name": "CommissionFromNumerator",
+                                    "type": "Boolean"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "EnabledEnvironments",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "EnabledEnvironments",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "IsNew",
+                                    "type": "Boolean"
+                                },
+                                "sink": {
+                                    "name": "IsNew",
+                                    "type": "Boolean"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "IsTestPair",
+                                    "type": "Boolean"
+                                },
+                                "sink": {
+                                    "name": "IsTestPair",
+                                    "type": "Boolean"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "EtlDate",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "EtlDate",
+                                    "type": "DateTime"
+                                }
+                            }
+                        ]
+                    }
+                },
+                "inputs": [
+                    {
+                        "referenceName": "Global_Rtl_SqlDb_Broker_Pairs",
+                        "type": "DatasetReference"
+                    }
+                ],
+                "outputs": [
+                    {
+                        "referenceName": "Synapse_ods_global_rtl_Pairs",
+                        "type": "DatasetReference"
+                    }
+                ]
+            }
+        ],
+        "folder": {
+            "name": "Kripto/Global_Retail/Initial_ods"
+        },
+        "annotations": [],
+        "lastPublishTime": "2024-06-27T12:41:51Z"
+    },
+    "type": "Microsoft.Synapse/workspaces/pipelines"
+}

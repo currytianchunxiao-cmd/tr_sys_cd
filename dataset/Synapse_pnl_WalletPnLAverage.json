@@ -1,0 +1,17 @@
+{
+	"name": "Synapse_pnl_WalletPnLAverage",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Synapse",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "AzureSqlDWTable",
+		"schema": [],
+		"typeProperties": {
+			"schema": "pnl",
+			"table": "WalletPnLAverage"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

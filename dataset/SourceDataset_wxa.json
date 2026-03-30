@@ -1,0 +1,38 @@
+{
+	"name": "SourceDataset_wxa",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "AzureBlobStorage",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "Excel",
+		"typeProperties": {
+			"sheetName": "TRC20USDT",
+			"location": {
+				"type": "AzureBlobStorageLocation",
+				"fileName": "TRC20USDT.xlsx",
+				"container": "btcturkfsproddwh"
+			},
+			"firstRowAsHeader": true
+		},
+		"schema": [
+			{
+				"name": "From",
+				"type": "String"
+			},
+			{
+				"name": "To",
+				"type": "String"
+			},
+			{
+				"name": "Amount",
+				"type": "String"
+			},
+			{
+				"name": "CreateDate",
+				"type": "String"
+			}
+		]
+	}
+}

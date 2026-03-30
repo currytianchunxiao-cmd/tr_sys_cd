@@ -1,0 +1,148 @@
+{
+	"name": "Synapse_staging_DeletedTrades_Mongo",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Synapse",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "Kripto/Target/Synapse_staging"
+		},
+		"annotations": [],
+		"type": "AzureSqlDWTable",
+		"schema": [
+			{
+				"name": "Id",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "OrderId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "TradeResultId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "NumeratorBalanceId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "DenominatorBalanceId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "FeeBalanceId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "TaxBalanceId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "Price",
+				"type": "nvarchar"
+			},
+			{
+				"name": "CreatedDate",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "CreatedBy",
+				"type": "nvarchar"
+			},
+			{
+				"name": "UpdatedDate",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "UpdatedBy",
+				"type": "nvarchar"
+			},
+			{
+				"name": "PairId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "Pairsymbol",
+				"type": "nvarchar"
+			},
+			{
+				"name": "UserId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "OrderParentId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "BrokerId",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "FeePercentage",
+				"type": "nvarchar"
+			},
+			{
+				"name": "TaxPercentage",
+				"type": "nvarchar"
+			},
+			{
+				"name": "OrderType",
+				"type": "smallint",
+				"precision": 5
+			},
+			{
+				"name": "FeeType",
+				"type": "smallint",
+				"precision": 5
+			},
+			{
+				"name": "Amount",
+				"type": "nvarchar"
+			},
+			{
+				"name": "OrderPrice",
+				"type": "nvarchar"
+			},
+			{
+				"name": "TryVolume",
+				"type": "nvarchar"
+			},
+			{
+				"name": "numeratorAmount",
+				"type": "nvarchar"
+			},
+			{
+				"name": "denominatorAmount",
+				"type": "nvarchar"
+			},
+			{
+				"name": "feeAmount",
+				"type": "nvarchar"
+			},
+			{
+				"name": "taxAmount",
+				"type": "nvarchar"
+			}
+		],
+		"typeProperties": {
+			"schema": "staging",
+			"table": "DeletedTrades_Mongo"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

@@ -1,0 +1,112 @@
+{
+	"name": "SqlDB_TransactionsETH",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "jirxpaehk9_ethereum_service_live",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "Kripto/Source/SqlDB"
+		},
+		"annotations": [],
+		"type": "AzureSqlTable",
+		"schema": [
+			{
+				"name": "ID",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "CreatedAt",
+				"type": "datetime",
+				"precision": 23,
+				"scale": 3
+			},
+			{
+				"name": "Hash",
+				"type": "nvarchar"
+			},
+			{
+				"name": "Type",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "Nonce",
+				"type": "nvarchar"
+			},
+			{
+				"name": "BlockHash",
+				"type": "nvarchar"
+			},
+			{
+				"name": "BlockNumber",
+				"type": "decimal",
+				"precision": 20,
+				"scale": 0
+			},
+			{
+				"name": "TransactionIndex",
+				"type": "decimal",
+				"precision": 8,
+				"scale": 0
+			},
+			{
+				"name": "From",
+				"type": "nvarchar"
+			},
+			{
+				"name": "To",
+				"type": "nvarchar"
+			},
+			{
+				"name": "Value",
+				"type": "decimal",
+				"precision": 25,
+				"scale": 0
+			},
+			{
+				"name": "Gas",
+				"type": "decimal",
+				"precision": 20,
+				"scale": 0
+			},
+			{
+				"name": "GasPrice",
+				"type": "decimal",
+				"precision": 20,
+				"scale": 0
+			},
+			{
+				"name": "Input",
+				"type": "nvarchar"
+			},
+			{
+				"name": "Confirmations",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "NotificationDone",
+				"type": "bit"
+			},
+			{
+				"name": "BlockDateTime",
+				"type": "datetime",
+				"precision": 23,
+				"scale": 3
+			},
+			{
+				"name": "GasUsed",
+				"type": "decimal",
+				"precision": 18,
+				"scale": 2
+			}
+		],
+		"typeProperties": {
+			"schema": "dbo",
+			"table": "Transactions"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

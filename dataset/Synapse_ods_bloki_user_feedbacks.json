@@ -1,0 +1,62 @@
+{
+	"name": "Synapse_ods_bloki_user_feedbacks",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Synapse",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "AzureSqlDWTable",
+		"schema": [
+			{
+				"name": "Id",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "UserId",
+				"type": "nvarchar"
+			},
+			{
+				"name": "SessionId",
+				"type": "nvarchar"
+			},
+			{
+				"name": "Type",
+				"type": "nvarchar"
+			},
+			{
+				"name": "ReferenceId",
+				"type": "nvarchar"
+			},
+			{
+				"name": "Feedback",
+				"type": "nvarchar"
+			},
+			{
+				"name": "ReasonIds",
+				"type": "nvarchar"
+			},
+			{
+				"name": "OtherReason",
+				"type": "nvarchar"
+			},
+			{
+				"name": "CreatedAt",
+				"type": "datetime",
+				"precision": 23,
+				"scale": 3
+			},
+			{
+				"name": "EtlDate",
+				"type": "datetime",
+				"precision": 23,
+				"scale": 3
+			}
+		],
+		"typeProperties": {
+			"schema": "ods_bloki",
+			"table": "user_feedbacks"
+		}
+	}
+}

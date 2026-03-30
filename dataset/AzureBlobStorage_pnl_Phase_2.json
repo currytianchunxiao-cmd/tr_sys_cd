@@ -1,0 +1,46 @@
+{
+	"name": "AzureBlobStorage_pnl_Phase_2",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "AzureBlobStorage",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "Kripto/Source/BlobStorage"
+		},
+		"annotations": [],
+		"type": "Parquet",
+		"typeProperties": {
+			"location": {
+				"type": "AzureBlobStorageLocation",
+				"fileName": "pnl_daily_2024-02-26.parquet",
+				"folderPath": "DataScience/Prod/PnL/main/pnl_daily_parquet",
+				"container": "btcturkfsproddwh"
+			},
+			"compressionCodec": "snappy"
+		},
+		"schema": [
+			{
+				"name": "Date",
+				"type": "UTF8"
+			},
+			{
+				"name": "UserId",
+				"type": "INT64"
+			},
+			{
+				"name": "CurrencyID",
+				"type": "INT64"
+			},
+			{
+				"name": "PnLTRY",
+				"type": "DOUBLE"
+			},
+			{
+				"name": "PnLUSDT",
+				"type": "DOUBLE"
+			}
+		]
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

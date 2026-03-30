@@ -1,0 +1,56 @@
+{
+    "name": "PL_INC_StorageAudits_Test",
+    "properties": {
+        "activities": [
+            {
+                "name": "ods_spStorageAudits_test",
+                "type": "SqlServerStoredProcedure",
+                "dependsOn": [
+                    {
+                        "activity": "PL_INC_StorageAudits_New_Test",
+                        "dependencyConditions": [
+                            "Succeeded"
+                        ]
+                    }
+                ],
+                "policy": {
+                    "timeout": "0.01:30:00",
+                    "retry": 2,
+                    "retryIntervalInSeconds": 60,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "storedProcedureName": "[ods].[spStorageAudits_test]"
+                },
+                "linkedServiceName": {
+                    "referenceName": "Synapse",
+                    "type": "LinkedServiceReference"
+                }
+            },
+            {
+                "name": "PL_INC_StorageAudits_New_Test",
+                "type": "ExecutePipeline",
+                "dependsOn": [],
+                "policy": {
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "pipeline": {
+                        "referenceName": "PL_INC_StorageAudits_New_Test",
+                        "type": "PipelineReference"
+                    },
+                    "waitOnCompletion": true
+                }
+            }
+        ],
+        "folder": {
+            "name": "Kripto/IncrementalData/INC_StorageAudits"
+        },
+        "annotations": [],
+        "lastPublishTime": "2024-07-22T13:46:48Z"
+    },
+    "type": "Microsoft.Synapse/workspaces/pipelines"
+}

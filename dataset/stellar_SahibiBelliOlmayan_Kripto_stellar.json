@@ -1,0 +1,16 @@
+{
+	"name": "stellar_SahibiBelliOlmayan_Kripto_stellar",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "jirxpaeh9_stellar_service_live",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "Kripto/Source"
+		},
+		"annotations": [],
+		"type": "AzureSqlTable",
+		"schema": []
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

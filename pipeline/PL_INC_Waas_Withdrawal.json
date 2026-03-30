@@ -1,0 +1,1083 @@
+{
+	"name": "PL_INC_Waas_Withdrawal",
+	"properties": {
+		"activities": [
+			{
+				"name": "ods_waas_Withdrawal",
+				"type": "Copy",
+				"dependsOn": [
+					{
+						"activity": "staging_waas_Withdrawal",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.01:30:00",
+					"retry": 2,
+					"retryIntervalInSeconds": 60,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "SqlDWSource",
+						"additionalColumns": [
+							{
+								"name": "EtlDate",
+								"value": {
+									"value": "@addhours(utcnow(),3)",
+									"type": "Expression"
+								}
+							}
+						],
+						"queryTimeout": "01:30:00",
+						"partitionOption": "None"
+					},
+					"sink": {
+						"type": "SqlDWSink",
+						"preCopyScript": "DELETE\nFROM [ods_waas].[Withdrawal]\nwhere id in (select id from [staging_waas].[Withdrawal])",
+						"writeBehavior": "Insert",
+						"disableMetricsCollection": false
+					},
+					"enableStaging": true,
+					"stagingSettings": {
+						"linkedServiceName": {
+							"referenceName": "AzureDataLakeStorage_Btcturk",
+							"type": "LinkedServiceReference"
+						},
+						"path": "polybase",
+						"enableCompression": true
+					},
+					"translator": {
+						"type": "TabularTranslator",
+						"mappings": [
+							{
+								"source": {
+									"name": "Id",
+									"type": "String",
+									"physicalType": "varchar"
+								},
+								"sink": {
+									"name": "Id",
+									"type": "String",
+									"physicalType": "varchar"
+								}
+							},
+							{
+								"source": {
+									"name": "NetworkId",
+									"type": "Int16",
+									"physicalType": "smallint"
+								},
+								"sink": {
+									"name": "NetworkId",
+									"type": "Int16",
+									"physicalType": "smallint"
+								}
+							},
+							{
+								"source": {
+									"name": "NetworkFamilyId",
+									"type": "Int16",
+									"physicalType": "smallint"
+								},
+								"sink": {
+									"name": "NetworkFamilyId",
+									"type": "Int16",
+									"physicalType": "smallint"
+								}
+							},
+							{
+								"source": {
+									"name": "CurrencyId",
+									"type": "Int16",
+									"physicalType": "smallint"
+								},
+								"sink": {
+									"name": "CurrencyId",
+									"type": "Int16",
+									"physicalType": "smallint"
+								}
+							},
+							{
+								"source": {
+									"name": "AssetId",
+									"type": "Int16",
+									"physicalType": "smallint"
+								},
+								"sink": {
+									"name": "AssetId",
+									"type": "Int16",
+									"physicalType": "smallint"
+								}
+							},
+							{
+								"source": {
+									"name": "AccountId",
+									"type": "String",
+									"physicalType": "varchar"
+								},
+								"sink": {
+									"name": "AccountId",
+									"type": "String",
+									"physicalType": "varchar"
+								}
+							},
+							{
+								"source": {
+									"name": "VaultId",
+									"type": "Int64",
+									"physicalType": "bigint"
+								},
+								"sink": {
+									"name": "VaultId",
+									"type": "Int64",
+									"physicalType": "bigint"
+								}
+							},
+							{
+								"source": {
+									"name": "WalletId",
+									"type": "String",
+									"physicalType": "varchar"
+								},
+								"sink": {
+									"name": "WalletId",
+									"type": "String",
+									"physicalType": "varchar"
+								}
+							},
+							{
+								"source": {
+									"name": "AddressId",
+									"type": "String",
+									"physicalType": "varchar"
+								},
+								"sink": {
+									"name": "AddressId",
+									"type": "String",
+									"physicalType": "varchar"
+								}
+							},
+							{
+								"source": {
+									"name": "CustomerRefId",
+									"type": "String",
+									"physicalType": "nvarchar"
+								},
+								"sink": {
+									"name": "CustomerRefId",
+									"type": "String",
+									"physicalType": "nvarchar"
+								}
+							},
+							{
+								"source": {
+									"name": "Nonce",
+									"type": "Int64",
+									"physicalType": "bigint"
+								},
+								"sink": {
+									"name": "Nonce",
+									"type": "Int64",
+									"physicalType": "bigint"
+								}
+							},
+							{
+								"source": {
+									"name": "FromAddress",
+									"type": "String",
+									"physicalType": "nvarchar"
+								},
+								"sink": {
+									"name": "FromAddress",
+									"type": "String",
+									"physicalType": "nvarchar"
+								}
+							},
+							{
+								"source": {
+									"name": "FromMemo",
+									"type": "String",
+									"physicalType": "nvarchar"
+								},
+								"sink": {
+									"name": "FromMemo",
+									"type": "String",
+									"physicalType": "nvarchar"
+								}
+							},
+							{
+								"source": {
+									"name": "ToAddress",
+									"type": "String",
+									"physicalType": "nvarchar"
+								},
+								"sink": {
+									"name": "ToAddress",
+									"type": "String",
+									"physicalType": "nvarchar"
+								}
+							},
+							{
+								"source": {
+									"name": "ToMemo",
+									"type": "String",
+									"physicalType": "nvarchar"
+								},
+								"sink": {
+									"name": "ToMemo",
+									"type": "String",
+									"physicalType": "nvarchar"
+								}
+							},
+							{
+								"source": {
+									"name": "RemoteReference",
+									"type": "String",
+									"physicalType": "nvarchar"
+								},
+								"sink": {
+									"name": "RemoteReference",
+									"type": "String",
+									"physicalType": "nvarchar"
+								}
+							},
+							{
+								"source": {
+									"name": "ExternalId",
+									"type": "String",
+									"physicalType": "nvarchar"
+								},
+								"sink": {
+									"name": "ExternalId",
+									"type": "String",
+									"physicalType": "nvarchar"
+								}
+							},
+							{
+								"source": {
+									"name": "Type",
+									"type": "String",
+									"physicalType": "nvarchar"
+								},
+								"sink": {
+									"name": "Type",
+									"type": "String",
+									"physicalType": "nvarchar"
+								}
+							},
+							{
+								"source": {
+									"name": "BlockNumber",
+									"type": "Int64",
+									"physicalType": "bigint"
+								},
+								"sink": {
+									"name": "BlockNumber",
+									"type": "Int64",
+									"physicalType": "bigint"
+								}
+							},
+							{
+								"source": {
+									"name": "BlockHash",
+									"type": "String",
+									"physicalType": "varchar"
+								},
+								"sink": {
+									"name": "BlockHash",
+									"type": "String",
+									"physicalType": "varchar"
+								}
+							},
+							{
+								"source": {
+									"name": "TransactionHash",
+									"type": "String",
+									"physicalType": "varchar"
+								},
+								"sink": {
+									"name": "TransactionHash",
+									"type": "String",
+									"physicalType": "varchar"
+								}
+							},
+							{
+								"source": {
+									"name": "TransactionHex",
+									"type": "String",
+									"physicalType": "varchar"
+								},
+								"sink": {
+									"name": "TransactionHex",
+									"type": "String",
+									"physicalType": "varchar"
+								}
+							},
+							{
+								"source": {
+									"name": "SpentTransactionHash",
+									"type": "String",
+									"physicalType": "varchar"
+								},
+								"sink": {
+									"name": "SpentTransactionHash",
+									"type": "String",
+									"physicalType": "varchar"
+								}
+							},
+							{
+								"source": {
+									"name": "SpentTransactionIndex",
+									"type": "Int32",
+									"physicalType": "int"
+								},
+								"sink": {
+									"name": "SpentTransactionIndex",
+									"type": "Int32",
+									"physicalType": "int"
+								}
+							},
+							{
+								"source": {
+									"name": "Status",
+									"type": "String",
+									"physicalType": "varchar"
+								},
+								"sink": {
+									"name": "Status",
+									"type": "String",
+									"physicalType": "varchar"
+								}
+							},
+							{
+								"source": {
+									"name": "ParentId",
+									"type": "String",
+									"physicalType": "varchar"
+								},
+								"sink": {
+									"name": "ParentId",
+									"type": "String",
+									"physicalType": "varchar"
+								}
+							},
+							{
+								"source": {
+									"name": "AmountAtomicValue",
+									"type": "String",
+									"physicalType": "varchar"
+								},
+								"sink": {
+									"name": "AmountAtomicValue",
+									"type": "String",
+									"physicalType": "varchar"
+								}
+							},
+							{
+								"source": {
+									"name": "AmountDecimals",
+									"type": "Int32",
+									"physicalType": "int"
+								},
+								"sink": {
+									"name": "AmountDecimals",
+									"type": "Int32",
+									"physicalType": "int"
+								}
+							},
+							{
+								"source": {
+									"name": "AmountValue",
+									"type": "String",
+									"physicalType": "nvarchar"
+								},
+								"sink": {
+									"name": "AmountValue",
+									"type": "String",
+									"physicalType": "nvarchar"
+								}
+							},
+							{
+								"source": {
+									"name": "FeeAtomicValue",
+									"type": "String",
+									"physicalType": "varchar"
+								},
+								"sink": {
+									"name": "FeeAtomicValue",
+									"type": "String",
+									"physicalType": "varchar"
+								}
+							},
+							{
+								"source": {
+									"name": "FeeDecimals",
+									"type": "Int32",
+									"physicalType": "int"
+								},
+								"sink": {
+									"name": "FeeDecimals",
+									"type": "Int32",
+									"physicalType": "int"
+								}
+							},
+							{
+								"source": {
+									"name": "FeeValue",
+									"type": "Decimal",
+									"physicalType": "decimal",
+									"scale": 20,
+									"precision": 38
+								},
+								"sink": {
+									"name": "FeeValue",
+									"type": "Decimal",
+									"physicalType": "decimal",
+									"scale": 20,
+									"precision": 38
+								}
+							},
+							{
+								"source": {
+									"name": "WithdrawalCreatedAt",
+									"type": "DateTime",
+									"physicalType": "datetime2"
+								},
+								"sink": {
+									"name": "WithdrawalCreatedAt",
+									"type": "DateTime",
+									"physicalType": "datetime2"
+								}
+							},
+							{
+								"source": {
+									"name": "CreatedAt",
+									"type": "DateTime",
+									"physicalType": "datetime2"
+								},
+								"sink": {
+									"name": "CreatedAt",
+									"type": "DateTime",
+									"physicalType": "datetime2"
+								}
+							},
+							{
+								"source": {
+									"name": "CreatedBy",
+									"type": "String",
+									"physicalType": "nvarchar"
+								},
+								"sink": {
+									"name": "CreatedBy",
+									"type": "String",
+									"physicalType": "nvarchar"
+								}
+							},
+							{
+								"source": {
+									"name": "UpdatedAt",
+									"type": "DateTime",
+									"physicalType": "datetime2"
+								},
+								"sink": {
+									"name": "UpdatedAt",
+									"type": "DateTime",
+									"physicalType": "datetime2"
+								}
+							},
+							{
+								"source": {
+									"name": "UpdatedBy",
+									"type": "String",
+									"physicalType": "nvarchar"
+								},
+								"sink": {
+									"name": "UpdatedBy",
+									"type": "String",
+									"physicalType": "nvarchar"
+								}
+							},
+							{
+								"source": {
+									"name": "EtlDate",
+									"type": "String"
+								},
+								"sink": {
+									"name": "EtlDate",
+									"type": "DateTime",
+									"physicalType": "datetime"
+								}
+							}
+						],
+						"typeConversion": true,
+						"typeConversionSettings": {
+							"allowDataTruncation": true,
+							"treatBooleanAsNumber": false
+						}
+					}
+				},
+				"inputs": [
+					{
+						"referenceName": "Synapse_staging_waas_Withdrawal",
+						"type": "DatasetReference"
+					}
+				],
+				"outputs": [
+					{
+						"referenceName": "Synapse_ods_waas_Withdrawal",
+						"type": "DatasetReference"
+					}
+				]
+			},
+			{
+				"name": "staging_waas_Withdrawal",
+				"type": "Copy",
+				"dependsOn": [
+					{
+						"activity": "OldWaterMark",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					},
+					{
+						"activity": "NewWaterMark",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.01:30:00",
+					"retry": 2,
+					"retryIntervalInSeconds": 60,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "AzureSqlSource",
+						"sqlReaderQuery": {
+							"value": "SELECT \n[Id]\n      ,[NetworkId]\n      ,[NetworkFamilyId]\n      ,[CurrencyId]\n      ,[AssetId]\n      ,[AccountId]\n      ,[VaultId]\n      ,[WalletId]\n      ,[AddressId]\n      ,[CustomerRefId]\n      ,[Nonce]\n      ,[FromAddress]\n      ,[FromMemo]\n      ,[ToAddress]\n      ,[ToMemo]\n      ,[RemoteReference]\n      ,[ExternalId]\n      ,[Type]\n      ,[BlockNumber]\n      ,[BlockHash]\n      ,[TransactionHash]\n      ,[TransactionHex]\n      ,[SpentTransactionHash]\n      ,[SpentTransactionIndex]\n      ,[Status]\n      ,[ParentId]\n      ,[AmountAtomicValue]\n      ,[AmountDecimals]\n      ,[AmountValue]\n      ,[FeeAtomicValue]\n      ,[FeeDecimals]\n      ,[FeeValue]\n      ,[WithdrawalCreatedAt]\n      ,[CreatedAt]\n      ,[CreatedBy]\n      ,[UpdatedAt]\n      ,[UpdatedBy]\n    \nFROM [dbo].[Withdrawal]\nwhere ([UpdatedAt] <= '@{activity('NewWaterMark').output.firstRow.NewLoadingDate}' \n   and [UpdatedAt] > '@{activity('OldWaterMark').output.firstRow.LastLoadingDate}' )",
+							"type": "Expression"
+						},
+						"queryTimeout": "02:00:00",
+						"partitionOption": "None"
+					},
+					"sink": {
+						"type": "SqlDWSink",
+						"preCopyScript": "TRUNCATE table [staging_waas].[Withdrawal]",
+						"allowCopyCommand": true,
+						"disableMetricsCollection": false
+					},
+					"enableStaging": true,
+					"stagingSettings": {
+						"linkedServiceName": {
+							"referenceName": "AzureDataLakeStorage_Btcturk",
+							"type": "LinkedServiceReference"
+						},
+						"path": "polybase"
+					},
+					"translator": {
+						"type": "TabularTranslator",
+						"mappings": [
+							{
+								"source": {
+									"name": "Id",
+									"type": "String"
+								},
+								"sink": {
+									"name": "Id",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "NetworkId",
+									"type": "Int16"
+								},
+								"sink": {
+									"name": "NetworkId",
+									"type": "Int16"
+								}
+							},
+							{
+								"source": {
+									"name": "NetworkFamilyId",
+									"type": "Int16"
+								},
+								"sink": {
+									"name": "NetworkFamilyId",
+									"type": "Int16"
+								}
+							},
+							{
+								"source": {
+									"name": "CurrencyId",
+									"type": "Int16"
+								},
+								"sink": {
+									"name": "CurrencyId",
+									"type": "Int16"
+								}
+							},
+							{
+								"source": {
+									"name": "AssetId",
+									"type": "Int16"
+								},
+								"sink": {
+									"name": "AssetId",
+									"type": "Int16"
+								}
+							},
+							{
+								"source": {
+									"name": "AccountId",
+									"type": "String"
+								},
+								"sink": {
+									"name": "AccountId",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "VaultId",
+									"type": "Int64"
+								},
+								"sink": {
+									"name": "VaultId",
+									"type": "Int64"
+								}
+							},
+							{
+								"source": {
+									"name": "WalletId",
+									"type": "String"
+								},
+								"sink": {
+									"name": "WalletId",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "AddressId",
+									"type": "String"
+								},
+								"sink": {
+									"name": "AddressId",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "CustomerRefId",
+									"type": "String"
+								},
+								"sink": {
+									"name": "CustomerRefId",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "Nonce",
+									"type": "Int64"
+								},
+								"sink": {
+									"name": "Nonce",
+									"type": "Int64"
+								}
+							},
+							{
+								"source": {
+									"name": "FromAddress",
+									"type": "String"
+								},
+								"sink": {
+									"name": "FromAddress",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "FromMemo",
+									"type": "String"
+								},
+								"sink": {
+									"name": "FromMemo",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "ToAddress",
+									"type": "String"
+								},
+								"sink": {
+									"name": "ToAddress",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "ToMemo",
+									"type": "String"
+								},
+								"sink": {
+									"name": "ToMemo",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "RemoteReference",
+									"type": "String"
+								},
+								"sink": {
+									"name": "RemoteReference",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "ExternalId",
+									"type": "String"
+								},
+								"sink": {
+									"name": "ExternalId",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "Type",
+									"type": "String"
+								},
+								"sink": {
+									"name": "Type",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "BlockNumber",
+									"type": "Int64"
+								},
+								"sink": {
+									"name": "BlockNumber",
+									"type": "Int64"
+								}
+							},
+							{
+								"source": {
+									"name": "BlockHash",
+									"type": "String"
+								},
+								"sink": {
+									"name": "BlockHash",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "TransactionHash",
+									"type": "String"
+								},
+								"sink": {
+									"name": "TransactionHash",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "TransactionHex",
+									"type": "String"
+								},
+								"sink": {
+									"name": "TransactionHex",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "SpentTransactionHash",
+									"type": "String"
+								},
+								"sink": {
+									"name": "SpentTransactionHash",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "SpentTransactionIndex",
+									"type": "Int32"
+								},
+								"sink": {
+									"name": "SpentTransactionIndex",
+									"type": "Int32"
+								}
+							},
+							{
+								"source": {
+									"name": "Status",
+									"type": "String"
+								},
+								"sink": {
+									"name": "Status",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "ParentId",
+									"type": "String"
+								},
+								"sink": {
+									"name": "ParentId",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "AmountAtomicValue",
+									"type": "String"
+								},
+								"sink": {
+									"name": "AmountAtomicValue",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "AmountDecimals",
+									"type": "Int32"
+								},
+								"sink": {
+									"name": "AmountDecimals",
+									"type": "Int32"
+								}
+							},
+							{
+								"source": {
+									"name": "AmountValue",
+									"type": "Decimal"
+								},
+								"sink": {
+									"name": "AmountValue",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "FeeAtomicValue",
+									"type": "String"
+								},
+								"sink": {
+									"name": "FeeAtomicValue",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "FeeDecimals",
+									"type": "Int32"
+								},
+								"sink": {
+									"name": "FeeDecimals",
+									"type": "Int32"
+								}
+							},
+							{
+								"source": {
+									"name": "FeeValue",
+									"type": "Decimal"
+								},
+								"sink": {
+									"name": "FeeValue",
+									"type": "Decimal"
+								}
+							},
+							{
+								"source": {
+									"name": "WithdrawalCreatedAt",
+									"type": "DateTime"
+								},
+								"sink": {
+									"name": "WithdrawalCreatedAt",
+									"type": "DateTime"
+								}
+							},
+							{
+								"source": {
+									"name": "CreatedAt",
+									"type": "DateTime"
+								},
+								"sink": {
+									"name": "CreatedAt",
+									"type": "DateTime"
+								}
+							},
+							{
+								"source": {
+									"name": "CreatedBy",
+									"type": "String"
+								},
+								"sink": {
+									"name": "CreatedBy",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "UpdatedAt",
+									"type": "DateTime"
+								},
+								"sink": {
+									"name": "UpdatedAt",
+									"type": "DateTime"
+								}
+							},
+							{
+								"source": {
+									"name": "UpdatedBy",
+									"type": "String"
+								},
+								"sink": {
+									"name": "UpdatedBy",
+									"type": "String"
+								}
+							}
+						]
+					}
+				},
+				"inputs": [
+					{
+						"referenceName": "Kripto_SqlDb_Waas_Withdrawal",
+						"type": "DatasetReference"
+					}
+				],
+				"outputs": [
+					{
+						"referenceName": "Synapse_staging_waas_Withdrawal",
+						"type": "DatasetReference"
+					}
+				]
+			},
+			{
+				"name": "OldWaterMark",
+				"type": "Lookup",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.01:30:00",
+					"retry": 2,
+					"retryIntervalInSeconds": 60,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "SqlDWSource",
+						"sqlReaderQuery": "SELECT [SchemaName]\n      ,[TableName]\n      ,[LastLoadingDate]\n  FROM [dbo].[WaterMark]\n where TableName = 'Withdrawal' and SchemaName = 'ods_waas'",
+						"queryTimeout": "01:30:00",
+						"partitionOption": "None"
+					},
+					"dataset": {
+						"referenceName": "Synapse_WaterMarkTable",
+						"type": "DatasetReference"
+					}
+				}
+			},
+			{
+				"name": "NewWaterMark",
+				"type": "Lookup",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.01:30:00",
+					"retry": 2,
+					"retryIntervalInSeconds": 60,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "SqlDWSource",
+						"sqlReaderQuery": "select GETDATE() NewLoadingDate",
+						"queryTimeout": "01:30:00",
+						"partitionOption": "None"
+					},
+					"dataset": {
+						"referenceName": "Synapse_WaterMarkTable",
+						"type": "DatasetReference"
+					}
+				}
+			},
+			{
+				"name": "Update WaterMarkTable",
+				"type": "SqlServerStoredProcedure",
+				"dependsOn": [
+					{
+						"activity": "ods_waas_Withdrawal",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.01:30:00",
+					"retry": 2,
+					"retryIntervalInSeconds": 60,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"storedProcedureName": "[dbo].[spUpdateWatermarkv2]",
+					"storedProcedureParameters": {
+						"lastLoadingDate": {
+							"value": {
+								"value": "@{activity('NewWaterMark').output.firstRow.NewLoadingDate}",
+								"type": "Expression"
+							},
+							"type": "DateTime"
+						},
+						"tableName": {
+							"value": {
+								"value": "@{activity('OldWaterMark').output.firstRow.TableName}",
+								"type": "Expression"
+							},
+							"type": "String"
+						},
+						"schemaName": {
+							"value": {
+								"value": "@{activity('OldWaterMark').output.firstRow.SchemaName}",
+								"type": "Expression"
+							},
+							"type": "String"
+						}
+					}
+				},
+				"linkedServiceName": {
+					"referenceName": "Synapse",
+					"type": "LinkedServiceReference"
+				}
+			}
+		],
+		"folder": {
+			"name": "Kripto/IncrementalData"
+		},
+		"annotations": [],
+		"lastPublishTime": "2024-06-27T12:41:51Z"
+	},
+	"type": "Microsoft.Synapse/workspaces/pipelines"
+}

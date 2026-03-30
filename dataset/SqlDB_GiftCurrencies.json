@@ -1,0 +1,132 @@
+{
+	"name": "SqlDB_GiftCurrencies",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "SqlDB_GiftCurrencies",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "Kripto/Source/SqlDB"
+		},
+		"annotations": [],
+		"type": "AzureSqlTable",
+		"schema": [
+			{
+				"name": "Id",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "UserId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "CurrencyId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "Amount",
+				"type": "decimal",
+				"precision": 28,
+				"scale": 16
+			},
+			{
+				"name": "ExchangeCurrencyId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "ExchangeAmount",
+				"type": "decimal",
+				"precision": 28,
+				"scale": 16
+			},
+			{
+				"name": "Note",
+				"type": "ntext"
+			},
+			{
+				"name": "CancellationNote",
+				"type": "nvarchar"
+			},
+			{
+				"name": "Status",
+				"type": "nvarchar"
+			},
+			{
+				"name": "ExpiryDate",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "CreatedDate",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "CreatedBy",
+				"type": "nvarchar"
+			},
+			{
+				"name": "UpdatedBy",
+				"type": "nvarchar"
+			},
+			{
+				"name": "UpdatedDate",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "Code",
+				"type": "nvarchar"
+			},
+			{
+				"name": "RowVersion",
+				"type": "timestamp"
+			},
+			{
+				"name": "ActivatorUser",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "ActivationDate",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "CardType",
+				"type": "ntext"
+			},
+			{
+				"name": "CreatorIpAddress",
+				"type": "nvarchar"
+			},
+			{
+				"name": "ActivatorIpAddress",
+				"type": "nvarchar"
+			},
+			{
+				"name": "UserWalletBlockId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "ChannelId",
+				"type": "nvarchar"
+			},
+			{
+				"name": "BrokerId",
+				"type": "int",
+				"precision": 10
+			}
+		],
+		"typeProperties": {
+			"schema": "dbo",
+			"table": "GiftCurrencies"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

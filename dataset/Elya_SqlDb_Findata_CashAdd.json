@@ -1,0 +1,137 @@
+{
+	"name": "Elya_SqlDb_Findata_CashAdd",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Elya_SqlDb_Findata",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "SqlServerTable",
+		"schema": [
+			{
+				"name": "cashAddId",
+				"type": "decimal",
+				"precision": 20,
+				"scale": 0
+			},
+			{
+				"name": "iBranchId",
+				"type": "decimal",
+				"precision": 4,
+				"scale": 0
+			},
+			{
+				"name": "xDate",
+				"type": "smalldatetime",
+				"precision": 16,
+				"scale": 0
+			},
+			{
+				"name": "cashId",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "transactionId",
+				"type": "varchar"
+			},
+			{
+				"name": "transactionType",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "xactionDate",
+				"type": "datetime",
+				"precision": 23,
+				"scale": 3
+			},
+			{
+				"name": "realizedTime",
+				"type": "datetime",
+				"precision": 23,
+				"scale": 3
+			},
+			{
+				"name": "channelType",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "isManual",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "ip",
+				"type": "varchar"
+			},
+			{
+				"name": "isInHouseMoneyTransfer",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "savingType",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "transactionRecordType",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "description",
+				"type": "varchar"
+			},
+			{
+				"name": "bankReferenceId",
+				"type": "varchar"
+			},
+			{
+				"name": "bankTimeStamp",
+				"type": "varchar"
+			},
+			{
+				"name": "blockageId",
+				"type": "decimal",
+				"precision": 20,
+				"scale": 0
+			},
+			{
+				"name": "bankNo",
+				"type": "decimal",
+				"precision": 4,
+				"scale": 0
+			},
+			{
+				"name": "bankBranchNo",
+				"type": "decimal",
+				"precision": 8,
+				"scale": 0
+			},
+			{
+				"name": "bankName",
+				"type": "varchar"
+			},
+			{
+				"name": "recordName",
+				"type": "varchar"
+			},
+			{
+				"name": "accountNumber",
+				"type": "varchar"
+			},
+			{
+				"name": "iban",
+				"type": "varchar"
+			}
+		],
+		"typeProperties": {
+			"schema": "dbo",
+			"table": "CashAdd"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

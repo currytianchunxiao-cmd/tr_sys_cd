@@ -1,0 +1,40 @@
+{
+	"name": "Synapse_Hisse_ods_findata_CommGroupDef",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Synapse Hisse",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "AzureSqlDWTable",
+		"schema": [
+			{
+				"name": "id_no",
+				"type": "decimal",
+				"precision": 3,
+				"scale": 0
+			},
+			{
+				"name": "name",
+				"type": "varchar"
+			},
+			{
+				"name": "comm_rate",
+				"type": "decimal",
+				"precision": 17,
+				"scale": 8
+			},
+			{
+				"name": "EtlDate",
+				"type": "datetime",
+				"precision": 23,
+				"scale": 3
+			}
+		],
+		"typeProperties": {
+			"schema": "ods_findata",
+			"table": "CommGroupDef"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

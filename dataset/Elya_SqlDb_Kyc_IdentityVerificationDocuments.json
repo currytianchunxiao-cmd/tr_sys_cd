@@ -1,0 +1,53 @@
+{
+	"name": "Elya_SqlDb_Kyc_IdentityVerificationDocuments",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Elya_SqlDb_ElyaKyc",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "Hisse/Source/Elya SqlDb Kyc"
+		},
+		"annotations": [],
+		"type": "SqlServerTable",
+		"schema": [
+			{
+				"name": "Id",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "IdentityVerificationId",
+				"type": "varchar"
+			},
+			{
+				"name": "IdentityVerificationResultId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "ProviderDocumentReferenceId",
+				"type": "nvarchar"
+			},
+			{
+				"name": "Type",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "CreatedAt",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "CreatedBy",
+				"type": "nvarchar"
+			}
+		],
+		"typeProperties": {
+			"schema": "dbo",
+			"table": "IdentityVerificationDocuments"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

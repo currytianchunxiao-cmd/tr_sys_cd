@@ -1,0 +1,55 @@
+{
+	"name": "Kripto_AzureSqlDb_Fiat_BankAccounts",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Kripto_AzureSqlDb_Fiat",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "Kripto/Source/Kripto AzureSqlDb Fiat"
+		},
+		"annotations": [],
+		"type": "AzureSqlTable",
+		"schema": [
+			{
+				"name": "Id",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "BankName",
+				"type": "nvarchar"
+			},
+			{
+				"name": "Ours",
+				"type": "bit"
+			},
+			{
+				"name": "BrokerId",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "BankCode",
+				"type": "nvarchar"
+			},
+			{
+				"name": "IsDeleted",
+				"type": "bit"
+			},
+			{
+				"name": "IsBlocked",
+				"type": "bit"
+			},
+			{
+				"name": "Slug",
+				"type": "nvarchar"
+			}
+		],
+		"typeProperties": {
+			"schema": "dbo",
+			"table": "BankAccounts"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

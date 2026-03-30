@@ -1,0 +1,39 @@
+{
+	"name": "Synapse_ds_Customer_LifeTime_Value_Result_Live",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Synapse",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "AzureSqlDWTable",
+		"schema": [
+			{
+				"name": "UserId",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "LifeTimeValueRange",
+				"type": "varchar"
+			},
+			{
+				"name": "LifeTimeValueName",
+				"type": "varchar"
+			},
+			{
+				"name": "Prediction_Period",
+				"type": "varchar"
+			},
+			{
+				"name": "Training_Period",
+				"type": "varchar"
+			}
+		],
+		"typeProperties": {
+			"schema": "ds",
+			"table": "customerlifetimevalue_result"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

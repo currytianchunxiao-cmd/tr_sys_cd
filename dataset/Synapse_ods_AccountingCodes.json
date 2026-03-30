@@ -1,0 +1,51 @@
+{
+	"name": "Synapse_ods_AccountingCodes",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Synapse",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "Kripto/Target/Synapse_ods"
+		},
+		"annotations": [],
+		"type": "AzureSqlDWTable",
+		"schema": [
+			{
+				"name": "Id",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "CodeNumber",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "AccountingProvider",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "AccountingType",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "IsLocal",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "CurrencyId",
+				"type": "int",
+				"precision": 10
+			}
+		],
+		"typeProperties": {
+			"schema": "ods",
+			"table": "AccountingCodes"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

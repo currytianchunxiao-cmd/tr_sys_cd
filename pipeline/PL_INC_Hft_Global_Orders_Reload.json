@@ -1,0 +1,919 @@
+{
+	"name": "PL_INC_Hft_Global_Orders_Reload",
+	"properties": {
+		"activities": [
+			{
+				"name": "Get_HFTs",
+				"type": "Lookup",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.01:30:00",
+					"retry": 2,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "SqlServerSource",
+						"sqlReaderQuery": "Select lower([Code]) AS lower_code,\ncase when Code = 'Nocap' then 'Nocap_Global'\n     when Code = 'Tradeware' then 'Tradeware_Global' else [Code] end AS db_name,\n[Code] AS code \nFROM [identity].[Corporates] WHERE Code NOT IN ('BtcTurkKurumsal') and [IsDeleted] = 0\n\n\n",
+						"queryTimeout": "01:30:00",
+						"partitionOption": "None"
+					},
+					"dataset": {
+						"referenceName": "Kripto_Hft_SqlDb_Corporate_Corporates",
+						"type": "DatasetReference"
+					},
+					"firstRowOnly": false
+				}
+			},
+			{
+				"name": "ForEach",
+				"type": "ForEach",
+				"dependsOn": [
+					{
+						"activity": "staging_hft_global_Orders_truncate_script",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"userProperties": [],
+				"typeProperties": {
+					"items": {
+						"value": "@activity('Get_HFTs').output.value",
+						"type": "Expression"
+					},
+					"activities": [
+						{
+							"name": "If Condition1",
+							"type": "IfCondition",
+							"dependsOn": [
+								{
+									"activity": "Get_HFTs_CreatedAt",
+									"dependencyConditions": [
+										"Succeeded"
+									]
+								}
+							],
+							"userProperties": [],
+							"typeProperties": {
+								"expression": {
+									"value": "@equals(activity('OldWaterMark').output.firstRow.LastLoadingDay,activity('Get_HFTs_CreatedAt').output.firstRow.CreatedDate)",
+									"type": "Expression"
+								},
+								"ifFalseActivities": [
+									{
+										"name": "stg Orders",
+										"type": "Copy",
+										"dependsOn": [],
+										"policy": {
+											"timeout": "0.01:30:00",
+											"retry": 2,
+											"retryIntervalInSeconds": 60,
+											"secureOutput": false,
+											"secureInput": false
+										},
+										"userProperties": [],
+										"typeProperties": {
+											"source": {
+												"type": "SqlServerSource",
+												"sqlReaderQuery": {
+													"value": "SELECT  [Id]\n      ,[AccountId]\n      ,[BrokerPairId]\n      ,[FeePercentage]\n      ,[TaxPercentage]\n      ,[InitialAmount]\n      ,[CurrentAmount]\n      ,[MatchedAmount]\n      ,[Price]\n      ,[InitialTotal]\n      ,[CurrentTotal]\n      ,[MatchedTotal]\n      ,[Method]\n      ,[Type]\n      ,[Status]\n      ,[Version]\n      ,[ExternalOrderId]\n      ,[CreatedAt]\n      ,[CreatedBy]\n      ,[UpdatedAt]\n      ,[UpdatedBy]\n      ,[IsProcessed]\n      ,'@{item().db_name}' as [DbName]\n  FROM [dbo].[Orders]\n  where ([UpdatedAt] <= '@{activity('NewWaterMark').output.firstRow.NewLoadingDate}' \n   and [UpdatedAt] > '@{activity('OldWaterMark').output.firstRow.LastLoadingDate}' )\n",
+													"type": "Expression"
+												},
+												"queryTimeout": "01:30:00",
+												"partitionOption": "None"
+											},
+											"sink": {
+												"type": "SqlDWSink",
+												"allowPolyBase": true,
+												"polyBaseSettings": {
+													"rejectValue": 0,
+													"rejectType": "value",
+													"useTypeDefault": false
+												},
+												"disableMetricsCollection": false
+											},
+											"enableStaging": true,
+											"stagingSettings": {
+												"linkedServiceName": {
+													"referenceName": "AzureDataLakeStorage_Btcturk",
+													"type": "LinkedServiceReference"
+												},
+												"path": "polybase",
+												"enableCompression": true
+											},
+											"translator": {
+												"type": "TabularTranslator",
+												"mappings": [
+													{
+														"source": {
+															"name": "Id",
+															"type": "Int64"
+														},
+														"sink": {
+															"name": "Id",
+															"type": "Int64"
+														}
+													},
+													{
+														"source": {
+															"name": "AccountId",
+															"type": "String"
+														},
+														"sink": {
+															"name": "AccountId",
+															"type": "String"
+														}
+													},
+													{
+														"source": {
+															"name": "BrokerPairId",
+															"type": "String"
+														},
+														"sink": {
+															"name": "BrokerPairId",
+															"type": "String"
+														}
+													},
+													{
+														"source": {
+															"name": "FeePercentage",
+															"type": "Decimal"
+														},
+														"sink": {
+															"name": "FeePercentage",
+															"type": "Decimal"
+														}
+													},
+													{
+														"source": {
+															"name": "TaxPercentage",
+															"type": "Decimal"
+														},
+														"sink": {
+															"name": "TaxPercentage",
+															"type": "Decimal"
+														}
+													},
+													{
+														"source": {
+															"name": "InitialAmount",
+															"type": "Decimal"
+														},
+														"sink": {
+															"name": "InitialAmount",
+															"type": "Decimal"
+														}
+													},
+													{
+														"source": {
+															"name": "CurrentAmount",
+															"type": "Decimal"
+														},
+														"sink": {
+															"name": "CurrentAmount",
+															"type": "Decimal"
+														}
+													},
+													{
+														"source": {
+															"name": "MatchedAmount",
+															"type": "Decimal"
+														},
+														"sink": {
+															"name": "MatchedAmount",
+															"type": "Decimal"
+														}
+													},
+													{
+														"source": {
+															"name": "Price",
+															"type": "Decimal"
+														},
+														"sink": {
+															"name": "Price",
+															"type": "Decimal"
+														}
+													},
+													{
+														"source": {
+															"name": "InitialTotal",
+															"type": "Decimal"
+														},
+														"sink": {
+															"name": "InitialTotal",
+															"type": "Decimal"
+														}
+													},
+													{
+														"source": {
+															"name": "CurrentTotal",
+															"type": "Decimal"
+														},
+														"sink": {
+															"name": "CurrentTotal",
+															"type": "Decimal"
+														}
+													},
+													{
+														"source": {
+															"name": "MatchedTotal",
+															"type": "Decimal"
+														},
+														"sink": {
+															"name": "MatchedTotal",
+															"type": "Decimal"
+														}
+													},
+													{
+														"source": {
+															"name": "Method",
+															"type": "Int16"
+														},
+														"sink": {
+															"name": "Method",
+															"type": "Int32"
+														}
+													},
+													{
+														"source": {
+															"name": "Type",
+															"type": "Int16"
+														},
+														"sink": {
+															"name": "Type",
+															"type": "Int32"
+														}
+													},
+													{
+														"source": {
+															"name": "Status",
+															"type": "Int16"
+														},
+														"sink": {
+															"name": "Status",
+															"type": "Int32"
+														}
+													},
+													{
+														"source": {
+															"name": "Version",
+															"type": "Int32"
+														},
+														"sink": {
+															"name": "Version",
+															"type": "Int32"
+														}
+													},
+													{
+														"source": {
+															"name": "ExternalOrderId",
+															"type": "String"
+														},
+														"sink": {
+															"name": "ExternalOrderId",
+															"type": "String"
+														}
+													},
+													{
+														"source": {
+															"name": "CreatedAt",
+															"type": "DateTime"
+														},
+														"sink": {
+															"name": "CreatedAt",
+															"type": "DateTime"
+														}
+													},
+													{
+														"source": {
+															"name": "CreatedBy",
+															"type": "String"
+														},
+														"sink": {
+															"name": "CreatedBy",
+															"type": "String"
+														}
+													},
+													{
+														"source": {
+															"name": "UpdatedAt",
+															"type": "DateTime"
+														},
+														"sink": {
+															"name": "UpdatedAt",
+															"type": "DateTime"
+														}
+													},
+													{
+														"source": {
+															"name": "UpdatedBy",
+															"type": "String"
+														},
+														"sink": {
+															"name": "UpdatedBy",
+															"type": "String"
+														}
+													},
+													{
+														"source": {
+															"name": "IsProcessed",
+															"type": "Int32"
+														},
+														"sink": {
+															"name": "IsProcessed",
+															"type": "Int32"
+														}
+													},
+													{
+														"source": {
+															"name": "DbName",
+															"type": "String"
+														},
+														"sink": {
+															"name": "DbName",
+															"type": "String"
+														}
+													}
+												]
+											}
+										},
+										"inputs": [
+											{
+												"referenceName": "Kripto_Hft_SqlDb_HftTransaction_Orders",
+												"type": "DatasetReference",
+												"parameters": {
+													"ServerName": {
+														"value": "@item().lower_code",
+														"type": "Expression"
+													}
+												}
+											}
+										],
+										"outputs": [
+											{
+												"referenceName": "Synapse_staging_hft_global_Orders",
+												"type": "DatasetReference"
+											}
+										]
+									}
+								],
+								"ifTrueActivities": [
+									{
+										"name": "ods_hft_global_Orders_INI",
+										"type": "Copy",
+										"dependsOn": [],
+										"policy": {
+											"timeout": "0.01:30:00",
+											"retry": 2,
+											"retryIntervalInSeconds": 60,
+											"secureOutput": false,
+											"secureInput": false
+										},
+										"userProperties": [],
+										"typeProperties": {
+											"source": {
+												"type": "SqlServerSource",
+												"sqlReaderQuery": {
+													"value": "SELECT  [Id]\n      ,[AccountId]\n      ,[BrokerPairId]\n      ,[FeePercentage]\n      ,[TaxPercentage]\n      ,[InitialAmount]\n      ,[CurrentAmount]\n      ,[MatchedAmount]\n      ,[Price]\n      ,[InitialTotal]\n      ,[CurrentTotal]\n      ,[MatchedTotal]\n      ,[Method]\n      ,[Type]\n      ,[Status]\n      ,[Version]\n      ,[ExternalOrderId]\n      ,[CreatedAt]\n      ,[CreatedBy]\n      ,[UpdatedAt]\n      ,[UpdatedBy]\n      ,[IsProcessed]\n      ,'@{item().db_name}' as [DbName]\n      ,cast(dateadd(hour,3,getdate()) as datetime) as [EtlDate]\n  FROM [dbo].[Orders]",
+													"type": "Expression"
+												},
+												"queryTimeout": "01:30:00",
+												"partitionOption": "None"
+											},
+											"sink": {
+												"type": "SqlDWSink",
+												"preCopyScript": {
+													"value": "delete from ods_hft_global.Orders where DbName = '@{item().db_name}'; ",
+													"type": "Expression"
+												},
+												"allowPolyBase": true,
+												"polyBaseSettings": {
+													"rejectValue": 0,
+													"rejectType": "value",
+													"useTypeDefault": false
+												},
+												"disableMetricsCollection": false
+											},
+											"enableStaging": true,
+											"stagingSettings": {
+												"linkedServiceName": {
+													"referenceName": "AzureDataLakeStorage_Btcturk",
+													"type": "LinkedServiceReference"
+												},
+												"path": "polybase",
+												"enableCompression": true
+											},
+											"translator": {
+												"type": "TabularTranslator",
+												"mappings": [
+													{
+														"source": {
+															"name": "Id",
+															"type": "Int64"
+														},
+														"sink": {
+															"name": "Id",
+															"type": "Int64"
+														}
+													},
+													{
+														"source": {
+															"name": "AccountId",
+															"type": "String"
+														},
+														"sink": {
+															"name": "AccountId",
+															"type": "String"
+														}
+													},
+													{
+														"source": {
+															"name": "BrokerPairId",
+															"type": "String"
+														},
+														"sink": {
+															"name": "BrokerPairId",
+															"type": "String"
+														}
+													},
+													{
+														"source": {
+															"name": "FeePercentage",
+															"type": "Decimal"
+														},
+														"sink": {
+															"name": "FeePercentage",
+															"type": "Decimal"
+														}
+													},
+													{
+														"source": {
+															"name": "TaxPercentage",
+															"type": "Decimal"
+														},
+														"sink": {
+															"name": "TaxPercentage",
+															"type": "Decimal"
+														}
+													},
+													{
+														"source": {
+															"name": "InitialAmount",
+															"type": "Decimal"
+														},
+														"sink": {
+															"name": "InitialAmount",
+															"type": "Decimal"
+														}
+													},
+													{
+														"source": {
+															"name": "CurrentAmount",
+															"type": "Decimal"
+														},
+														"sink": {
+															"name": "CurrentAmount",
+															"type": "Decimal"
+														}
+													},
+													{
+														"source": {
+															"name": "MatchedAmount",
+															"type": "Decimal"
+														},
+														"sink": {
+															"name": "MatchedAmount",
+															"type": "Decimal"
+														}
+													},
+													{
+														"source": {
+															"name": "Price",
+															"type": "Decimal"
+														},
+														"sink": {
+															"name": "Price",
+															"type": "Decimal"
+														}
+													},
+													{
+														"source": {
+															"name": "InitialTotal",
+															"type": "Decimal"
+														},
+														"sink": {
+															"name": "InitialTotal",
+															"type": "Decimal"
+														}
+													},
+													{
+														"source": {
+															"name": "CurrentTotal",
+															"type": "Decimal"
+														},
+														"sink": {
+															"name": "CurrentTotal",
+															"type": "Decimal"
+														}
+													},
+													{
+														"source": {
+															"name": "MatchedTotal",
+															"type": "Decimal"
+														},
+														"sink": {
+															"name": "MatchedTotal",
+															"type": "Decimal"
+														}
+													},
+													{
+														"source": {
+															"name": "Method",
+															"type": "Int16"
+														},
+														"sink": {
+															"name": "Method",
+															"type": "Int32"
+														}
+													},
+													{
+														"source": {
+															"name": "Type",
+															"type": "Int16"
+														},
+														"sink": {
+															"name": "Type",
+															"type": "Int32"
+														}
+													},
+													{
+														"source": {
+															"name": "Status",
+															"type": "Int16"
+														},
+														"sink": {
+															"name": "Status",
+															"type": "Int32"
+														}
+													},
+													{
+														"source": {
+															"name": "Version",
+															"type": "Int32"
+														},
+														"sink": {
+															"name": "Version",
+															"type": "Int32"
+														}
+													},
+													{
+														"source": {
+															"name": "ExternalOrderId",
+															"type": "String"
+														},
+														"sink": {
+															"name": "ExternalOrderId",
+															"type": "String"
+														}
+													},
+													{
+														"source": {
+															"name": "CreatedAt",
+															"type": "DateTime"
+														},
+														"sink": {
+															"name": "CreatedAt",
+															"type": "DateTime"
+														}
+													},
+													{
+														"source": {
+															"name": "CreatedBy",
+															"type": "String"
+														},
+														"sink": {
+															"name": "CreatedBy",
+															"type": "String"
+														}
+													},
+													{
+														"source": {
+															"name": "UpdatedAt",
+															"type": "DateTime"
+														},
+														"sink": {
+															"name": "UpdatedAt",
+															"type": "DateTime"
+														}
+													},
+													{
+														"source": {
+															"name": "UpdatedBy",
+															"type": "String"
+														},
+														"sink": {
+															"name": "UpdatedBy",
+															"type": "String"
+														}
+													},
+													{
+														"source": {
+															"name": "IsProcessed",
+															"type": "Int32"
+														},
+														"sink": {
+															"name": "IsProcessed",
+															"type": "Int32"
+														}
+													},
+													{
+														"source": {
+															"name": "DbName",
+															"type": "String"
+														},
+														"sink": {
+															"name": "DbName",
+															"type": "String"
+														}
+													},
+													{
+														"source": {
+															"name": "EtlDate",
+															"type": "DateTime"
+														},
+														"sink": {
+															"name": "EtlDate",
+															"type": "DateTime"
+														}
+													}
+												]
+											}
+										},
+										"inputs": [
+											{
+												"referenceName": "Kripto_Hft_SqlDb_HftTransaction_Orders",
+												"type": "DatasetReference",
+												"parameters": {
+													"ServerName": {
+														"value": "@item().lower_code",
+														"type": "Expression"
+													}
+												}
+											}
+										],
+										"outputs": [
+											{
+												"referenceName": "Synapse_ods_hft_global_Orders",
+												"type": "DatasetReference"
+											}
+										]
+									}
+								]
+							}
+						},
+						{
+							"name": "Get_HFTs_CreatedAt",
+							"type": "Lookup",
+							"dependsOn": [],
+							"policy": {
+								"timeout": "0.01:30:00",
+								"retry": 2,
+								"retryIntervalInSeconds": 30,
+								"secureOutput": false,
+								"secureInput": false
+							},
+							"userProperties": [],
+							"typeProperties": {
+								"source": {
+									"type": "SqlServerSource",
+									"sqlReaderQuery": {
+										"value": "Select CAST([CreatedAt] AS DATE) AS CreatedDate FROM [identity].[Corporates] WHERE Code = '@{item().code}';",
+										"type": "Expression"
+									},
+									"queryTimeout": "01:30:00",
+									"partitionOption": "None"
+								},
+								"dataset": {
+									"referenceName": "Kripto_Hft_SqlDb_Corporate_Corporates",
+									"type": "DatasetReference"
+								},
+								"firstRowOnly": true
+							}
+						}
+					]
+				}
+			},
+			{
+				"name": "staging_hft_global_Orders_truncate_script",
+				"type": "Script",
+				"dependsOn": [
+					{
+						"activity": "Get_HFTs",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					},
+					{
+						"activity": "OldWaterMark",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					},
+					{
+						"activity": "NewWaterMark",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.01:30:00",
+					"retry": 2,
+					"retryIntervalInSeconds": 60,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"linkedServiceName": {
+					"referenceName": "Synapse",
+					"type": "LinkedServiceReference"
+				},
+				"typeProperties": {
+					"scripts": [
+						{
+							"type": "Query",
+							"text": {
+								"value": "truncate table [staging_hft_global].[Orders];",
+								"type": "Expression"
+							}
+						}
+					],
+					"scriptBlockExecutionTimeout": "02:00:00"
+				}
+			},
+			{
+				"name": "OldWaterMark",
+				"type": "Lookup",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.01:30:00",
+					"retry": 2,
+					"retryIntervalInSeconds": 60,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "SqlDWSource",
+						"sqlReaderQuery": "SELECT [SchemaName]\n      ,[TableName]\n      ,[LastLoadingDate]\n      ,CAST(LastLoadingDate AS DATE) AS LastLoadingDay\n  FROM [dbo].[WaterMark]\n where TableName = 'Orders_Reload' and SchemaName = 'ods_hft_global'",
+						"queryTimeout": "01:30:00",
+						"partitionOption": "None"
+					},
+					"dataset": {
+						"referenceName": "Synapse_WaterMarkTable",
+						"type": "DatasetReference"
+					}
+				}
+			},
+			{
+				"name": "Update WaterMarkTable",
+				"type": "SqlServerStoredProcedure",
+				"dependsOn": [
+					{
+						"activity": "ods_hft_global_Orders_INC_Script",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.01:30:00",
+					"retry": 2,
+					"retryIntervalInSeconds": 60,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"storedProcedureName": "[dbo].[spUpdateWatermarkv2]",
+					"storedProcedureParameters": {
+						"lastLoadingDate": {
+							"value": {
+								"value": "@{activity('NewWaterMark').output.firstRow.NewLoadingDate}",
+								"type": "Expression"
+							},
+							"type": "DateTime"
+						},
+						"tableName": {
+							"value": {
+								"value": "@{activity('OldWaterMark').output.firstRow.TableName}",
+								"type": "Expression"
+							},
+							"type": "String"
+						},
+						"schemaName": {
+							"value": {
+								"value": "@{activity('OldWaterMark').output.firstRow.SchemaName}",
+								"type": "Expression"
+							},
+							"type": "String"
+						}
+					}
+				},
+				"linkedServiceName": {
+					"referenceName": "Synapse",
+					"type": "LinkedServiceReference"
+				}
+			},
+			{
+				"name": "ods_hft_global_Orders_INC_Script",
+				"type": "Script",
+				"dependsOn": [
+					{
+						"activity": "ForEach",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.01:30:00",
+					"retry": 2,
+					"retryIntervalInSeconds": 60,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"linkedServiceName": {
+					"referenceName": "Synapse",
+					"type": "LinkedServiceReference"
+				},
+				"typeProperties": {
+					"scripts": [
+						{
+							"type": "Query",
+							"text": {
+								"value": "DELETE FROM [ods_hft_global].[Orders] \nFROM\n   [ods_hft_global].[Orders] o\n   INNER JOIN [staging_hft_global].[Orders] s\n      ON o.[Id] = s.[Id]\n      and o.[DbName] = s.[DbName];\n\nINSERT INTO [ods_hft_global].[Orders]\nSELECT  [Id]\n      ,[AccountId]\n      ,[BrokerPairId]\n      ,[FeePercentage]\n      ,[TaxPercentage]\n      ,[InitialAmount]\n      ,[CurrentAmount]\n      ,[MatchedAmount]\n      ,[Price]\n      ,[InitialTotal]\n      ,[CurrentTotal]\n      ,[MatchedTotal]\n      ,[Method]\n      ,[Type]\n      ,[Status]\n      ,[Version]\n      ,[ExternalOrderId]\n      ,[CreatedAt]\n      ,[CreatedBy]\n      ,[UpdatedAt]\n      ,[UpdatedBy]\n      ,[IsProcessed]\n      ,[DbName]\n      ,cast(dateadd(hour,3,getdate()) as datetime) as [EtlDate]\n  FROM [staging_hft_global].[Orders];",
+								"type": "Expression"
+							}
+						}
+					],
+					"scriptBlockExecutionTimeout": "02:00:00"
+				}
+			},
+			{
+				"name": "NewWaterMark",
+				"type": "Lookup",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.01:30:00",
+					"retry": 2,
+					"retryIntervalInSeconds": 60,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "SqlDWSource",
+						"sqlReaderQuery": {
+							"value": "--select GETDATE() NewLoadingDate\nselect cast('2025-02-06 00:00:00.000' as datetime) as NewLoadingDate",
+							"type": "Expression"
+						},
+						"queryTimeout": "01:30:00",
+						"partitionOption": "None"
+					},
+					"dataset": {
+						"referenceName": "Synapse_WaterMarkTable",
+						"type": "DatasetReference"
+					}
+				}
+			}
+		],
+		"variables": {
+			"xxxx": {
+				"type": "String"
+			},
+			"TableName": {
+				"type": "String"
+			},
+			"var_btcturk_json": {
+				"type": "String"
+			},
+			"var_date": {
+				"type": "String"
+			}
+		},
+		"folder": {
+			"name": "Kripto/Hft Global/Incremental Reload"
+		},
+		"annotations": [],
+		"lastPublishTime": "2024-07-24T14:48:12Z"
+	},
+	"type": "Microsoft.Synapse/workspaces/pipelines"
+}

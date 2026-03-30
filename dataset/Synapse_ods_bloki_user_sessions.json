@@ -1,0 +1,85 @@
+{
+	"name": "Synapse_ods_bloki_user_sessions",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Synapse",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "AzureSqlDWTable",
+		"schema": [
+			{
+				"name": "id",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "user_id",
+				"type": "nvarchar"
+			},
+			{
+				"name": "channel_id",
+				"type": "nvarchar"
+			},
+			{
+				"name": "connect_time",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "disconnect_time",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "ip_address",
+				"type": "nvarchar"
+			},
+			{
+				"name": "user_agent",
+				"type": "nvarchar"
+			},
+			{
+				"name": "server_instance",
+				"type": "nvarchar"
+			},
+			{
+				"name": "status",
+				"type": "nvarchar"
+			},
+			{
+				"name": "disconnect_reason",
+				"type": "nvarchar"
+			},
+			{
+				"name": "duration_seconds",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "connection_metadata",
+				"type": "nvarchar"
+			},
+			{
+				"name": "created_at",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "updated_at",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "EtlDate",
+				"type": "datetime",
+				"precision": 23,
+				"scale": 3
+			}
+		],
+		"typeProperties": {
+			"schema": "ods_bloki",
+			"table": "user_sessions"
+		}
+	}
+}

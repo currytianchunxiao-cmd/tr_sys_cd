@@ -1,0 +1,37 @@
+{
+	"name": "Kripto_Hft_SqlDb_Corporate_UserLogins",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Kripto_Hft_SqlDb_Corporate",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "Kripto/Source/Kripto Hft SqlDb Corporate"
+		},
+		"annotations": [],
+		"type": "SqlServerTable",
+		"schema": [
+			{
+				"name": "LoginProvider",
+				"type": "nvarchar"
+			},
+			{
+				"name": "ProviderKey",
+				"type": "nvarchar"
+			},
+			{
+				"name": "ProviderDisplayName",
+				"type": "nvarchar"
+			},
+			{
+				"name": "UserId",
+				"type": "nvarchar"
+			}
+		],
+		"typeProperties": {
+			"schema": "identity",
+			"table": "UserLogins"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

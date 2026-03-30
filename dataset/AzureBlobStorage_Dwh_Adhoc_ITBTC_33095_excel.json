@@ -1,0 +1,115 @@
+{
+	"name": "AzureBlobStorage_Dwh_Adhoc_ITBTC_33095_excel",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "AzureBlobStorage",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "Excel",
+		"typeProperties": {
+			"sheetName": "Sheet1",
+			"location": {
+				"type": "AzureBlobStorageLocation",
+				"fileName": "hesap_haretleri_up.xlsx",
+				"folderPath": "DataScience/DWH/Adhocs",
+				"container": "btcturkfsproddwh"
+			},
+			"firstRowAsHeader": true
+		},
+		"schema": [
+			{
+				"name": "ID",
+				"type": "String"
+			},
+			{
+				"name": "Email",
+				"type": "String"
+			},
+			{
+				"name": "TrDate",
+				"type": "String"
+			},
+			{
+				"name": "ModifiedDate",
+				"type": "String"
+			},
+			{
+				"name": "Aksiyon",
+				"type": "String"
+			},
+			{
+				"name": "İşlem Tipi",
+				"type": "String"
+			},
+			{
+				"name": "Fiyat",
+				"type": "String"
+			},
+			{
+				"name": "Miktar",
+				"type": "String"
+			},
+			{
+				"name": "USDT",
+				"type": "String"
+			},
+			{
+				"name": "Komisyon",
+				"type": "String"
+			},
+			{
+				"name": "KDV",
+				"type": "String"
+			},
+			{
+				"name": "Sembol",
+				"type": "String"
+			},
+			{
+				"name": "Kalan Bakiye",
+				"type": "String"
+			},
+			{
+				"name": "Banka",
+				"type": "String"
+			},
+			{
+				"name": "Iban",
+				"type": "String"
+			},
+			{
+				"name": "İşlem Referans Kodu",
+				"type": "String"
+			},
+			{
+				"name": "İşlem Kanalı",
+				"type": "String"
+			},
+			{
+				"name": "Address",
+				"type": "String"
+			},
+			{
+				"name": "From Address",
+				"type": "String"
+			},
+			{
+				"name": "Tag",
+				"type": "String"
+			},
+			{
+				"name": "TxHash",
+				"type": "String"
+			},
+			{
+				"name": "denominator",
+				"type": "String"
+			},
+			{
+				"name": "base",
+				"type": "String"
+			}
+		]
+	}
+}

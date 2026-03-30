@@ -1,0 +1,47 @@
+{
+	"name": "SourceDataset_gtw",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "AzureBlobStorage",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "Excel",
+		"typeProperties": {
+			"sheetName": "CryptoWithdrawalReport",
+			"location": {
+				"type": "AzureBlobStorageLocation",
+				"fileName": "ITBTC-34699.xlsx",
+				"folderPath": "DataScience/DWH/Adhocs",
+				"container": "btcturkfsproddwh"
+			},
+			"firstRowAsHeader": true
+		},
+		"schema": [
+			{
+				"name": "UserId",
+				"type": "String"
+			},
+			{
+				"name": "Address",
+				"type": "String"
+			},
+			{
+				"name": "Memo",
+				"type": "String"
+			},
+			{
+				"name": "TransactionHash",
+				"type": "String"
+			},
+			{
+				"name": "Kullanıcı Mesleği",
+				"type": "String"
+			},
+			{
+				"name": "İşlem Açıklaması",
+				"type": "String"
+			}
+		]
+	}
+}

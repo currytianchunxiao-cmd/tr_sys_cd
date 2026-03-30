@@ -1,0 +1,60 @@
+{
+	"name": "Synapse_ods_bloki_user_states",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Synapse",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "AzureSqlDWTable",
+		"schema": [
+			{
+				"name": "id",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "user_id",
+				"type": "nvarchar"
+			},
+			{
+				"name": "assistant_state",
+				"type": "nvarchar"
+			},
+			{
+				"name": "state_version",
+				"type": "nvarchar"
+			},
+			{
+				"name": "data_size_bytes",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "expires_at",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "created_at",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "updated_at",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "EtlDate",
+				"type": "datetime",
+				"precision": 23,
+				"scale": 3
+			}
+		],
+		"typeProperties": {
+			"schema": "ods_bloki",
+			"table": "user_states"
+		}
+	}
+}

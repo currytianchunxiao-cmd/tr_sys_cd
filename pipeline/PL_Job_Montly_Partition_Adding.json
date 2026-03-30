@@ -1,0 +1,37 @@
+{
+	"name": "PL_Job_Montly_Partition_Adding",
+	"properties": {
+		"activities": [
+			{
+				"name": "Kripto",
+				"type": "Script",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.00:10:00",
+					"retry": 2,
+					"retryIntervalInSeconds": 60,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"linkedServiceName": {
+					"referenceName": "Synapse",
+					"type": "LinkedServiceReference"
+				},
+				"typeProperties": {
+					"scripts": [
+						{
+							"type": "Query",
+							"text": "DECLARE @Today DATE = GETDATE(); -- Get today's date\nDECLARE @StartOfCurrentMonth DATE = DATEFROMPARTS(YEAR(@Today), MONTH(@Today), 1); -- Start of the current month\nDECLARE @SecondMonth DATE = DATEADD(MONTH, 2, @StartOfCurrentMonth); -- Start of the month after next\nDECLARE @SQL NVARCHAR(MAX);\n\n-- Generate and execute SPLIT RANGE for the second month\nSET @SQL = N'ALTER TABLE [pnl].[KriptoPnL] SPLIT RANGE (''' + CONVERT(VARCHAR(10), @SecondMonth, 120) + ''');';\nPRINT @SQL; -- Print the SQL statement for debugging\nEXEC sp_executesql @SQL; \n\nSET @SQL = N'ALTER TABLE [pnl].[Daily_Balances_Aggregated] SPLIT RANGE (''' + CONVERT(VARCHAR(10), @SecondMonth, 120) + ''');';\nPRINT @SQL; -- Print the SQL statement for debugging\nEXEC sp_executesql @SQL; "
+						}
+					],
+					"scriptBlockExecutionTimeout": "02:00:00"
+				}
+			}
+		],
+		"folder": {
+			"name": "Kripto"
+		},
+		"annotations": []
+	}
+}

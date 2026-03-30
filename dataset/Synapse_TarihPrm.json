@@ -1,0 +1,25 @@
+{
+	"name": "Synapse_TarihPrm",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Synapse",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "Kripto/Target/Synapse_dbo"
+		},
+		"annotations": [],
+		"type": "AzureSqlDWTable",
+		"schema": [
+			{
+				"name": "Tarih",
+				"type": "date"
+			}
+		],
+		"typeProperties": {
+			"schema": "dbo",
+			"table": "Tarih"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

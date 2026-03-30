@@ -1,0 +1,29 @@
+{
+	"name": "Synapse_Bithero_staging_CoingeckoCurrencyPrices",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Synapse BitHero",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "BitHero/Target/Synapse_Bithero_staging"
+		},
+		"annotations": [],
+		"type": "AzureSqlDWTable",
+		"schema": [
+			{
+				"name": "Date",
+				"type": "varchar"
+			},
+			{
+				"name": "JsonFormat",
+				"type": "varchar"
+			}
+		],
+		"typeProperties": {
+			"schema": "staging",
+			"table": "CoingeckoCurrencyPrices"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

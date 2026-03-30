@@ -1,0 +1,39 @@
+{
+	"name": "Synapse_ds_Churn_Prediction_Result_Live",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Synapse",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "Kripto/Target/Synapse_data_science"
+		},
+		"annotations": [],
+		"type": "AzureSqlDWTable",
+		"schema": [
+			{
+				"name": "UserId",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "Prediction",
+				"type": "float",
+				"precision": 15
+			},
+			{
+				"name": "Prediction_Period",
+				"type": "varchar"
+			},
+			{
+				"name": "Training_Period",
+				"type": "varchar"
+			}
+		],
+		"typeProperties": {
+			"schema": "ds",
+			"table": "churn_prediction_result"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

@@ -1,0 +1,46 @@
+{
+	"name": "SourceDataset_qis",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "AzureBlobStorage",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "Excel",
+		"typeProperties": {
+			"sheetName": "TRX",
+			"location": {
+				"type": "AzureBlobStorageLocation",
+				"fileName": "ETH From Address.xlsx",
+				"container": "btcturkfsproddwh"
+			},
+			"firstRowAsHeader": true
+		},
+		"schema": [
+			{
+				"name": "From",
+				"type": "String"
+			},
+			{
+				"name": "To",
+				"type": "String"
+			},
+			{
+				"name": "DecimalValue",
+				"type": "String"
+			},
+			{
+				"name": "CreatedAt",
+				"type": "String"
+			},
+			{
+				"name": "CurrencyId",
+				"type": "String"
+			},
+			{
+				"name": "Type",
+				"type": "String"
+			}
+		]
+	}
+}

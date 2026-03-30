@@ -1,0 +1,183 @@
+{
+	"name": "PL_INI_Hisse_Findata_voucher_detail",
+	"properties": {
+		"activities": [
+			{
+				"name": "ods_findata_voucher_archiv",
+				"type": "Copy",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.01:30:00",
+					"retry": 2,
+					"retryIntervalInSeconds": 60,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "SqlServerSource",
+						"additionalColumns": [
+							{
+								"name": "EtlDate",
+								"value": {
+									"value": "@addhours(utcnow(),3)",
+									"type": "Expression"
+								}
+							}
+						],
+						"queryTimeout": "01:30:00",
+						"partitionOption": "None"
+					},
+					"sink": {
+						"type": "SqlDWSink",
+						"preCopyScript": "TRUNCATE table [ods_findata].[voucher_detail];",
+						"allowCopyCommand": true,
+						"disableMetricsCollection": false
+					},
+					"enableStaging": true,
+					"stagingSettings": {
+						"linkedServiceName": {
+							"referenceName": "AzureDataLakeStorage_Btcturk",
+							"type": "LinkedServiceReference"
+						},
+						"path": "polybase"
+					},
+					"translator": {
+						"type": "TabularTranslator",
+						"mappings": [
+							{
+								"source": {
+									"name": "seq_no",
+									"type": "Decimal"
+								},
+								"sink": {
+									"name": "seq_no",
+									"type": "Decimal"
+								}
+							},
+							{
+								"source": {
+									"name": "v_date",
+									"type": "DateTime"
+								},
+								"sink": {
+									"name": "v_date",
+									"type": "DateTime"
+								}
+							},
+							{
+								"source": {
+									"name": "v_id",
+									"type": "Decimal"
+								},
+								"sink": {
+									"name": "v_id",
+									"type": "Decimal"
+								}
+							},
+							{
+								"source": {
+									"name": "version",
+									"type": "Byte"
+								},
+								"sink": {
+									"name": "version",
+									"type": "Int32"
+								}
+							},
+							{
+								"source": {
+									"name": "route",
+									"type": "Boolean"
+								},
+								"sink": {
+									"name": "route",
+									"type": "Boolean"
+								}
+							},
+							{
+								"source": {
+									"name": "amount",
+									"type": "Decimal"
+								},
+								"sink": {
+									"name": "amount",
+									"type": "Decimal"
+								}
+							},
+							{
+								"source": {
+									"name": "description",
+									"type": "String"
+								},
+								"sink": {
+									"name": "description",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "acc_id",
+									"type": "Int16"
+								},
+								"sink": {
+									"name": "acc_id",
+									"type": "Int32"
+								}
+							},
+							{
+								"source": {
+									"name": "acc_no",
+									"type": "String"
+								},
+								"sink": {
+									"name": "acc_no",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "branch_id",
+									"type": "Decimal"
+								},
+								"sink": {
+									"name": "branch_id",
+									"type": "Int32"
+								}
+							},
+							{
+								"source": {
+									"name": "EtlDate",
+									"type": "String"
+								},
+								"sink": {
+									"name": "EtlDate",
+									"type": "DateTime"
+								}
+							}
+						]
+					}
+				},
+				"inputs": [
+					{
+						"referenceName": "Elya_SqlDb_Findata_voucher_detail",
+						"type": "DatasetReference"
+					}
+				],
+				"outputs": [
+					{
+						"referenceName": "Synapse_Hisse_ods_findata_voucher_detail",
+						"type": "DatasetReference"
+					}
+				]
+			}
+		],
+		"folder": {
+			"name": "template_PL"
+		},
+		"annotations": [],
+		"lastPublishTime": "2024-06-27T12:41:51Z"
+	},
+	"type": "Microsoft.Synapse/workspaces/pipelines"
+}

@@ -1,0 +1,31 @@
+{
+	"name": "spPnLHisse_dogu_v6_loop",
+	"properties": {
+		"activities": [
+			{
+				"name": "spPnLHisse_dogu_v6_loop",
+				"type": "SqlServerStoredProcedure",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.12:30:00",
+					"retry": 2,
+					"retryIntervalInSeconds": 60,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"storedProcedureName": "[pnl].[spPnLHisse_dogu_v6_loop]"
+				},
+				"linkedServiceName": {
+					"referenceName": "Synapse Hisse",
+					"type": "LinkedServiceReference"
+				}
+			}
+		],
+		"folder": {
+			"name": "Test"
+		},
+		"annotations": []
+	}
+}

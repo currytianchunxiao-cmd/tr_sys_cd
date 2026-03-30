@@ -1,0 +1,106 @@
+{
+	"name": "crypto_wallet_service_live_AlgorandTransactions",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "jirxpaehk9_CryptoWalletServiceLive",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "SqlServerTable",
+		"schema": [
+			{
+				"name": "Id",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "TransactionHash",
+				"type": "nvarchar"
+			},
+			{
+				"name": "BlockNumber",
+				"type": "decimal",
+				"precision": 20,
+				"scale": 0
+			},
+			{
+				"name": "BlockHash",
+				"type": "nvarchar"
+			},
+			{
+				"name": "Confirmations",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "Type",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "CreatedDate",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "UpdatedDate",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "IsDeleted",
+				"type": "bit"
+			},
+			{
+				"name": "AssetId",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "From",
+				"type": "nvarchar"
+			},
+			{
+				"name": "To",
+				"type": "nvarchar"
+			},
+			{
+				"name": "Amount",
+				"type": "decimal",
+				"precision": 30,
+				"scale": 4
+			},
+			{
+				"name": "Symbol",
+				"type": "nvarchar"
+			},
+			{
+				"name": "Memo",
+				"type": "nvarchar"
+			},
+			{
+				"name": "Sequence",
+				"type": "decimal",
+				"precision": 20,
+				"scale": 0
+			},
+			{
+				"name": "Finalized",
+				"type": "bit"
+			},
+			{
+				"name": "NotificationDone",
+				"type": "bit"
+			},
+			{
+				"name": "ActionIndex",
+				"type": "int",
+				"precision": 10
+			}
+		],
+		"typeProperties": {
+			"schema": "dbo",
+			"table": "EosTransactions"
+		}
+	}
+}

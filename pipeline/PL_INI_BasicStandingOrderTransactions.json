@@ -1,0 +1,347 @@
+{
+    "name": "PL_INI_BasicStandingOrderTransactions",
+    "properties": {
+        "activities": [
+            {
+                "name": "Staging BasicStandingOrderTransactions",
+                "type": "Copy",
+                "dependsOn": [],
+                "policy": {
+                    "timeout": "0.01:30:00",
+                    "retry": 2,
+                    "retryIntervalInSeconds": 30,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "source": {
+                        "type": "MongoDbAtlasSource",
+                        "batchSize": 100
+                    },
+                    "sink": {
+                        "type": "SqlDWSink",
+                        "preCopyScript": "truncate table [staging].[BasicStandingOrderTransactions];",
+                        "allowCopyCommand": true,
+                        "disableMetricsCollection": false
+                    },
+                    "enableStaging": true,
+                    "stagingSettings": {
+                        "linkedServiceName": {
+                            "referenceName": "AzureDataLakeStorage_Btcturk",
+                            "type": "LinkedServiceReference"
+                        },
+                        "path": "polybase"
+                    },
+                    "translator": {
+                        "type": "TabularTranslator",
+                        "mappings": [
+                            {
+                                "source": {
+                                    "path": "$['_id']['$oid']"
+                                },
+                                "sink": {
+                                    "name": "Id",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "path": "$['basicStandingOrderId']"
+                                },
+                                "sink": {
+                                    "name": "BasicStandingOrderId",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "path": "$['basicOrderTransactionId']"
+                                },
+                                "sink": {
+                                    "name": "BasicOrderTransactionId",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "path": "$['status']"
+                                },
+                                "sink": {
+                                    "name": "Status",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "path": "$['denominatorAmount']['$numberDecimal']"
+                                },
+                                "sink": {
+                                    "name": "DenominatorAmount",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "path": "$['numeratorAmount']['$numberDecimal']"
+                                },
+                                "sink": {
+                                    "name": "NumeratorAmount",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "path": "$['price']['$numberDecimal']"
+                                },
+                                "sink": {
+                                    "name": "Price",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "path": "$['createdDate']['$date']"
+                                },
+                                "sink": {
+                                    "name": "CreatedDate",
+                                    "type": "Int64"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "path": "$['createdBy']"
+                                },
+                                "sink": {
+                                    "name": "CreatedBy",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "path": "$['userId']"
+                                },
+                                "sink": {
+                                    "name": "UserId",
+                                    "type": "Int64"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "path": "$['frequencyType']"
+                                },
+                                "sink": {
+                                    "name": "FrequencyType",
+                                    "type": "String"
+                                }
+                            }
+                        ],
+                        "collectionReference": ""
+                    }
+                },
+                "inputs": [
+                    {
+                        "referenceName": "Kripto_MongoDb_BasicStandingOrderDB_BasicStandingOrderTransactions",
+                        "type": "DatasetReference"
+                    }
+                ],
+                "outputs": [
+                    {
+                        "referenceName": "Synapse_Staging_BasicStandingOrderTransactions",
+                        "type": "DatasetReference"
+                    }
+                ]
+            },
+            {
+                "name": "Ods BasicStandingOrderTransactions",
+                "type": "Copy",
+                "dependsOn": [
+                    {
+                        "activity": "Staging BasicStandingOrderTransactions",
+                        "dependencyConditions": [
+                            "Succeeded"
+                        ]
+                    }
+                ],
+                "policy": {
+                    "timeout": "0.01:30:00",
+                    "retry": 2,
+                    "retryIntervalInSeconds": 30,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "source": {
+                        "type": "SqlDWSource",
+                        "sqlReaderQuery": "SELECT [Id]\n      ,[BasicStandingOrderId]\n      ,[BasicOrderTransactionId]\n      ,[Status]\n\t  ,CONVERT(NUMERIC(28, 16), CAST([DenominatorAmount] AS FLOAT)) as [DenominatorAmount]\n\t  ,CONVERT(NUMERIC(28, 16), CAST([NumeratorAmount] AS FLOAT)) as [NumeratorAmount]\n      ,[Price]\n      ,dateadd(ms, [CreatedDate]%(3600*24*1000), dateadd(day, [CreatedDate]/(3600*24*1000), '1970-01-01 00:00:00.0')) as [CreatedDate]\n      ,[CreatedBy]\n      ,[UserId]\n      ,[FrequencyType]\n      ,cast(dateadd(hour,3,getdate()) as datetime) as EtlDate\n  FROM [staging].[BasicStandingOrderTransactions]",
+                        "queryTimeout": "01:30:00",
+                        "partitionOption": "None"
+                    },
+                    "sink": {
+                        "type": "SqlDWSink",
+                        "preCopyScript": "truncate table [ods].[BasicStandingOrderTransactions];",
+                        "allowPolyBase": true,
+                        "polyBaseSettings": {
+                            "rejectValue": 0,
+                            "rejectType": "value",
+                            "useTypeDefault": false
+                        },
+                        "disableMetricsCollection": false
+                    },
+                    "enableStaging": true,
+                    "stagingSettings": {
+                        "linkedServiceName": {
+                            "referenceName": "AzureDataLakeStorage_Btcturk",
+                            "type": "LinkedServiceReference"
+                        },
+                        "path": "polybase"
+                    },
+                    "translator": {
+                        "type": "TabularTranslator",
+                        "mappings": [
+                            {
+                                "source": {
+                                    "name": "Id",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "Id",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "BasicStandingOrderId",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "BasicStandingOrderId",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "BasicOrderTransactionId",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "BasicOrderTransactionId",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "Status",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "Status",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "DenominatorAmount",
+                                    "type": "Decimal"
+                                },
+                                "sink": {
+                                    "name": "DenominatorAmount",
+                                    "type": "Decimal"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "NumeratorAmount",
+                                    "type": "Decimal"
+                                },
+                                "sink": {
+                                    "name": "NumeratorAmount",
+                                    "type": "Decimal"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "Price",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "Price",
+                                    "type": "Decimal"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "CreatedDate",
+                                    "type": "DateTime"
+                                },
+                                "sink": {
+                                    "name": "CreatedDate",
+                                    "type": "DateTime"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "CreatedBy",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "CreatedBy",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "UserId",
+                                    "type": "Int64"
+                                },
+                                "sink": {
+                                    "name": "UserId",
+                                    "type": "Int64"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "FrequencyType",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "FrequencyType",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "EtlDate",
+                                    "type": "DateTime"
+                                },
+                                "sink": {
+                                    "name": "EtlDate",
+                                    "type": "DateTime"
+                                }
+                            }
+                        ]
+                    }
+                },
+                "inputs": [
+                    {
+                        "referenceName": "Synapse_Staging_BasicStandingOrderTransactions",
+                        "type": "DatasetReference"
+                    }
+                ],
+                "outputs": [
+                    {
+                        "referenceName": "Synapse_ods_BasicStandingOrderTransactions",
+                        "type": "DatasetReference"
+                    }
+                ]
+            }
+        ],
+        "folder": {
+            "name": "Kripto/InitialODSData"
+        },
+        "annotations": [],
+        "lastPublishTime": "2024-06-07T13:31:46Z"
+    },
+    "type": "Microsoft.Synapse/workspaces/pipelines"
+}

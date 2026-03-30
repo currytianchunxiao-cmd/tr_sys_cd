@@ -1,0 +1,293 @@
+{
+	"name": "PL_INI_Hisse_Findata_personnel",
+	"properties": {
+		"activities": [
+			{
+				"name": "ods_findata_personnel",
+				"type": "Copy",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.01:30:00",
+					"retry": 2,
+					"retryIntervalInSeconds": 60,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "SqlServerSource",
+						"additionalColumns": [
+							{
+								"name": "EtlDate",
+								"value": {
+									"value": "@addhours(utcnow(),3)",
+									"type": "Expression"
+								}
+							}
+						],
+						"queryTimeout": "01:30:00",
+						"partitionOption": "None"
+					},
+					"sink": {
+						"type": "SqlDWSink",
+						"preCopyScript": "TRUNCATE table [ods_findata].[personnel];",
+						"allowCopyCommand": true,
+						"disableMetricsCollection": false
+					},
+					"enableStaging": true,
+					"stagingSettings": {
+						"linkedServiceName": {
+							"referenceName": "AzureDataLakeStorage_Btcturk",
+							"type": "LinkedServiceReference"
+						},
+						"path": "polybase"
+					},
+					"translator": {
+						"type": "TabularTranslator",
+						"mappings": [
+							{
+								"source": {
+									"name": "p_login",
+									"type": "Int16"
+								},
+								"sink": {
+									"name": "p_login",
+									"type": "Int16"
+								}
+							},
+							{
+								"source": {
+									"name": "id_no",
+									"type": "Int16"
+								},
+								"sink": {
+									"name": "id_no",
+									"type": "Int16"
+								}
+							},
+							{
+								"source": {
+									"name": "title",
+									"type": "String"
+								},
+								"sink": {
+									"name": "title",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "prtfl_mngmt",
+									"type": "Boolean"
+								},
+								"sink": {
+									"name": "prtfl_mngmt",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "type",
+									"type": "Byte"
+								},
+								"sink": {
+									"name": "type",
+									"type": "Byte"
+								}
+							},
+							{
+								"source": {
+									"name": "inst_identity",
+									"type": "String"
+								},
+								"sink": {
+									"name": "inst_identity",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "entry_date",
+									"type": "DateTime"
+								},
+								"sink": {
+									"name": "entry_date",
+									"type": "DateTime"
+								}
+							},
+							{
+								"source": {
+									"name": "branch_id",
+									"type": "Decimal"
+								},
+								"sink": {
+									"name": "branch_id",
+									"type": "Int32"
+								}
+							},
+							{
+								"source": {
+									"name": "fullname",
+									"type": "String"
+								},
+								"sink": {
+									"name": "fullname",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "loginname",
+									"type": "String"
+								},
+								"sink": {
+									"name": "loginname",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "wronglogin",
+									"type": "Byte"
+								},
+								"sink": {
+									"name": "wronglogin",
+									"type": "Byte"
+								}
+							},
+							{
+								"source": {
+									"name": "pass_time",
+									"type": "DateTime"
+								},
+								"sink": {
+									"name": "pass_time",
+									"type": "DateTime"
+								}
+							},
+							{
+								"source": {
+									"name": "password",
+									"type": "Byte[]"
+								},
+								"sink": {
+									"name": "password",
+									"type": "Byte[]"
+								}
+							},
+							{
+								"source": {
+									"name": "lastlogintime",
+									"type": "DateTime"
+								},
+								"sink": {
+									"name": "lastlogintime",
+									"type": "DateTime"
+								}
+							},
+							{
+								"source": {
+									"name": "agent_id",
+									"type": "Decimal"
+								},
+								"sink": {
+									"name": "agent_id",
+									"type": "Decimal"
+								}
+							},
+							{
+								"source": {
+									"name": "pm_superuser",
+									"type": "Int16"
+								},
+								"sink": {
+									"name": "pm_superuser",
+									"type": "Int16"
+								}
+							},
+							{
+								"source": {
+									"name": "sms_no",
+									"type": "String"
+								},
+								"sink": {
+									"name": "sms_no",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "xaction_perm",
+									"type": "Int32"
+								},
+								"sink": {
+									"name": "xaction_perm",
+									"type": "Int32"
+								}
+							},
+							{
+								"source": {
+									"name": "report_perm",
+									"type": "Int32"
+								},
+								"sink": {
+									"name": "report_perm",
+									"type": "Int32"
+								}
+							},
+							{
+								"source": {
+									"name": "active",
+									"type": "Byte"
+								},
+								"sink": {
+									"name": "active",
+									"type": "Byte"
+								}
+							},
+							{
+								"source": {
+									"name": "upakAgentId",
+									"type": "Int16"
+								},
+								"sink": {
+									"name": "upakAgentId",
+									"type": "Int16"
+								}
+							},
+							{
+								"source": {
+									"name": "EtlDate",
+									"type": "String"
+								},
+								"sink": {
+									"name": "EtlDate",
+									"type": "DateTime"
+								}
+							}
+						]
+					}
+				},
+				"inputs": [
+					{
+						"referenceName": "Elya_SqlDb_Findata_personnel",
+						"type": "DatasetReference"
+					}
+				],
+				"outputs": [
+					{
+						"referenceName": "Synapse_Hisse_ods_findata_personnel",
+						"type": "DatasetReference"
+					}
+				]
+			}
+		],
+		"folder": {
+			"name": "template_PL"
+		},
+		"annotations": [],
+		"lastPublishTime": "2024-06-27T12:41:51Z"
+	},
+	"type": "Microsoft.Synapse/workspaces/pipelines"
+}

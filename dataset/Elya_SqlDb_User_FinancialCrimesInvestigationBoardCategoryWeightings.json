@@ -1,0 +1,58 @@
+{
+	"name": "Elya_SqlDb_User_FinancialCrimesInvestigationBoardCategoryWeightings",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Elya_SqlDb_ElyaUser",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "Hisse/Source/Elya SqlDb User"
+		},
+		"annotations": [],
+		"type": "SqlServerTable",
+		"schema": [
+			{
+				"name": "Id",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "Category",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "Weighting",
+				"type": "float",
+				"precision": 15
+			},
+			{
+				"name": "IsDeleted",
+				"type": "bit"
+			},
+			{
+				"name": "CreatedAt",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "CreatedBy",
+				"type": "nvarchar"
+			},
+			{
+				"name": "UpdatedAt",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "UpdatedBy",
+				"type": "nvarchar"
+			}
+		],
+		"typeProperties": {
+			"schema": "user",
+			"table": "FinancialCrimesInvestigationBoardCategoryWeightings"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

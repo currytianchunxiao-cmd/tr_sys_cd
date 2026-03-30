@@ -1,0 +1,76 @@
+{
+	"name": "Synapse_ods_InfosetSupportHistories",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Synapse",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "Kripto/Target/Synapse_ods"
+		},
+		"annotations": [],
+		"type": "AzureSqlDWTable",
+		"schema": [
+			{
+				"name": "Id",
+				"type": "nvarchar"
+			},
+			{
+				"name": "ProviderSourceId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "ProviderType",
+				"type": "nvarchar"
+			},
+			{
+				"name": "Type",
+				"type": "nvarchar"
+			},
+			{
+				"name": "BtcTurkAgentUserId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "btcTurkUserId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "CreatedAt",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "IsDeleted",
+				"type": "nvarchar"
+			},
+			{
+				"name": "Status",
+				"type": "nvarchar"
+			},
+			{
+				"name": "UpdatedAt",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "ProviderCreatedAt",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "ProviderUpdatedAt",
+				"type": "bigint",
+				"precision": 19
+			}
+		],
+		"typeProperties": {
+			"schema": "ods",
+			"table": "InfosetSupportHistories"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

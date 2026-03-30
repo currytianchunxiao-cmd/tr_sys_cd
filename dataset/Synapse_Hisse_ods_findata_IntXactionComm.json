@@ -1,0 +1,64 @@
+{
+	"name": "Synapse_Hisse_ods_findata_IntXactionComm",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Synapse Hisse",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "AzureSqlDWTable",
+		"schema": [
+			{
+				"name": "branch_id",
+				"type": "decimal",
+				"precision": 10,
+				"scale": 0
+			},
+			{
+				"name": "acc_no",
+				"type": "decimal",
+				"precision": 10,
+				"scale": 0
+			},
+			{
+				"name": "rate",
+				"type": "decimal",
+				"precision": 15,
+				"scale": 7
+			},
+			{
+				"name": "xaction_type_id",
+				"type": "decimal",
+				"precision": 3,
+				"scale": 0
+			},
+			{
+				"name": "bsmv_inc",
+				"type": "tinyint",
+				"precision": 3
+			},
+			{
+				"name": "checker_code",
+				"type": "smallint",
+				"precision": 5
+			},
+			{
+				"name": "constant_comm",
+				"type": "decimal",
+				"precision": 17,
+				"scale": 2
+			},
+			{
+				"name": "EtlDate",
+				"type": "datetime",
+				"precision": 23,
+				"scale": 3
+			}
+		],
+		"typeProperties": {
+			"schema": "ods_findata",
+			"table": "int_xaction_comm"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

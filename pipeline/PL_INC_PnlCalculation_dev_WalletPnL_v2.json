@@ -1,0 +1,544 @@
+{
+    "name": "PL_INC_PnlCalculation_dev_WalletPnL_v2",
+    "properties": {
+        "activities": [
+            {
+                "name": "WalletPnL_v2_dev",
+                "type": "Copy",
+                "dependsOn": [],
+                "policy": {
+                    "timeout": "0.01:30:00",
+                    "retry": 2,
+                    "retryIntervalInSeconds": 60,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "source": {
+                        "type": "SqlDWSource",
+                        "queryTimeout": "01:30:00",
+                        "partitionOption": "None"
+                    },
+                    "sink": {
+                        "type": "SqlServerSink",
+                        "preCopyScript": "truncate table [pnl].[WalletPnL_v2]",
+                        "writeBehavior": "insert",
+                        "sqlWriterUseTableLock": false
+                    },
+                    "enableStaging": false,
+                    "translator": {
+                        "type": "TabularTranslator",
+                        "mappings": [
+                            {
+                                "source": {
+                                    "name": "Date",
+                                    "type": "DateTime",
+                                    "physicalType": "date"
+                                },
+                                "sink": {
+                                    "name": "Date",
+                                    "type": "DateTime",
+                                    "physicalType": "date"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "UserId",
+                                    "type": "Int64",
+                                    "physicalType": "bigint"
+                                },
+                                "sink": {
+                                    "name": "UserId",
+                                    "type": "Int64",
+                                    "physicalType": "bigint"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "CurrencyId",
+                                    "type": "Int64",
+                                    "physicalType": "bigint"
+                                },
+                                "sink": {
+                                    "name": "CurrencyId",
+                                    "type": "Int64",
+                                    "physicalType": "bigint"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "Amount",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 16,
+                                    "precision": 38
+                                },
+                                "sink": {
+                                    "name": "Amount",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 16,
+                                    "precision": 38
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "BalanceTry",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 16,
+                                    "precision": 38
+                                },
+                                "sink": {
+                                    "name": "BalanceTry",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 16,
+                                    "precision": 38
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "BalanceUsdt",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 16,
+                                    "precision": 38
+                                },
+                                "sink": {
+                                    "name": "BalanceUsdt",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 16,
+                                    "precision": 38
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "BalanceBtc",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 16,
+                                    "precision": 38
+                                },
+                                "sink": {
+                                    "name": "BalanceBtc",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 16,
+                                    "precision": 38
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "NetInflowTry_TradeIncluded",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 16,
+                                    "precision": 38
+                                },
+                                "sink": {
+                                    "name": "NetInflowTry_TradeIncluded",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 16,
+                                    "precision": 38
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "NetInflowUsdt_TradeIncluded",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 16,
+                                    "precision": 38
+                                },
+                                "sink": {
+                                    "name": "NetInflowUsdt_TradeIncluded",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 16,
+                                    "precision": 38
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "NetInflowBtc_TradeIncluded",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 16,
+                                    "precision": 38
+                                },
+                                "sink": {
+                                    "name": "NetInflowBtc_TradeIncluded",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 16,
+                                    "precision": 38
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "InflowTry_TradeIncluded",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 16,
+                                    "precision": 38
+                                },
+                                "sink": {
+                                    "name": "InflowTry_TradeIncluded",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 16,
+                                    "precision": 38
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "InflowUsdt_TradeIncluded",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 16,
+                                    "precision": 38
+                                },
+                                "sink": {
+                                    "name": "InflowUsdt_TradeIncluded",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 16,
+                                    "precision": 38
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "InflowBtc_TradeIncluded",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 16,
+                                    "precision": 38
+                                },
+                                "sink": {
+                                    "name": "InflowBtc_TradeIncluded",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 16,
+                                    "precision": 38
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "NetInflowTry",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 16,
+                                    "precision": 38
+                                },
+                                "sink": {
+                                    "name": "NetInflowTry",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 16,
+                                    "precision": 38
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "NetInflowUsdt",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 16,
+                                    "precision": 38
+                                },
+                                "sink": {
+                                    "name": "NetInflowUsdt",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 16,
+                                    "precision": 38
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "NetInflowBtc",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 16,
+                                    "precision": 38
+                                },
+                                "sink": {
+                                    "name": "NetInflowBtc",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 16,
+                                    "precision": 38
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "InflowTry",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 16,
+                                    "precision": 38
+                                },
+                                "sink": {
+                                    "name": "InflowTry",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 16,
+                                    "precision": 38
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "InflowUsdt",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 16,
+                                    "precision": 38
+                                },
+                                "sink": {
+                                    "name": "InflowUsdt",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 16,
+                                    "precision": 38
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "InflowBtc",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 16,
+                                    "precision": 38
+                                },
+                                "sink": {
+                                    "name": "InflowBtc",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 16,
+                                    "precision": 38
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "OverallNetInflowTry_TradeIncluded",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 16,
+                                    "precision": 38
+                                },
+                                "sink": {
+                                    "name": "OverallNetInflowTry_TradeIncluded",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 16,
+                                    "precision": 38
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "OverallNetInflowUsdt_TradeIncluded",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 16,
+                                    "precision": 38
+                                },
+                                "sink": {
+                                    "name": "OverallNetInflowUsdt_TradeIncluded",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 16,
+                                    "precision": 38
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "OverallNetInflowBtc_TradeIncluded",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 16,
+                                    "precision": 38
+                                },
+                                "sink": {
+                                    "name": "OverallNetInflowBtc_TradeIncluded",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 16,
+                                    "precision": 38
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "OverallInflowTry_TradeIncluded",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 16,
+                                    "precision": 38
+                                },
+                                "sink": {
+                                    "name": "OverallInflowTry_TradeIncluded",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 16,
+                                    "precision": 38
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "OverallInflowUsdt_TradeIncluded",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 16,
+                                    "precision": 38
+                                },
+                                "sink": {
+                                    "name": "OverallInflowUsdt_TradeIncluded",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 16,
+                                    "precision": 38
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "OverallInflowBtc_TradeIncluded",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 16,
+                                    "precision": 38
+                                },
+                                "sink": {
+                                    "name": "OverallInflowBtc_TradeIncluded",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 16,
+                                    "precision": 38
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "OverallNetInflowTry",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 16,
+                                    "precision": 38
+                                },
+                                "sink": {
+                                    "name": "OverallNetInflowTry",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 16,
+                                    "precision": 38
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "OverallNetInflowUsdt",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 16,
+                                    "precision": 38
+                                },
+                                "sink": {
+                                    "name": "OverallNetInflowUsdt",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 16,
+                                    "precision": 38
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "OverallNetInflowBtc",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 16,
+                                    "precision": 38
+                                },
+                                "sink": {
+                                    "name": "OverallNetInflowBtc",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 16,
+                                    "precision": 38
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "OverallInflowTry",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 16,
+                                    "precision": 38
+                                },
+                                "sink": {
+                                    "name": "OverallInflowTry",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 16,
+                                    "precision": 38
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "OverallInflowUsdt",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 16,
+                                    "precision": 38
+                                },
+                                "sink": {
+                                    "name": "OverallInflowUsdt",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 16,
+                                    "precision": 38
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "OverallInflowBtc",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 16,
+                                    "precision": 38
+                                },
+                                "sink": {
+                                    "name": "OverallInflowBtc",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 16,
+                                    "precision": 38
+                                }
+                            }
+                        ],
+                        "typeConversion": true,
+                        "typeConversionSettings": {
+                            "allowDataTruncation": true,
+                            "treatBooleanAsNumber": false
+                        }
+                    }
+                },
+                "inputs": [
+                    {
+                        "referenceName": "Synapse_pnl_WalletPnL_v2_dev",
+                        "type": "DatasetReference"
+                    }
+                ],
+                "outputs": [
+                    {
+                        "referenceName": "PnlCalculation_dev_SqlDb_WalletPnL_v2",
+                        "type": "DatasetReference"
+                    }
+                ]
+            }
+        ],
+        "folder": {
+            "name": "Kripto/PnL"
+        },
+        "annotations": []
+    }
+}

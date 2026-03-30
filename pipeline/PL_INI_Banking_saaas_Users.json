@@ -1,0 +1,383 @@
+{
+	"name": "PL_INI_Banking_saaas_Users",
+	"properties": {
+		"activities": [
+			{
+				"name": "ods_schema_table",
+				"type": "Copy",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.01:30:00",
+					"retry": 2,
+					"retryIntervalInSeconds": 60,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "SqlServerSource",
+						"additionalColumns": [
+							{
+								"name": "EtlDate",
+								"value": {
+									"value": "@addhours(utcnow(),3)",
+									"type": "Expression"
+								}
+							}
+						],
+						"queryTimeout": "02:00:00",
+						"partitionOption": "None"
+					},
+					"sink": {
+						"type": "SqlDWSink",
+						"preCopyScript": "TRUNCATE table [ods_saas_banking].[Users]",
+						"allowCopyCommand": true,
+						"disableMetricsCollection": false
+					},
+					"enableStaging": true,
+					"stagingSettings": {
+						"linkedServiceName": {
+							"referenceName": "AzureDataLakeStorage_Btcturk",
+							"type": "LinkedServiceReference"
+						},
+						"path": "polybase"
+					},
+					"translator": {
+						"type": "TabularTranslator",
+						"mappings": [
+							{
+								"source": {
+									"name": "Id",
+									"type": "Int64"
+								},
+								"sink": {
+									"name": "Id",
+									"type": "Int64"
+								}
+							},
+							{
+								"source": {
+									"name": "EmailVerificationDate",
+									"type": "DateTime"
+								},
+								"sink": {
+									"name": "EmailVerificationDate",
+									"type": "DateTime"
+								}
+							},
+							{
+								"source": {
+									"name": "PhoneNumberVerificationDate",
+									"type": "DateTime"
+								},
+								"sink": {
+									"name": "PhoneNumberVerificationDate",
+									"type": "DateTime"
+								}
+							},
+							{
+								"source": {
+									"name": "FirstName",
+									"type": "String"
+								},
+								"sink": {
+									"name": "FirstName",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "LastName",
+									"type": "String"
+								},
+								"sink": {
+									"name": "LastName",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "IsDeleted",
+									"type": "Boolean"
+								},
+								"sink": {
+									"name": "IsDeleted",
+									"type": "Boolean"
+								}
+							},
+							{
+								"source": {
+									"name": "CreatedBy",
+									"type": "String"
+								},
+								"sink": {
+									"name": "CreatedBy",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "UpdatedBy",
+									"type": "String"
+								},
+								"sink": {
+									"name": "UpdatedBy",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "CreatedAt",
+									"type": "DateTime"
+								},
+								"sink": {
+									"name": "CreatedAt",
+									"type": "DateTime"
+								}
+							},
+							{
+								"source": {
+									"name": "UpdatedAt",
+									"type": "DateTime"
+								},
+								"sink": {
+									"name": "UpdatedAt",
+									"type": "DateTime"
+								}
+							},
+							{
+								"source": {
+									"name": "IsRegistrationCompleted",
+									"type": "Boolean"
+								},
+								"sink": {
+									"name": "IsRegistrationCompleted",
+									"type": "Boolean"
+								}
+							},
+							{
+								"source": {
+									"name": "LastPasswordChangedAt",
+									"type": "DateTime"
+								},
+								"sink": {
+									"name": "LastPasswordChangedAt",
+									"type": "DateTime"
+								}
+							},
+							{
+								"source": {
+									"name": "IsEmailVerified",
+									"type": "Boolean"
+								},
+								"sink": {
+									"name": "IsEmailVerified",
+									"type": "Boolean"
+								}
+							},
+							{
+								"source": {
+									"name": "IsPhoneNumberVerified",
+									"type": "Boolean"
+								},
+								"sink": {
+									"name": "IsPhoneNumberVerified",
+									"type": "Boolean"
+								}
+							},
+							{
+								"source": {
+									"name": "PhoneNumberCountryCode",
+									"type": "String"
+								},
+								"sink": {
+									"name": "PhoneNumberCountryCode",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "UserName",
+									"type": "String"
+								},
+								"sink": {
+									"name": "UserName",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "NormalizedUserName",
+									"type": "String"
+								},
+								"sink": {
+									"name": "NormalizedUserName",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "Email",
+									"type": "String"
+								},
+								"sink": {
+									"name": "Email",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "NormalizedEmail",
+									"type": "String"
+								},
+								"sink": {
+									"name": "NormalizedEmail",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "EmailConfirmed",
+									"type": "Boolean"
+								},
+								"sink": {
+									"name": "EmailConfirmed",
+									"type": "Boolean"
+								}
+							},
+							{
+								"source": {
+									"name": "PasswordHash",
+									"type": "String"
+								},
+								"sink": {
+									"name": "PasswordHash",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "SecurityStamp",
+									"type": "String"
+								},
+								"sink": {
+									"name": "SecurityStamp",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "ConcurrencyStamp",
+									"type": "String"
+								},
+								"sink": {
+									"name": "ConcurrencyStamp",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "PhoneNumber",
+									"type": "String"
+								},
+								"sink": {
+									"name": "PhoneNumber",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "PhoneNumberConfirmed",
+									"type": "Boolean"
+								},
+								"sink": {
+									"name": "PhoneNumberConfirmed",
+									"type": "Boolean"
+								}
+							},
+							{
+								"source": {
+									"name": "TwoFactorEnabled",
+									"type": "Boolean"
+								},
+								"sink": {
+									"name": "TwoFactorEnabled",
+									"type": "Boolean"
+								}
+							},
+							{
+								"source": {
+									"name": "LockoutEnd",
+									"type": "DateTimeOffset"
+								},
+								"sink": {
+									"name": "LockoutEnd",
+									"type": "DateTimeOffset"
+								}
+							},
+							{
+								"source": {
+									"name": "LockoutEnabled",
+									"type": "Boolean"
+								},
+								"sink": {
+									"name": "LockoutEnabled",
+									"type": "Boolean"
+								}
+							},
+							{
+								"source": {
+									"name": "AccessFailedCount",
+									"type": "Int32"
+								},
+								"sink": {
+									"name": "AccessFailedCount",
+									"type": "Int32"
+								}
+							},
+							{
+								"source": {
+									"name": "TenantId",
+									"type": "Int32"
+								},
+								"sink": {
+									"name": "TenantId",
+									"type": "Int32"
+								}
+							},
+							{
+								"source": {
+									"name": "EtlDate",
+									"type": "String"
+								},
+								"sink": {
+									"name": "EtlDate",
+									"type": "DateTime"
+								}
+							}
+						]
+					}
+				},
+				"inputs": [
+					{
+						"referenceName": "Banking_SqlDb_Users",
+						"type": "DatasetReference"
+					}
+				],
+				"outputs": [
+					{
+						"referenceName": "Synapse_ods_saas_banking_Users",
+						"type": "DatasetReference"
+					}
+				]
+			}
+		],
+		"folder": {
+			"name": "Migration"
+		},
+		"annotations": [],
+		"lastPublishTime": "2024-06-27T12:41:51Z"
+	},
+	"type": "Microsoft.Synapse/workspaces/pipelines"
+}

@@ -1,0 +1,584 @@
+{
+	"name": "PL_INC_Kripto_InvestorTransactionCreationRequests",
+	"properties": {
+		"activities": [
+			{
+				"name": "ods_InvestorTransactionCreationRequests",
+				"type": "Copy",
+				"dependsOn": [
+					{
+						"activity": "staging_InvestorTransactionCreationRequest",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.01:30:00",
+					"retry": 2,
+					"retryIntervalInSeconds": 60,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "SqlDWSource",
+						"additionalColumns": [
+							{
+								"name": "EtlDate",
+								"value": {
+									"value": "@addhours(utcnow(),3)",
+									"type": "Expression"
+								}
+							}
+						],
+						"queryTimeout": "01:30:00",
+						"partitionOption": "None"
+					},
+					"sink": {
+						"type": "SqlDWSink",
+						"preCopyScript": "DELETE\nFROM [ods].[InvestorTransactionCreationRequests]\nwhere id in (select id from [staging].[InvestorTransactionCreationRequests])",
+						"allowCopyCommand": true,
+						"disableMetricsCollection": false
+					},
+					"enableStaging": true,
+					"stagingSettings": {
+						"linkedServiceName": {
+							"referenceName": "AzureDataLakeStorage_Btcturk",
+							"type": "LinkedServiceReference"
+						},
+						"path": "polybase",
+						"enableCompression": true
+					},
+					"translator": {
+						"type": "TabularTranslator",
+						"mappings": [
+							{
+								"source": {
+									"name": "Id",
+									"type": "Int64"
+								},
+								"sink": {
+									"name": "Id",
+									"type": "Int64"
+								}
+							},
+							{
+								"source": {
+									"name": "UniqueTransactionId",
+									"type": "String"
+								},
+								"sink": {
+									"name": "UniqueTransactionId",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "UserId",
+									"type": "Int64"
+								},
+								"sink": {
+									"name": "UserId",
+									"type": "Int64"
+								}
+							},
+							{
+								"source": {
+									"name": "MkkRequestRef",
+									"type": "String"
+								},
+								"sink": {
+									"name": "MkkRequestRef",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "Status",
+									"type": "Byte"
+								},
+								"sink": {
+									"name": "Status",
+									"type": "Byte"
+								}
+							},
+							{
+								"source": {
+									"name": "Type",
+									"type": "Byte"
+								},
+								"sink": {
+									"name": "Type",
+									"type": "Byte"
+								}
+							},
+							{
+								"source": {
+									"name": "DeclaredAt",
+									"type": "DateTime"
+								},
+								"sink": {
+									"name": "DeclaredAt",
+									"type": "DateTime"
+								}
+							},
+							{
+								"source": {
+									"name": "RequestPayload",
+									"type": "String"
+								},
+								"sink": {
+									"name": "RequestPayload",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "ErrorMessage",
+									"type": "String"
+								},
+								"sink": {
+									"name": "ErrorMessage",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "StatusCheckCount",
+									"type": "Int32"
+								},
+								"sink": {
+									"name": "StatusCheckCount",
+									"type": "Int32"
+								}
+							},
+							{
+								"source": {
+									"name": "Priority",
+									"type": "Byte"
+								},
+								"sink": {
+									"name": "Priority",
+									"type": "Byte"
+								}
+							},
+							{
+								"source": {
+									"name": "CreatedBy",
+									"type": "String"
+								},
+								"sink": {
+									"name": "CreatedBy",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "CreatedAt",
+									"type": "DateTime"
+								},
+								"sink": {
+									"name": "CreatedAt",
+									"type": "DateTime"
+								}
+							},
+							{
+								"source": {
+									"name": "UpdatedBy",
+									"type": "String"
+								},
+								"sink": {
+									"name": "UpdatedBy",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "UpdatedAt",
+									"type": "DateTime"
+								},
+								"sink": {
+									"name": "UpdatedAt",
+									"type": "DateTime"
+								}
+							},
+							{
+								"source": {
+									"name": "MkkTransactionId",
+									"type": "Guid"
+								},
+								"sink": {
+									"name": "MkkTransactionId",
+									"type": "Guid"
+								}
+							},
+							{
+								"source": {
+									"name": "EtlDate",
+									"type": "String"
+								},
+								"sink": {
+									"name": "EtlDate",
+									"type": "DateTime"
+								}
+							}
+						]
+					}
+				},
+				"inputs": [
+					{
+						"referenceName": "Synapse_staging_InvestorTransactionCreationRequests",
+						"type": "DatasetReference"
+					}
+				],
+				"outputs": [
+					{
+						"referenceName": "Synapse_ods_InvestorTransactionCreationRequests",
+						"type": "DatasetReference"
+					}
+				]
+			},
+			{
+				"name": "staging_InvestorTransactionCreationRequest",
+				"type": "Copy",
+				"dependsOn": [
+					{
+						"activity": "OldWaterMark",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					},
+					{
+						"activity": "NewWaterMark",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.01:30:00",
+					"retry": 2,
+					"retryIntervalInSeconds": 60,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "AzureSqlSource",
+						"sqlReaderQuery": {
+							"value": "SELECT \n[Id]\n      ,[UniqueTransactionId]\n      ,[UserId]\n      ,[MkkRequestRef]\n      ,[Status]\n      ,[Type]\n      ,[DeclaredAt]\n      ,[RequestPayload]\n      ,[ErrorMessage]\n      ,[StatusCheckCount]\n      ,[Priority]\n      ,[CreatedBy]\n      ,[CreatedAt]\n      ,[UpdatedBy]\n      ,[UpdatedAt]\n      ,[MkkTransactionId]\n  FROM [dbo].[InvestorTransactionCreationRequests]\nwhere ([UpdatedAt] <= '@{activity('NewWaterMark').output.firstRow.NewLoadingDate}' \n   and [UpdatedAt] > '@{activity('OldWaterMark').output.firstRow.LastLoadingDate}' )\n",
+							"type": "Expression"
+						},
+						"queryTimeout": "02:00:00",
+						"partitionOption": "None"
+					},
+					"sink": {
+						"type": "SqlDWSink",
+						"preCopyScript": "TRUNCATE table [staging].[InvestorTransactionCreationRequests]",
+						"allowPolyBase": true,
+						"polyBaseSettings": {
+							"rejectValue": 0,
+							"rejectType": "value",
+							"useTypeDefault": false
+						},
+						"disableMetricsCollection": false
+					},
+					"enableStaging": true,
+					"stagingSettings": {
+						"linkedServiceName": {
+							"referenceName": "AzureDataLakeStorage_Btcturk",
+							"type": "LinkedServiceReference"
+						},
+						"path": "polybase"
+					},
+					"translator": {
+						"type": "TabularTranslator",
+						"mappings": [
+							{
+								"source": {
+									"name": "Id",
+									"type": "Int64"
+								},
+								"sink": {
+									"name": "Id",
+									"type": "Int64"
+								}
+							},
+							{
+								"source": {
+									"name": "UniqueTransactionId",
+									"type": "String"
+								},
+								"sink": {
+									"name": "UniqueTransactionId",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "UserId",
+									"type": "Int64"
+								},
+								"sink": {
+									"name": "UserId",
+									"type": "Int64"
+								}
+							},
+							{
+								"source": {
+									"name": "MkkRequestRef",
+									"type": "String"
+								},
+								"sink": {
+									"name": "MkkRequestRef",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "Status",
+									"type": "Byte"
+								},
+								"sink": {
+									"name": "Status",
+									"type": "Byte"
+								}
+							},
+							{
+								"source": {
+									"name": "Type",
+									"type": "Byte"
+								},
+								"sink": {
+									"name": "Type",
+									"type": "Byte"
+								}
+							},
+							{
+								"source": {
+									"name": "DeclaredAt",
+									"type": "DateTime"
+								},
+								"sink": {
+									"name": "DeclaredAt",
+									"type": "DateTime"
+								}
+							},
+							{
+								"source": {
+									"name": "RequestPayload",
+									"type": "String"
+								},
+								"sink": {
+									"name": "RequestPayload",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "ErrorMessage",
+									"type": "String"
+								},
+								"sink": {
+									"name": "ErrorMessage",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "StatusCheckCount",
+									"type": "Int32"
+								},
+								"sink": {
+									"name": "StatusCheckCount",
+									"type": "Int32"
+								}
+							},
+							{
+								"source": {
+									"name": "Priority",
+									"type": "Byte"
+								},
+								"sink": {
+									"name": "Priority",
+									"type": "Byte"
+								}
+							},
+							{
+								"source": {
+									"name": "CreatedBy",
+									"type": "String"
+								},
+								"sink": {
+									"name": "CreatedBy",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "CreatedAt",
+									"type": "DateTime"
+								},
+								"sink": {
+									"name": "CreatedAt",
+									"type": "DateTime"
+								}
+							},
+							{
+								"source": {
+									"name": "UpdatedBy",
+									"type": "String"
+								},
+								"sink": {
+									"name": "UpdatedBy",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "UpdatedAt",
+									"type": "DateTime"
+								},
+								"sink": {
+									"name": "UpdatedAt",
+									"type": "DateTime"
+								}
+							},
+							{
+								"source": {
+									"name": "MkkTransactionId",
+									"type": "Guid"
+								},
+								"sink": {
+									"name": "MkkTransactionId",
+									"type": "Guid"
+								}
+							}
+						]
+					}
+				},
+				"inputs": [
+					{
+						"referenceName": "Kripto_AzureSqlDb_InvestorTransactionCreationRequest",
+						"type": "DatasetReference"
+					}
+				],
+				"outputs": [
+					{
+						"referenceName": "Synapse_staging_InvestorTransactionCreationRequests",
+						"type": "DatasetReference"
+					}
+				]
+			},
+			{
+				"name": "OldWaterMark",
+				"type": "Lookup",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.01:30:00",
+					"retry": 2,
+					"retryIntervalInSeconds": 60,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "SqlDWSource",
+						"sqlReaderQuery": "SELECT [SchemaName]\n      ,[TableName]\n      ,[LastLoadingDate]\n  FROM [dbo].[WaterMark]\n where TableName = 'InvestorTransactionCreationRequests' and SchemaName = 'ods'",
+						"queryTimeout": "01:30:00",
+						"partitionOption": "None"
+					},
+					"dataset": {
+						"referenceName": "Synapse_WaterMarkTable",
+						"type": "DatasetReference"
+					}
+				}
+			},
+			{
+				"name": "NewWaterMark",
+				"type": "Lookup",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.01:30:00",
+					"retry": 2,
+					"retryIntervalInSeconds": 60,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "SqlDWSource",
+						"sqlReaderQuery": "select GETDATE() NewLoadingDate\n",
+						"queryTimeout": "01:30:00",
+						"partitionOption": "None"
+					},
+					"dataset": {
+						"referenceName": "Synapse_WaterMarkTable",
+						"type": "DatasetReference"
+					}
+				}
+			},
+			{
+				"name": "Update WaterMarkTable",
+				"type": "SqlServerStoredProcedure",
+				"dependsOn": [
+					{
+						"activity": "ods_InvestorTransactionCreationRequests",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.01:30:00",
+					"retry": 2,
+					"retryIntervalInSeconds": 60,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"storedProcedureName": "[dbo].[spUpdateWatermarkv2]",
+					"storedProcedureParameters": {
+						"lastLoadingDate": {
+							"value": {
+								"value": "@{activity('NewWaterMark').output.firstRow.NewLoadingDate}",
+								"type": "Expression"
+							},
+							"type": "DateTime"
+						},
+						"tableName": {
+							"value": {
+								"value": "@{activity('OldWaterMark').output.firstRow.TableName}",
+								"type": "Expression"
+							},
+							"type": "String"
+						},
+						"schemaName": {
+							"value": {
+								"value": "@{activity('OldWaterMark').output.firstRow.SchemaName}",
+								"type": "Expression"
+							},
+							"type": "String"
+						}
+					}
+				},
+				"linkedServiceName": {
+					"referenceName": "Synapse",
+					"type": "LinkedServiceReference"
+				}
+			}
+		],
+		"folder": {
+			"name": "Kripto/IncrementalData"
+		},
+		"annotations": [],
+		"lastPublishTime": "2024-06-27T12:41:51Z"
+	},
+	"type": "Microsoft.Synapse/workspaces/pipelines"
+}

@@ -1,0 +1,96 @@
+{
+	"name": "Synapse_Bithero_ods_multicoin_UserCouponCodes",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Synapse BitHero",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "AzureSqlDWTable",
+		"schema": [
+			{
+				"name": "Id",
+				"type": "uniqueidentifier"
+			},
+			{
+				"name": "UserId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "CouponCodeId",
+				"type": "uniqueidentifier"
+			},
+			{
+				"name": "CouponCode",
+				"type": "nvarchar"
+			},
+			{
+				"name": "CouponId",
+				"type": "uniqueidentifier"
+			},
+			{
+				"name": "ActivationDate",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "CouponEarningType",
+				"type": "tinyint",
+				"precision": 3
+			},
+			{
+				"name": "FeeDiscountCampaignId",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "AddBalanceCurrencyId",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "AddBalanceAmount",
+				"type": "decimal",
+				"precision": 28,
+				"scale": 0
+			},
+			{
+				"name": "Channel",
+				"type": "nvarchar"
+			},
+			{
+				"name": "IpAddress",
+				"type": "nvarchar"
+			},
+			{
+				"name": "CreatedBy",
+				"type": "nvarchar"
+			},
+			{
+				"name": "CreatedAt",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "UpdatedBy",
+				"type": "nvarchar"
+			},
+			{
+				"name": "UpdatedAt",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "EtlDate",
+				"type": "datetime",
+				"precision": 23,
+				"scale": 3
+			}
+		],
+		"typeProperties": {
+			"schema": "ods_multicoin",
+			"table": "UserCouponCodes"
+		}
+	}
+}

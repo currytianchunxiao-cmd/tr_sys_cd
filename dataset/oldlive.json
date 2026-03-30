@@ -1,0 +1,30 @@
+{
+	"name": "oldlive",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Synapse",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "AzureSqlDWTable",
+		"schema": [
+			{
+				"name": "Email",
+				"type": "nvarchar"
+			},
+			{
+				"name": "txhash",
+				"type": "nvarchar"
+			},
+			{
+				"name": "adres",
+				"type": "nvarchar"
+			}
+		],
+		"typeProperties": {
+			"schema": "dbo",
+			"table": "oldlive"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

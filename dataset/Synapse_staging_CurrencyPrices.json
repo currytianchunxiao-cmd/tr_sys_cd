@@ -1,0 +1,34 @@
+{
+	"name": "Synapse_staging_CurrencyPrices",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Synapse",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "Kripto/Target/Synapse_staging"
+		},
+		"annotations": [],
+		"type": "AzureSqlDWTable",
+		"schema": [
+			{
+				"name": "Date",
+				"type": "varchar"
+			},
+			{
+				"name": "JsonFormat",
+				"type": "varchar"
+			},
+			{
+				"name": "Row",
+				"type": "int",
+				"precision": 10
+			}
+		],
+		"typeProperties": {
+			"schema": "staging",
+			"table": "CurrencyPrices"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

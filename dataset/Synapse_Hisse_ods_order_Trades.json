@@ -1,0 +1,111 @@
+{
+	"name": "Synapse_Hisse_ods_order_Trades",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Synapse Hisse",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "Hisse/Target/Synapse_Hisse_ods"
+		},
+		"annotations": [],
+		"type": "AzureSqlDWTable",
+		"schema": [
+			{
+				"name": "Id",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "AssetSymbol",
+				"type": "nvarchar"
+			},
+			{
+				"name": "BrokerageOrderEventId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "MarketReferenceId",
+				"type": "nvarchar"
+			},
+			{
+				"name": "BrokerageAccountId",
+				"type": "varchar"
+			},
+			{
+				"name": "BrokerageType",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "OrderId",
+				"type": "varchar"
+			},
+			{
+				"name": "FilledAt",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "Amount",
+				"type": "decimal",
+				"precision": 28,
+				"scale": 16
+			},
+			{
+				"name": "Price",
+				"type": "decimal",
+				"precision": 28,
+				"scale": 16
+			},
+			{
+				"name": "Quantity",
+				"type": "decimal",
+				"precision": 28,
+				"scale": 16
+			},
+			{
+				"name": "CommissionRate",
+				"type": "decimal",
+				"precision": 28,
+				"scale": 16
+			},
+			{
+				"name": "CommissionAmount",
+				"type": "decimal",
+				"precision": 28,
+				"scale": 16
+			},
+			{
+				"name": "OrderSide",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "OrderType",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "CreatedAt",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "UpdatedAt",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "IsDeleted",
+				"type": "bit"
+			}
+		],
+		"typeProperties": {
+			"schema": "ods_order",
+			"table": "Trades"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

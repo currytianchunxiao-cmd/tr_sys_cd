@@ -1,0 +1,37 @@
+{
+	"name": "Synapse_BitHero_ods_user_UserRoles",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Synapse BitHero",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "BitHero/Target/Synapse_BitHero_ods_user"
+		},
+		"annotations": [],
+		"type": "AzureSqlDWTable",
+		"schema": [
+			{
+				"name": "UserId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "RoleId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "EtlDate",
+				"type": "datetime",
+				"precision": 23,
+				"scale": 3
+			}
+		],
+		"typeProperties": {
+			"schema": "ods_user",
+			"table": "UserRoles"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

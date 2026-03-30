@@ -1,0 +1,293 @@
+{
+	"name": "PL_INI_Osiris_osirisVolumes",
+	"properties": {
+		"activities": [
+			{
+				"name": "Staging osirisVolumes",
+				"type": "Copy",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.01:30:00",
+					"retry": 2,
+					"retryIntervalInSeconds": 60,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "MongoDbAtlasSource",
+						"batchSize": 100
+					},
+					"sink": {
+						"type": "SqlDWSink",
+						"preCopyScript": "truncate table [staging_osiris].[osirisVolumes];",
+						"allowCopyCommand": true,
+						"disableMetricsCollection": false
+					},
+					"enableStaging": true,
+					"stagingSettings": {
+						"linkedServiceName": {
+							"referenceName": "AzureDataLakeStorage_Btcturk",
+							"type": "LinkedServiceReference"
+						},
+						"path": "polybase"
+					},
+					"enableSkipIncompatibleRow": false,
+					"translator": {
+						"type": "TabularTranslator",
+						"mappings": [
+							{
+								"source": {
+									"path": "$['_id']['$oid']"
+								},
+								"sink": {
+									"name": "Id",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"path": "$['tenantId']"
+								},
+								"sink": {
+									"name": "TenantId",
+									"type": "Int64"
+								}
+							},
+							{
+								"source": {
+									"path": "$['amount']['$numberDecimal']"
+								},
+								"sink": {
+									"name": "Amount",
+									"type": "Decimal"
+								}
+							},
+							{
+								"source": {
+									"path": "$['weightedVolume']['$numberDecimal']"
+								},
+								"sink": {
+									"name": "WeightedVolume",
+									"type": "Decimal"
+								}
+							},
+							{
+								"source": {
+									"path": "$['pairSymbol']"
+								},
+								"sink": {
+									"name": "PairSymbol",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"path": "$['Timestamp']"
+								},
+								"sink": {
+									"name": "CreatedDate",
+									"type": "DateTime"
+								}
+							},
+							{
+								"source": {
+									"path": "$['resumeTokenTimestamp']['Timestamp']"
+								},
+								"sink": {
+									"name": "ResumeTokenTimestamp",
+									"type": "DateTime"
+								}
+							},
+							{
+								"source": {
+									"path": "$['resumeTokenTimestamp']['TimestampIncrementValue']"
+								},
+								"sink": {
+									"name": "TimestampIncrementValue",
+									"type": "Int32"
+								}
+							}
+						],
+						"collectionReference": "",
+						"mapComplexValuesToString": false
+					}
+				},
+				"inputs": [
+					{
+						"referenceName": "Kripto_MongoDb_Osiris_tradingDB_osirisVolumes",
+						"type": "DatasetReference"
+					}
+				],
+				"outputs": [
+					{
+						"referenceName": "Synapse_staging_osiris_osirisVolumes",
+						"type": "DatasetReference"
+					}
+				]
+			},
+			{
+				"name": "Ods UserDailyVolumes",
+				"type": "Copy",
+				"dependsOn": [
+					{
+						"activity": "Staging osirisVolumes",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.01:30:00",
+					"retry": 2,
+					"retryIntervalInSeconds": 60,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "SqlDWSource",
+						"sqlReaderQuery": "SELECT [Id]\n      ,[TenantId]\n      ,CONVERT(NUMERIC(28, 16), CAST([Amount] AS FLOAT)) as [Amount]\n      ,CONVERT(NUMERIC(28, 16), CAST([WeightedVolume] AS FLOAT)) as [WeightedVolume]\n      ,[PairSymbol]\n      ,DATEADD(SECOND, [CreatedDate], CAST('1970-01-01' as datetime2(3))) as [CreatedDate]\n      ,DATEADD(MILLISECOND, [ResumeTokenTimestamp] % 1000,DATEADD(SECOND, [ResumeTokenTimestamp], CAST('1970-01-01' as datetime2(3)))) as [ResumeTokenTimestamp]\n      ,[TimestampIncrementValue]\n      ,cast(dateadd(hour,3,getdate()) as datetime) as EtlDate\n  FROM [staging_osiris].[osirisVolumes]\n\n",
+						"queryTimeout": "01:30:00",
+						"partitionOption": "None"
+					},
+					"sink": {
+						"type": "SqlDWSink",
+						"preCopyScript": "truncate table [ods_osiris].[osirisVolumes];",
+						"allowPolyBase": true,
+						"polyBaseSettings": {
+							"rejectValue": 0,
+							"rejectType": "value",
+							"useTypeDefault": false
+						},
+						"disableMetricsCollection": false
+					},
+					"enableStaging": true,
+					"stagingSettings": {
+						"linkedServiceName": {
+							"referenceName": "AzureDataLakeStorage_Btcturk",
+							"type": "LinkedServiceReference"
+						},
+						"path": "polybase"
+					},
+					"enableSkipIncompatibleRow": false,
+					"translator": {
+						"type": "TabularTranslator",
+						"mappings": [
+							{
+								"source": {
+									"name": "Id",
+									"type": "String"
+								},
+								"sink": {
+									"name": "Id",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "TenantId",
+									"type": "Int64"
+								},
+								"sink": {
+									"name": "TenantId",
+									"type": "Int64"
+								}
+							},
+							{
+								"source": {
+									"name": "Amount",
+									"type": "Decimal"
+								},
+								"sink": {
+									"name": "Amount",
+									"type": "Decimal"
+								}
+							},
+							{
+								"source": {
+									"name": "WeightedVolume",
+									"type": "Decimal"
+								},
+								"sink": {
+									"name": "WeightedVolume",
+									"type": "Decimal"
+								}
+							},
+							{
+								"source": {
+									"name": "PairSymbol",
+									"type": "String"
+								},
+								"sink": {
+									"name": "PairSymbol",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "CreatedDate",
+									"type": "DateTime"
+								},
+								"sink": {
+									"name": "CreatedDate",
+									"type": "DateTime"
+								}
+							},
+							{
+								"source": {
+									"name": "ResumeTokenTimestamp",
+									"type": "DateTime"
+								},
+								"sink": {
+									"name": "ResumeTokenTimestamp",
+									"type": "DateTime"
+								}
+							},
+							{
+								"source": {
+									"name": "TimestampIncrementValue",
+									"type": "Int32"
+								},
+								"sink": {
+									"name": "TimestampIncrementValue",
+									"type": "Int32"
+								}
+							},
+							{
+								"source": {
+									"name": "EtlDate",
+									"type": "DateTime"
+								},
+								"sink": {
+									"name": "EtlDate",
+									"type": "DateTime"
+								}
+							}
+						]
+					}
+				},
+				"inputs": [
+					{
+						"referenceName": "Synapse_staging_osiris_osirisVolumes",
+						"type": "DatasetReference"
+					}
+				],
+				"outputs": [
+					{
+						"referenceName": "Synapse_ods_osiris_osirisVolumes",
+						"type": "DatasetReference"
+					}
+				]
+			}
+		],
+		"folder": {
+			"name": "Kripto/Osiris/Initial_ods"
+		},
+		"annotations": [],
+		"lastPublishTime": "2024-06-03T12:58:18Z"
+	},
+	"type": "Microsoft.Synapse/workspaces/pipelines"
+}

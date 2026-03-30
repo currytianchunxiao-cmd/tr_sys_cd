@@ -1,0 +1,83 @@
+{
+	"name": "SourceDataset_gfy",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "AzureBlobStorage",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "Excel",
+		"typeProperties": {
+			"sheetName": "Deposit",
+			"location": {
+				"type": "AzureBlobStorageLocation",
+				"fileName": "cemreeski2.xlsx",
+				"container": "fcdeneme"
+			},
+			"firstRowAsHeader": true
+		},
+		"schema": [
+			{
+				"name": "UserID",
+				"type": "String"
+			},
+			{
+				"name": "Adı ",
+				"type": "String"
+			},
+			{
+				"name": "Soyadı",
+				"type": "String"
+			},
+			{
+				"name": "TCKN",
+				"type": "String"
+			},
+			{
+				"name": "Uyruk ",
+				"type": "String"
+			},
+			{
+				"name": "Doğum Tarihi",
+				"type": "String"
+			},
+			{
+				"name": "E-posta",
+				"type": "String"
+			},
+			{
+				"name": "Telefon Numarası",
+				"type": "String"
+			},
+			{
+				"name": "BtcTurk Staff",
+				"type": "String"
+			},
+			{
+				"name": "Platform",
+				"type": "String"
+			},
+			{
+				"name": "Sembol",
+				"type": "String"
+			},
+			{
+				"name": "txhash",
+				"type": "String"
+			},
+			{
+				"name": "Tarih",
+				"type": "String"
+			},
+			{
+				"name": "adresd",
+				"type": "String"
+			},
+			{
+				"name": "adresw",
+				"type": "String"
+			}
+		]
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

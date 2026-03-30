@@ -1,0 +1,94 @@
+{
+	"name": "Kripto_SqlDb_Waas_NetworkFamilyAddress",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Kripto_SqlDb_Waas",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "AzureSqlTable",
+		"schema": [
+			{
+				"name": "Id",
+				"type": "nvarchar"
+			},
+			{
+				"name": "NetworkFamilyId",
+				"type": "smallint",
+				"precision": 5
+			},
+			{
+				"name": "AccountId",
+				"type": "nvarchar"
+			},
+			{
+				"name": "VaultId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "CustomerRefId",
+				"type": "nvarchar"
+			},
+			{
+				"name": "Address",
+				"type": "nvarchar"
+			},
+			{
+				"name": "Memo",
+				"type": "nvarchar"
+			},
+			{
+				"name": "Type",
+				"type": "varchar"
+			},
+			{
+				"name": "Index",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "Script",
+				"type": "nvarchar"
+			},
+			{
+				"name": "RemoteReference",
+				"type": "nvarchar"
+			},
+			{
+				"name": "ExternalId",
+				"type": "nvarchar"
+			},
+			{
+				"name": "ScriptPubKeyType",
+				"type": "varchar"
+			},
+			{
+				"name": "CreatedAt",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "CreatedBy",
+				"type": "nvarchar"
+			},
+			{
+				"name": "UpdatedAt",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "UpdatedBy",
+				"type": "nvarchar"
+			},
+			{
+				"name": "RowVersion",
+				"type": "timestamp"
+			}
+		],
+		"typeProperties": {
+			"schema": "dbo",
+			"table": "NetworkFamilyAddress"
+		}
+	}
+}

@@ -1,0 +1,105 @@
+{
+	"name": "Synapse_Hisse_ods_findata_ExchFeeAccruedCharges",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Synapse Hisse",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "AzureSqlDWTable",
+		"schema": [
+			{
+				"name": "xDate",
+				"type": "smalldatetime",
+				"precision": 16,
+				"scale": 0
+			},
+			{
+				"name": "exchangeFeeId",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "branchId",
+				"type": "decimal",
+				"precision": 4,
+				"scale": 0
+			},
+			{
+				"name": "portfolioId",
+				"type": "varchar"
+			},
+			{
+				"name": "xactionAmount",
+				"type": "decimal",
+				"precision": 24,
+				"scale": 6
+			},
+			{
+				"name": "commAmt",
+				"type": "decimal",
+				"precision": 24,
+				"scale": 6
+			},
+			{
+				"name": "bsmvAmt",
+				"type": "decimal",
+				"precision": 24,
+				"scale": 6
+			},
+			{
+				"name": "bsmvInc",
+				"type": "smallint",
+				"precision": 5
+			},
+			{
+				"name": "isExcept",
+				"type": "smallint",
+				"precision": 5
+			},
+			{
+				"name": "accId",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "vDate",
+				"type": "smalldatetime",
+				"precision": 16,
+				"scale": 0
+			},
+			{
+				"name": "voucherId",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "version",
+				"type": "smallint",
+				"precision": 5
+			},
+			{
+				"name": "userId",
+				"type": "smallint",
+				"precision": 5
+			},
+			{
+				"name": "updDate",
+				"type": "datetime",
+				"precision": 23,
+				"scale": 3
+			},
+			{
+				"name": "EtlDate",
+				"type": "datetime",
+				"precision": 23,
+				"scale": 3
+			}
+		],
+		"typeProperties": {
+			"schema": "ods_findata",
+			"table": "ExchFeeAccruedCharges"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

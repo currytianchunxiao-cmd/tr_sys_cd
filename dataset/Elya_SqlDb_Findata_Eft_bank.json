@@ -1,0 +1,33 @@
+{
+	"name": "Elya_SqlDb_Findata_Eft_bank",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Elya_SqlDb_Findata",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "SqlServerTable",
+		"schema": [
+			{
+				"name": "bank_no",
+				"type": "decimal",
+				"precision": 4,
+				"scale": 0
+			},
+			{
+				"name": "bank_name",
+				"type": "varchar"
+			},
+			{
+				"name": "status",
+				"type": "tinyint",
+				"precision": 3
+			}
+		],
+		"typeProperties": {
+			"schema": "dbo",
+			"table": "eft_bank"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

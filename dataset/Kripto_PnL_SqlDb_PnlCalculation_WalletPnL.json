@@ -1,0 +1,135 @@
+{
+	"name": "Kripto_PnL_SqlDb_PnlCalculation_WalletPnL",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Kripto_PnL_SqlDb_PnlCalculation",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "Kripto/Target/Kripto PnL SqlDb PnlCalculation"
+		},
+		"annotations": [],
+		"type": "SqlServerTable",
+		"schema": [
+			{
+				"name": "Id",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "WalletId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "Date",
+				"type": "date"
+			},
+			{
+				"name": "UserId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "CurrencyId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "Amount",
+				"type": "decimal",
+				"precision": 38,
+				"scale": 16
+			},
+			{
+				"name": "BalanceTry",
+				"type": "decimal",
+				"precision": 33,
+				"scale": 16
+			},
+			{
+				"name": "BalanceUsdt",
+				"type": "decimal",
+				"precision": 33,
+				"scale": 16
+			},
+			{
+				"name": "TotalCostTry",
+				"type": "decimal",
+				"precision": 38,
+				"scale": 16
+			},
+			{
+				"name": "TotalCostUsdt",
+				"type": "decimal",
+				"precision": 38,
+				"scale": 16
+			},
+			{
+				"name": "DailyRealizedPnLTry",
+				"type": "decimal",
+				"precision": 38,
+				"scale": 16
+			},
+			{
+				"name": "DailyRealizedPnLUsdt",
+				"type": "decimal",
+				"precision": 38,
+				"scale": 16
+			},
+			{
+				"name": "DailyEstimatedPnLTry",
+				"type": "decimal",
+				"precision": 38,
+				"scale": 16
+			},
+			{
+				"name": "DailyEstimatedPnLUsdt",
+				"type": "decimal",
+				"precision": 38,
+				"scale": 16
+			},
+			{
+				"name": "OverallRealizedPnLTry",
+				"type": "decimal",
+				"precision": 38,
+				"scale": 16
+			},
+			{
+				"name": "OverallRealizedPnLUsdt",
+				"type": "decimal",
+				"precision": 38,
+				"scale": 16
+			},
+			{
+				"name": "Day2DayOverallPnLTry",
+				"type": "decimal",
+				"precision": 38,
+				"scale": 16
+			},
+			{
+				"name": "Day2DayOverallPnLUsdt",
+				"type": "decimal",
+				"precision": 38,
+				"scale": 16
+			},
+			{
+				"name": "OverallPnLTry",
+				"type": "decimal",
+				"precision": 38,
+				"scale": 16
+			},
+			{
+				"name": "OverallPnLUsdt",
+				"type": "decimal",
+				"precision": 38,
+				"scale": 16
+			}
+		],
+		"typeProperties": {
+			"schema": "pnl",
+			"table": "WalletPnL"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

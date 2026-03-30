@@ -1,0 +1,113 @@
+{
+	"name": "crypto_wallet_service_live_gimli_AlgorandTransactions",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "jirxpaehk9_crypto_wallet_service_live_gimli",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "SqlServerTable",
+		"schema": [
+			{
+				"name": "Id",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "TransactionHash",
+				"type": "nvarchar"
+			},
+			{
+				"name": "Amount",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "DecimalAmount",
+				"type": "decimal",
+				"precision": 18,
+				"scale": 6
+			},
+			{
+				"name": "Fee",
+				"type": "decimal",
+				"precision": 18,
+				"scale": 6
+			},
+			{
+				"name": "To",
+				"type": "nvarchar"
+			},
+			{
+				"name": "From",
+				"type": "nvarchar"
+			},
+			{
+				"name": "CloseAmount",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "CloseTo",
+				"type": "nvarchar"
+			},
+			{
+				"name": "FirstValid",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "LastValid",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "ConfirmedBlock",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "BlockNumber",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "Type",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "CreatedDate",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "UpdatedDate",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "IsDeleted",
+				"type": "bit"
+			},
+			{
+				"name": "NotificationDone",
+				"type": "bit"
+			},
+			{
+				"name": "AssetId",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "Confirmations",
+				"type": "int",
+				"precision": 10
+			}
+		],
+		"typeProperties": {
+			"schema": "dbo",
+			"table": "AlgorandTransactions"
+		}
+	}
+}

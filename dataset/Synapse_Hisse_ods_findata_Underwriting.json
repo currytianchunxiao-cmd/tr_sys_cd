@@ -1,0 +1,299 @@
+{
+	"name": "Synapse_Hisse_ods_findata_Underwriting",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Synapse Hisse",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "AzureSqlDWTable",
+		"schema": [
+			{
+				"name": "underwriting_code",
+				"type": "decimal",
+				"precision": 6,
+				"scale": 0
+			},
+			{
+				"name": "e_code",
+				"type": "varchar"
+			},
+			{
+				"name": "st_date",
+				"type": "smalldatetime",
+				"precision": 16,
+				"scale": 0
+			},
+			{
+				"name": "end_date",
+				"type": "smalldatetime",
+				"precision": 16,
+				"scale": 0
+			},
+			{
+				"name": "qty",
+				"type": "decimal",
+				"precision": 17,
+				"scale": 2
+			},
+			{
+				"name": "resp_type",
+				"type": "char"
+			},
+			{
+				"name": "price_type",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "price",
+				"type": "decimal",
+				"precision": 17,
+				"scale": 2
+			},
+			{
+				"name": "min_qty",
+				"type": "decimal",
+				"precision": 17,
+				"scale": 2
+			},
+			{
+				"name": "branch_id",
+				"type": "decimal",
+				"precision": 3,
+				"scale": 0
+			},
+			{
+				"name": "acc_no",
+				"type": "varchar"
+			},
+			{
+				"name": "user_code",
+				"type": "smallint",
+				"precision": 5
+			},
+			{
+				"name": "x_date",
+				"type": "smalldatetime",
+				"precision": 16,
+				"scale": 0
+			},
+			{
+				"name": "bid_st_date",
+				"type": "smalldatetime",
+				"precision": 16,
+				"scale": 0
+			},
+			{
+				"name": "cust_id",
+				"type": "decimal",
+				"precision": 6,
+				"scale": 0
+			},
+			{
+				"name": "comm_underwriting",
+				"type": "decimal",
+				"precision": 8,
+				"scale": 5
+			},
+			{
+				"name": "comm_sale",
+				"type": "decimal",
+				"precision": 8,
+				"scale": 5
+			},
+			{
+				"name": "comm_management",
+				"type": "decimal",
+				"precision": 5,
+				"scale": 5
+			},
+			{
+				"name": "cons_status",
+				"type": "smallint",
+				"precision": 5
+			},
+			{
+				"name": "cons_partner_id",
+				"type": "smallint",
+				"precision": 5
+			},
+			{
+				"name": "newspapers",
+				"type": "varchar"
+			},
+			{
+				"name": "sirk_date",
+				"type": "smalldatetime",
+				"precision": 16,
+				"scale": 0
+			},
+			{
+				"name": "banka_acc_no",
+				"type": "varchar"
+			},
+			{
+				"name": "banka_acc_no2",
+				"type": "varchar"
+			},
+			{
+				"name": "inst_id",
+				"type": "decimal",
+				"precision": 4,
+				"scale": 0
+			},
+			{
+				"name": "end_date_ok",
+				"type": "smalldatetime",
+				"precision": 16,
+				"scale": 0
+			},
+			{
+				"name": "st_date_ok",
+				"type": "smalldatetime",
+				"precision": 16,
+				"scale": 0
+			},
+			{
+				"name": "bid_type",
+				"type": "char"
+			},
+			{
+				"name": "agent_comm",
+				"type": "decimal",
+				"precision": 8,
+				"scale": 5
+			},
+			{
+				"name": "branch_comm",
+				"type": "decimal",
+				"precision": 8,
+				"scale": 5
+			},
+			{
+				"name": "finbase",
+				"type": "tinyint",
+				"precision": 3
+			},
+			{
+				"name": "internet",
+				"type": "tinyint",
+				"precision": 3
+			},
+			{
+				"name": "intranet",
+				"type": "tinyint",
+				"precision": 3
+			},
+			{
+				"name": "buffer",
+				"type": "tinyint",
+				"precision": 3
+			},
+			{
+				"name": "note",
+				"type": "varchar"
+			},
+			{
+				"name": "taksit_tipi",
+				"type": "smallint",
+				"precision": 5
+			},
+			{
+				"name": "internet_note",
+				"type": "varchar"
+			},
+			{
+				"name": "arttirim",
+				"type": "char"
+			},
+			{
+				"name": "banka_acc_no_portlu",
+				"type": "varchar"
+			},
+			{
+				"name": "banka_acc_no_portsuz",
+				"type": "varchar"
+			},
+			{
+				"name": "banka_acc_no_kkart",
+				"type": "varchar"
+			},
+			{
+				"name": "price_min",
+				"type": "decimal",
+				"precision": 17,
+				"scale": 2
+			},
+			{
+				"name": "price_step",
+				"type": "decimal",
+				"precision": 17,
+				"scale": 2
+			},
+			{
+				"name": "prospectus_url",
+				"type": "varchar"
+			},
+			{
+				"name": "circular_url",
+				"type": "varchar"
+			},
+			{
+				"name": "status",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "hold_removal_method",
+				"type": "varchar"
+			},
+			{
+				"name": "sec_type_id",
+				"type": "decimal",
+				"precision": 2,
+				"scale": 0
+			},
+			{
+				"name": "active",
+				"type": "char"
+			},
+			{
+				"name": "dist_price",
+				"type": "decimal",
+				"precision": 17,
+				"scale": 2
+			},
+			{
+				"name": "spa_note_url",
+				"type": "varchar"
+			},
+			{
+				"name": "risk_form_url",
+				"type": "varchar"
+			},
+			{
+				"name": "distributionType",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "distributionAccDate",
+				"type": "smalldatetime",
+				"precision": 16,
+				"scale": 0
+			},
+			{
+				"name": "EtlDate",
+				"type": "datetime",
+				"precision": 23,
+				"scale": 3
+			}
+		],
+		"typeProperties": {
+			"schema": "ods_findata",
+			"table": "Underwriting"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

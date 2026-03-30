@@ -1,0 +1,44 @@
+{
+	"name": "SourceDataset_i4g",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "AzureBlobStorage",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "DelimitedText",
+		"typeProperties": {
+			"location": {
+				"type": "AzureBlobStorageLocation",
+				"fileName": "pnl_example _wallet.csv",
+				"container": "btcturkfsproddwh"
+			},
+			"columnDelimiter": ",",
+			"escapeChar": "\\",
+			"firstRowAsHeader": true,
+			"quoteChar": "\""
+		},
+		"schema": [
+			{
+				"name": "Date",
+				"type": "String"
+			},
+			{
+				"name": "UserId",
+				"type": "String"
+			},
+			{
+				"name": "CurrencyId",
+				"type": "String"
+			},
+			{
+				"name": "Gün Sonu Amount",
+				"type": "String"
+			},
+			{
+				"name": "BalanceTry",
+				"type": "String"
+			}
+		]
+	}
+}

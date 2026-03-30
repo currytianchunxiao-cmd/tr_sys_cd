@@ -1,0 +1,351 @@
+{
+    "name": "PL_INC_Api_CMC_Prices_foreach",
+    "properties": {
+        "activities": [
+            {
+                "name": "LU_Date",
+                "type": "Lookup",
+                "dependsOn": [],
+                "policy": {
+                    "timeout": "0.01:30:00",
+                    "retry": 2,
+                    "retryIntervalInSeconds": 60,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "source": {
+                        "type": "SqlDWSource",
+                        "sqlReaderQuery": "select cast(convert(varchar, getdate()-1, 34) as char) as TrDate,\r\ndateadd(hour,3,getdate()) Date",
+                        "queryTimeout": "01:30:00",
+                        "partitionOption": "None"
+                    },
+                    "dataset": {
+                        "referenceName": "Synapse_staging_EVDS_USD",
+                        "type": "DatasetReference"
+                    }
+                }
+            },
+            {
+                "name": "Variable Date",
+                "type": "SetVariable",
+                "dependsOn": [
+                    {
+                        "activity": "LU_Date",
+                        "dependencyConditions": [
+                            "Succeeded"
+                        ]
+                    }
+                ],
+                "policy": {
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "variableName": "var_date",
+                    "value": {
+                        "value": "@string(activity('LU_Date').output.firstRow.Date)",
+                        "type": "Expression"
+                    }
+                }
+            },
+            {
+                "name": "Variable Row",
+                "type": "SetVariable",
+                "dependsOn": [
+                    {
+                        "activity": "LU_Variables",
+                        "dependencyConditions": [
+                            "Succeeded"
+                        ]
+                    }
+                ],
+                "policy": {
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "variableName": "var_rows",
+                    "value": {
+                        "value": "@activity('LU_Variables').output.value",
+                        "type": "Expression"
+                    }
+                }
+            },
+            {
+                "name": "ods_CurrencyPrices",
+                "type": "Script",
+                "dependsOn": [
+                    {
+                        "activity": "ForEach",
+                        "dependencyConditions": [
+                            "Succeeded"
+                        ]
+                    }
+                ],
+                "policy": {
+                    "timeout": "0.01:30:00",
+                    "retry": 2,
+                    "retryIntervalInSeconds": 60,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "linkedServiceName": {
+                    "referenceName": "Synapse",
+                    "type": "LinkedServiceReference"
+                },
+                "typeProperties": {
+                    "scripts": [
+                        {
+                            "type": "Query",
+                            "text": {
+                                "value": "delete from [ods].[CurrencyPrices]\nwhere [Datetime] = CONVERT(DATETIME, trim('@{variables('var_date')}'));\n\ninsert into [ods].[CurrencyPrices]\nselect CONVERT(DATE, trim(a.[Date]), 103) as [Date],\nCONVERT(DATETIME, trim(a.[Date])) as [Datetime],\nj.[id] as [CmcId],\nj.[name],\nj.[symbol],\nCONVERT(DATETIME, trim(j.[date_added])) as [date_added],\nj.[cmc_rank],\nCONVERT(DATETIME, trim(j.[last_updated])) as [last_updated],\nCONVERT(numeric(28,6), CAST(json_value(u.[value], '$.price') AS FLOAT)) as Price,\nCONVERT(numeric(28,6), CAST(json_value(u.[value], '$.volume_24h') AS FLOAT)) as Volume_24h,\nCONVERT(numeric(28,6), CAST(json_value(u.[value], '$.volume_change_24h') AS FLOAT)) as VolumeChange_24h,\nCONVERT(numeric(28,6), CAST(json_value(u.[value], '$.percent_change_1h') AS FLOAT)) as PercentChange_1h,\nCONVERT(numeric(28,6), CAST(json_value(u.[value], '$.percent_change_24h') AS FLOAT)) as PercentChange_24h,\nCONVERT(numeric(28,6), CAST(json_value(u.[value], '$.percent_change_7d') AS FLOAT)) as PercentChange_7d,\nCONVERT(numeric(28,6), CAST(json_value(u.[value], '$.percent_change_30d') AS FLOAT)) as PercentChange_30d,\nCONVERT(numeric(28,6), CAST(json_value(u.[value], '$.percent_change_60d') AS FLOAT)) as PercentChange_60d,\nCONVERT(numeric(28,6), CAST(json_value(u.[value], '$.percent_change_90d') AS FLOAT)) as PercentChange_90d,\nCONVERT(numeric(28,6), CAST(json_value(u.[value], '$.market_cap') AS FLOAT)) as MarketCap\nfrom [staging].[CurrencyPrices] a\nCROSS APPLY OPENJSON(a.JsonFormat, '$.data') \nwith ([id] INT,\n\t[name] NVARCHAR(25),\n\t[symbol] NVARCHAR(25),\n\t[date_added] NVARCHAR(50),\n\t[cmc_rank] INT,\n\t[last_updated] NVARCHAR(50),\n\t[quote] NVARCHAR(max) as json) j\nCROSS APPLY OPENJSON(j.[quote]) u\nwhere [Date] = '@{variables('var_date')}';\n\ndelete from [ods].[CurrencyPrices]\nwhere [Datetime] = CONVERT(DATETIME, trim('@{variables('var_date')}'))\nand [MarketCap] <= 0;",
+                                "type": "Expression"
+                            }
+                        }
+                    ],
+                    "scriptBlockExecutionTimeout": "02:00:00"
+                }
+            },
+            {
+                "name": "LU_Variables",
+                "type": "Lookup",
+                "dependsOn": [],
+                "policy": {
+                    "timeout": "0.01:30:00",
+                    "retry": 2,
+                    "retryIntervalInSeconds": 60,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "source": {
+                        "type": "SqlDWSource",
+                        "sqlReaderQuery": "select [Row], ([Row]-1)*1000+1 as [Start], 1000 as [Limit]\r\nfrom\r\n(select distinct cast(CalendarDay as INT) as [Row] from model.DimCalendar) r\r\nwhere [Row] <= (SELECT case when (max(cmc_rank)/100)%10 = 9 then (max(cmc_rank)/1000)%10 + 2 else (max(cmc_rank)/1000)%10 + 1 end as [Row]\r\n  FROM [ods].[CurrencyPrices]\r\n  where [Datetime] = (select max([Datetime]) from [ods].[CurrencyPrices])\r\n  and marketcap > 0)",
+                        "queryTimeout": "01:30:00",
+                        "partitionOption": "None"
+                    },
+                    "dataset": {
+                        "referenceName": "Synapse_staging_CurrencyPrices",
+                        "type": "DatasetReference"
+                    },
+                    "firstRowOnly": false
+                }
+            },
+            {
+                "name": "ForEach",
+                "type": "ForEach",
+                "dependsOn": [
+                    {
+                        "activity": "Variable Row",
+                        "dependencyConditions": [
+                            "Succeeded"
+                        ]
+                    },
+                    {
+                        "activity": "Variable Date",
+                        "dependencyConditions": [
+                            "Succeeded"
+                        ]
+                    }
+                ],
+                "userProperties": [],
+                "typeProperties": {
+                    "items": {
+                        "value": "@variables('var_rows')",
+                        "type": "Expression"
+                    },
+                    "activities": [
+                        {
+                            "name": "CoinMarketCap_Listings_Latest",
+                            "type": "WebActivity",
+                            "dependsOn": [],
+                            "policy": {
+                                "timeout": "0.01:30:00",
+                                "retry": 2,
+                                "retryIntervalInSeconds": 30,
+                                "secureOutput": false,
+                                "secureInput": false
+                            },
+                            "userProperties": [],
+                            "typeProperties": {
+                                "method": "GET",
+                                "headers": {
+                                    "X-CMC_PRO_API_KEY": {
+                                        "value": "1e602473-ba61-4d9a-8f41-7214fa1d57d6",
+                                        "type": "Expression"
+                                    }
+                                },
+                                "url": {
+                                    "value": "@concat(concat(concat('https://pro-api.coinmarketcap.com/v1/cryptocurrency/listings/latest?start=', string(item().Start)), '&limit='), string(item().Limit))",
+                                    "type": "Expression"
+                                },
+                                "connectVia": {
+                                    "referenceName": "AutoResolveIntegrationRuntime",
+                                    "type": "IntegrationRuntimeReference"
+                                }
+                            }
+                        },
+                        {
+                            "name": "staging_CurrencyPrices",
+                            "type": "Copy",
+                            "dependsOn": [
+                                {
+                                    "activity": "CoinMarketCap_Listings_Latest",
+                                    "dependencyConditions": [
+                                        "Succeeded"
+                                    ]
+                                }
+                            ],
+                            "policy": {
+                                "timeout": "0.01:30:00",
+                                "retry": 2,
+                                "retryIntervalInSeconds": 30,
+                                "secureOutput": false,
+                                "secureInput": false
+                            },
+                            "userProperties": [],
+                            "typeProperties": {
+                                "source": {
+                                    "type": "DelimitedTextSource",
+                                    "additionalColumns": [
+                                        {
+                                            "name": "date",
+                                            "value": {
+                                                "value": "@variables('var_date')",
+                                                "type": "Expression"
+                                            }
+                                        },
+                                        {
+                                            "name": "json",
+                                            "value": {
+                                                "value": "@replace(string(activity('CoinMarketCap_Listings_Latest').output),'''','')",
+                                                "type": "Expression"
+                                            }
+                                        },
+                                        {
+                                            "name": "row",
+                                            "value": {
+                                                "value": "@item().Row",
+                                                "type": "Expression"
+                                            }
+                                        }
+                                    ],
+                                    "storeSettings": {
+                                        "type": "AzureBlobStorageReadSettings",
+                                        "recursive": true,
+                                        "enablePartitionDiscovery": false
+                                    },
+                                    "formatSettings": {
+                                        "type": "DelimitedTextReadSettings"
+                                    }
+                                },
+                                "sink": {
+                                    "type": "SqlDWSink",
+                                    "writeBehavior": "Insert",
+                                    "sqlWriterUseTableLock": false
+                                },
+                                "enableStaging": false,
+                                "translator": {
+                                    "type": "TabularTranslator",
+                                    "mappings": [
+                                        {
+                                            "source": {
+                                                "name": "date",
+                                                "type": "String"
+                                            },
+                                            "sink": {
+                                                "name": "Date",
+                                                "type": "String",
+                                                "physicalType": "varchar"
+                                            }
+                                        },
+                                        {
+                                            "source": {
+                                                "name": "json",
+                                                "type": "String"
+                                            },
+                                            "sink": {
+                                                "name": "JsonFormat",
+                                                "type": "String",
+                                                "physicalType": "varchar"
+                                            }
+                                        },
+                                        {
+                                            "source": {
+                                                "name": "row",
+                                                "type": "String"
+                                            },
+                                            "sink": {
+                                                "name": "Row",
+                                                "type": "Int32",
+                                                "physicalType": "int"
+                                            }
+                                        }
+                                    ],
+                                    "typeConversion": true,
+                                    "typeConversionSettings": {
+                                        "allowDataTruncation": true,
+                                        "treatBooleanAsNumber": false
+                                    }
+                                }
+                            },
+                            "inputs": [
+                                {
+                                    "referenceName": "AzureBlobStorage_Web_EVDS_USD_csv",
+                                    "type": "DatasetReference"
+                                }
+                            ],
+                            "outputs": [
+                                {
+                                    "referenceName": "Synapse_staging_CurrencyPrices",
+                                    "type": "DatasetReference"
+                                }
+                            ]
+                        }
+                    ]
+                }
+            }
+        ],
+        "variables": {
+            "var_date": {
+                "type": "String"
+            },
+            "var_start": {
+                "type": "Integer"
+            },
+            "var_limit": {
+                "type": "Integer"
+            },
+            "var_row": {
+                "type": "Integer"
+            },
+            "var_json": {
+                "type": "String"
+            },
+            "var_control_count": {
+                "type": "Integer"
+            },
+            "var_row_2": {
+                "type": "Integer"
+            },
+            "var_start_2": {
+                "type": "Integer"
+            },
+            "var_rows": {
+                "type": "Array"
+            }
+        },
+        "folder": {
+            "name": "Test"
+        },
+        "annotations": [],
+        "lastPublishTime": "2024-06-10T11:51:30Z"
+    },
+    "type": "Microsoft.Synapse/workspaces/pipelines"
+}

@@ -1,0 +1,75 @@
+{
+	"name": "Elya_SqlDb_Findata_vch_det_archiv",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Elya_SqlDb_Findata",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "SqlServerTable",
+		"schema": [
+			{
+				"name": "seq_no",
+				"type": "decimal",
+				"precision": 6,
+				"scale": 0
+			},
+			{
+				"name": "v_date",
+				"type": "smalldatetime",
+				"precision": 16,
+				"scale": 0
+			},
+			{
+				"name": "v_id",
+				"type": "decimal",
+				"precision": 6,
+				"scale": 0
+			},
+			{
+				"name": "version",
+				"type": "tinyint",
+				"precision": 3
+			},
+			{
+				"name": "route",
+				"type": "bit"
+			},
+			{
+				"name": "amount",
+				"type": "decimal",
+				"precision": 17,
+				"scale": 2
+			},
+			{
+				"name": "description",
+				"type": "char"
+			},
+			{
+				"name": "acc_id",
+				"type": "smallint",
+				"precision": 5
+			},
+			{
+				"name": "acc_no",
+				"type": "varchar"
+			},
+			{
+				"name": "branch_id",
+				"type": "decimal",
+				"precision": 4,
+				"scale": 0
+			},
+			{
+				"name": "edef_seq_no",
+				"type": "decimal",
+				"precision": 8,
+				"scale": 0
+			}
+		],
+		"typeProperties": {
+			"schema": "dbo",
+			"table": "vch_det_archiv"
+		}
+	}
+}

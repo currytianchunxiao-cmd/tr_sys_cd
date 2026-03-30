@@ -1,0 +1,138 @@
+{
+	"name": "Synapse_Hisse_ods_fiat_EasyTransfers",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Synapse Hisse",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "Hisse/Target/Synapse_Hisse_ods"
+		},
+		"annotations": [],
+		"type": "AzureSqlDWTable",
+		"schema": [
+			{
+				"name": "Id",
+				"type": "uniqueidentifier"
+			},
+			{
+				"name": "UserId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "UserAccountId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "UserBrokerageAccountId",
+				"type": "varchar"
+			},
+			{
+				"name": "SenderBankName",
+				"type": "nvarchar"
+			},
+			{
+				"name": "ReceiverBankName",
+				"type": "nvarchar"
+			},
+			{
+				"name": "Participant",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "ParticipantId",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "Amount",
+				"type": "decimal",
+				"precision": 18,
+				"scale": 2
+			},
+			{
+				"name": "FeeAmount",
+				"type": "decimal",
+				"precision": 18,
+				"scale": 2
+			},
+			{
+				"name": "TaxAmount",
+				"type": "decimal",
+				"precision": 18,
+				"scale": 2
+			},
+			{
+				"name": "Status",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "IsYieldCancellationApproved",
+				"type": "bit"
+			},
+			{
+				"name": "BlockageId",
+				"type": "varchar"
+			},
+			{
+				"name": "AmountBlockedDate",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "IntegrationReferenceId",
+				"type": "varchar"
+			},
+			{
+				"name": "StatusReason",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "Channel",
+				"type": "varchar"
+			},
+			{
+				"name": "ClientId",
+				"type": "varchar"
+			},
+			{
+				"name": "Culture",
+				"type": "varchar"
+			},
+			{
+				"name": "CurrencySymbol",
+				"type": "nvarchar"
+			},
+			{
+				"name": "CreatedAt",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "UpdatedAt",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "IsDeleted",
+				"type": "bit"
+			},
+			{
+				"name": "EtlDate",
+				"type": "datetime",
+				"precision": 23,
+				"scale": 3
+			}
+		],
+		"typeProperties": {
+			"schema": "ods_fiat",
+			"table": "EasyTransfers"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

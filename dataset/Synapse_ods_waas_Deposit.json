@@ -1,0 +1,156 @@
+{
+	"name": "Synapse_ods_waas_Deposit",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Synapse",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "AzureSqlDWTable",
+		"schema": [
+			{
+				"name": "Id",
+				"type": "varchar"
+			},
+			{
+				"name": "NetworkId",
+				"type": "smallint",
+				"precision": 5
+			},
+			{
+				"name": "NetworkFamilyId",
+				"type": "smallint",
+				"precision": 5
+			},
+			{
+				"name": "CurrencyId",
+				"type": "smallint",
+				"precision": 5
+			},
+			{
+				"name": "AssetId",
+				"type": "smallint",
+				"precision": 5
+			},
+			{
+				"name": "AccountId",
+				"type": "varchar"
+			},
+			{
+				"name": "VaultId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "WalletId",
+				"type": "varchar"
+			},
+			{
+				"name": "AddressId",
+				"type": "varchar"
+			},
+			{
+				"name": "AddressType",
+				"type": "varchar"
+			},
+			{
+				"name": "ToAddress",
+				"type": "nvarchar"
+			},
+			{
+				"name": "ToMemo",
+				"type": "nvarchar"
+			},
+			{
+				"name": "CustomerRefId",
+				"type": "nvarchar"
+			},
+			{
+				"name": "FromAddress",
+				"type": "nvarchar"
+			},
+			{
+				"name": "BlockNumber",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "BlockHash",
+				"type": "varchar"
+			},
+			{
+				"name": "TransactionHash",
+				"type": "varchar"
+			},
+			{
+				"name": "TransactionIndex",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "Status",
+				"type": "varchar"
+			},
+			{
+				"name": "SpentStatus",
+				"type": "varchar"
+			},
+			{
+				"name": "WithdrawalId",
+				"type": "varchar"
+			},
+			{
+				"name": "AmountAtomicValue",
+				"type": "varchar"
+			},
+			{
+				"name": "AmountDecimals",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "AmountValue",
+				"type": "decimal",
+				"precision": 28,
+				"scale": 16
+			},
+			{
+				"name": "DepositCreatedAt",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "CreatedAt",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "CreatedBy",
+				"type": "nvarchar"
+			},
+			{
+				"name": "UpdatedAt",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "UpdatedBy",
+				"type": "nvarchar"
+			},
+			{
+				"name": "RowVersion",
+				"type": "nvarchar"
+			},
+			{
+				"name": "EtlDate",
+				"type": "datetime",
+				"precision": 23,
+				"scale": 3
+			}
+		],
+		"typeProperties": {
+			"schema": "ods_waas",
+			"table": "Deposit"
+		}
+	}
+}

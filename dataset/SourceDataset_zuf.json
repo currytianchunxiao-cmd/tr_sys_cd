@@ -1,0 +1,49 @@
+{
+	"name": "SourceDataset_zuf",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "AzureBlobStorage",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "DelimitedText",
+		"typeProperties": {
+			"location": {
+				"type": "AzureBlobStorageLocation",
+				"fileName": "ITBTC-34833.csv",
+				"folderPath": "DataScience/Dev/Binancetr_Api/file",
+				"container": "btcturkfsproddwh"
+			},
+			"columnDelimiter": ",",
+			"escapeChar": "\\",
+			"firstRowAsHeader": true,
+			"quoteChar": "\""
+		},
+		"schema": [
+			{
+				"name": "TCKN",
+				"type": "String"
+			},
+			{
+				"name": "ADI",
+				"type": "String"
+			},
+			{
+				"name": "SOYADI",
+				"type": "String"
+			},
+			{
+				"name": "ID",
+				"type": "String"
+			},
+			{
+				"name": "DOĞUM TARİHİ",
+				"type": "String"
+			},
+			{
+				"name": "HESAP AÇILIŞ TARİHİ",
+				"type": "String"
+			}
+		]
+	}
+}

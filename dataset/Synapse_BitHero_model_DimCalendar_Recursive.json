@@ -1,0 +1,29 @@
+{
+	"name": "Synapse_BitHero_model_DimCalendar_Recursive",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Synapse BitHero",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "BitHero/Target/Synapse_BitHero_model"
+		},
+		"annotations": [],
+		"type": "AzureSqlDWTable",
+		"schema": [
+			{
+				"name": "CalendarDate",
+				"type": "date"
+			},
+			{
+				"name": "Date_Recursive",
+				"type": "date"
+			}
+		],
+		"typeProperties": {
+			"schema": "model",
+			"table": "DimCalendar_Recursive"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

@@ -1,0 +1,71 @@
+{
+    "name": "PL_Kripto_API_Adjust",
+    "properties": {
+        "activities": [
+            {
+                "name": "Adjust",
+                "type": "SynapseNotebook",
+                "dependsOn": [
+                    {
+                        "activity": "multi_working_check",
+                        "dependencyConditions": [
+                            "Succeeded"
+                        ]
+                    }
+                ],
+                "policy": {
+                    "timeout": "0.01:30:00",
+                    "retry": 2,
+                    "retryIntervalInSeconds": 30,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "notebook": {
+                        "referenceName": "Kripto_API_Adjust",
+                        "type": "NotebookReference"
+                    },
+                    "snapshot": true,
+                    "sparkPool": {
+                        "referenceName": "SmallSpark",
+                        "type": "BigDataPoolReference"
+                    },
+                    "conf": {
+                        "spark.dynamicAllocation.enabled": true
+                    }
+                }
+            },
+            {
+                "name": "multi_working_check",
+                "type": "Script",
+                "dependsOn": [],
+                "policy": {
+                    "timeout": "0.01:30:00",
+                    "retry": 2,
+                    "retryIntervalInSeconds": 30,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "linkedServiceName": {
+                    "referenceName": "Synapse",
+                    "type": "LinkedServiceReference"
+                },
+                "typeProperties": {
+                    "scripts": [
+                        {
+                            "type": "Query",
+                            "text": " IF OBJECT_ID('ds_dev.adjust_raw_data', 'U') IS NOT NULL\n     delete from ds_dev.adjust_raw_data \n            where date =  CAST(DATEADD(DAY, -1, GETDATE()) AS DATE)"
+                        }
+                    ],
+                    "scriptBlockExecutionTimeout": "02:00:00"
+                }
+            }
+        ],
+        "folder": {
+            "name": "Kripto/API"
+        },
+        "annotations": []
+    }
+}

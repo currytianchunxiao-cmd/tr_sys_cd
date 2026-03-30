@@ -1,0 +1,139 @@
+{
+	"name": "BitHero_SqlDb_Multicoin_Receipts",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "BitHero_SqlDb_MultiCoin",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "BitHero/Source/BitHero_SqlDb_Multicoin"
+		},
+		"annotations": [],
+		"type": "SqlServerTable",
+		"schema": [
+			{
+				"name": "Id",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "IntegrationReferenceId",
+				"type": "varchar"
+			},
+			{
+				"name": "BankReceiptNo",
+				"type": "nvarchar"
+			},
+			{
+				"name": "BankTimestamp",
+				"type": "nvarchar"
+			},
+			{
+				"name": "ReceiverBankCode",
+				"type": "nvarchar"
+			},
+			{
+				"name": "BankTransactionDateTime",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "Amount",
+				"type": "decimal",
+				"precision": 18,
+				"scale": 2
+			},
+			{
+				"name": "ReceiverIban",
+				"type": "nvarchar"
+			},
+			{
+				"name": "ReceiverBankName",
+				"type": "nvarchar"
+			},
+			{
+				"name": "Status",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "MoneyTransferType",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "BankTransferType",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "SenderName",
+				"type": "nvarchar"
+			},
+			{
+				"name": "CitizenshipNumber",
+				"type": "nvarchar"
+			},
+			{
+				"name": "TaxIdentificationNumber",
+				"type": "nvarchar"
+			},
+			{
+				"name": "Description",
+				"type": "nvarchar"
+			},
+			{
+				"name": "SenderIban",
+				"type": "nvarchar"
+			},
+			{
+				"name": "SenderBankCode",
+				"type": "nvarchar"
+			},
+			{
+				"name": "SenderBankName",
+				"type": "nvarchar"
+			},
+			{
+				"name": "StatusReason",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "IpAddress",
+				"type": "varchar"
+			},
+			{
+				"name": "IsDeleted",
+				"type": "bit"
+			},
+			{
+				"name": "RowVersion",
+				"type": "timestamp"
+			},
+			{
+				"name": "CreatedAt",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "CreatedBy",
+				"type": "nvarchar"
+			},
+			{
+				"name": "UpdatedAt",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "UpdatedBy",
+				"type": "nvarchar"
+			}
+		],
+		"typeProperties": {
+			"schema": "dbo",
+			"table": "Receipts"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

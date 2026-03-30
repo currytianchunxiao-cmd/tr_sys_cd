@@ -1,0 +1,586 @@
+{
+    "name": "WalletPnLAverageCost",
+    "properties": {
+        "activities": [
+            {
+                "name": "WalletPnLAverageCost_MonthDate",
+                "type": "Lookup",
+                "dependsOn": [],
+                "policy": {
+                    "timeout": "0.01:30:00",
+                    "retry": 2,
+                    "retryIntervalInSeconds": 60,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "source": {
+                        "type": "SqlDWSource",
+                        "sqlReaderQuery": "select format(CalendarDate,'yyyy-MM') as DatePath \nfrom [model].[DimCalendar]\nwhere CalendarDate between '2023-06-01' and '2024-08-30'\norder by CalendarDate",
+                        "queryTimeout": "01:30:00",
+                        "partitionOption": "None"
+                    },
+                    "dataset": {
+                        "referenceName": "Synapse_model_DimCalendar",
+                        "type": "DatasetReference"
+                    },
+                    "firstRowOnly": true
+                }
+            },
+            {
+                "name": "WalletPnLAverageCost_MonthDate_Variable",
+                "type": "SetVariable",
+                "dependsOn": [
+                    {
+                        "activity": "WalletPnLAverageCost_MonthDate",
+                        "dependencyConditions": [
+                            "Succeeded"
+                        ]
+                    }
+                ],
+                "policy": {
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "variableName": "MonthlyDate",
+                    "value": {
+                        "value": "@activity('WalletPnLAverageCost_MonthDate').output.firstRow.DatePath",
+                        "type": "Expression"
+                    }
+                }
+            },
+            {
+                "name": "Until1",
+                "type": "Until",
+                "dependsOn": [
+                    {
+                        "activity": "WalletPnLAverageCost_MonthDate_Variable",
+                        "dependencyConditions": [
+                            "Succeeded"
+                        ]
+                    }
+                ],
+                "userProperties": [],
+                "typeProperties": {
+                    "expression": {
+                        "value": "@equals(variables('MonthlyDate'),'2024-08')",
+                        "type": "Expression"
+                    },
+                    "activities": [
+                        {
+                            "name": "MonthlyDateLast",
+                            "type": "Lookup",
+                            "dependsOn": [
+                                {
+                                    "activity": "WalletPnLAverageCost_last",
+                                    "dependencyConditions": [
+                                        "Succeeded"
+                                    ]
+                                }
+                            ],
+                            "policy": {
+                                "timeout": "0.01:30:00",
+                                "retry": 2,
+                                "retryIntervalInSeconds": 60,
+                                "secureOutput": false,
+                                "secureInput": false
+                            },
+                            "userProperties": [],
+                            "typeProperties": {
+                                "source": {
+                                    "type": "SqlDWSource",
+                                    "sqlReaderQuery": {
+                                        "value": "select  format(dateadd(month,1,CalendarDate),'yyyy-MM')  as Dates \nfrom [model].[DimCalendar]\nwhere 1=1\nand format(CalendarDate,'yyyy-MM')='@{variables('MonthlyDate')}'",
+                                        "type": "Expression"
+                                    },
+                                    "queryTimeout": "01:30:00",
+                                    "partitionOption": "None"
+                                },
+                                "dataset": {
+                                    "referenceName": "Synapse_Trades",
+                                    "type": "DatasetReference"
+                                },
+                                "firstRowOnly": true
+                            }
+                        },
+                        {
+                            "name": "MonthlyDateLastVariable",
+                            "type": "SetVariable",
+                            "dependsOn": [
+                                {
+                                    "activity": "MonthlyDateLast",
+                                    "dependencyConditions": [
+                                        "Succeeded"
+                                    ]
+                                }
+                            ],
+                            "policy": {
+                                "secureOutput": false,
+                                "secureInput": false
+                            },
+                            "userProperties": [],
+                            "typeProperties": {
+                                "variableName": "MonthlyDate",
+                                "value": {
+                                    "value": "@activity('MonthlyDateLast').output.firstRow.Dates",
+                                    "type": "Expression"
+                                }
+                            }
+                        },
+                        {
+                            "name": "DateMonth_Variable",
+                            "type": "SetVariable",
+                            "dependsOn": [
+                                {
+                                    "activity": "DateMonth",
+                                    "dependencyConditions": [
+                                        "Succeeded"
+                                    ]
+                                }
+                            ],
+                            "policy": {
+                                "secureOutput": false,
+                                "secureInput": false
+                            },
+                            "userProperties": [],
+                            "typeProperties": {
+                                "variableName": "MonthlyDate",
+                                "value": {
+                                    "value": "@activity('DateMonth').output.firstRow.DateMonth",
+                                    "type": "Expression"
+                                }
+                            }
+                        },
+                        {
+                            "name": "DateMonth",
+                            "type": "Lookup",
+                            "dependsOn": [],
+                            "policy": {
+                                "timeout": "0.01:30:00",
+                                "retry": 2,
+                                "retryIntervalInSeconds": 60,
+                                "secureOutput": false,
+                                "secureInput": false
+                            },
+                            "userProperties": [],
+                            "typeProperties": {
+                                "source": {
+                                    "type": "SqlDWSource",
+                                    "sqlReaderQuery": {
+                                        "value": "select  left(CalendarDate,7) as DateMonth \nfrom [model].[DimCalendar]\nwhere 1=1\nand format(CalendarDate,'yyyy-MM')='@{variables('MonthlyDate')}'",
+                                        "type": "Expression"
+                                    },
+                                    "queryTimeout": "01:30:00",
+                                    "partitionOption": "None"
+                                },
+                                "dataset": {
+                                    "referenceName": "Synapse_model_DimCalendar",
+                                    "type": "DatasetReference"
+                                },
+                                "firstRowOnly": true
+                            }
+                        },
+                        {
+                            "name": "WalletPnLAverageCost",
+                            "type": "Copy",
+                            "dependsOn": [
+                                {
+                                    "activity": "DateMonth_Variable",
+                                    "dependencyConditions": [
+                                        "Succeeded"
+                                    ]
+                                }
+                            ],
+                            "policy": {
+                                "timeout": "0.01:30:00",
+                                "retry": 2,
+                                "retryIntervalInSeconds": 30,
+                                "secureOutput": false,
+                                "secureInput": false
+                            },
+                            "userProperties": [],
+                            "typeProperties": {
+                                "source": {
+                                    "type": "ParquetSource",
+                                    "storeSettings": {
+                                        "type": "AzureBlobStorageReadSettings",
+                                        "recursive": true,
+                                        "enablePartitionDiscovery": false
+                                    },
+                                    "formatSettings": {
+                                        "type": "ParquetReadSettings"
+                                    }
+                                },
+                                "sink": {
+                                    "type": "SqlDWSink",
+                                    "preCopyScript": "truncate table [pnl].[WalletPnLAverageCost_temp]",
+                                    "writeBehavior": "Insert",
+                                    "disableMetricsCollection": false
+                                },
+                                "enableStaging": false,
+                                "translator": {
+                                    "type": "TabularTranslator",
+                                    "mappings": [
+                                        {
+                                            "source": {
+                                                "name": "Datetime",
+                                                "type": "String",
+                                                "physicalType": "UTF8"
+                                            },
+                                            "sink": {
+                                                "name": "Date",
+                                                "type": "String",
+                                                "physicalType": "nvarchar"
+                                            }
+                                        },
+                                        {
+                                            "source": {
+                                                "name": "UserId",
+                                                "type": "Int64",
+                                                "physicalType": "INT64"
+                                            },
+                                            "sink": {
+                                                "name": "UserId",
+                                                "type": "Int64",
+                                                "physicalType": "bigint"
+                                            }
+                                        },
+                                        {
+                                            "source": {
+                                                "name": "CurrencyId",
+                                                "type": "Int64",
+                                                "physicalType": "INT64"
+                                            },
+                                            "sink": {
+                                                "name": "CurrencyId",
+                                                "type": "Int64",
+                                                "physicalType": "bigint"
+                                            }
+                                        },
+                                        {
+                                            "source": {
+                                                "name": "TotalAmount",
+                                                "type": "Double",
+                                                "physicalType": "DOUBLE"
+                                            },
+                                            "sink": {
+                                                "name": "TotalAmount",
+                                                "type": "String",
+                                                "physicalType": "nvarchar"
+                                            }
+                                        },
+                                        {
+                                            "source": {
+                                                "name": "TotalCostTRY",
+                                                "type": "Double",
+                                                "physicalType": "DOUBLE"
+                                            },
+                                            "sink": {
+                                                "name": "TotalCostTry",
+                                                "type": "String",
+                                                "physicalType": "nvarchar"
+                                            }
+                                        },
+                                        {
+                                            "source": {
+                                                "name": "TotalCostUSDT",
+                                                "type": "Double",
+                                                "physicalType": "DOUBLE"
+                                            },
+                                            "sink": {
+                                                "name": "TotalCostUsdt",
+                                                "type": "String",
+                                                "physicalType": "nvarchar"
+                                            }
+                                        },
+                                        {
+                                            "source": {
+                                                "name": "TotalCostBTC",
+                                                "type": "Double",
+                                                "physicalType": "DOUBLE"
+                                            },
+                                            "sink": {
+                                                "name": "TotalCostBtc",
+                                                "type": "String",
+                                                "physicalType": "nvarchar"
+                                            }
+                                        },
+                                        {
+                                            "source": {
+                                                "name": "AvgCostTRY",
+                                                "type": "Double",
+                                                "physicalType": "DOUBLE"
+                                            },
+                                            "sink": {
+                                                "name": "AvgCostTry",
+                                                "type": "String",
+                                                "physicalType": "nvarchar"
+                                            }
+                                        },
+                                        {
+                                            "source": {
+                                                "name": "AvgCostUSDT",
+                                                "type": "Double",
+                                                "physicalType": "DOUBLE"
+                                            },
+                                            "sink": {
+                                                "name": "AvgCostUsdt",
+                                                "type": "String",
+                                                "physicalType": "nvarchar"
+                                            }
+                                        },
+                                        {
+                                            "source": {
+                                                "name": "AvgCostBTC",
+                                                "type": "Double",
+                                                "physicalType": "DOUBLE"
+                                            },
+                                            "sink": {
+                                                "name": "AvgCostBtc",
+                                                "type": "String",
+                                                "physicalType": "nvarchar"
+                                            }
+                                        }
+                                    ],
+                                    "typeConversion": true,
+                                    "typeConversionSettings": {
+                                        "allowDataTruncation": true,
+                                        "treatBooleanAsNumber": false
+                                    }
+                                }
+                            },
+                            "inputs": [
+                                {
+                                    "referenceName": "AzureBlobStorage_ParquetDeneme",
+                                    "type": "DatasetReference",
+                                    "parameters": {
+                                        "MonthlyDates": {
+                                            "value": "avg_price_@{variables('MonthlyDate')}.parquet",
+                                            "type": "Expression"
+                                        }
+                                    }
+                                }
+                            ],
+                            "outputs": [
+                                {
+                                    "referenceName": "AzureSynapseAnalyticsTable3",
+                                    "type": "DatasetReference"
+                                }
+                            ]
+                        },
+                        {
+                            "name": "WalletPnLAverageCost_last",
+                            "type": "Copy",
+                            "dependsOn": [
+                                {
+                                    "activity": "WalletPnLAverageCost",
+                                    "dependencyConditions": [
+                                        "Succeeded"
+                                    ]
+                                }
+                            ],
+                            "policy": {
+                                "timeout": "0.01:30:00",
+                                "retry": 2,
+                                "retryIntervalInSeconds": 30,
+                                "secureOutput": false,
+                                "secureInput": false
+                            },
+                            "userProperties": [],
+                            "typeProperties": {
+                                "source": {
+                                    "type": "SqlDWSource",
+                                    "additionalColumns": [
+                                        {
+                                            "name": "EtlDate",
+                                            "value": {
+                                                "value": "@addhours(utcnow(),3)",
+                                                "type": "Expression"
+                                            }
+                                        }
+                                    ],
+                                    "sqlReaderQuery": "SELECT [Date]\n      ,[UserId]\n      ,[CurrencyId]\n      ,cast((case when [TotalAmount]   like '%Infinity%' then '0' else [TotalAmount] end)   as float) [TotalAmount]\n      ,cast((case when [TotalCostTry]  like '%Infinity%' then '0' else [TotalCostTry] end)  as float)[TotalCostTry]\n      ,cast((case when [TotalCostUsdt] like '%Infinity%' then '0' else [TotalCostUsdt] end) as float)[TotalCostUsdt]\n      ,cast((case when [TotalCostBtc]  like '%Infinity%' then '0' else [TotalCostBtc] end)  as float) [TotalCostBtc]\n      ,cast((case when [AvgCostTry]    like '%Infinity%' then '0' else [AvgCostTry] end)    as float)[AvgCostTry]\n      ,cast((case when [AvgCostUsdt]   like '%Infinity%' then '0' else [AvgCostUsdt] end)   as float)[AvgCostUsdt]\n\t  ,cast((case when [AvgCostBtc]    like '%Infinity%' then '0' else [AvgCostBtc] end)    as float) [AvgCostBtc]\n  FROM [pnl].[WalletPnLAverageCost_temp]",
+                                    "queryTimeout": "01:30:00",
+                                    "partitionOption": "None"
+                                },
+                                "sink": {
+                                    "type": "SqlDWSink",
+                                    "writeBehavior": "Insert"
+                                },
+                                "enableStaging": false,
+                                "translator": {
+                                    "type": "TabularTranslator",
+                                    "mappings": [
+                                        {
+                                            "source": {
+                                                "name": "Date",
+                                                "type": "String",
+                                                "physicalType": "nvarchar"
+                                            },
+                                            "sink": {
+                                                "name": "Date",
+                                                "type": "DateTime",
+                                                "physicalType": "date"
+                                            }
+                                        },
+                                        {
+                                            "source": {
+                                                "name": "UserId",
+                                                "type": "Int64",
+                                                "physicalType": "bigint"
+                                            },
+                                            "sink": {
+                                                "name": "UserId",
+                                                "type": "Int64",
+                                                "physicalType": "bigint"
+                                            }
+                                        },
+                                        {
+                                            "source": {
+                                                "name": "CurrencyId",
+                                                "type": "Int64",
+                                                "physicalType": "bigint"
+                                            },
+                                            "sink": {
+                                                "name": "CurrencyId",
+                                                "type": "Int64",
+                                                "physicalType": "bigint"
+                                            }
+                                        },
+                                        {
+                                            "source": {
+                                                "name": "TotalAmount",
+                                                "type": "Double",
+                                                "physicalType": "float"
+                                            },
+                                            "sink": {
+                                                "name": "TotalAmount",
+                                                "type": "Double",
+                                                "physicalType": "float"
+                                            }
+                                        },
+                                        {
+                                            "source": {
+                                                "name": "TotalCostTry",
+                                                "type": "Double",
+                                                "physicalType": "float"
+                                            },
+                                            "sink": {
+                                                "name": "TotalCostTry",
+                                                "type": "Double",
+                                                "physicalType": "float"
+                                            }
+                                        },
+                                        {
+                                            "source": {
+                                                "name": "TotalCostUsdt",
+                                                "type": "Double",
+                                                "physicalType": "float"
+                                            },
+                                            "sink": {
+                                                "name": "TotalCostUsdt",
+                                                "type": "Double",
+                                                "physicalType": "float"
+                                            }
+                                        },
+                                        {
+                                            "source": {
+                                                "name": "TotalCostBtc",
+                                                "type": "Double",
+                                                "physicalType": "float"
+                                            },
+                                            "sink": {
+                                                "name": "TotalCostBtc",
+                                                "type": "Double",
+                                                "physicalType": "float"
+                                            }
+                                        },
+                                        {
+                                            "source": {
+                                                "name": "AvgCostTry",
+                                                "type": "Double",
+                                                "physicalType": "float"
+                                            },
+                                            "sink": {
+                                                "name": "AvgCostTry",
+                                                "type": "Double",
+                                                "physicalType": "float"
+                                            }
+                                        },
+                                        {
+                                            "source": {
+                                                "name": "AvgCostUsdt",
+                                                "type": "Double",
+                                                "physicalType": "float"
+                                            },
+                                            "sink": {
+                                                "name": "AvgCostUsdt",
+                                                "type": "Double",
+                                                "physicalType": "float"
+                                            }
+                                        },
+                                        {
+                                            "source": {
+                                                "name": "AvgCostBtc",
+                                                "type": "Double",
+                                                "physicalType": "float"
+                                            },
+                                            "sink": {
+                                                "name": "AvgCostBtc",
+                                                "type": "Double",
+                                                "physicalType": "float"
+                                            }
+                                        },
+                                        {
+                                            "source": {
+                                                "name": "EtlDate",
+                                                "type": "String"
+                                            },
+                                            "sink": {
+                                                "name": "EtlDate",
+                                                "type": "DateTime",
+                                                "physicalType": "datetime"
+                                            }
+                                        }
+                                    ],
+                                    "typeConversion": true,
+                                    "typeConversionSettings": {
+                                        "allowDataTruncation": true,
+                                        "treatBooleanAsNumber": false
+                                    }
+                                }
+                            },
+                            "inputs": [
+                                {
+                                    "referenceName": "AzureSynapseAnalyticsTable3",
+                                    "type": "DatasetReference"
+                                }
+                            ],
+                            "outputs": [
+                                {
+                                    "referenceName": "AzureSynapseAnalyticsTable4",
+                                    "type": "DatasetReference"
+                                }
+                            ]
+                        }
+                    ],
+                    "timeout": "0.01:30:00"
+                }
+            }
+        ],
+        "variables": {
+            "MonthlyDate": {
+                "type": "String"
+            }
+        },
+        "folder": {
+            "name": "Test"
+        },
+        "annotations": [],
+        "lastPublishTime": "2024-06-10T12:23:50Z"
+    },
+    "type": "Microsoft.Synapse/workspaces/pipelines"
+}

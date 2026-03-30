@@ -1,0 +1,986 @@
+{
+    "name": "PL_INC_FiatDetails_12082022",
+    "properties": {
+        "activities": [
+            {
+                "name": "ods FiatDetails",
+                "type": "Copy",
+                "dependsOn": [
+                    {
+                        "activity": "stg FiatDetails",
+                        "dependencyConditions": [
+                            "Succeeded"
+                        ]
+                    }
+                ],
+                "policy": {
+                    "timeout": "0.01:30:00",
+                    "retry": 2,
+                    "retryIntervalInSeconds": 30,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "source": {
+                        "type": "SqlDWSource",
+                        "queryTimeout": "01:30:00",
+                        "partitionOption": "None"
+                    },
+                    "sink": {
+                        "type": "SqlDWSink",
+                        "preCopyScript": {
+                            "value": "DELETE\nFROM ods.FiatDetails\nwhere id in (select id from  staging.FiatDetails)",
+                            "type": "Expression"
+                        },
+                        "allowPolyBase": true,
+                        "polyBaseSettings": {
+                            "rejectValue": 0,
+                            "rejectType": "value",
+                            "useTypeDefault": false
+                        },
+                        "disableMetricsCollection": false
+                    },
+                    "enableStaging": true,
+                    "stagingSettings": {
+                        "linkedServiceName": {
+                            "referenceName": "AzureDataLakeStorage_Btcturk",
+                            "type": "LinkedServiceReference"
+                        },
+                        "path": "polybase",
+                        "enableCompression": false
+                    },
+                    "translator": {
+                        "type": "TabularTranslator",
+                        "mappings": [
+                            {
+                                "source": {
+                                    "name": "Id",
+                                    "type": "Int64"
+                                },
+                                "sink": {
+                                    "name": "Id",
+                                    "type": "Int64"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "BalanceId",
+                                    "type": "Int64"
+                                },
+                                "sink": {
+                                    "name": "BalanceId",
+                                    "type": "Int64"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "FeeBalanceId",
+                                    "type": "Int64"
+                                },
+                                "sink": {
+                                    "name": "FeeBalanceId",
+                                    "type": "Int64"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "TaxBalanceId",
+                                    "type": "Int64"
+                                },
+                                "sink": {
+                                    "name": "TaxBalanceId",
+                                    "type": "Int64"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "Type",
+                                    "type": "Int32"
+                                },
+                                "sink": {
+                                    "name": "Type",
+                                    "type": "Int32"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "Reference",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "Reference",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "Channel",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "Channel",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "UniqueCode",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "UniqueCode",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "SubscriberServiceName",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "SubscriberServiceName",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "SubscriberAccount",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "SubscriberAccount",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "TransactionDate",
+                                    "type": "DateTime"
+                                },
+                                "sink": {
+                                    "name": "TransactionDate",
+                                    "type": "DateTime"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "ThirdPartyStatus",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "ThirdPartyStatus",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "Notes",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "Notes",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "BankAccountId",
+                                    "type": "Int32"
+                                },
+                                "sink": {
+                                    "name": "BankAccountId",
+                                    "type": "Int32"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "Status",
+                                    "type": "Int32"
+                                },
+                                "sink": {
+                                    "name": "Status",
+                                    "type": "Int32"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "RowVersion",
+                                    "type": "Byte[]"
+                                },
+                                "sink": {
+                                    "name": "RowVersion",
+                                    "type": "Byte[]"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "CreatedDate",
+                                    "type": "DateTime"
+                                },
+                                "sink": {
+                                    "name": "CreatedDate",
+                                    "type": "DateTime"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "CreatedBy",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "CreatedBy",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "UpdatedDate",
+                                    "type": "DateTime"
+                                },
+                                "sink": {
+                                    "name": "UpdatedDate",
+                                    "type": "DateTime"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "UpdatedBy",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "UpdatedBy",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "VerificationCode",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "VerificationCode",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "IdNumber",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "IdNumber",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "TimeStamp",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "TimeStamp",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "UserId",
+                                    "type": "Int64"
+                                },
+                                "sink": {
+                                    "name": "UserId",
+                                    "type": "Int64"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "BrokerId",
+                                    "type": "Int32"
+                                },
+                                "sink": {
+                                    "name": "BrokerId",
+                                    "type": "Int32"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "ChannelId",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "ChannelId",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "CurrencySymbol",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "CurrencySymbol",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "TransferRefNo",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "TransferRefNo",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "ParentId",
+                                    "type": "Int64"
+                                },
+                                "sink": {
+                                    "name": "ParentId",
+                                    "type": "Int64"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "SecondaryUniqueId",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "SecondaryUniqueId",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "TransferType",
+                                    "type": "Int32"
+                                },
+                                "sink": {
+                                    "name": "TransferType",
+                                    "type": "Int32"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "IPAddress",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "IPAddress",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "Amount",
+                                    "type": "Decimal"
+                                },
+                                "sink": {
+                                    "name": "Amount",
+                                    "type": "Decimal"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "TaxAmount",
+                                    "type": "Decimal"
+                                },
+                                "sink": {
+                                    "name": "TaxAmount",
+                                    "type": "Decimal"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "FeeAmount",
+                                    "type": "Decimal"
+                                },
+                                "sink": {
+                                    "name": "FeeAmount",
+                                    "type": "Decimal"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "FiatType",
+                                    "type": "Byte"
+                                },
+                                "sink": {
+                                    "name": "FiatType",
+                                    "type": "Byte"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "IP",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "IP",
+                                    "type": "String"
+                                }
+                            }
+                        ]
+                    }
+                },
+                "inputs": [
+                    {
+                        "referenceName": "SynapseStgFiatDetails",
+                        "type": "DatasetReference"
+                    }
+                ],
+                "outputs": [
+                    {
+                        "referenceName": "Synapse_FiatDetails",
+                        "type": "DatasetReference"
+                    }
+                ]
+            },
+            {
+                "name": "stg FiatDetails",
+                "type": "Copy",
+                "dependsOn": [
+                    {
+                        "activity": "NewWaterMark",
+                        "dependencyConditions": [
+                            "Succeeded"
+                        ]
+                    },
+                    {
+                        "activity": "OldWaterMark",
+                        "dependencyConditions": [
+                            "Succeeded"
+                        ]
+                    }
+                ],
+                "policy": {
+                    "timeout": "0.01:30:00",
+                    "retry": 2,
+                    "retryIntervalInSeconds": 30,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "source": {
+                        "type": "AzureSqlSource",
+                        "sqlReaderQuery": {
+                            "value": "SELECT [Id]\n      ,[BalanceId]\n      ,[FeeBalanceId]\n      ,[TaxBalanceId]\n      ,[Type]\n      ,[Reference]\n      ,[Channel]\n      ,[UniqueCode]\n      ,[SubscriberServiceName]\n      ,[SubscriberAccount]\n      ,[TransactionDate]\n      ,[ThirdPartyStatus]\n      ,[Notes]\n      ,[BankAccountId]\n      ,[Status]\n      ,[RowVersion]\n      ,[CreatedDate]\n      ,[CreatedBy]\n      ,[UpdatedDate]\n      ,[UpdatedBy]\n      ,[VerificationCode]\n      ,[IdNumber]\n      ,[TimeStamp]\n      ,[UserId]\n      ,[BrokerId]\n      ,[ChannelId]\n      ,[CurrencySymbol]\n      ,[TransferRefNo]\n      ,[ParentId]\n      ,[SecondaryUniqueId]\n      ,[TransferType]\n      ,[IPAddress]\n      ,[Amount]\n      ,[TaxAmount]\n      ,[FeeAmount]\n      ,[FiatType]\n      ,[IP]\n  FROM [dbo].[FiatDetails]\nwhere ([UpdatedDate] <= '@{activity('NewWaterMark').output.firstRow.NewLoadingDate}' \n   and [UpdatedDate] > '@{activity('OldWaterMark').output.firstRow.LastLoadingDate}' )\n",
+                            "type": "Expression"
+                        },
+                        "queryTimeout": "01:30:00",
+                        "partitionOption": "None"
+                    },
+                    "sink": {
+                        "type": "SqlDWSink",
+                        "preCopyScript": "truncate table staging.FiatDetails;",
+                        "allowPolyBase": true,
+                        "polyBaseSettings": {
+                            "rejectValue": 0,
+                            "rejectType": "value",
+                            "useTypeDefault": false
+                        },
+                        "disableMetricsCollection": false
+                    },
+                    "enableStaging": true,
+                    "stagingSettings": {
+                        "linkedServiceName": {
+                            "referenceName": "AzureDataLakeStorage_Btcturk",
+                            "type": "LinkedServiceReference"
+                        },
+                        "path": "polybase",
+                        "enableCompression": false
+                    },
+                    "translator": {
+                        "type": "TabularTranslator",
+                        "mappings": [
+                            {
+                                "source": {
+                                    "name": "Id",
+                                    "type": "Int64"
+                                },
+                                "sink": {
+                                    "name": "Id",
+                                    "type": "Int64"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "BalanceId",
+                                    "type": "Int64"
+                                },
+                                "sink": {
+                                    "name": "BalanceId",
+                                    "type": "Int64"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "FeeBalanceId",
+                                    "type": "Int64"
+                                },
+                                "sink": {
+                                    "name": "FeeBalanceId",
+                                    "type": "Int64"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "TaxBalanceId",
+                                    "type": "Int64"
+                                },
+                                "sink": {
+                                    "name": "TaxBalanceId",
+                                    "type": "Int64"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "Type",
+                                    "type": "Int32"
+                                },
+                                "sink": {
+                                    "name": "Type",
+                                    "type": "Int32"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "Reference",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "Reference",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "Channel",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "Channel",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "UniqueCode",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "UniqueCode",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "SubscriberServiceName",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "SubscriberServiceName",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "SubscriberAccount",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "SubscriberAccount",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "TransactionDate",
+                                    "type": "DateTime"
+                                },
+                                "sink": {
+                                    "name": "TransactionDate",
+                                    "type": "DateTime"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "ThirdPartyStatus",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "ThirdPartyStatus",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "Notes",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "Notes",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "BankAccountId",
+                                    "type": "Int32"
+                                },
+                                "sink": {
+                                    "name": "BankAccountId",
+                                    "type": "Int32"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "Status",
+                                    "type": "Int32"
+                                },
+                                "sink": {
+                                    "name": "Status",
+                                    "type": "Int32"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "RowVersion"
+                                },
+                                "sink": {
+                                    "name": "RowVersion",
+                                    "type": "Byte[]"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "CreatedDate",
+                                    "type": "DateTime"
+                                },
+                                "sink": {
+                                    "name": "CreatedDate",
+                                    "type": "DateTime"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "CreatedBy",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "CreatedBy",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "UpdatedDate",
+                                    "type": "DateTime"
+                                },
+                                "sink": {
+                                    "name": "UpdatedDate",
+                                    "type": "DateTime"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "UpdatedBy",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "UpdatedBy",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "VerificationCode",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "VerificationCode",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "IdNumber",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "IdNumber",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "TimeStamp",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "TimeStamp",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "UserId",
+                                    "type": "Int64"
+                                },
+                                "sink": {
+                                    "name": "UserId",
+                                    "type": "Int64"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "BrokerId",
+                                    "type": "Int32"
+                                },
+                                "sink": {
+                                    "name": "BrokerId",
+                                    "type": "Int32"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "ChannelId",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "ChannelId",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "CurrencySymbol",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "CurrencySymbol",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "TransferRefNo",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "TransferRefNo",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "ParentId",
+                                    "type": "Int64"
+                                },
+                                "sink": {
+                                    "name": "ParentId",
+                                    "type": "Int64"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "SecondaryUniqueId",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "SecondaryUniqueId",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "TransferType",
+                                    "type": "Int32"
+                                },
+                                "sink": {
+                                    "name": "TransferType",
+                                    "type": "Int32"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "IPAddress",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "IPAddress",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "Amount",
+                                    "type": "Decimal"
+                                },
+                                "sink": {
+                                    "name": "Amount",
+                                    "type": "Decimal"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "TaxAmount",
+                                    "type": "Decimal"
+                                },
+                                "sink": {
+                                    "name": "TaxAmount",
+                                    "type": "Decimal"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "FeeAmount",
+                                    "type": "Decimal"
+                                },
+                                "sink": {
+                                    "name": "FeeAmount",
+                                    "type": "Decimal"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "FiatType",
+                                    "type": "Byte"
+                                },
+                                "sink": {
+                                    "name": "FiatType",
+                                    "type": "Byte"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "IP",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "IP",
+                                    "type": "String"
+                                }
+                            }
+                        ]
+                    }
+                },
+                "inputs": [
+                    {
+                        "referenceName": "Kripto_AzureSqlDb_Fiat_FiatDetails",
+                        "type": "DatasetReference"
+                    }
+                ],
+                "outputs": [
+                    {
+                        "referenceName": "SynapseStgFiatDetails",
+                        "type": "DatasetReference"
+                    }
+                ]
+            },
+            {
+                "name": "OldWaterMark",
+                "type": "Lookup",
+                "dependsOn": [],
+                "policy": {
+                    "timeout": "0.01:30:00",
+                    "retry": 2,
+                    "retryIntervalInSeconds": 30,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "source": {
+                        "type": "SqlDWSource",
+                        "sqlReaderQuery": "select TableName,LastLoadingDate from dbo.WaterMarkTable where TableName = 'FiatDetails'",
+                        "queryTimeout": "01:30:00",
+                        "partitionOption": "None"
+                    },
+                    "dataset": {
+                        "referenceName": "Synapse_WaterMarkTable",
+                        "type": "DatasetReference"
+                    }
+                }
+            },
+            {
+                "name": "NewWaterMark",
+                "type": "Lookup",
+                "dependsOn": [],
+                "policy": {
+                    "timeout": "0.01:30:00",
+                    "retry": 2,
+                    "retryIntervalInSeconds": 30,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "source": {
+                        "type": "SqlDWSource",
+                        "sqlReaderQuery": "select GETDATE() NewLoadingDate",
+                        "queryTimeout": "01:30:00",
+                        "partitionOption": "None"
+                    },
+                    "dataset": {
+                        "referenceName": "Synapse_WaterMarkTable",
+                        "type": "DatasetReference"
+                    }
+                }
+            },
+            {
+                "name": "Update WaterMarkTable",
+                "type": "SqlServerStoredProcedure",
+                "dependsOn": [
+                    {
+                        "activity": "ods FiatDetails",
+                        "dependencyConditions": [
+                            "Succeeded"
+                        ]
+                    }
+                ],
+                "policy": {
+                    "timeout": "0.01:30:00",
+                    "retry": 2,
+                    "retryIntervalInSeconds": 30,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "storedProcedureName": "[dbo].[spUpdateWatermark]",
+                    "storedProcedureParameters": {
+                        "lastLoadingDate": {
+                            "value": {
+                                "value": "@{activity('NewWaterMark').output.firstRow.NewLoadingDate}",
+                                "type": "Expression"
+                            },
+                            "type": "DateTime"
+                        },
+                        "tableName": {
+                            "value": {
+                                "value": "@{activity('OldWaterMark').output.firstRow.TableName}",
+                                "type": "Expression"
+                            },
+                            "type": "String"
+                        }
+                    }
+                },
+                "linkedServiceName": {
+                    "referenceName": "Synapse",
+                    "type": "LinkedServiceReference"
+                }
+            }
+        ],
+        "folder": {
+            "name": "Kripto/Fiat Yedek"
+        },
+        "annotations": [],
+        "lastPublishTime": "2024-06-07T13:49:58Z"
+    },
+    "type": "Microsoft.Synapse/workspaces/pipelines"
+}

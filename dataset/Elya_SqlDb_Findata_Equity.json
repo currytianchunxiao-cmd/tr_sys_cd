@@ -1,0 +1,276 @@
+{
+	"name": "Elya_SqlDb_Findata_Equity",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Elya_SqlDb_Findata",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "SqlServerTable",
+		"schema": [
+			{
+				"name": "code",
+				"type": "varchar"
+			},
+			{
+				"name": "cs_code",
+				"type": "varchar"
+			},
+			{
+				"name": "ise_code",
+				"type": "varchar"
+			},
+			{
+				"name": "description",
+				"type": "varchar"
+			},
+			{
+				"name": "status",
+				"type": "char"
+			},
+			{
+				"name": "acc_no",
+				"type": "varchar"
+			},
+			{
+				"name": "inst_id",
+				"type": "decimal",
+				"precision": 4,
+				"scale": 0
+			},
+			{
+				"name": "currency_code",
+				"type": "decimal",
+				"precision": 3,
+				"scale": 0
+			},
+			{
+				"name": "sec_type_id",
+				"type": "decimal",
+				"precision": 2,
+				"scale": 0
+			},
+			{
+				"name": "short_sale",
+				"type": "tinyint",
+				"precision": 3
+			},
+			{
+				"name": "cover_rate",
+				"type": "decimal",
+				"precision": 5,
+				"scale": 2
+			},
+			{
+				"name": "credit",
+				"type": "char"
+			},
+			{
+				"name": "isin_code",
+				"type": "char"
+			},
+			{
+				"name": "pazar_kodu",
+				"type": "varchar"
+			},
+			{
+				"name": "teminat",
+				"type": "char"
+			},
+			{
+				"name": "blokaj_katsayi",
+				"type": "decimal",
+				"precision": 4,
+				"scale": 2
+			},
+			{
+				"name": "commission_rate",
+				"type": "decimal",
+				"precision": 10,
+				"scale": 6
+			},
+			{
+				"name": "taxIncluded",
+				"type": "tinyint",
+				"precision": 3
+			},
+			{
+				"name": "endeks",
+				"type": "decimal",
+				"precision": 2,
+				"scale": 0
+			},
+			{
+				"name": "piyasa",
+				"type": "char"
+			},
+			{
+				"name": "imkb100",
+				"type": "varchar"
+			},
+			{
+				"name": "single_price",
+				"type": "char"
+			},
+			{
+				"name": "brut_takas",
+				"type": "tinyint",
+				"precision": 3
+			},
+			{
+				"name": "varant_tipi",
+				"type": "char"
+			},
+			{
+				"name": "hisse_grup",
+				"type": "char"
+			},
+			{
+				"name": "uzlasma_fiyati",
+				"type": "decimal",
+				"precision": 21,
+				"scale": 4
+			},
+			{
+				"name": "uzlasma_tarihi",
+				"type": "smalldatetime",
+				"precision": 16,
+				"scale": 0
+			},
+			{
+				"name": "uzlasma_kull_fiyati",
+				"type": "decimal",
+				"precision": 21,
+				"scale": 4
+			},
+			{
+				"name": "uzlasma_donusum_oran",
+				"type": "decimal",
+				"precision": 20,
+				"scale": 6
+			},
+			{
+				"name": "uzlasma_tipi",
+				"type": "char"
+			},
+			{
+				"name": "uzlasma_alt_tipi",
+				"type": "varchar"
+			},
+			{
+				"name": "varant_put_call",
+				"type": "char"
+			},
+			{
+				"name": "halka_arz",
+				"type": "char"
+			},
+			{
+				"name": "halka_arz_bas_tar",
+				"type": "smalldatetime",
+				"precision": 16,
+				"scale": 0
+			},
+			{
+				"name": "halka_arz_bit_tar",
+				"type": "smalldatetime",
+				"precision": 16,
+				"scale": 0
+			},
+			{
+				"name": "imkb30",
+				"type": "varchar"
+			},
+			{
+				"name": "int_islem_kisit",
+				"type": "char"
+			},
+			{
+				"name": "uzlasma_doviz_cinsi",
+				"type": "varchar"
+			},
+			{
+				"name": "depo_sarti",
+				"type": "tinyint",
+				"precision": 3
+			},
+			{
+				"name": "related_code",
+				"type": "varchar"
+			},
+			{
+				"name": "related_cs_code",
+				"type": "varchar"
+			},
+			{
+				"name": "sec_add_def_code",
+				"type": "varchar"
+			},
+			{
+				"name": "int_cust_blk_type",
+				"type": "varchar"
+			},
+			{
+				"name": "oth_cust_blk_type",
+				"type": "varchar"
+			},
+			{
+				"name": "int_risk_control_type",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "oth_risk_control_type",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "related_isin_code",
+				"type": "char"
+			},
+			{
+				"name": "visible",
+				"type": "tinyint",
+				"precision": 3
+			},
+			{
+				"name": "sec_type",
+				"type": "varchar"
+			},
+			{
+				"name": "sembol",
+				"type": "varchar"
+			},
+			{
+				"name": "sec_detail_type",
+				"type": "varchar"
+			},
+			{
+				"name": "halka_arz_fiyat_tipi",
+				"type": "varchar"
+			},
+			{
+				"name": "halka_arz_min_fiyat",
+				"type": "decimal",
+				"precision": 17,
+				"scale": 2
+			},
+			{
+				"name": "halka_arz_max_fiyat",
+				"type": "decimal",
+				"precision": 17,
+				"scale": 2
+			},
+			{
+				"name": "sector_id",
+				"type": "int",
+				"precision": 10
+			}
+		],
+		"typeProperties": {
+			"schema": "dbo",
+			"table": "equity"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

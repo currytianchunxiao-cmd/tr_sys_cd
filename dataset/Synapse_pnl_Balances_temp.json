@@ -1,0 +1,50 @@
+{
+	"name": "Synapse_pnl_Balances_temp",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Synapse_AutoIR",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "Kripto/Target/Synapse_pnl"
+		},
+		"annotations": [],
+		"type": "AzureSqlDWTable",
+		"schema": [
+			{
+				"name": "Date",
+				"type": "date"
+			},
+			{
+				"name": "UserId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "CurrencyId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "Amount",
+				"type": "float",
+				"precision": 15
+			},
+			{
+				"name": "TotalCostTRY",
+				"type": "float",
+				"precision": 15
+			},
+			{
+				"name": "TotalCostUSDT",
+				"type": "float",
+				"precision": 15
+			}
+		],
+		"typeProperties": {
+			"schema": "pnl",
+			"table": "Balances_temp"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

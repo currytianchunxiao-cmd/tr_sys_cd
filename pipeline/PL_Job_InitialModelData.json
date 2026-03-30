@@ -1,0 +1,33 @@
+{
+    "name": "PL_Job_InitialModelData",
+    "properties": {
+        "activities": [
+            {
+                "name": "sqlbtcturkprod_dbo_spInitialModelLoading",
+                "type": "SqlPoolStoredProcedure",
+                "dependsOn": [],
+                "policy": {
+                    "timeout": "0.01:30:00",
+                    "retry": 2,
+                    "retryIntervalInSeconds": 30,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "sqlPool": {
+                    "referenceName": "sqlbtcturkprod",
+                    "type": "SqlPoolReference"
+                },
+                "typeProperties": {
+                    "storedProcedureName": "[dbo].[spInitialModelLoading]"
+                }
+            }
+        ],
+        "folder": {
+            "name": "Kripto"
+        },
+        "annotations": [],
+        "lastPublishTime": "2023-07-26T13:01:33Z"
+    },
+    "type": "Microsoft.Synapse/workspaces/pipelines"
+}

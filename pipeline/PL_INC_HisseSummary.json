@@ -1,0 +1,260 @@
+{
+    "name": "PL_INC_HisseSummary",
+    "properties": {
+        "activities": [
+            {
+                "name": "model HisseSumary",
+                "type": "Copy",
+                "dependsOn": [],
+                "policy": {
+                    "timeout": "0.01:30:00",
+                    "retry": 2,
+                    "retryIntervalInSeconds": 30,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "source": {
+                        "type": "SqlDWSource",
+                        "additionalColumns": [
+                            {
+                                "name": "EtlDate",
+                                "value": {
+                                    "value": "@addhours(utcnow(),3)",
+                                    "type": "Expression"
+                                }
+                            }
+                        ],
+                        "sqlReaderQuery": " select \n  Date,\n  HisseCommissionLevel,\n  sum(case when [TotalTradingCount]>=1 then 1 else 0 end) as ActiveUser,\n  sum(case when  u.CustomerBeginDate = t.Date then 1 else 0 end) as NewUser,\n  sum(Volume) as VolumeTry,\n  sum([TotalCommissionAmount]) as FeeTry,\n  sum(CommissionAmount_T0) CommissionAmount_T0,\n  sum(DepositAmount) as DepositAmount,\n  sum(EasyDepositAmount) as EasyDepositAmount,\n  sum(WithdrawalAmount) as WithdrawalAmount,\n  sum(EasyWitdrawalAmount) as EasyWitdrawalAmount,\n  sum(Amount_T0) as Amount_T0\n  FROM [model].[FactTransSummaryByUsers] t left join [model].[DimUsers] u\n  on t.userid = u.userid where date = cast(dateadd(day,-1,getdate()) as date)\n  group by date, HisseCommissionLevel",
+                        "queryTimeout": "01:30:00",
+                        "partitionOption": "None"
+                    },
+                    "sink": {
+                        "type": "SqlDWSink",
+                        "preCopyScript": "delete from model.FactHisseSummary where date = cast(dateadd(day,-1,getdate()) as date)",
+                        "writeBehavior": "Insert",
+                        "sqlWriterUseTableLock": false,
+                        "disableMetricsCollection": false
+                    },
+                    "enableStaging": false,
+                    "translator": {
+                        "type": "TabularTranslator",
+                        "mappings": [
+                            {
+                                "source": {
+                                    "name": "Date",
+                                    "type": "DateTime",
+                                    "physicalType": "date"
+                                },
+                                "sink": {
+                                    "name": "Date",
+                                    "type": "DateTime",
+                                    "physicalType": "date"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "HisseCommissionLevel",
+                                    "type": "String",
+                                    "physicalType": "varchar"
+                                },
+                                "sink": {
+                                    "name": "HisseCommissionLevel",
+                                    "type": "String",
+                                    "physicalType": "varchar"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "ActiveUser",
+                                    "type": "Int32",
+                                    "physicalType": "int"
+                                },
+                                "sink": {
+                                    "name": "ActiveUser",
+                                    "type": "Int32",
+                                    "physicalType": "int"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "NewUser",
+                                    "type": "Int32",
+                                    "physicalType": "int"
+                                },
+                                "sink": {
+                                    "name": "NewUser",
+                                    "type": "Int32",
+                                    "physicalType": "int"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "VolumeTry",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 16,
+                                    "precision": 38
+                                },
+                                "sink": {
+                                    "name": "VolumeTry",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 16,
+                                    "precision": 38
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "FeeTry",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 16,
+                                    "precision": 38
+                                },
+                                "sink": {
+                                    "name": "FeeTry",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 16,
+                                    "precision": 38
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "DepositAmount",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 2,
+                                    "precision": 38
+                                },
+                                "sink": {
+                                    "name": "DepositAmount",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 16,
+                                    "precision": 38
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "WithdrawalAmount",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 2,
+                                    "precision": 38
+                                },
+                                "sink": {
+                                    "name": "WithdrawalAmount",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 16,
+                                    "precision": 38
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "EasyDepositAmount",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 16,
+                                    "precision": 38
+                                },
+                                "sink": {
+                                    "name": "EasyDepositAmount",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 16,
+                                    "precision": 38
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "EasyWitdrawalAmount",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 16,
+                                    "precision": 38
+                                },
+                                "sink": {
+                                    "name": "EasyWitdrawalAmount",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 16,
+                                    "precision": 38
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "CommissionAmount_T0",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 16,
+                                    "precision": 38
+                                },
+                                "sink": {
+                                    "name": "CommissionAmount_T0",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 16,
+                                    "precision": 38
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "Amount_T0",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 16,
+                                    "precision": 38
+                                },
+                                "sink": {
+                                    "name": "Amount_T0",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 16,
+                                    "precision": 38
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "EtlDate",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "EtlDate",
+                                    "type": "DateTime",
+                                    "physicalType": "datetime"
+                                }
+                            }
+                        ],
+                        "typeConversion": true,
+                        "typeConversionSettings": {
+                            "allowDataTruncation": true,
+                            "treatBooleanAsNumber": false
+                        }
+                    }
+                },
+                "inputs": [
+                    {
+                        "referenceName": "Synapse_Hisse_model_HisseSummary",
+                        "type": "DatasetReference"
+                    }
+                ],
+                "outputs": [
+                    {
+                        "referenceName": "Synapse_Model_FactHisseSummary",
+                        "type": "DatasetReference"
+                    }
+                ]
+            }
+        ],
+        "folder": {
+            "name": "Kripto"
+        },
+        "annotations": [],
+        "lastPublishTime": "2024-03-01T11:32:54Z"
+    },
+    "type": "Microsoft.Synapse/workspaces/pipelines"
+}

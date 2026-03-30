@@ -1,0 +1,193 @@
+{
+	"name": "Elya_SqlDb_User_Users",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Elya_SqlDb_ElyaUser",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "Hisse/Source/Elya SqlDb User"
+		},
+		"annotations": [],
+		"type": "SqlServerTable",
+		"schema": [
+			{
+				"name": "Id",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "Email",
+				"type": "nvarchar"
+			},
+			{
+				"name": "IsEmailVerified",
+				"type": "bit"
+			},
+			{
+				"name": "EmailVerificationDate",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "IsPhoneNumberVerified",
+				"type": "bit"
+			},
+			{
+				"name": "PhoneNumberVerificationDate",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "PhoneNumber",
+				"type": "nvarchar"
+			},
+			{
+				"name": "PasswordHash",
+				"type": "nvarchar"
+			},
+			{
+				"name": "FirstName",
+				"type": "nvarchar"
+			},
+			{
+				"name": "LastName",
+				"type": "nvarchar"
+			},
+			{
+				"name": "CitizenshipNumber",
+				"type": "nvarchar"
+			},
+			{
+				"name": "FatherName",
+				"type": "nvarchar"
+			},
+			{
+				"name": "MotherName",
+				"type": "nvarchar"
+			},
+			{
+				"name": "DateOfBirth",
+				"type": "date"
+			},
+			{
+				"name": "BirthPlace",
+				"type": "nvarchar"
+			},
+			{
+				"name": "NationalityId",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "IdentitySerialNo",
+				"type": "nvarchar"
+			},
+			{
+				"name": "IdentityCardType",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "IsRegistrationCompleted",
+				"type": "bit"
+			},
+			{
+				"name": "IsDeleted",
+				"type": "bit"
+			},
+			{
+				"name": "CreatedBy",
+				"type": "nvarchar"
+			},
+			{
+				"name": "UpdatedBy",
+				"type": "nvarchar"
+			},
+			{
+				"name": "CreatedAt",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "UpdatedAt",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "IsTurkishCitizen",
+				"type": "bit"
+			},
+			{
+				"name": "Gender",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "AccessFailedCount",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "LastPasswordChangedAt",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "LockoutEnabled",
+				"type": "bit"
+			},
+			{
+				"name": "LockoutEnd",
+				"type": "datetimeoffset",
+				"scale": 7
+			},
+			{
+				"name": "PhoneNumberConfirmed",
+				"type": "bit"
+			},
+			{
+				"name": "SecurityStamp",
+				"type": "nvarchar"
+			},
+			{
+				"name": "TwoFactorEnabled",
+				"type": "bit"
+			},
+			{
+				"name": "UserName",
+				"type": "nvarchar"
+			},
+			{
+				"name": "NormalizedUserName",
+				"type": "nvarchar"
+			},
+			{
+				"name": "NormalizedEmail",
+				"type": "nvarchar"
+			},
+			{
+				"name": "ConcurrencyStamp",
+				"type": "nvarchar"
+			},
+			{
+				"name": "EmailConfirmed",
+				"type": "bit"
+			},
+			{
+				"name": "PhoneNumberCountryCode",
+				"type": "nvarchar"
+			},
+			{
+				"name": "MembershipLevel",
+				"type": "int",
+				"precision": 10
+			}
+		],
+		"typeProperties": {
+			"schema": "user",
+			"table": "Users"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

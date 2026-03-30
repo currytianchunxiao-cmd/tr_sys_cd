@@ -1,0 +1,19 @@
+{
+	"name": "Kripto_MongoDb_Trading_DeletedTrades3",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Kripto_MongoDb_Trading",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "Kripto/Source/Kripto MongoDb Trading"
+		},
+		"annotations": [],
+		"type": "MongoDbAtlasCollection",
+		"schema": [],
+		"typeProperties": {
+			"collection": "deletedTrades3"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

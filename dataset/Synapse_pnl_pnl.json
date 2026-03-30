@@ -1,0 +1,47 @@
+{
+	"name": "Synapse_pnl_pnl",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Synapse_AutoIR",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "Kripto/Target/Synapse_pnl"
+		},
+		"annotations": [],
+		"type": "AzureSqlDWTable",
+		"schema": [
+			{
+				"name": "Date",
+				"type": "date"
+			},
+			{
+				"name": "UserId",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "CurrencyId",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "PnLTRY",
+				"type": "decimal",
+				"precision": 38,
+				"scale": 16
+			},
+			{
+				"name": "PnLUSDT",
+				"type": "decimal",
+				"precision": 38,
+				"scale": 16
+			}
+		],
+		"typeProperties": {
+			"schema": "pnl",
+			"table": "PnL"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

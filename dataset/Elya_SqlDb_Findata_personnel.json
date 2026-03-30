@@ -1,0 +1,124 @@
+{
+	"name": "Elya_SqlDb_Findata_personnel",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Elya_SqlDb_Findata",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "SqlServerTable",
+		"schema": [
+			{
+				"name": "p_login",
+				"type": "smallint",
+				"precision": 5
+			},
+			{
+				"name": "id_no",
+				"type": "smallint",
+				"precision": 5
+			},
+			{
+				"name": "title",
+				"type": "varchar"
+			},
+			{
+				"name": "prtfl_mngmt",
+				"type": "bit"
+			},
+			{
+				"name": "type",
+				"type": "tinyint",
+				"precision": 3
+			},
+			{
+				"name": "inst_identity",
+				"type": "varchar"
+			},
+			{
+				"name": "entry_date",
+				"type": "smalldatetime",
+				"precision": 16,
+				"scale": 0
+			},
+			{
+				"name": "branch_id",
+				"type": "decimal",
+				"precision": 4,
+				"scale": 0
+			},
+			{
+				"name": "fullname",
+				"type": "varchar"
+			},
+			{
+				"name": "loginname",
+				"type": "varchar"
+			},
+			{
+				"name": "wronglogin",
+				"type": "tinyint",
+				"precision": 3
+			},
+			{
+				"name": "pass_time",
+				"type": "smalldatetime",
+				"precision": 16,
+				"scale": 0
+			},
+			{
+				"name": "password",
+				"type": "varbinary"
+			},
+			{
+				"name": "lastlogintime",
+				"type": "smalldatetime",
+				"precision": 16,
+				"scale": 0
+			},
+			{
+				"name": "agent_id",
+				"type": "decimal",
+				"precision": 6,
+				"scale": 0
+			},
+			{
+				"name": "pm_superuser",
+				"type": "smallint",
+				"precision": 5
+			},
+			{
+				"name": "email",
+				"type": "varchar"
+			},
+			{
+				"name": "sms_no",
+				"type": "varchar"
+			},
+			{
+				"name": "xaction_perm",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "report_perm",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "active",
+				"type": "tinyint",
+				"precision": 3
+			},
+			{
+				"name": "upakAgentId",
+				"type": "smallint",
+				"precision": 5
+			}
+		],
+		"typeProperties": {
+			"schema": "dbo",
+			"table": "personnel"
+		}
+	}
+}

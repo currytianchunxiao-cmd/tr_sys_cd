@@ -1,0 +1,47 @@
+{
+	"name": "SourceDataset_c25",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "AzureBlobStorage",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "Excel",
+		"typeProperties": {
+			"sheetName": "Sayfa1",
+			"location": {
+				"type": "AzureBlobStorageLocation",
+				"fileName": "ITBTC-34511_datav2.xlsx",
+				"folderPath": "DataScience/DWH/Adhocs",
+				"container": "btcturkfsproddwh"
+			},
+			"firstRowAsHeader": true
+		},
+		"schema": [
+			{
+				"name": "User ID ",
+				"type": "String"
+			},
+			{
+				"name": "Adress",
+				"type": "String"
+			},
+			{
+				"name": "Kripto İşlem ID ",
+				"type": "String"
+			},
+			{
+				"name": "TCKN",
+				"type": "String"
+			},
+			{
+				"name": "Ad Soyad",
+				"type": "String"
+			},
+			{
+				"name": "Hesap Açılış Tarihi ",
+				"type": "String"
+			}
+		]
+	}
+}

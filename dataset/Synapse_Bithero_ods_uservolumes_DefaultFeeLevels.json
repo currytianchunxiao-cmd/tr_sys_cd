@@ -1,0 +1,80 @@
+{
+	"name": "Synapse_Bithero_ods_uservolumes_DefaultFeeLevels",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Synapse BitHero",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "BitHero/Target/Synapse_BitHero_ods_uservolumes"
+		},
+		"annotations": [],
+		"type": "AzureSqlDWTable",
+		"schema": [
+			{
+				"name": "Id",
+				"type": "nvarchar"
+			},
+			{
+				"name": "FeeType",
+				"type": "nvarchar"
+			},
+			{
+				"name": "Level",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "CreatedBy",
+				"type": "nvarchar"
+			},
+			{
+				"name": "CreatedDate",
+				"type": "datetime",
+				"precision": 23,
+				"scale": 3
+			},
+			{
+				"name": "MakerFeePercentage",
+				"type": "nvarchar"
+			},
+			{
+				"name": "MaxVolume",
+				"type": "nvarchar"
+			},
+			{
+				"name": "MinVolume",
+				"type": "nvarchar"
+			},
+			{
+				"name": "Name",
+				"type": "nvarchar"
+			},
+			{
+				"name": "TakerFeePercentage",
+				"type": "nvarchar"
+			},
+			{
+				"name": "UpdatedBy",
+				"type": "nvarchar"
+			},
+			{
+				"name": "UpdatedDate",
+				"type": "datetime",
+				"precision": 23,
+				"scale": 3
+			},
+			{
+				"name": "EtlDate",
+				"type": "datetime",
+				"precision": 23,
+				"scale": 3
+			}
+		],
+		"typeProperties": {
+			"schema": "ods_uservolumes",
+			"table": "DefaultFeeLevels"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

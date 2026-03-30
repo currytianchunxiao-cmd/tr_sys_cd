@@ -1,0 +1,93 @@
+{
+	"name": "Synapse_Model_FactHisseSummary",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Synapse",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "Kripto/Target/Synapse_model"
+		},
+		"annotations": [],
+		"type": "AzureSqlDWTable",
+		"schema": [
+			{
+				"name": "Date",
+				"type": "date"
+			},
+			{
+				"name": "HisseCommissionLevel",
+				"type": "varchar"
+			},
+			{
+				"name": "ActiveUser",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "NewUser",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "VolumeTry",
+				"type": "decimal",
+				"precision": 38,
+				"scale": 16
+			},
+			{
+				"name": "FeeTry",
+				"type": "decimal",
+				"precision": 38,
+				"scale": 16
+			},
+			{
+				"name": "DepositAmount",
+				"type": "decimal",
+				"precision": 38,
+				"scale": 16
+			},
+			{
+				"name": "WithdrawalAmount",
+				"type": "decimal",
+				"precision": 38,
+				"scale": 16
+			},
+			{
+				"name": "EasyDepositAmount",
+				"type": "decimal",
+				"precision": 38,
+				"scale": 16
+			},
+			{
+				"name": "EasyWitdrawalAmount",
+				"type": "decimal",
+				"precision": 38,
+				"scale": 16
+			},
+			{
+				"name": "CommissionAmount_T0",
+				"type": "decimal",
+				"precision": 38,
+				"scale": 16
+			},
+			{
+				"name": "Amount_T0",
+				"type": "decimal",
+				"precision": 38,
+				"scale": 16
+			},
+			{
+				"name": "EtlDate",
+				"type": "datetime",
+				"precision": 23,
+				"scale": 3
+			}
+		],
+		"typeProperties": {
+			"schema": "model",
+			"table": "FactHisseSummary"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

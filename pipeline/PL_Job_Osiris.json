@@ -1,0 +1,95 @@
+{
+	"name": "PL_Job_Osiris",
+	"properties": {
+		"activities": [
+			{
+				"name": "PL_ods_osiris_INC",
+				"type": "ExecutePipeline",
+				"dependsOn": [],
+				"policy": {
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"pipeline": {
+						"referenceName": "PL_ods_osiris_INC",
+						"type": "PipelineReference"
+					},
+					"waitOnCompletion": true
+				}
+			},
+			{
+				"name": "PL_model_osiris_dim_sp_exec",
+				"type": "ExecutePipeline",
+				"dependsOn": [
+					{
+						"activity": "PL_ods_osiris_INC",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					},
+					{
+						"activity": "PL_INI_Osiris_Brokers",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"pipeline": {
+						"referenceName": "PL_model_osiris_dim_sp_exec",
+						"type": "PipelineReference"
+					},
+					"waitOnCompletion": true
+				}
+			},
+			{
+				"name": "PL_model_osiris_fact_sp_exec",
+				"type": "ExecutePipeline",
+				"dependsOn": [
+					{
+						"activity": "PL_model_osiris_dim_sp_exec",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"pipeline": {
+						"referenceName": "PL_model_osiris_fact_sp_exec",
+						"type": "PipelineReference"
+					},
+					"waitOnCompletion": true
+				}
+			},
+			{
+				"name": "PL_INI_Osiris_Brokers",
+				"type": "ExecutePipeline",
+				"dependsOn": [],
+				"policy": {
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"pipeline": {
+						"referenceName": "PL_INI_Osiris_Brokers",
+						"type": "PipelineReference"
+					},
+					"waitOnCompletion": true
+				}
+			}
+		],
+		"folder": {
+			"name": "Kripto/Osiris"
+		},
+		"annotations": []
+	}
+}

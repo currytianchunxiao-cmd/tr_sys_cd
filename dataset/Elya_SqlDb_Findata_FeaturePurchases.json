@@ -1,0 +1,90 @@
+{
+	"name": "Elya_SqlDb_Findata_FeaturePurchases",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Elya_SqlDb_Findata",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "SqlServerTable",
+		"schema": [
+			{
+				"name": "purchaseId",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "featureTypeId",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "xactionDate",
+				"type": "datetime",
+				"precision": 23,
+				"scale": 3
+			},
+			{
+				"name": "branchId",
+				"type": "decimal",
+				"precision": 4,
+				"scale": 0
+			},
+			{
+				"name": "portfolioId",
+				"type": "varchar"
+			},
+			{
+				"name": "amount",
+				"type": "decimal",
+				"precision": 17,
+				"scale": 2
+			},
+			{
+				"name": "commissionAmount",
+				"type": "decimal",
+				"precision": 17,
+				"scale": 2
+			},
+			{
+				"name": "transactionId",
+				"type": "varchar"
+			},
+			{
+				"name": "ipAddress",
+				"type": "varchar"
+			},
+			{
+				"name": "description",
+				"type": "varchar"
+			},
+			{
+				"name": "status",
+				"type": "smallint",
+				"precision": 5
+			},
+			{
+				"name": "accId",
+				"type": "smallint",
+				"precision": 5
+			},
+			{
+				"name": "vDate",
+				"type": "smalldatetime",
+				"precision": 16,
+				"scale": 0
+			},
+			{
+				"name": "vId",
+				"type": "decimal",
+				"precision": 6,
+				"scale": 0
+			}
+		],
+		"typeProperties": {
+			"schema": "dbo",
+			"table": "FeaturePurchases"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

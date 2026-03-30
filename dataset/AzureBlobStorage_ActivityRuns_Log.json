@@ -1,0 +1,173 @@
+{
+	"name": "AzureBlobStorage_ActivityRuns_Log",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "AzureBlobStorage",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "DelimitedText",
+		"typeProperties": {
+			"location": {
+				"type": "AzureBlobStorageLocation",
+				"fileName": "merged.csv",
+				"folderPath": "merged",
+				"container": "insights-logs-integrationactivityruns"
+			},
+			"columnDelimiter": ",",
+			"escapeChar": "\\",
+			"firstRowAsHeader": true,
+			"quoteChar": "\""
+		},
+		"schema": [
+			{
+				"name": "EventName",
+				"type": "String"
+			},
+			{
+				"name": "activityIterationCount",
+				"type": "String"
+			},
+			{
+				"name": "activityName",
+				"type": "String"
+			},
+			{
+				"name": "activityRetryCount",
+				"type": "String"
+			},
+			{
+				"name": "activityRunId",
+				"type": "String"
+			},
+			{
+				"name": "activityType",
+				"type": "String"
+			},
+			{
+				"name": "billingResourceId",
+				"type": "String"
+			},
+			{
+				"name": "body",
+				"type": "String"
+			},
+			{
+				"name": "category",
+				"type": "String"
+			},
+			{
+				"name": "correlationId",
+				"type": "String"
+			},
+			{
+				"name": "cpuCoreMs",
+				"type": "String"
+			},
+			{
+				"name": "end",
+				"type": "String"
+			},
+			{
+				"name": "env_dt_spanId",
+				"type": "String"
+			},
+			{
+				"name": "env_dt_traceId",
+				"type": "String"
+			},
+			{
+				"name": "env_name",
+				"type": "String"
+			},
+			{
+				"name": "env_time",
+				"type": "String"
+			},
+			{
+				"name": "env_ver",
+				"type": "String"
+			},
+			{
+				"name": "level",
+				"type": "String"
+			},
+			{
+				"name": "location",
+				"type": "String"
+			},
+			{
+				"name": "name",
+				"type": "String"
+			},
+			{
+				"name": "operationName",
+				"type": "String"
+			},
+			{
+				"name": "pipelineName",
+				"type": "String"
+			},
+			{
+				"name": "pipelineRunId",
+				"type": "String"
+			},
+			{
+				"name": "properties",
+				"type": "String"
+			},
+			{
+				"name": "recoveryStatus",
+				"type": "String"
+			},
+			{
+				"name": "resourceId",
+				"type": "String"
+			},
+			{
+				"name": "severityNumber",
+				"type": "String"
+			},
+			{
+				"name": "severityText",
+				"type": "String"
+			},
+			{
+				"name": "start",
+				"type": "String"
+			},
+			{
+				"name": "status",
+				"type": "String"
+			},
+			{
+				"name": "tags",
+				"type": "String"
+			},
+			{
+				"name": "timestamp",
+				"type": "String"
+			},
+			{
+				"name": "time",
+				"type": "String"
+			},
+			{
+				"name": "effectiveIntegrationRuntime",
+				"type": "String"
+			},
+			{
+				"name": "meterId",
+				"type": "String"
+			},
+			{
+				"name": "failureType",
+				"type": "String"
+			},
+			{
+				"name": "etl_date",
+				"type": "String"
+			}
+		]
+	}
+}

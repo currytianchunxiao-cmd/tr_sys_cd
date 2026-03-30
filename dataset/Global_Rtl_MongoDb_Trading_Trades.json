@@ -1,0 +1,19 @@
+{
+	"name": "Global_Rtl_MongoDb_Trading_Trades",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Global_Rtl_MongoDb_Trading",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "Kripto/Source/Global_Rtl MongoDb Trading"
+		},
+		"annotations": [],
+		"type": "MongoDbAtlasCollection",
+		"schema": [],
+		"typeProperties": {
+			"collection": "trades"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

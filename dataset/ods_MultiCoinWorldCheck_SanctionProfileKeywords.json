@@ -1,0 +1,31 @@
+{
+	"name": "ods_MultiCoinWorldCheck_SanctionProfileKeywords",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "BitHero_SqlDb_MultiCoinWorldCheck",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "SqlServerTable",
+		"schema": [
+			{
+				"name": "Id",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "SanctionProfileId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "Keyword",
+				"type": "nvarchar"
+			}
+		],
+		"typeProperties": {
+			"schema": "dbo",
+			"table": "SanctionProfileKeywords"
+		}
+	}
+}

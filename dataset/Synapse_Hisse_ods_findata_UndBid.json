@@ -1,0 +1,499 @@
+{
+	"name": "Synapse_Hisse_ods_findata_UndBid",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Synapse Hisse",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "AzureSqlDWTable",
+		"schema": [
+			{
+				"name": "underwriting_code",
+				"type": "decimal",
+				"precision": 6,
+				"scale": 0
+			},
+			{
+				"name": "division_id",
+				"type": "smallint",
+				"precision": 5
+			},
+			{
+				"name": "partner_id",
+				"type": "smallint",
+				"precision": 5
+			},
+			{
+				"name": "branch_id",
+				"type": "decimal",
+				"precision": 4,
+				"scale": 0
+			},
+			{
+				"name": "id_no",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "price",
+				"type": "decimal",
+				"precision": 17,
+				"scale": 2
+			},
+			{
+				"name": "qty",
+				"type": "decimal",
+				"precision": 17,
+				"scale": 0
+			},
+			{
+				"name": "min_qty",
+				"type": "decimal",
+				"precision": 17,
+				"scale": 0
+			},
+			{
+				"name": "explanation",
+				"type": "char"
+			},
+			{
+				"name": "initial",
+				"type": "varchar"
+			},
+			{
+				"name": "middle",
+				"type": "varchar"
+			},
+			{
+				"name": "last_name",
+				"type": "varchar"
+			},
+			{
+				"name": "branch_name",
+				"type": "varchar"
+			},
+			{
+				"name": "acc_no",
+				"type": "varchar"
+			},
+			{
+				"name": "cust_id",
+				"type": "decimal",
+				"precision": 10,
+				"scale": 0
+			},
+			{
+				"name": "payment",
+				"type": "smallint",
+				"precision": 5
+			},
+			{
+				"name": "acc_id",
+				"type": "decimal",
+				"precision": 4,
+				"scale": 0
+			},
+			{
+				"name": "v_date",
+				"type": "smalldatetime",
+				"precision": 16,
+				"scale": 0
+			},
+			{
+				"name": "voucher_id",
+				"type": "decimal",
+				"precision": 6,
+				"scale": 0
+			},
+			{
+				"name": "version",
+				"type": "decimal",
+				"precision": 2,
+				"scale": 0
+			},
+			{
+				"name": "user_code",
+				"type": "smallint",
+				"precision": 5
+			},
+			{
+				"name": "x_date",
+				"type": "smalldatetime",
+				"precision": 16,
+				"scale": 0
+			},
+			{
+				"name": "reference",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "grname",
+				"type": "varchar"
+			},
+			{
+				"name": "sicil_no",
+				"type": "varchar"
+			},
+			{
+				"name": "card_no",
+				"type": "varchar"
+			},
+			{
+				"name": "cust_type",
+				"type": "char"
+			},
+			{
+				"name": "card_type",
+				"type": "char"
+			},
+			{
+				"name": "card_sign",
+				"type": "varchar"
+			},
+			{
+				"name": "diger_ad_soyad",
+				"type": "varchar"
+			},
+			{
+				"name": "kendi_adimi",
+				"type": "char"
+			},
+			{
+				"name": "diger_adres",
+				"type": "char"
+			},
+			{
+				"name": "nereden",
+				"type": "char"
+			},
+			{
+				"name": "taksit_tutar",
+				"type": "decimal",
+				"precision": 17,
+				"scale": 2
+			},
+			{
+				"name": "odeme_sekli",
+				"type": "char"
+			},
+			{
+				"name": "pesin_tutar",
+				"type": "decimal",
+				"precision": 17,
+				"scale": 2
+			},
+			{
+				"name": "on_talep_adet",
+				"type": "decimal",
+				"precision": 15,
+				"scale": 0
+			},
+			{
+				"name": "rate_next",
+				"type": "decimal",
+				"precision": 5,
+				"scale": 4
+			},
+			{
+				"name": "taksit_sayisi",
+				"type": "tinyint",
+				"precision": 3
+			},
+			{
+				"name": "virman_ad",
+				"type": "varchar"
+			},
+			{
+				"name": "virman_acc_no",
+				"type": "char"
+			},
+			{
+				"name": "virman_inst_id",
+				"type": "decimal",
+				"precision": 4,
+				"scale": 0
+			},
+			{
+				"name": "kiymet_muhasebelesti",
+				"type": "tinyint",
+				"precision": 3
+			},
+			{
+				"name": "taksit_muhasebelesti",
+				"type": "tinyint",
+				"precision": 3
+			},
+			{
+				"name": "sira_no",
+				"type": "decimal",
+				"precision": 6,
+				"scale": 0
+			},
+			{
+				"name": "birth_date",
+				"type": "smalldatetime",
+				"precision": 16,
+				"scale": 0
+			},
+			{
+				"name": "bid_prev_ref_no",
+				"type": "decimal",
+				"precision": 6,
+				"scale": 0
+			},
+			{
+				"name": "adres_ek",
+				"type": "char"
+			},
+			{
+				"name": "rate",
+				"type": "decimal",
+				"precision": 5,
+				"scale": 4
+			},
+			{
+				"name": "odeme",
+				"type": "varchar"
+			},
+			{
+				"name": "vergi_no",
+				"type": "varchar"
+			},
+			{
+				"name": "vergi_dairesi",
+				"type": "varchar"
+			},
+			{
+				"name": "loc_branch_id",
+				"type": "decimal",
+				"precision": 4,
+				"scale": 0
+			},
+			{
+				"name": "id_serial_no",
+				"type": "varchar"
+			},
+			{
+				"name": "mother_last_name",
+				"type": "varchar"
+			},
+			{
+				"name": "city_code",
+				"type": "varchar"
+			},
+			{
+				"name": "county",
+				"type": "varchar"
+			},
+			{
+				"name": "other_id_no",
+				"type": "varchar"
+			},
+			{
+				"name": "cep_tel_no",
+				"type": "varchar"
+			},
+			{
+				"name": "tel_no",
+				"type": "varchar"
+			},
+			{
+				"name": "email",
+				"type": "varchar"
+			},
+			{
+				"name": "seri_no_tipi",
+				"type": "char"
+			},
+			{
+				"name": "mother_name",
+				"type": "varchar"
+			},
+			{
+				"name": "birth_place",
+				"type": "varchar"
+			},
+			{
+				"name": "x_date_time",
+				"type": "datetime",
+				"precision": 23,
+				"scale": 3
+			},
+			{
+				"name": "virman_sube",
+				"type": "char"
+			},
+			{
+				"name": "virman_sube_ad",
+				"type": "char"
+			},
+			{
+				"name": "cash_inst_id",
+				"type": "char"
+			},
+			{
+				"name": "cash_sube",
+				"type": "char"
+			},
+			{
+				"name": "cash_sube_adi",
+				"type": "char"
+			},
+			{
+				"name": "cash_ad_soyad",
+				"type": "char"
+			},
+			{
+				"name": "channel_code",
+				"type": "varchar"
+			},
+			{
+				"name": "dekont_no",
+				"type": "varchar"
+			},
+			{
+				"name": "tl_iade_banka",
+				"type": "decimal",
+				"precision": 4,
+				"scale": 0
+			},
+			{
+				"name": "tl_iade_sube",
+				"type": "decimal",
+				"precision": 6,
+				"scale": 0
+			},
+			{
+				"name": "tl_iade_ad_soyad",
+				"type": "varchar"
+			},
+			{
+				"name": "eft_stat",
+				"type": "varchar"
+			},
+			{
+				"name": "disket_stat",
+				"type": "varchar"
+			},
+			{
+				"name": "disket_tarih",
+				"type": "smalldatetime",
+				"precision": 16,
+				"scale": 0
+			},
+			{
+				"name": "tl_iade_il",
+				"type": "varchar"
+			},
+			{
+				"name": "agent_id",
+				"type": "decimal",
+				"precision": 6,
+				"scale": 0
+			},
+			{
+				"name": "arttirim",
+				"type": "char"
+			},
+			{
+				"name": "bloke_tip_sira",
+				"type": "varchar"
+			},
+			{
+				"name": "agent_cust_name",
+				"type": "varchar"
+			},
+			{
+				"name": "agent_cust_surname",
+				"type": "varchar"
+			},
+			{
+				"name": "agent_register_no",
+				"type": "varchar"
+			},
+			{
+				"name": "agent_branch_name",
+				"type": "varchar"
+			},
+			{
+				"name": "amount",
+				"type": "decimal",
+				"precision": 17,
+				"scale": 2
+			},
+			{
+				"name": "bid_price_type",
+				"type": "varchar"
+			},
+			{
+				"name": "bid_order_no",
+				"type": "smallint",
+				"precision": 5
+			},
+			{
+				"name": "payment_group",
+				"type": "varchar"
+			},
+			{
+				"name": "rec_version",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "ins_date",
+				"type": "datetime",
+				"precision": 23,
+				"scale": 3
+			},
+			{
+				"name": "ins_user_id",
+				"type": "smallint",
+				"precision": 5
+			},
+			{
+				"name": "upd_date",
+				"type": "datetime",
+				"precision": 23,
+				"scale": 3
+			},
+			{
+				"name": "upd_user_id",
+				"type": "smallint",
+				"precision": 5
+			},
+			{
+				"name": "cancel_date",
+				"type": "datetime",
+				"precision": 23,
+				"scale": 3
+			},
+			{
+				"name": "cancel_user_id",
+				"type": "smallint",
+				"precision": 5
+			},
+			{
+				"name": "status",
+				"type": "smallint",
+				"precision": 5
+			},
+			{
+				"name": "country_code",
+				"type": "varchar"
+			},
+			{
+				"name": "EtlDate",
+				"type": "datetime",
+				"precision": 23,
+				"scale": 3
+			}
+		],
+		"typeProperties": {
+			"schema": "ods_findata",
+			"table": "und_bid"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

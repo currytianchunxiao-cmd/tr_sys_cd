@@ -1,0 +1,122 @@
+{
+	"name": "Banking_SqlDb_WithdrawalRequests",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Kripto_SqlDb_SaasBanking",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "SqlServerTable",
+		"schema": [
+			{
+				"name": "Id",
+				"type": "uniqueidentifier"
+			},
+			{
+				"name": "TenantId",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "SenderIban",
+				"type": "varchar"
+			},
+			{
+				"name": "ReceiverIban",
+				"type": "varchar"
+			},
+			{
+				"name": "Amount",
+				"type": "decimal",
+				"precision": 28,
+				"scale": 16
+			},
+			{
+				"name": "CurrencySymbol",
+				"type": "nvarchar"
+			},
+			{
+				"name": "ReceiverName",
+				"type": "nvarchar"
+			},
+			{
+				"name": "ReceiverIdentityNumber",
+				"type": "nvarchar"
+			},
+			{
+				"name": "Explanation",
+				"type": "nvarchar"
+			},
+			{
+				"name": "UniqueTransactionId",
+				"type": "nvarchar"
+			},
+			{
+				"name": "OptionalField",
+				"type": "nvarchar"
+			},
+			{
+				"name": "WebhookUrl",
+				"type": "nvarchar"
+			},
+			{
+				"name": "BankTransferReferenceNo",
+				"type": "nvarchar"
+			},
+			{
+				"name": "Status",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "RowVersion",
+				"type": "timestamp"
+			},
+			{
+				"name": "CreatedAt",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "CreatedBy",
+				"type": "nvarchar"
+			},
+			{
+				"name": "UpdatedAt",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "UpdatedBy",
+				"type": "nvarchar"
+			},
+			{
+				"name": "IpAddress",
+				"type": "nvarchar"
+			},
+			{
+				"name": "TransactionDateTime",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "TransferType",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "IsNotified",
+				"type": "bit"
+			},
+			{
+				"name": "NotifiedAt",
+				"type": "datetime2",
+				"scale": 7
+			}
+		],
+		"typeProperties": {
+			"schema": "dbo",
+			"table": "WithdrawalRequests"
+		}
+	}
+}

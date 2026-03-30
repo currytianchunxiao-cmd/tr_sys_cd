@@ -1,0 +1,67 @@
+{
+	"name": "Synapse_staging_InfosetSupportHistories",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Synapse",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "Kripto/Target/Synapse_staging"
+		},
+		"annotations": [],
+		"type": "AzureSqlDWTable",
+		"schema": [
+			{
+				"name": "Id",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "ProviderSourceId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "ProviderType",
+				"type": "nvarchar"
+			},
+			{
+				"name": "Type",
+				"type": "nvarchar"
+			},
+			{
+				"name": "BtcTurkAgentUserId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "btcTurkUserId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "createdAt",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "isDeleted",
+				"type": "nvarchar"
+			},
+			{
+				"name": "status",
+				"type": "nvarchar"
+			},
+			{
+				"name": "updatedAt",
+				"type": "bigint",
+				"precision": 19
+			}
+		],
+		"typeProperties": {
+			"schema": "staging",
+			"table": "InfosetSupportHistories"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

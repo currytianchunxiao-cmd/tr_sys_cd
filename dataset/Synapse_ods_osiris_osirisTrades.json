@@ -1,0 +1,127 @@
+{
+	"name": "Synapse_ods_osiris_osirisTrades",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Synapse",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "AzureSqlDWTable",
+		"schema": [
+			{
+				"name": "Id",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "MatchId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "Price",
+				"type": "decimal",
+				"precision": 28,
+				"scale": 16
+			},
+			{
+				"name": "CreatedDate",
+				"type": "datetime",
+				"precision": 23,
+				"scale": 3
+			},
+			{
+				"name": "CreatedBy",
+				"type": "nvarchar"
+			},
+			{
+				"name": "Side",
+				"type": "smallint",
+				"precision": 5
+			},
+			{
+				"name": "TakerId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "TakerBrokerId",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "TakerType",
+				"type": "smallint",
+				"precision": 5
+			},
+			{
+				"name": "TakerVersion",
+				"type": "smallint",
+				"precision": 5
+			},
+			{
+				"name": "MakerId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "MakerBrokerId",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "MakerType",
+				"type": "smallint",
+				"precision": 5
+			},
+			{
+				"name": "MakerVersion",
+				"type": "smallint",
+				"precision": 5
+			},
+			{
+				"name": "FeeType",
+				"type": "smallint",
+				"precision": 5
+			},
+			{
+				"name": "PairSymbol",
+				"type": "nvarchar"
+			},
+			{
+				"name": "Amount",
+				"type": "decimal",
+				"precision": 28,
+				"scale": 16
+			},
+			{
+				"name": "TryVolume",
+				"type": "decimal",
+				"precision": 28,
+				"scale": 16
+			},
+			{
+				"name": "NumeratorAmount",
+				"type": "decimal",
+				"precision": 28,
+				"scale": 16
+			},
+			{
+				"name": "DenominatorAmount",
+				"type": "decimal",
+				"precision": 28,
+				"scale": 16
+			},
+			{
+				"name": "EtlDate",
+				"type": "datetime",
+				"precision": 23,
+				"scale": 3
+			}
+		],
+		"typeProperties": {
+			"schema": "ods_osiris",
+			"table": "osirisTrades"
+		}
+	}
+}

@@ -1,0 +1,168 @@
+{
+	"name": "Kripto_SqlDb_Waas_TransactionHistory",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Kripto_SqlDb_Waas",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "AzureSqlTable",
+		"schema": [
+			{
+				"name": "Id",
+				"type": "varchar"
+			},
+			{
+				"name": "NetworkId",
+				"type": "smallint",
+				"precision": 5
+			},
+			{
+				"name": "NetworkFamilyId",
+				"type": "smallint",
+				"precision": 5
+			},
+			{
+				"name": "CurrencyId",
+				"type": "smallint",
+				"precision": 5
+			},
+			{
+				"name": "AssetId",
+				"type": "smallint",
+				"precision": 5
+			},
+			{
+				"name": "AccountId",
+				"type": "varchar"
+			},
+			{
+				"name": "VaultId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "WalletId",
+				"type": "varchar"
+			},
+			{
+				"name": "AddressId",
+				"type": "varchar"
+			},
+			{
+				"name": "Address",
+				"type": "nvarchar"
+			},
+			{
+				"name": "Memo",
+				"type": "nvarchar"
+			},
+			{
+				"name": "Nonce",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "BlockNumber",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "BlockHash",
+				"type": "varchar"
+			},
+			{
+				"name": "TransactionHash",
+				"type": "varchar"
+			},
+			{
+				"name": "Type",
+				"type": "varchar"
+			},
+			{
+				"name": "WithdrawalType",
+				"type": "varchar"
+			},
+			{
+				"name": "Status",
+				"type": "varchar"
+			},
+			{
+				"name": "AmountAtomicValue",
+				"type": "varchar"
+			},
+			{
+				"name": "AmountDecimals",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "AmountValue",
+				"type": "decimal",
+				"precision": 28,
+				"scale": 8
+			},
+			{
+				"name": "FeeAtomicValue",
+				"type": "varchar"
+			},
+			{
+				"name": "FeeDecimals",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "FeeValue",
+				"type": "decimal",
+				"precision": 28,
+				"scale": 8
+			},
+			{
+				"name": "TransactionCreatedAt",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "CreatedAt",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "CreatedBy",
+				"type": "nvarchar"
+			},
+			{
+				"name": "UpdatedAt",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "UpdatedBy",
+				"type": "nvarchar"
+			},
+			{
+				"name": "RowVersion",
+				"type": "timestamp"
+			},
+			{
+				"name": "ConfirmationCount",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "UsdtAmountValue",
+				"type": "decimal",
+				"precision": 28,
+				"scale": 8
+			},
+			{
+				"name": "Note",
+				"type": "nvarchar"
+			}
+		],
+		"typeProperties": {
+			"schema": "dbo",
+			"table": "TransactionHistory"
+		}
+	}
+}

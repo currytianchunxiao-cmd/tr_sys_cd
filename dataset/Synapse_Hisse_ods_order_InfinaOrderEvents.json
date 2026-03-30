@@ -1,0 +1,192 @@
+{
+	"name": "Synapse_Hisse_ods_order_InfinaOrderEvents",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Synapse Hisse",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "Hisse/Target/Synapse_Hisse_ods"
+		},
+		"annotations": [],
+		"type": "AzureSqlDWTable",
+		"schema": [
+			{
+				"name": "Id",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "EventId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "EventType",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "BrokerageAccountId",
+				"type": "varchar"
+			},
+			{
+				"name": "OrderDate",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "FilledAt",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "ClientOrderId",
+				"type": "nvarchar"
+			},
+			{
+				"name": "OrderId",
+				"type": "varchar"
+			},
+			{
+				"name": "MarketId",
+				"type": "nvarchar"
+			},
+			{
+				"name": "Status",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "Description",
+				"type": "nvarchar"
+			},
+			{
+				"name": "AssetSymbol",
+				"type": "nvarchar"
+			},
+			{
+				"name": "Quantity",
+				"type": "decimal",
+				"precision": 28,
+				"scale": 16
+			},
+			{
+				"name": "ApparentQuantity",
+				"type": "decimal",
+				"precision": 28,
+				"scale": 16
+			},
+			{
+				"name": "RemainingQuantity",
+				"type": "decimal",
+				"precision": 28,
+				"scale": 16
+			},
+			{
+				"name": "FilledQuantity",
+				"type": "decimal",
+				"precision": 28,
+				"scale": 16
+			},
+			{
+				"name": "Price",
+				"type": "decimal",
+				"precision": 28,
+				"scale": 16
+			},
+			{
+				"name": "CommissionRate",
+				"type": "decimal",
+				"precision": 28,
+				"scale": 16
+			},
+			{
+				"name": "AverageFilledPrice",
+				"type": "decimal",
+				"precision": 28,
+				"scale": 16
+			},
+			{
+				"name": "Amount",
+				"type": "decimal",
+				"precision": 28,
+				"scale": 16
+			},
+			{
+				"name": "FilledAmount",
+				"type": "decimal",
+				"precision": 28,
+				"scale": 16
+			},
+			{
+				"name": "Type",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "TimeInForce",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "Side",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "ShortSaleClose",
+				"type": "bit"
+			},
+			{
+				"name": "IcebergOrder",
+				"type": "bit"
+			},
+			{
+				"name": "MidpointOrder",
+				"type": "bit"
+			},
+			{
+				"name": "BrokerageCreatedAt",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "BrokerageUpdatedAt",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "CreatedAt",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "UpdatedAt",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "IsDeleted",
+				"type": "bit"
+			},
+			{
+				"name": "FilledPrice",
+				"type": "decimal",
+				"precision": 28,
+				"scale": 16
+			},
+			{
+				"name": "CumulativeFilledQuantity",
+				"type": "decimal",
+				"precision": 28,
+				"scale": 16
+			}
+		],
+		"typeProperties": {
+			"schema": "ods_order",
+			"table": "InfinaOrderEvents"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

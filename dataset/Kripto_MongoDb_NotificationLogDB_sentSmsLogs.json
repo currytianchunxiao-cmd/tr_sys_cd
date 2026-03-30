@@ -1,0 +1,15 @@
+{
+	"name": "Kripto_MongoDb_NotificationLogDB_sentSmsLogs",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Kripto_MongoDb_NotificationLogDB",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "MongoDbAtlasCollection",
+		"schema": [],
+		"typeProperties": {
+			"collection": "sentSmsLogs"
+		}
+	}
+}

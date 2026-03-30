@@ -1,0 +1,139 @@
+{
+	"name": "SqlDB_UserCoupons",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "SqlDB",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "Kripto/Source/SqlDB"
+		},
+		"annotations": [],
+		"type": "AzureSqlTable",
+		"schema": [
+			{
+				"name": "Id",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "CouponId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "CouponCode",
+				"type": "nvarchar"
+			},
+			{
+				"name": "ActivationDate",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "ExpiryDate",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "UserId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "CouponType",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "CampaignType",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "CampaignTermsId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "Channel",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "ClientIp",
+				"type": "nvarchar"
+			},
+			{
+				"name": "CouponDiscountAmount",
+				"type": "decimal",
+				"precision": 28,
+				"scale": 16
+			},
+			{
+				"name": "CouponDiscountPercentage",
+				"type": "decimal",
+				"precision": 28,
+				"scale": 16
+			},
+			{
+				"name": "CouponDiscountThreshold",
+				"type": "decimal",
+				"precision": 28,
+				"scale": 16
+			},
+			{
+				"name": "TotalUsedDiscountAmount",
+				"type": "decimal",
+				"precision": 28,
+				"scale": 16
+			},
+			{
+				"name": "Pairs",
+				"type": "nvarchar"
+			},
+			{
+				"name": "AssetCurrencyId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "AssetAmount",
+				"type": "decimal",
+				"precision": 28,
+				"scale": 16
+			},
+			{
+				"name": "RowVersion",
+				"type": "timestamp"
+			},
+			{
+				"name": "CreatedDate",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "CreatedBy",
+				"type": "nvarchar"
+			},
+			{
+				"name": "UpdatedDate",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "UpdatedBy",
+				"type": "nvarchar"
+			},
+			{
+				"name": "IsDeleted",
+				"type": "bit"
+			}
+		],
+		"typeProperties": {
+			"schema": "dbo",
+			"table": "UserCoupons"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

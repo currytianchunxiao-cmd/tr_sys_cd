@@ -1,0 +1,43 @@
+{
+	"name": "Synapse_staging_PairFavorites",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Synapse",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "Kripto/Target/Synapse_staging"
+		},
+		"annotations": [],
+		"type": "AzureSqlDWTable",
+		"schema": [
+			{
+				"name": "Id",
+				"type": "nvarchar"
+			},
+			{
+				"name": "UserId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "CreatedAt",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "FavoriteId",
+				"type": "nvarchar"
+			},
+			{
+				"name": "Pair",
+				"type": "nvarchar"
+			}
+		],
+		"typeProperties": {
+			"schema": "staging",
+			"table": "PairFavorites"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

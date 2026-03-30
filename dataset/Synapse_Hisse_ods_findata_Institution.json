@@ -1,0 +1,128 @@
+{
+	"name": "Synapse_Hisse_ods_findata_Institution",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Synapse Hisse",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "AzureSqlDWTable",
+		"schema": [
+			{
+				"name": "id_no",
+				"type": "decimal",
+				"precision": 4,
+				"scale": 0
+			},
+			{
+				"name": "name",
+				"type": "varchar"
+			},
+			{
+				"name": "capital",
+				"type": "decimal",
+				"precision": 9,
+				"scale": 0
+			},
+			{
+				"name": "bsmv",
+				"type": "char"
+			},
+			{
+				"name": "note",
+				"type": "varchar"
+			},
+			{
+				"name": "cmpny_grp",
+				"type": "decimal",
+				"precision": 4,
+				"scale": 0
+			},
+			{
+				"name": "country_code",
+				"type": "decimal",
+				"precision": 3,
+				"scale": 0
+			},
+			{
+				"name": "title",
+				"type": "varchar"
+			},
+			{
+				"name": "acc_no",
+				"type": "varchar"
+			},
+			{
+				"name": "inst_type",
+				"type": "tinyint",
+				"precision": 3
+			},
+			{
+				"name": "sector_id",
+				"type": "smallint",
+				"precision": 5
+			},
+			{
+				"name": "postal_code",
+				"type": "char"
+			},
+			{
+				"name": "description",
+				"type": "varchar"
+			},
+			{
+				"name": "city_code",
+				"type": "char"
+			},
+			{
+				"name": "tel_no",
+				"type": "char"
+			},
+			{
+				"name": "fax_no",
+				"type": "char"
+			},
+			{
+				"name": "eq_xaction_type",
+				"type": "varchar"
+			},
+			{
+				"name": "e_mail",
+				"type": "varchar"
+			},
+			{
+				"name": "foreign_city_descr",
+				"type": "varchar"
+			},
+			{
+				"name": "tcmbSector",
+				"type": "varchar"
+			},
+			{
+				"name": "IdCodeType",
+				"type": "varchar"
+			},
+			{
+				"name": "IdCode",
+				"type": "varchar"
+			},
+			{
+				"name": "originCountryCode",
+				"type": "decimal",
+				"precision": 3,
+				"scale": 0
+			},
+			{
+				"name": "EtlDate",
+				"type": "datetime",
+				"precision": 23,
+				"scale": 3
+			}
+		],
+		"typeProperties": {
+			"schema": "ods_findata",
+			"table": "Institution"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

@@ -1,0 +1,77 @@
+{
+	"name": "Synapse_Hisse_staging_UserAgreements",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Synapse Hisse",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "AzureSqlDWTable",
+		"schema": [
+			{
+				"name": "Id",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "UserId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "IsImmediateFamilyExposed",
+				"type": "bit"
+			},
+			{
+				"name": "IsAffiliatedExchangeOrFinra",
+				"type": "bit"
+			},
+			{
+				"name": "IsControlPerson",
+				"type": "bit"
+			},
+			{
+				"name": "IsPoliticallyExposed",
+				"type": "bit"
+			},
+			{
+				"name": "IpAddress",
+				"type": "varchar"
+			},
+			{
+				"name": "CreatedAt",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "CreatedBy",
+				"type": "varchar"
+			},
+			{
+				"name": "UpdatedAt",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "UpdatedBy",
+				"type": "varchar"
+			},
+			{
+				"name": "IsDeleted",
+				"type": "bit"
+			},
+			{
+				"name": "ControlPersonAssets",
+				"type": "varchar"
+			},
+			{
+				"name": "PoliticallyExposedNames",
+				"type": "varchar"
+			}
+		],
+		"typeProperties": {
+			"schema": "staging",
+			"table": "UserAgreements"
+		}
+	}
+}

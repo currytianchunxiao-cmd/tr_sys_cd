@@ -1,0 +1,144 @@
+{
+	"name": "CopyPipeline_c25",
+	"properties": {
+		"activities": [
+			{
+				"name": "Copy_c25",
+				"type": "Copy",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 0,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [
+					{
+						"name": "Source",
+						"value": "btcturkfsproddwh/DataScience/DWH/Adhocs/ITBTC-34511_datav2.xlsx"
+					},
+					{
+						"name": "Destination",
+						"value": "adhoc.ITBTC-34511_datav2"
+					}
+				],
+				"typeProperties": {
+					"source": {
+						"type": "ExcelSource",
+						"storeSettings": {
+							"type": "AzureBlobStorageReadSettings",
+							"recursive": false,
+							"enablePartitionDiscovery": false
+						}
+					},
+					"sink": {
+						"type": "SqlDWSink",
+						"writeBehavior": "Insert",
+						"tableOption": "autoCreate"
+					},
+					"enableStaging": false,
+					"validateDataConsistency": false,
+					"translator": {
+						"type": "TabularTranslator",
+						"mappings": [
+							{
+								"source": {
+									"name": "User ID ",
+									"type": "String",
+									"physicalType": "String"
+								},
+								"sink": {
+									"name": "User ID ",
+									"type": "String",
+									"physicalType": "nvarchar"
+								}
+							},
+							{
+								"source": {
+									"name": "Adress",
+									"type": "String",
+									"physicalType": "String"
+								},
+								"sink": {
+									"name": "Adress",
+									"type": "String",
+									"physicalType": "nvarchar"
+								}
+							},
+							{
+								"source": {
+									"name": "Kripto İşlem ID ",
+									"type": "String",
+									"physicalType": "String"
+								},
+								"sink": {
+									"name": "Kripto İşlem ID ",
+									"type": "String",
+									"physicalType": "nvarchar"
+								}
+							},
+							{
+								"source": {
+									"name": "TCKN",
+									"type": "String",
+									"physicalType": "String"
+								},
+								"sink": {
+									"name": "TCKN",
+									"type": "String",
+									"physicalType": "nvarchar"
+								}
+							},
+							{
+								"source": {
+									"name": "Ad Soyad",
+									"type": "String",
+									"physicalType": "String"
+								},
+								"sink": {
+									"name": "Ad Soyad",
+									"type": "String",
+									"physicalType": "nvarchar"
+								}
+							},
+							{
+								"source": {
+									"name": "Hesap Açılış Tarihi ",
+									"type": "String",
+									"physicalType": "String"
+								},
+								"sink": {
+									"name": "Hesap Açılış Tarihi ",
+									"type": "String",
+									"physicalType": "nvarchar"
+								}
+							}
+						],
+						"typeConversion": true,
+						"typeConversionSettings": {
+							"allowDataTruncation": true,
+							"treatBooleanAsNumber": false
+						}
+					}
+				},
+				"inputs": [
+					{
+						"referenceName": "SourceDataset_c25",
+						"type": "DatasetReference"
+					}
+				],
+				"outputs": [
+					{
+						"referenceName": "DestinationDataset_c25",
+						"type": "DatasetReference"
+					}
+				]
+			}
+		],
+		"folder": {
+			"name": "Adhocs"
+		},
+		"annotations": []
+	}
+}

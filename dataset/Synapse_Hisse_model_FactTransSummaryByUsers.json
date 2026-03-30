@@ -1,0 +1,17 @@
+{
+	"name": "Synapse_Hisse_model_FactTransSummaryByUsers",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Synapse Hisse",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "AzureSqlDWTable",
+		"schema": [],
+		"typeProperties": {
+			"schema": "model",
+			"table": "FactTransSummaryByUsers"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

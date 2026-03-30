@@ -1,0 +1,43 @@
+{
+	"name": "Synapse_ods_PairFavorites",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Synapse",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "Kripto/Target/Synapse_ods"
+		},
+		"annotations": [],
+		"type": "AzureSqlDWTable",
+		"schema": [
+			{
+				"name": "Id",
+				"type": "nvarchar"
+			},
+			{
+				"name": "UserId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "CreatedDate",
+				"type": "datetime2",
+				"scale": 3
+			},
+			{
+				"name": "FavoriteId",
+				"type": "nvarchar"
+			},
+			{
+				"name": "Pair",
+				"type": "nvarchar"
+			}
+		],
+		"typeProperties": {
+			"schema": "ods",
+			"table": "PairFavorites"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

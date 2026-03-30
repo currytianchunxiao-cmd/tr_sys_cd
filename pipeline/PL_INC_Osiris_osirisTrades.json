@@ -1,0 +1,638 @@
+{
+	"name": "PL_INC_Osiris_osirisTrades",
+	"properties": {
+		"activities": [
+			{
+				"name": "Staging osirisTrades",
+				"type": "Copy",
+				"dependsOn": [
+					{
+						"activity": "OldWaterMark",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					},
+					{
+						"activity": "NewWaterMark",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.02:30:00",
+					"retry": 2,
+					"retryIntervalInSeconds": 60,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "MongoDbAtlasSource",
+						"batchSize": 100,
+						"filter": {
+							"value": "{\"createdAt\":{$gt: {\"$date\":@{activity('OldWaterMark').output.firstRow.Tarih}   }\n,$lt: {\"$date\":@{activity('NewWaterMark').output.firstRow.Tarih}   }}\n}",
+							"type": "Expression"
+						}
+					},
+					"sink": {
+						"type": "SqlDWSink",
+						"preCopyScript": "truncate table [staging_osiris].[osirisTrades];",
+						"allowCopyCommand": true,
+						"disableMetricsCollection": false
+					},
+					"enableStaging": true,
+					"stagingSettings": {
+						"linkedServiceName": {
+							"referenceName": "AzureDataLakeStorage_Btcturk",
+							"type": "LinkedServiceReference"
+						},
+						"path": "polybase"
+					},
+					"enableSkipIncompatibleRow": false,
+					"translator": {
+						"type": "TabularTranslator",
+						"mappings": [
+							{
+								"source": {
+									"path": "$['_id']['$oid']"
+								},
+								"sink": {
+									"name": "Id",
+									"type": "Int64"
+								}
+							},
+							{
+								"source": {
+									"path": "$['matchId']"
+								},
+								"sink": {
+									"name": "MatchId",
+									"type": "Int64"
+								}
+							},
+							{
+								"source": {
+									"path": "$['price']['$numberDecimal']"
+								},
+								"sink": {
+									"name": "Price",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"path": "$['createdAt']['$date']"
+								},
+								"sink": {
+									"name": "CreatedDate",
+									"type": "Int64"
+								}
+							},
+							{
+								"source": {
+									"path": "$['createdBy']"
+								},
+								"sink": {
+									"name": "CreatedBy",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"path": "$['side']"
+								},
+								"sink": {
+									"name": "Side",
+									"type": "Int16"
+								}
+							},
+							{
+								"source": {
+									"path": "$['taker']['_id']"
+								},
+								"sink": {
+									"name": "TakerId",
+									"type": "Int64"
+								}
+							},
+							{
+								"source": {
+									"path": "$['taker']['brokerId']"
+								},
+								"sink": {
+									"name": "TakerBrokerId",
+									"type": "Int32"
+								}
+							},
+							{
+								"source": {
+									"path": "$['taker']['type']"
+								},
+								"sink": {
+									"name": "TakerType",
+									"type": "Int16"
+								}
+							},
+							{
+								"source": {
+									"path": "$['taker']['version']"
+								},
+								"sink": {
+									"name": "TakerVersion",
+									"type": "Int16"
+								}
+							},
+							{
+								"source": {
+									"path": "$['maker']['_id']"
+								},
+								"sink": {
+									"name": "MakerId",
+									"type": "Int64"
+								}
+							},
+							{
+								"source": {
+									"path": "$['maker']['brokerId']"
+								},
+								"sink": {
+									"name": "MakerBrokerId",
+									"type": "Int32"
+								}
+							},
+							{
+								"source": {
+									"path": "$['maker']['type']"
+								},
+								"sink": {
+									"name": "MakerType",
+									"type": "Int16"
+								}
+							},
+							{
+								"source": {
+									"path": "$['maker']['version']"
+								},
+								"sink": {
+									"name": "MakerVersion",
+									"type": "Int16"
+								}
+							},
+							{
+								"source": {
+									"path": "$['feeType']"
+								},
+								"sink": {
+									"name": "FeeType",
+									"type": "Int16"
+								}
+							},
+							{
+								"source": {
+									"path": "$['pairSymbol']"
+								},
+								"sink": {
+									"name": "PairSymbol",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"path": "$['amount']['$numberDecimal']"
+								},
+								"sink": {
+									"name": "Amount",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"path": "$['tryVolume']['$numberDecimal']"
+								},
+								"sink": {
+									"name": "TryVolume",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"path": "$['numeratorAmount']['$numberDecimal']"
+								},
+								"sink": {
+									"name": "NumeratorAmount",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"path": "$['denominatorAmount']['$numberDecimal']"
+								},
+								"sink": {
+									"name": "DenominatorAmount",
+									"type": "String"
+								}
+							}
+						],
+						"collectionReference": "",
+						"mapComplexValuesToString": false
+					}
+				},
+				"inputs": [
+					{
+						"referenceName": "Kripto_MongoDb_Osiris_tradingDB_osirisTrades",
+						"type": "DatasetReference"
+					}
+				],
+				"outputs": [
+					{
+						"referenceName": "Synapse_staging_osiris_osirisTrades",
+						"type": "DatasetReference"
+					}
+				]
+			},
+			{
+				"name": "Ods osirisTrades",
+				"type": "Copy",
+				"dependsOn": [
+					{
+						"activity": "Staging osirisTrades",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.01:30:00",
+					"retry": 2,
+					"retryIntervalInSeconds": 60,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "SqlDWSource",
+						"sqlReaderQuery": "SELECT [Id]\n      ,[MatchId]\n      ,CONVERT(NUMERIC(28, 16), CAST([Price] AS FLOAT)) as [Price]\n      ,DATEADD(MILLISECOND, [CreatedDate] % 1000, DATEADD(SECOND, [CreatedDate] / 1000, CAST('1970-01-01' as datetime2(3)))) as [CreatedDate]\n      ,[CreatedBy]\n      ,[Side]\n      ,[TakerId]\n      ,[TakerBrokerId]\n      ,[TakerType]\n      ,[TakerVersion]\n      ,[MakerId]\n      ,[MakerBrokerId]\n      ,[MakerType]\n      ,[MakerVersion]\n      ,[FeeType]\n      ,[PairSymbol]\n      ,CONVERT(NUMERIC(28, 16), CAST([Amount] AS FLOAT)) as [Amount]\n      ,CONVERT(NUMERIC(28, 16), CAST([TryVolume] AS FLOAT)) as [TryVolume]\n      ,CONVERT(NUMERIC(28, 16), CAST([NumeratorAmount] AS FLOAT)) as [NumeratorAmount]\n      ,CONVERT(NUMERIC(28, 16), CAST([DenominatorAmount] AS FLOAT)) as [DenominatorAmount]\n      ,cast(dateadd(hour,3,getdate()) as datetime) as EtlDate\n  FROM [staging_osiris].[osirisTrades]\n\n\n\n",
+						"queryTimeout": "01:30:00",
+						"partitionOption": "None"
+					},
+					"sink": {
+						"type": "SqlDWSink",
+						"preCopyScript": "DELETE\nFROM [ods_osiris].[osirisTrades]\nwhere id in (select id from [staging_osiris].[osirisTrades]);",
+						"allowPolyBase": true,
+						"polyBaseSettings": {
+							"rejectValue": 0,
+							"rejectType": "value",
+							"useTypeDefault": false
+						},
+						"disableMetricsCollection": false
+					},
+					"enableStaging": true,
+					"stagingSettings": {
+						"linkedServiceName": {
+							"referenceName": "AzureDataLakeStorage_Btcturk",
+							"type": "LinkedServiceReference"
+						},
+						"path": "polybase"
+					},
+					"enableSkipIncompatibleRow": false,
+					"translator": {
+						"type": "TabularTranslator",
+						"mappings": [
+							{
+								"source": {
+									"name": "Id",
+									"type": "String"
+								},
+								"sink": {
+									"name": "Id",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "MatchId",
+									"type": "Int64"
+								},
+								"sink": {
+									"name": "MatchId",
+									"type": "Int64"
+								}
+							},
+							{
+								"source": {
+									"name": "Price",
+									"type": "Decimal"
+								},
+								"sink": {
+									"name": "Price",
+									"type": "Decimal"
+								}
+							},
+							{
+								"source": {
+									"name": "CreatedDate",
+									"type": "DateTime"
+								},
+								"sink": {
+									"name": "CreatedDate",
+									"type": "DateTime"
+								}
+							},
+							{
+								"source": {
+									"name": "CreatedBy",
+									"type": "String"
+								},
+								"sink": {
+									"name": "CreatedBy",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "Side",
+									"type": "Int16"
+								},
+								"sink": {
+									"name": "Side",
+									"type": "Int16"
+								}
+							},
+							{
+								"source": {
+									"name": "TakerId",
+									"type": "Int64"
+								},
+								"sink": {
+									"name": "TakerId",
+									"type": "Int64"
+								}
+							},
+							{
+								"source": {
+									"name": "TakerBrokerId",
+									"type": "Int32"
+								},
+								"sink": {
+									"name": "TakerBrokerId",
+									"type": "Int32"
+								}
+							},
+							{
+								"source": {
+									"name": "TakerType",
+									"type": "Int16"
+								},
+								"sink": {
+									"name": "TakerType",
+									"type": "Int16"
+								}
+							},
+							{
+								"source": {
+									"name": "TakerVersion",
+									"type": "Int16"
+								},
+								"sink": {
+									"name": "TakerVersion",
+									"type": "Int16"
+								}
+							},
+							{
+								"source": {
+									"name": "MakerId",
+									"type": "Int64"
+								},
+								"sink": {
+									"name": "MakerId",
+									"type": "Int64"
+								}
+							},
+							{
+								"source": {
+									"name": "MakerBrokerId",
+									"type": "Int32"
+								},
+								"sink": {
+									"name": "MakerBrokerId",
+									"type": "Int32"
+								}
+							},
+							{
+								"source": {
+									"name": "MakerType",
+									"type": "Int16"
+								},
+								"sink": {
+									"name": "MakerType",
+									"type": "Int16"
+								}
+							},
+							{
+								"source": {
+									"name": "MakerVersion",
+									"type": "Int16"
+								},
+								"sink": {
+									"name": "MakerVersion",
+									"type": "Int16"
+								}
+							},
+							{
+								"source": {
+									"name": "FeeType",
+									"type": "Int16"
+								},
+								"sink": {
+									"name": "FeeType",
+									"type": "Int16"
+								}
+							},
+							{
+								"source": {
+									"name": "PairSymbol",
+									"type": "String"
+								},
+								"sink": {
+									"name": "PairSymbol",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "Amount",
+									"type": "Decimal"
+								},
+								"sink": {
+									"name": "Amount",
+									"type": "Decimal"
+								}
+							},
+							{
+								"source": {
+									"name": "TryVolume",
+									"type": "Decimal"
+								},
+								"sink": {
+									"name": "TryVolume",
+									"type": "Decimal"
+								}
+							},
+							{
+								"source": {
+									"name": "NumeratorAmount",
+									"type": "Decimal"
+								},
+								"sink": {
+									"name": "NumeratorAmount",
+									"type": "Decimal"
+								}
+							},
+							{
+								"source": {
+									"name": "DenominatorAmount",
+									"type": "Decimal"
+								},
+								"sink": {
+									"name": "DenominatorAmount",
+									"type": "Decimal"
+								}
+							},
+							{
+								"source": {
+									"name": "EtlDate",
+									"type": "DateTime"
+								},
+								"sink": {
+									"name": "EtlDate",
+									"type": "DateTime"
+								}
+							}
+						]
+					}
+				},
+				"inputs": [
+					{
+						"referenceName": "Synapse_staging_osiris_osirisTrades",
+						"type": "DatasetReference"
+					}
+				],
+				"outputs": [
+					{
+						"referenceName": "Synapse_ods_osiris_osirisTrades",
+						"type": "DatasetReference"
+					}
+				]
+			},
+			{
+				"name": "Update WaterMarkTable",
+				"type": "SqlServerStoredProcedure",
+				"dependsOn": [
+					{
+						"activity": "Ods osirisTrades",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.01:30:00",
+					"retry": 2,
+					"retryIntervalInSeconds": 60,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"storedProcedureName": "[dbo].[spUpdateWatermarkv2]",
+					"storedProcedureParameters": {
+						"lastLoadingDate": {
+							"value": {
+								"value": "@{activity('NewWaterMark').output.firstRow.NewLoadingDate}",
+								"type": "Expression"
+							},
+							"type": "DateTime"
+						},
+						"tableName": {
+							"value": {
+								"value": "@{activity('OldWaterMark').output.firstRow.TableName}",
+								"type": "Expression"
+							},
+							"type": "String"
+						},
+						"schemaName": {
+							"value": {
+								"value": "@{activity('OldWaterMark').output.firstRow.SchemaName}",
+								"type": "Expression"
+							},
+							"type": "String"
+						}
+					}
+				},
+				"linkedServiceName": {
+					"referenceName": "Synapse",
+					"type": "LinkedServiceReference"
+				}
+			},
+			{
+				"name": "OldWaterMark",
+				"type": "Lookup",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.01:30:00",
+					"retry": 2,
+					"retryIntervalInSeconds": 60,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "SqlDWSource",
+						"sqlReaderQuery": "select SchemaName,TableName,LastLoadingDate,\r\nCAST(DATEDIFF(s,'1970-01-01 00:00:00',[LastLoadingDate]) AS BIGINT)*1000 Tarih from dbo.WaterMark where TableName = 'osirisTrades' and SchemaName = 'ods_osiris'",
+						"queryTimeout": "01:30:00",
+						"partitionOption": "None"
+					},
+					"dataset": {
+						"referenceName": "Synapse_WaterMark",
+						"type": "DatasetReference"
+					}
+				}
+			},
+			{
+				"name": "NewWaterMark",
+				"type": "Lookup",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.01:30:00",
+					"retry": 2,
+					"retryIntervalInSeconds": 60,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "SqlDWSource",
+						"sqlReaderQuery": "select CAST(DATEDIFF(s,'1970-01-01 00:00:00',GETDATE()) AS BIGINT)*1000 Tarih,GETDATE() NewLoadingDate",
+						"queryTimeout": "01:30:00",
+						"partitionOption": "None"
+					},
+					"dataset": {
+						"referenceName": "Synapse_WaterMarkTable",
+						"type": "DatasetReference"
+					}
+				}
+			}
+		],
+		"folder": {
+			"name": "Kripto/Osiris/Incremental_ods"
+		},
+		"annotations": [],
+		"lastPublishTime": "2024-06-03T12:58:18Z"
+	},
+	"type": "Microsoft.Synapse/workspaces/pipelines"
+}

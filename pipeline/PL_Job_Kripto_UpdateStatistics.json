@@ -1,0 +1,31 @@
+{
+	"name": "PL_Job_Kripto_UpdateStatistics",
+	"properties": {
+		"activities": [
+			{
+				"name": "model spUpdateStatistics",
+				"type": "SqlPoolStoredProcedure",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.01:40:00",
+					"retry": 0,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"sqlPool": {
+					"referenceName": "sqlbtcturkprod",
+					"type": "SqlPoolReference"
+				},
+				"typeProperties": {
+					"storedProcedureName": "[model].[spUpdateStatistics]"
+				}
+			}
+		],
+		"folder": {
+			"name": "Kripto"
+		},
+		"annotations": []
+	}
+}

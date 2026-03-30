@@ -1,0 +1,146 @@
+{
+	"name": "Synapse_ods_IntegrationActivityRuns_Logs",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Synapse",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "AzureSqlDWTable",
+		"schema": [
+			{
+				"name": "EventName",
+				"type": "varchar"
+			},
+			{
+				"name": "activityIterationCount",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "activityName",
+				"type": "varchar"
+			},
+			{
+				"name": "activityRetryCount",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "activityRunId",
+				"type": "varchar"
+			},
+			{
+				"name": "activityType",
+				"type": "varchar"
+			},
+			{
+				"name": "body",
+				"type": "varchar"
+			},
+			{
+				"name": "category",
+				"type": "varchar"
+			},
+			{
+				"name": "cpuCoreMs",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "end",
+				"type": "varchar"
+			},
+			{
+				"name": "env_dt_spanId",
+				"type": "varchar"
+			},
+			{
+				"name": "env_dt_traceId",
+				"type": "varchar"
+			},
+			{
+				"name": "env_name",
+				"type": "varchar"
+			},
+			{
+				"name": "env_time",
+				"type": "varchar"
+			},
+			{
+				"name": "env_ver",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "level",
+				"type": "varchar"
+			},
+			{
+				"name": "operationName",
+				"type": "varchar"
+			},
+			{
+				"name": "pipelineName",
+				"type": "varchar"
+			},
+			{
+				"name": "pipelineRunId",
+				"type": "varchar"
+			},
+			{
+				"name": "recoveryStatus",
+				"type": "varchar"
+			},
+			{
+				"name": "severityNumber",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "severityText",
+				"type": "varchar"
+			},
+			{
+				"name": "start",
+				"type": "varchar"
+			},
+			{
+				"name": "status",
+				"type": "varchar"
+			},
+			{
+				"name": "tags",
+				"type": "varchar"
+			},
+			{
+				"name": "timestamp",
+				"type": "varchar"
+			},
+			{
+				"name": "time",
+				"type": "varchar"
+			},
+			{
+				"name": "effectiveIntegrationRuntime",
+				"type": "varchar"
+			},
+			{
+				"name": "meterId",
+				"type": "varchar"
+			},
+			{
+				"name": "failureType",
+				"type": "varchar"
+			},
+			{
+				"name": "etl_date",
+				"type": "varchar"
+			}
+		],
+		"typeProperties": {
+			"schema": "ods",
+			"table": "integration_activity_runs"
+		}
+	}
+}

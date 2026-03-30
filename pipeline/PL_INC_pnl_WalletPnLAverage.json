@@ -1,0 +1,121 @@
+{
+    "name": "PL_INC_pnl_WalletPnLAverage",
+    "properties": {
+        "activities": [
+            {
+                "name": "pnl_spWalletPnLAverage",
+                "type": "SqlPoolStoredProcedure",
+                "dependsOn": [
+                    {
+                        "activity": "Daily_DatePath",
+                        "dependencyConditions": [
+                            "Succeeded"
+                        ]
+                    }
+                ],
+                "policy": {
+                    "timeout": "0.01:30:00",
+                    "retry": 2,
+                    "retryIntervalInSeconds": 60,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "sqlPool": {
+                    "referenceName": "sqlbtcturkprod",
+                    "type": "SqlPoolReference"
+                },
+                "typeProperties": {
+                    "storedProcedureName": "[pnl].[spWalletPnLAverage]",
+                    "storedProcedureParameters": {
+                        "Date": {
+                            "value": {
+                                "value": "@activity('Daily_DatePath').output.firstRow.Date",
+                                "type": "Expression"
+                            },
+                            "type": "DateTime"
+                        }
+                    }
+                }
+            },
+            {
+                "name": "PL_INC_PnlCalculation_WalletPnLAverage",
+                "type": "ExecutePipeline",
+                "dependsOn": [
+                    {
+                        "activity": "pnl_spWalletPnLAverage",
+                        "dependencyConditions": [
+                            "Succeeded"
+                        ]
+                    }
+                ],
+                "policy": {
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "pipeline": {
+                        "referenceName": "PL_INC_PnlCalculation_WalletPnLAverage",
+                        "type": "PipelineReference"
+                    },
+                    "waitOnCompletion": true
+                }
+            },
+            {
+                "name": "PL_INC_PnlCalculation_dev_WalletPnLAverage_2",
+                "type": "ExecutePipeline",
+                "dependsOn": [
+                    {
+                        "activity": "pnl_spWalletPnLAverage",
+                        "dependencyConditions": [
+                            "Succeeded"
+                        ]
+                    }
+                ],
+                "policy": {
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "pipeline": {
+                        "referenceName": "PL_INC_PnlCalculation_dev_WalletPnLAverage_2",
+                        "type": "PipelineReference"
+                    },
+                    "waitOnCompletion": true
+                }
+            },
+            {
+                "name": "Daily_DatePath",
+                "type": "Lookup",
+                "dependsOn": [],
+                "policy": {
+                    "timeout": "0.01:30:00",
+                    "retry": 2,
+                    "retryIntervalInSeconds": 60,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "source": {
+                        "type": "SqlDWSource",
+                        "sqlReaderQuery": "select cast(CalendarDate as date) as [Date]\nfrom [model].[DimCalendar]\nwhere CalendarDate = cast(dateadd(hour,3,getdate()-1) as date)",
+                        "queryTimeout": "01:30:00",
+                        "partitionOption": "None"
+                    },
+                    "dataset": {
+                        "referenceName": "Synapse_model_DimCalendar",
+                        "type": "DatasetReference"
+                    },
+                    "firstRowOnly": true
+                }
+            }
+        ],
+        "folder": {
+            "name": "Kripto/PnL"
+        },
+        "annotations": [],
+        "lastPublishTime": "2024-07-05T07:48:53Z"
+    },
+    "type": "Microsoft.Synapse/workspaces/pipelines"
+}

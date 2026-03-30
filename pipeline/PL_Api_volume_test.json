@@ -1,0 +1,544 @@
+{
+    "name": "PL_Api_volume_test",
+    "properties": {
+        "activities": [
+            {
+                "name": "Btcturk",
+                "type": "WebActivity",
+                "dependsOn": [],
+                "policy": {
+                    "timeout": "0.01:30:00",
+                    "retry": 2,
+                    "retryIntervalInSeconds": 60,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "method": "GET",
+                    "url": {
+                        "value": "https://api.btcturk.com/api/v2/ticker",
+                        "type": "Expression"
+                    },
+                    "connectVia": {
+                        "referenceName": "AutoResolveIntegrationRuntime",
+                        "type": "IntegrationRuntimeReference"
+                    }
+                }
+            },
+            {
+                "name": "var btcturk json",
+                "type": "SetVariable",
+                "dependsOn": [
+                    {
+                        "activity": "Btcturk",
+                        "dependencyConditions": [
+                            "Succeeded"
+                        ]
+                    }
+                ],
+                "policy": {
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "variableName": "var_btcturk_json",
+                    "value": {
+                        "value": "@string(activity('Btcturk').output)",
+                        "type": "Expression"
+                    }
+                }
+            },
+            {
+                "name": "LU_Date",
+                "type": "Lookup",
+                "dependsOn": [],
+                "policy": {
+                    "timeout": "0.01:30:00",
+                    "retry": 2,
+                    "retryIntervalInSeconds": 60,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "source": {
+                        "type": "SqlDWSource",
+                        "sqlReaderQuery": "select cast(convert(varchar, getdate()-1, 34) as char) as TrDate,\r\ncast(getdate()-1 as date) Date",
+                        "queryTimeout": "01:30:00",
+                        "partitionOption": "None"
+                    },
+                    "dataset": {
+                        "referenceName": "Synapse_staging_EVDS_USD",
+                        "type": "DatasetReference"
+                    }
+                }
+            },
+            {
+                "name": "Variable Date",
+                "type": "SetVariable",
+                "dependsOn": [
+                    {
+                        "activity": "LU_Date",
+                        "dependencyConditions": [
+                            "Succeeded"
+                        ]
+                    }
+                ],
+                "policy": {
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "variableName": "var_date",
+                    "value": {
+                        "value": "@string(activity('LU_Date').output.firstRow.Date)",
+                        "type": "Expression"
+                    }
+                }
+            },
+            {
+                "name": "staging_VolumesbyCryptoExchanges",
+                "type": "Script",
+                "dependsOn": [
+                    {
+                        "activity": "var btcturk json",
+                        "dependencyConditions": [
+                            "Succeeded"
+                        ]
+                    },
+                    {
+                        "activity": "Variable Date",
+                        "dependencyConditions": [
+                            "Succeeded"
+                        ]
+                    },
+                    {
+                        "activity": "var paribu json",
+                        "dependencyConditions": [
+                            "Succeeded"
+                        ]
+                    },
+                    {
+                        "activity": "var bitci json",
+                        "dependencyConditions": [
+                            "Succeeded"
+                        ]
+                    },
+                    {
+                        "activity": "var bitlo json",
+                        "dependencyConditions": [
+                            "Succeeded"
+                        ]
+                    },
+                    {
+                        "activity": "var bitexen json",
+                        "dependencyConditions": [
+                            "Succeeded"
+                        ]
+                    },
+                    {
+                        "activity": "var felixo json",
+                        "dependencyConditions": [
+                            "Succeeded"
+                        ]
+                    },
+                    {
+                        "activity": "var binancetr json",
+                        "dependencyConditions": [
+                            "Succeeded"
+                        ]
+                    }
+                ],
+                "policy": {
+                    "timeout": "0.01:30:00",
+                    "retry": 2,
+                    "retryIntervalInSeconds": 60,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "linkedServiceName": {
+                    "referenceName": "Synapse",
+                    "type": "LinkedServiceReference"
+                },
+                "typeProperties": {
+                    "scripts": [
+                        {
+                            "type": "Query",
+                            "text": {
+                                "value": "delete from staging.VolumesbyCryptoExchanges where CONVERT(DATE, trim([Date]), 103) = cast(dateadd(hour,3,getdate()-1) as date);\n\n--btcturk\ninsert into staging.VolumesbyCryptoExchanges (\n[Date], [CryptoExchange], [JsonFormat])\nvalues\n('@{variables('var_date')}','btcturk', '@{variables('var_btcturk_json')}');\n\n--paribu\ninsert into staging.VolumesbyCryptoExchanges (\n[Date], [CryptoExchange], [JsonFormat])\nvalues\n('@{variables('var_date')}','paribu', '@{variables('var_paribu_json')}');\n\n--bitci\ninsert into staging.VolumesbyCryptoExchanges (\n[Date], [CryptoExchange], [JsonFormat])\nvalues\n('@{variables('var_date')}','bitci', '@{variables('var_bitci_json')}');\n\n--bitlo\ninsert into staging.VolumesbyCryptoExchanges (\n[Date], [CryptoExchange], [JsonFormat])\nvalues\n('@{variables('var_date')}','bitlo', '@{variables('var_bitlo_json')}');\n\n--bitexen\ninsert into staging.VolumesbyCryptoExchanges (\n[Date], [CryptoExchange], [JsonFormat])\nvalues\n('@{variables('var_date')}','bitexen', '@{variables('var_bitexen_json')}');\n\n--felixo\ninsert into staging.VolumesbyCryptoExchanges (\n[Date], [CryptoExchange], [JsonFormat])\nvalues\n('@{variables('var_date')}','felixo', '@{variables('var_felixo_json')}');\n\n--binancetr\ninsert into staging.VolumesbyCryptoExchanges (\n[Date], [CryptoExchange], [JsonFormat])\nvalues\n('@{variables('var_date')}','binancetr', '@{variables('var_binancetr_json')}');",
+                                "type": "Expression"
+                            }
+                        }
+                    ],
+                    "scriptBlockExecutionTimeout": "02:00:00"
+                }
+            },
+            {
+                "name": "Paribu",
+                "type": "WebActivity",
+                "dependsOn": [],
+                "policy": {
+                    "timeout": "0.01:30:00",
+                    "retry": 2,
+                    "retryIntervalInSeconds": 60,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "method": "GET",
+                    "url": {
+                        "value": "https://www.paribu.com/ticker",
+                        "type": "Expression"
+                    },
+                    "connectVia": {
+                        "referenceName": "AutoResolveIntegrationRuntime",
+                        "type": "IntegrationRuntimeReference"
+                    }
+                }
+            },
+            {
+                "name": "var paribu json",
+                "type": "SetVariable",
+                "dependsOn": [
+                    {
+                        "activity": "Paribu",
+                        "dependencyConditions": [
+                            "Succeeded"
+                        ]
+                    }
+                ],
+                "policy": {
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "variableName": "var_paribu_json",
+                    "value": {
+                        "value": "@string(activity('Paribu').output)",
+                        "type": "Expression"
+                    }
+                }
+            },
+            {
+                "name": "Bitci",
+                "type": "WebActivity",
+                "dependsOn": [],
+                "policy": {
+                    "timeout": "0.01:30:00",
+                    "retry": 2,
+                    "retryIntervalInSeconds": 60,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "method": "GET",
+                    "url": {
+                        "value": "https://api.coingecko.com/api/v3/exchanges/bitci/tickers",
+                        "type": "Expression"
+                    },
+                    "connectVia": {
+                        "referenceName": "AutoResolveIntegrationRuntime",
+                        "type": "IntegrationRuntimeReference"
+                    }
+                }
+            },
+            {
+                "name": "var bitci json",
+                "type": "SetVariable",
+                "dependsOn": [
+                    {
+                        "activity": "Bitci",
+                        "dependencyConditions": [
+                            "Succeeded"
+                        ]
+                    }
+                ],
+                "policy": {
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "variableName": "var_bitci_json",
+                    "value": {
+                        "value": "@string(activity('Bitci').output)",
+                        "type": "Expression"
+                    }
+                }
+            },
+            {
+                "name": "Bitlo",
+                "type": "WebActivity",
+                "dependsOn": [],
+                "policy": {
+                    "timeout": "0.01:30:00",
+                    "retry": 2,
+                    "retryIntervalInSeconds": 60,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "method": "GET",
+                    "url": {
+                        "value": "https://api4.bitlo.com/market/ticker/all",
+                        "type": "Expression"
+                    },
+                    "connectVia": {
+                        "referenceName": "AutoResolveIntegrationRuntime",
+                        "type": "IntegrationRuntimeReference"
+                    }
+                }
+            },
+            {
+                "name": "var bitlo json",
+                "type": "SetVariable",
+                "dependsOn": [
+                    {
+                        "activity": "Bitlo",
+                        "dependencyConditions": [
+                            "Succeeded"
+                        ]
+                    }
+                ],
+                "policy": {
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "variableName": "var_bitlo_json",
+                    "value": {
+                        "value": "@string(activity('Bitlo').output)",
+                        "type": "Expression"
+                    }
+                }
+            },
+            {
+                "name": "Bitexen",
+                "type": "WebActivity",
+                "dependsOn": [],
+                "policy": {
+                    "timeout": "0.01:30:00",
+                    "retry": 2,
+                    "retryIntervalInSeconds": 60,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "method": "GET",
+                    "disableCertValidation": false,
+                    "turnOffAsync": false,
+                    "url": {
+                        "value": "https://www.bitexen.com/api/v1/ticker/",
+                        "type": "Expression"
+                    },
+                    "connectVia": {
+                        "referenceName": "AutoResolveIntegrationRuntime",
+                        "type": "IntegrationRuntimeReference"
+                    }
+                }
+            },
+            {
+                "name": "var bitexen json",
+                "type": "SetVariable",
+                "dependsOn": [
+                    {
+                        "activity": "Bitexen",
+                        "dependencyConditions": [
+                            "Succeeded"
+                        ]
+                    }
+                ],
+                "policy": {
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "variableName": "var_bitexen_json",
+                    "value": {
+                        "value": "@replace(string(activity('Bitexen').output),'''','')",
+                        "type": "Expression"
+                    }
+                }
+            },
+            {
+                "name": "Felixo",
+                "type": "WebActivity",
+                "dependsOn": [],
+                "policy": {
+                    "timeout": "0.01:30:00",
+                    "retry": 2,
+                    "retryIntervalInSeconds": 60,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "method": "GET",
+                    "disableCertValidation": false,
+                    "turnOffAsync": false,
+                    "url": {
+                        "value": "https://api.felixo.com/api/v1/exchange/market",
+                        "type": "Expression"
+                    },
+                    "connectVia": {
+                        "referenceName": "AutoResolveIntegrationRuntime",
+                        "type": "IntegrationRuntimeReference"
+                    }
+                }
+            },
+            {
+                "name": "var felixo json",
+                "type": "SetVariable",
+                "dependsOn": [
+                    {
+                        "activity": "Felixo",
+                        "dependencyConditions": [
+                            "Succeeded"
+                        ]
+                    }
+                ],
+                "policy": {
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "variableName": "var_felixo_json",
+                    "value": {
+                        "value": "@replace(string(activity('Felixo').output),'''','')",
+                        "type": "Expression"
+                    }
+                }
+            },
+            {
+                "name": "BinanceTR",
+                "type": "WebActivity",
+                "dependsOn": [],
+                "policy": {
+                    "timeout": "0.01:30:00",
+                    "retry": 2,
+                    "retryIntervalInSeconds": 60,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "method": "GET",
+                    "disableCertValidation": false,
+                    "turnOffAsync": false,
+                    "url": {
+                        "value": "https://www.trbinance.com/v1/market/trading-pairs",
+                        "type": "Expression"
+                    },
+                    "connectVia": {
+                        "referenceName": "AutoResolveIntegrationRuntime",
+                        "type": "IntegrationRuntimeReference"
+                    }
+                }
+            },
+            {
+                "name": "var binancetr json",
+                "type": "SetVariable",
+                "dependsOn": [
+                    {
+                        "activity": "BinanceTR",
+                        "dependencyConditions": [
+                            "Succeeded"
+                        ]
+                    }
+                ],
+                "policy": {
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "variableName": "var_binancetr_json",
+                    "value": {
+                        "value": "@replace(string(activity('BinanceTR').output),'''','')",
+                        "type": "Expression"
+                    }
+                }
+            },
+            {
+                "name": "ods_spVolumesbyCryptoExchanges",
+                "type": "SqlPoolStoredProcedure",
+                "dependsOn": [
+                    {
+                        "activity": "staging_VolumesbyCryptoExchanges",
+                        "dependencyConditions": [
+                            "Succeeded"
+                        ]
+                    }
+                ],
+                "policy": {
+                    "timeout": "0.01:30:00",
+                    "retry": 2,
+                    "retryIntervalInSeconds": 60,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "sqlPool": {
+                    "referenceName": "sqlbtcturkprod",
+                    "type": "SqlPoolReference"
+                },
+                "typeProperties": {
+                    "storedProcedureName": "[ods].[spVolumesbyCryptoExchanges]"
+                }
+            }
+        ],
+        "variables": {
+            "xxxx": {
+                "type": "String"
+            },
+            "TableName": {
+                "type": "String"
+            },
+            "var_btcturk_json": {
+                "type": "String"
+            },
+            "var_date": {
+                "type": "String"
+            },
+            "var_paribu_json": {
+                "type": "String"
+            },
+            "var_bitci_json": {
+                "type": "String"
+            },
+            "var_bitlo_json": {
+                "type": "String"
+            },
+            "var_bitlo": {
+                "type": "String"
+            },
+            "var_bitexen_json": {
+                "type": "String"
+            },
+            "var_felixo_json": {
+                "type": "String"
+            },
+            "var_binancetr_json": {
+                "type": "String"
+            }
+        },
+        "folder": {
+            "name": "Test"
+        },
+        "annotations": [],
+        "lastPublishTime": "2023-09-25T11:39:29Z"
+    },
+    "type": "Microsoft.Synapse/workspaces/pipelines"
+}

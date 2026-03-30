@@ -1,0 +1,46 @@
+{
+	"name": "Synapse_Product_Segmentation_Dev",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Synapse",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "Kripto/Target/Synapse_data_science"
+		},
+		"annotations": [],
+		"type": "AzureSqlDWTable",
+		"schema": [
+			{
+				"name": "UserId",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "SegmentId",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "Prediction_Period",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "Training_Period",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "ModelId",
+				"type": "int",
+				"precision": 10
+			}
+		],
+		"typeProperties": {
+			"schema": "ds_dev",
+			"table": "product_segmentation_result"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

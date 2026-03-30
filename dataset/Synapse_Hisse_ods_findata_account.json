@@ -1,0 +1,86 @@
+{
+	"name": "Synapse_Hisse_ods_findata_account",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Synapse Hisse",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "AzureSqlDWTable",
+		"schema": [
+			{
+				"name": "id_no",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "no",
+				"type": "varchar"
+			},
+			{
+				"name": "curr_code",
+				"type": "decimal",
+				"precision": 3,
+				"scale": 0
+			},
+			{
+				"name": "description",
+				"type": "varchar"
+			},
+			{
+				"name": "route",
+				"type": "decimal",
+				"precision": 2,
+				"scale": 0
+			},
+			{
+				"name": "opt",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "branch_id",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "visible",
+				"type": "tinyint",
+				"precision": 3
+			},
+			{
+				"name": "no_decode",
+				"type": "varchar"
+			},
+			{
+				"name": "no_comp",
+				"type": "varchar"
+			},
+			{
+				"name": "checkerName",
+				"type": "varchar"
+			},
+			{
+				"name": "insDate",
+				"type": "datetime",
+				"precision": 23,
+				"scale": 3
+			},
+			{
+				"name": "insUserId",
+				"type": "smallint",
+				"precision": 5
+			},
+			{
+				"name": "EtlDate",
+				"type": "datetime",
+				"precision": 23,
+				"scale": 3
+			}
+		],
+		"typeProperties": {
+			"schema": "ods_findata",
+			"table": "account"
+		}
+	}
+}

@@ -1,0 +1,19 @@
+{
+	"name": "TS_StacksAudit",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "traderbtcaccounting",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "Kripto/Source/Audit Table Storage"
+		},
+		"annotations": [],
+		"type": "AzureTable",
+		"schema": [],
+		"typeProperties": {
+			"tableName": "StacksAudit"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

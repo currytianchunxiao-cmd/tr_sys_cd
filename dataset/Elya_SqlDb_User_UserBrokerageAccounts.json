@@ -1,0 +1,79 @@
+{
+	"name": "Elya_SqlDb_User_UserBrokerageAccounts",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Elya_SqlDb_ElyaUser",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "Hisse/Source/Elya SqlDb User"
+		},
+		"annotations": [],
+		"type": "SqlServerTable",
+		"schema": [
+			{
+				"name": "Id",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "UserAccountId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "ReferenceId",
+				"type": "nvarchar"
+			},
+			{
+				"name": "UserBrokerageId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "IsDeleted",
+				"type": "bit"
+			},
+			{
+				"name": "CreatedBy",
+				"type": "nvarchar"
+			},
+			{
+				"name": "UpdatedBy",
+				"type": "nvarchar"
+			},
+			{
+				"name": "CreatedAt",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "UpdatedAt",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "Status",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "ReferenceAccountNumber",
+				"type": "varchar"
+			},
+			{
+				"name": "IsPatternDayTrader",
+				"type": "bit"
+			},
+			{
+				"name": "IsPatternDayTradeRestricted",
+				"type": "bit"
+			}
+		],
+		"typeProperties": {
+			"schema": "user",
+			"table": "UserBrokerageAccounts"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

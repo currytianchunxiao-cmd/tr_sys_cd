@@ -1,0 +1,89 @@
+{
+	"name": "Synapse_staging_NetworkPaidFeesExt",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Synapse",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "AzureSqlDWTable",
+		"schema": [
+			{
+				"name": "Id",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "AssetId",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "TransactionHash",
+				"type": "nvarchar"
+			},
+			{
+				"name": "FeeAmount",
+				"type": "decimal",
+				"precision": 30,
+				"scale": 12
+			},
+			{
+				"name": "TransactionAmount",
+				"type": "decimal",
+				"precision": 30,
+				"scale": 12
+			},
+			{
+				"name": "IsDeleted",
+				"type": "bit"
+			},
+			{
+				"name": "CreateDate",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "UpdatedDate",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "BrokerId",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "Nonce",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "ReceiverAddress",
+				"type": "nvarchar"
+			},
+			{
+				"name": "Type",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "SenderAddress",
+				"type": "nvarchar"
+			},
+			{
+				"name": "BrokerWalletId",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "TransactionStatus",
+				"type": "nvarchar"
+			}
+		],
+		"typeProperties": {
+			"schema": "staging",
+			"table": "NetworkPaidFeesExt"
+		}
+	}
+}

@@ -1,0 +1,180 @@
+{
+	"name": "SqlDB_CryptoDetails",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "SqlDB",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "Kripto/Source/SqlDB"
+		},
+		"annotations": [],
+		"type": "AzureSqlTable",
+		"schema": [
+			{
+				"name": "Id",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "BalanceId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "FeeBalanceId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "TxHash",
+				"type": "nvarchar"
+			},
+			{
+				"name": "Address",
+				"type": "nvarchar"
+			},
+			{
+				"name": "ConfirmCount",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "VerificationCode",
+				"type": "nvarchar"
+			},
+			{
+				"name": "ExtId",
+				"type": "nvarchar"
+			},
+			{
+				"name": "Status",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "FeeType",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "RowVersion",
+				"type": "timestamp"
+			},
+			{
+				"name": "CreatedDate",
+				"type": "datetime",
+				"precision": 23,
+				"scale": 3
+			},
+			{
+				"name": "CreatedBy",
+				"type": "nvarchar"
+			},
+			{
+				"name": "UpdatedDate",
+				"type": "datetime",
+				"precision": 23,
+				"scale": 3
+			},
+			{
+				"name": "UpdatedBy",
+				"type": "nvarchar"
+			},
+			{
+				"name": "UserId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "BrokerId",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "CurrencyId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "ChannelId",
+				"type": "varchar"
+			},
+			{
+				"name": "CryptoChannel",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "PairLastPrice",
+				"type": "decimal",
+				"precision": 28,
+				"scale": 16
+			},
+			{
+				"name": "ConfirmationDate",
+				"type": "datetime",
+				"precision": 23,
+				"scale": 3
+			},
+			{
+				"name": "IpAddress",
+				"type": "nvarchar"
+			},
+			{
+				"name": "BalanceAmount",
+				"type": "decimal",
+				"precision": 28,
+				"scale": 16
+			},
+			{
+				"name": "FeeBalanceAmount",
+				"type": "decimal",
+				"precision": 28,
+				"scale": 16
+			},
+			{
+				"name": "CryptoType",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "RemainingFunds",
+				"type": "decimal",
+				"precision": 28,
+				"scale": 16
+			},
+			{
+				"name": "SecondaryUniqueId",
+				"type": "varchar"
+			},
+			{
+				"name": "TxLogIndex",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "FromAddress",
+				"type": "nvarchar"
+			},
+			{
+				"name": "Reason",
+				"type": "nvarchar"
+			},
+			{
+				"name": "CryptoAddressId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "IsDepositDeclarationRequired",
+				"type": "bit"
+			}
+		],
+		"typeProperties": {
+			"schema": "dbo",
+			"table": "CryptoDetails"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

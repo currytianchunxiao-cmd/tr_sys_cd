@@ -1,0 +1,19 @@
+{
+	"name": "Kripto_MongoDb_InfosetDB_SupportHistories",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Kripto_MongoDb_InfosetDB",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "Kripto/Source/Kripto MongoDb Infoset"
+		},
+		"annotations": [],
+		"type": "MongoDbAtlasCollection",
+		"schema": [],
+		"typeProperties": {
+			"collection": "supportHistories"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

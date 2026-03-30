@@ -1,0 +1,255 @@
+{
+    "name": "PL_INI_cryptowalletservice_XLM_XRP",
+    "properties": {
+        "activities": [
+            {
+                "name": "ods crypto-wallet-service_xlm_xrp",
+                "type": "Copy",
+                "dependsOn": [],
+                "policy": {
+                    "timeout": "0.01:30:00",
+                    "retry": 2,
+                    "retryIntervalInSeconds": 60,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "source": {
+                        "type": "SqlServerSource",
+                        "additionalColumns": [
+                            {
+                                "name": "EtlDate",
+                                "value": {
+                                    "value": "@addhours(utcnow(),3)",
+                                    "type": "Expression"
+                                }
+                            }
+                        ],
+                        "sqlReaderQuery": "select 'XLM1' Tip,9 CurrencyId,cast(dateadd(hour,3,Createddate) as date) Createddate, SUM(DecimalAmount) Amount\nfrom StellarTransactions with(nolock)\nwhere Type = 0 and NotificationDone = 0 AND [From] != 'GD6RWYUQ6FWRBWFFA4HZVPCQUKGUIHZ4SL5G5GJU4HP3LKMYSUYAGBUA' AND [ReceiverAddress] != 'GD6RWYUQ6FWRBWFFA4HZVPCQUKGUIHZ4SL5G5GJU4HP3LKMYSUYAGBUA'\ngroup by cast(dateadd(hour,3,Createddate) as date) \nunion all\n\n-- yeni xrp  --5\nselect 'XRP1' Tip,5 CurrencyId,cast(dateadd(hour,3,Createddate) as date) Createddate ,Sum(DecimalAmount) Amount\nfrom RippleTransactions\nwhere Type not in (2,3) and NotificationDone = 0 and\n    [From] not in ('rGmmsmyspyPsuBT4L5pLvAqTjxYqaFq4U5','rNEygqkMv4Vnj8M2eWnYT1TDnV1Sc1X5SN','rh8qy8joCsfMgkeC1YJhiViVPHkTgEgHAp','ra81Ro5RX3Wu84j1v6UufevuzwJpQbGJR6','r4GZxkmmgJ2q5di7QTn4nWZJWr3JPN1YHe') and\n\t[To] not in ('rLDJoqKxmD7mJBP59oeEc4fdUrEpJzHaqW')\n\tgroup by cast(dateadd(hour,3,Createddate) as date)\n\tunion all\nselect 'XRP2' Tip,5 CurrencyId,cast(dateadd(hour,3,Createddate) as date) Createddate,Sum(DecimalAmount) Amount\nfrom RippleTransactions\nwhere DecimalAmount < 1 and Type = 1 and NotificationDone = 1\ngroup by cast(dateadd(hour,3,Createddate) as date)",
+                        "queryTimeout": "01:30:00",
+                        "partitionOption": "None"
+                    },
+                    "sink": {
+                        "type": "SqlDWSink",
+                        "preCopyScript": "delete from ods.SahibiBelliOlmayan_Kripto where Tip in ('XLM1','XRP1','XRP2');",
+                        "writeBehavior": "Insert",
+                        "disableMetricsCollection": false
+                    },
+                    "enableStaging": false,
+                    "translator": {
+                        "type": "TabularTranslator",
+                        "mappings": [
+                            {
+                                "source": {
+                                    "name": "Tip",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "Tip",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "CurrencyId",
+                                    "type": "Int32"
+                                },
+                                "sink": {
+                                    "name": "CurrencyId",
+                                    "type": "Int64"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "Createddate",
+                                    "type": "DateTime"
+                                },
+                                "sink": {
+                                    "name": "Createddate",
+                                    "type": "DateTime"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "Amount",
+                                    "type": "Decimal"
+                                },
+                                "sink": {
+                                    "name": "Amount",
+                                    "type": "Decimal"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "EtlDate",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "EtlDate",
+                                    "type": "DateTime"
+                                }
+                            }
+                        ]
+                    }
+                },
+                "inputs": [
+                    {
+                        "referenceName": "crypto_wallet_SahibiBelliOlmayan",
+                        "type": "DatasetReference"
+                    }
+                ],
+                "outputs": [
+                    {
+                        "referenceName": "Synaps_ods_SahibiBelliOlmayan_Kripto",
+                        "type": "DatasetReference"
+                    }
+                ]
+            },
+            {
+                "name": "ods stellar-service-live_xlm_xrp",
+                "type": "Copy",
+                "dependsOn": [
+                    {
+                        "activity": "ods crypto-wallet-service_xlm_xrp",
+                        "dependencyConditions": [
+                            "Succeeded"
+                        ]
+                    }
+                ],
+                "policy": {
+                    "timeout": "0.01:30:00",
+                    "retry": 2,
+                    "retryIntervalInSeconds": 60,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "source": {
+                        "type": "AzureSqlSource",
+                        "additionalColumns": [
+                            {
+                                "name": "EtlDate",
+                                "value": {
+                                    "value": "@addhours(utcnow(),3)",
+                                    "type": "Expression"
+                                }
+                            }
+                        ],
+                        "sqlReaderQuery": "Select 'XLM2' Tip,9 CurrencyId,cast(dateadd(hour,3,CreatedAt) as date) Createddate ,SUM(Xlm)   Amount\nfrom dbo.Transactions as t with(NOLOCK)\nWhere\nt.SourceAccount != 'GBQ53V5HNUO4YM2ZD5UAYLPZX5EVBOYLBUQ6TMCUUIY6IGGQKNJL6VN4' and --Warm Address\nt.SourceAccount != 'GBBALM76B5OUPOZCMFCNT5PVIFV3WTUYX3VVGC7FMN4ZPQLGCG2C4X3D' and --Hot Address\nt.IsNotificationDone = 0 \ngroup by cast(dateadd(hour,3,CreatedAt) as date) ",
+                        "queryTimeout": "01:30:00",
+                        "partitionOption": "None"
+                    },
+                    "sink": {
+                        "type": "SqlDWSink",
+                        "preCopyScript": "delete from ods.SahibiBelliOlmayan_Kripto where Tip in ('XLM2');",
+                        "writeBehavior": "Insert",
+                        "disableMetricsCollection": false
+                    },
+                    "enableStaging": false,
+                    "translator": {
+                        "type": "TabularTranslator",
+                        "mappings": [
+                            {
+                                "source": {
+                                    "name": "Tip",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "Tip",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "CurrencyId",
+                                    "type": "Int32"
+                                },
+                                "sink": {
+                                    "name": "CurrencyId",
+                                    "type": "Int64"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "Createddate",
+                                    "type": "DateTime"
+                                },
+                                "sink": {
+                                    "name": "Createddate",
+                                    "type": "DateTime"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "Amount",
+                                    "type": "Decimal"
+                                },
+                                "sink": {
+                                    "name": "Amount",
+                                    "type": "Decimal"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "EtlDate",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "EtlDate",
+                                    "type": "DateTime"
+                                }
+                            }
+                        ]
+                    }
+                },
+                "inputs": [
+                    {
+                        "referenceName": "stellar_SahibiBelliOlmayan_Kripto_stellar",
+                        "type": "DatasetReference"
+                    }
+                ],
+                "outputs": [
+                    {
+                        "referenceName": "Synaps_ods_SahibiBelliOlmayan_Kripto",
+                        "type": "DatasetReference"
+                    }
+                ]
+            },
+            {
+                "name": "spSahibiBelliOlmayan_Kripto",
+                "type": "SqlServerStoredProcedure",
+                "dependsOn": [
+                    {
+                        "activity": "ods stellar-service-live_xlm_xrp",
+                        "dependencyConditions": [
+                            "Succeeded"
+                        ]
+                    }
+                ],
+                "policy": {
+                    "timeout": "0.01:30:00",
+                    "retry": 2,
+                    "retryIntervalInSeconds": 60,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "storedProcedureName": "[model].[spSahibiBelliOlmayan_Kripto]"
+                },
+                "linkedServiceName": {
+                    "referenceName": "Synapse",
+                    "type": "LinkedServiceReference"
+                }
+            }
+        ],
+        "folder": {
+            "name": "Kripto/InitialODSData"
+        },
+        "annotations": [],
+        "lastPublishTime": "2023-07-26T13:02:41Z"
+    },
+    "type": "Microsoft.Synapse/workspaces/pipelines"
+}

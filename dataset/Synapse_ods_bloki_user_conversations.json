@@ -1,0 +1,70 @@
+{
+	"name": "Synapse_ods_bloki_user_conversations",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Synapse",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "AzureSqlDWTable",
+		"schema": [
+			{
+				"name": "id",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "message_id",
+				"type": "nvarchar"
+			},
+			{
+				"name": "user_id",
+				"type": "nvarchar"
+			},
+			{
+				"name": "session_id",
+				"type": "nvarchar"
+			},
+			{
+				"name": "sender",
+				"type": "nvarchar"
+			},
+			{
+				"name": "message",
+				"type": "nvarchar"
+			},
+			{
+				"name": "auto_corrected_message",
+				"type": "nvarchar"
+			},
+			{
+				"name": "component",
+				"type": "nvarchar"
+			},
+			{
+				"name": "category",
+				"type": "nvarchar"
+			},
+			{
+				"name": "created_at",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "updated_at",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "EtlDate",
+				"type": "datetime",
+				"precision": 23,
+				"scale": 3
+			}
+		],
+		"typeProperties": {
+			"schema": "ods_bloki",
+			"table": "user_conversations"
+		}
+	}
+}

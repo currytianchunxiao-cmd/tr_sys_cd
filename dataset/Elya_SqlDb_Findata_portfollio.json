@@ -1,0 +1,183 @@
+{
+	"name": "Elya_SqlDb_Findata_portfollio",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Elya_SqlDb_Findata",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "SqlServerTable",
+		"schema": [
+			{
+				"name": "branch_id",
+				"type": "decimal",
+				"precision": 4,
+				"scale": 0
+			},
+			{
+				"name": "prtfl_gr_id",
+				"type": "decimal",
+				"precision": 2,
+				"scale": 0
+			},
+			{
+				"name": "status",
+				"type": "char"
+			},
+			{
+				"name": "rtrv_method",
+				"type": "char"
+			},
+			{
+				"name": "acc_id",
+				"type": "smallint",
+				"precision": 5
+			},
+			{
+				"name": "acc_no",
+				"type": "varchar"
+			},
+			{
+				"name": "type",
+				"type": "char"
+			},
+			{
+				"name": "cr_acc_no",
+				"type": "varchar"
+			},
+			{
+				"name": "pm_branch_id",
+				"type": "decimal",
+				"precision": 4,
+				"scale": 0
+			},
+			{
+				"name": "pm_acc_no",
+				"type": "varchar"
+			},
+			{
+				"name": "ins_buy_sell",
+				"type": "decimal",
+				"precision": 1,
+				"scale": 0
+			},
+			{
+				"name": "ins_repo",
+				"type": "decimal",
+				"precision": 1,
+				"scale": 0
+			},
+			{
+				"name": "ins_other",
+				"type": "decimal",
+				"precision": 1,
+				"scale": 0
+			},
+			{
+				"name": "cust_id",
+				"type": "decimal",
+				"precision": 10,
+				"scale": 0
+			},
+			{
+				"name": "is_partner",
+				"type": "decimal",
+				"precision": 1,
+				"scale": 0
+			},
+			{
+				"name": "cr_date",
+				"type": "smalldatetime",
+				"precision": 16,
+				"scale": 0
+			},
+			{
+				"name": "cr_user",
+				"type": "smallint",
+				"precision": 5
+			},
+			{
+				"name": "tax_payment_type",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "weighted_ave_method",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "extre_payment",
+				"type": "tinyint",
+				"precision": 3
+			},
+			{
+				"name": "acc_use_payment",
+				"type": "tinyint",
+				"precision": 3
+			},
+			{
+				"name": "pm_curr_type",
+				"type": "decimal",
+				"precision": 5,
+				"scale": 0
+			},
+			{
+				"name": "pyss_comm_type",
+				"type": "varchar"
+			},
+			{
+				"name": "port_type",
+				"type": "tinyint",
+				"precision": 3
+			},
+			{
+				"name": "vob_port_status",
+				"type": "tinyint",
+				"precision": 3
+			},
+			{
+				"name": "vip_port_status",
+				"type": "tinyint",
+				"precision": 3
+			},
+			{
+				"name": "generalCustodian",
+				"type": "decimal",
+				"precision": 4,
+				"scale": 0
+			},
+			{
+				"name": "chkUserId",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "nemaStatus",
+				"type": "smallint",
+				"precision": 5
+			},
+			{
+				"name": "maintenanceFee",
+				"type": "tinyint",
+				"precision": 3
+			},
+			{
+				"name": "upakAgentId",
+				"type": "smallint",
+				"precision": 5
+			},
+			{
+				"name": "custodianAccNo",
+				"type": "decimal",
+				"precision": 10,
+				"scale": 0
+			}
+		],
+		"typeProperties": {
+			"schema": "dbo",
+			"table": "portfollio"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

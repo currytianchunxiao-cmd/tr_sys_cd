@@ -1,0 +1,99 @@
+{
+	"name": "Synapse_Hisse_staging_Deposits",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Synapse Hisse",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "Hisse/Target/Synapse_Hisse_staging"
+		},
+		"annotations": [],
+		"type": "AzureSqlDWTable",
+		"schema": [
+			{
+				"name": "Id",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "Amount",
+				"type": "decimal",
+				"precision": 18,
+				"scale": 2
+			},
+			{
+				"name": "ReceiptId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "BankReceiptNo",
+				"type": "nvarchar"
+			},
+			{
+				"name": "UserId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "UserAccountId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "BrokerageAccountId",
+				"type": "varchar"
+			},
+			{
+				"name": "CurrencySymbol",
+				"type": "varchar"
+			},
+			{
+				"name": "BankTransferType",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "ReceiverBankName",
+				"type": "nvarchar"
+			},
+			{
+				"name": "ReceiverBankCode",
+				"type": "nvarchar"
+			},
+			{
+				"name": "DepositBankAccountId",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "SenderBankName",
+				"type": "nvarchar"
+			},
+			{
+				"name": "SenderBankCode",
+				"type": "varchar"
+			},
+			{
+				"name": "CreatedAt",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "UpdatedAt",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "IsDeleted",
+				"type": "bit"
+			}
+		],
+		"typeProperties": {
+			"schema": "staging",
+			"table": "Deposits"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

@@ -1,0 +1,84 @@
+{
+	"name": "Synapse_ods_NetworkPaidFeesExt",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Synapse",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "Kripto/Target/Synapse_ods"
+		},
+		"annotations": [],
+		"type": "AzureSqlDWTable",
+		"schema": [
+			{
+				"name": "Id",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "AssetId",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "TransactionHash",
+				"type": "nvarchar"
+			},
+			{
+				"name": "FeeAmount",
+				"type": "decimal",
+				"precision": 30,
+				"scale": 12
+			},
+			{
+				"name": "TransactionAmount",
+				"type": "decimal",
+				"precision": 30,
+				"scale": 12
+			},
+			{
+				"name": "IsDeleted",
+				"type": "bit"
+			},
+			{
+				"name": "CreateDate",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "UpdatedDate",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "BrokerId",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "Nonce",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "ReceiverAddress",
+				"type": "nvarchar"
+			},
+			{
+				"name": "Type",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "SenderAddress",
+				"type": "nvarchar"
+			}
+		],
+		"typeProperties": {
+			"schema": "ods",
+			"table": "NetworkPaidFeesExt"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

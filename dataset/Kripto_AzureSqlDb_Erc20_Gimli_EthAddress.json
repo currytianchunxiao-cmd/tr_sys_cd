@@ -1,0 +1,64 @@
+{
+	"name": "Kripto_AzureSqlDb_Erc20_Gimli_EthAddress",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "jirxpaehk9_erc20_service_live_gimli",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "AzureSqlTable",
+		"schema": [
+			{
+				"name": "Id",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "Address",
+				"type": "nvarchar"
+			},
+			{
+				"name": "WalletIndex",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "BrokerId",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "IsUsedBefore",
+				"type": "bit"
+			},
+			{
+				"name": "AddressType",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "CreatedDate",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "BrokerReference",
+				"type": "nvarchar"
+			},
+			{
+				"name": "RowVersion",
+				"type": "timestamp"
+			},
+			{
+				"name": "EthBalance",
+				"type": "decimal",
+				"precision": 30,
+				"scale": 18
+			}
+		],
+		"typeProperties": {
+			"schema": "dbo",
+			"table": "EthAddress"
+		}
+	}
+}

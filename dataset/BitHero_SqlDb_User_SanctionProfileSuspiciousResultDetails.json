@@ -1,0 +1,36 @@
+{
+	"name": "BitHero_SqlDb_User_SanctionProfileSuspiciousResultDetails",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Elya_SqlDb_ElyaUser",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "SqlServerTable",
+		"schema": [
+			{
+				"name": "Id",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "SanctionProfileSuspiciousResultId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "SanctionProfileUId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "MatchedFieldKey",
+				"type": "nvarchar"
+			}
+		],
+		"typeProperties": {
+			"schema": "user",
+			"table": "SanctionProfileSuspiciousResultDetails"
+		}
+	}
+}

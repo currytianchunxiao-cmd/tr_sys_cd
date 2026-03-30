@@ -1,0 +1,236 @@
+{
+    "name": "pnl_20240729_balance_table_insert_dogu",
+    "properties": {
+        "activities": [
+            {
+                "name": "Get Metadata1",
+                "type": "GetMetadata",
+                "dependsOn": [],
+                "policy": {
+                    "timeout": "0.01:30:00",
+                    "retry": 2,
+                    "retryIntervalInSeconds": 30,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "dataset": {
+                        "referenceName": "DelimitedText2",
+                        "type": "DatasetReference"
+                    },
+                    "fieldList": [
+                        "childItems"
+                    ],
+                    "storeSettings": {
+                        "type": "AzureBlobStorageReadSettings",
+                        "enablePartitionDiscovery": false
+                    },
+                    "formatSettings": {
+                        "type": "DelimitedTextReadSettings"
+                    }
+                }
+            },
+            {
+                "name": "Filter2",
+                "type": "Filter",
+                "dependsOn": [
+                    {
+                        "activity": "Get Metadata1",
+                        "dependencyConditions": [
+                            "Succeeded"
+                        ]
+                    }
+                ],
+                "userProperties": [],
+                "typeProperties": {
+                    "items": {
+                        "value": "@activity('Get Metadata1').output.childItems",
+                        "type": "Expression"
+                    },
+                    "condition": {
+                        "value": "@contains(item().name,'2024-07-28')",
+                        "type": "Expression"
+                    }
+                }
+            },
+            {
+                "name": "ForEach1",
+                "type": "ForEach",
+                "dependsOn": [
+                    {
+                        "activity": "Filter2",
+                        "dependencyConditions": [
+                            "Succeeded"
+                        ]
+                    }
+                ],
+                "userProperties": [],
+                "typeProperties": {
+                    "items": {
+                        "value": "@activity('Filter2').output.value",
+                        "type": "Expression"
+                    },
+                    "activities": [
+                        {
+                            "name": "Copy data1",
+                            "type": "Copy",
+                            "dependsOn": [],
+                            "policy": {
+                                "timeout": "0.01:30:00",
+                                "retry": 2,
+                                "retryIntervalInSeconds": 30,
+                                "secureOutput": false,
+                                "secureInput": false
+                            },
+                            "userProperties": [],
+                            "typeProperties": {
+                                "source": {
+                                    "type": "ParquetSource",
+                                    "storeSettings": {
+                                        "type": "AzureBlobStorageReadSettings",
+                                        "recursive": true,
+                                        "enablePartitionDiscovery": false
+                                    },
+                                    "formatSettings": {
+                                        "type": "ParquetReadSettings"
+                                    }
+                                },
+                                "sink": {
+                                    "type": "SqlDWSink",
+                                    "writeBehavior": "Insert",
+                                    "sqlWriterUseTableLock": false
+                                },
+                                "enableStaging": false,
+                                "translator": {
+                                    "type": "TabularTranslator",
+                                    "mappings": [
+                                        {
+                                            "source": {
+                                                "name": "UserId",
+                                                "type": "Int64",
+                                                "physicalType": "INT64"
+                                            },
+                                            "sink": {
+                                                "name": "UserId",
+                                                "type": "Int64",
+                                                "physicalType": "bigint"
+                                            }
+                                        },
+                                        {
+                                            "source": {
+                                                "name": "CurrencyID",
+                                                "type": "Int64",
+                                                "physicalType": "INT64"
+                                            },
+                                            "sink": {
+                                                "name": "CurrencyId",
+                                                "type": "Int64",
+                                                "physicalType": "bigint"
+                                            }
+                                        },
+                                        {
+                                            "source": {
+                                                "name": "CostTRY",
+                                                "type": "Double",
+                                                "physicalType": "DOUBLE"
+                                            },
+                                            "sink": {
+                                                "name": "CostTRY",
+                                                "type": "Decimal",
+                                                "physicalType": "decimal",
+                                                "scale": 16,
+                                                "precision": 38
+                                            }
+                                        },
+                                        {
+                                            "source": {
+                                                "name": "CostUSDT",
+                                                "type": "Double",
+                                                "physicalType": "DOUBLE"
+                                            },
+                                            "sink": {
+                                                "name": "CostUSDT",
+                                                "type": "Decimal",
+                                                "physicalType": "decimal",
+                                                "scale": 16,
+                                                "precision": 38
+                                            }
+                                        },
+                                        {
+                                            "source": {
+                                                "name": "CostBTC",
+                                                "type": "Double",
+                                                "physicalType": "DOUBLE"
+                                            },
+                                            "sink": {
+                                                "name": "CostBTC",
+                                                "type": "Decimal",
+                                                "physicalType": "decimal",
+                                                "scale": 16,
+                                                "precision": 38
+                                            }
+                                        },
+                                        {
+                                            "source": {
+                                                "name": "Amount",
+                                                "type": "Double",
+                                                "physicalType": "DOUBLE"
+                                            },
+                                            "sink": {
+                                                "name": "Amount",
+                                                "type": "Decimal",
+                                                "physicalType": "decimal",
+                                                "scale": 16,
+                                                "precision": 38
+                                            }
+                                        },
+                                        {
+                                            "source": {
+                                                "name": "Type",
+                                                "type": "Int64",
+                                                "physicalType": "INT64"
+                                            },
+                                            "sink": {
+                                                "name": "Type",
+                                                "type": "Int32",
+                                                "physicalType": "int"
+                                            }
+                                        }
+                                    ],
+                                    "typeConversion": true,
+                                    "typeConversionSettings": {
+                                        "allowDataTruncation": true,
+                                        "treatBooleanAsNumber": false
+                                    }
+                                }
+                            },
+                            "inputs": [
+                                {
+                                    "referenceName": "Parquet3",
+                                    "type": "DatasetReference",
+                                    "parameters": {
+                                        "itemname": {
+                                            "value": "@item().name",
+                                            "type": "Expression"
+                                        }
+                                    }
+                                }
+                            ],
+                            "outputs": [
+                                {
+                                    "referenceName": "AzureSynapseAnalyticsTable2",
+                                    "type": "DatasetReference"
+                                }
+                            ]
+                        }
+                    ]
+                }
+            }
+        ],
+        "folder": {
+            "name": "Test"
+        },
+        "annotations": []
+    }
+}

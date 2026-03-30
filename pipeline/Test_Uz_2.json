@@ -1,0 +1,56 @@
+{
+    "name": "Test_Uz_2",
+    "properties": {
+        "activities": [
+            {
+                "name": "Script1",
+                "type": "Script",
+                "dependsOn": [],
+                "policy": {
+                    "timeout": "0.01:30:00",
+                    "retry": 0,
+                    "retryIntervalInSeconds": 30,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "linkedServiceName": {
+                    "referenceName": "Synapse BitHero",
+                    "type": "LinkedServiceReference"
+                },
+                "typeProperties": {
+                    "scripts": [
+                        {
+                            "type": "Query",
+                            "text": {
+                                "value": "declare @begindate date = '2024-08-26',\n@enddate date = '2024-11-21'\n\nwhile @begindate != @enddate\nBEGIN\n\n  delete from [model].[FactCoingeckoCurrencyPrices] where [Date] = @begindate;\n\n  insert into [model].[FactCoingeckoCurrencyPrices]\n  select l.[Date],\n  c.[Id] as [CurrencyId],\n  c.[Symbol] as [CurrencySymbol],\n  c.[Name] as [CurrencyName],\n  l.[LastPriceUsd],\n  l.[LastMarketCapUsd],\n  l.[LastVolume24hUsd],\n  l.[LastPriceTry],\n  l.[LastMarketCapTry],\n  l.[LastVolume24hTry],\n  a.[AvgPriceUsd],\n  a.[AvgMarketCapUsd],\n  a.[AvgVolume24hUsd],\n  a.[AvgPriceTry],\n  a.[AvgMarketCapTry],\n  a.[AvgVolume24hTry]\n  from \n  (select [Date]\n  ,[Symbol]\n  ,[PriceUsd] as [LastPriceUsd]\n  ,[MarketCapUsd] as [LastMarketCapUsd]\n  ,[Volume24hUsd] as [LastVolume24hUsd]\n  ,[PriceTry] as [LastPriceTry]\n  ,[MarketCapTry] as [LastMarketCapTry]\n  ,[Volume24hTry] as [LastVolume24hTry]\n  ,row_number() over (partition by symbol order by [Datetime] desc) as row_num\n  from [ods].[CoingeckoCurrencyPrices]\n  where [Date] = @begindate\n  and id in (select distinct [CoingeckoCurrencyId]\n  from\n  [model].[DimCoingeckoCurrencies])) l\n  inner join\n  (select [Date],\n  [Symbol],\n  avg([PriceUsd]) as [AvgPriceUsd] ,\n  avg([MarketCapUsd]) as [AvgMarketCapUsd],\n  avg([Volume24hUsd]) as [AvgVolume24hUsd],\n  avg([PriceTry]) as [AvgPriceTry],\n  avg([MarketCapTry]) as [AvgMarketCapTry],\n  avg([Volume24hTry]) as [AvgVolume24hTry]\n  from [ods].[CoingeckoCurrencyPrices]\n  where [Date] = @begindate\n  and id in (select distinct [CoingeckoCurrencyId]\n  from\n  [model].[DimCoingeckoCurrencies])\n  group by [Date], [Symbol]) a\n  on l.[Date] = a.[Date] and l.[Symbol] = a.[Symbol]\n  left join [ods_multicoin].[Currencies] c on l.[Symbol] = (case when c.[Symbol] = 'RNDR' then 'RENDER' when c.[Symbol] = 'PLA' then 'PDA' else c.[Symbol] end)\n  where l.row_num = 1;\n\n  --Try\n  insert into [model].[FactCoingeckoCurrencyPrices]\n  ([Date],\n  [CurrencyId],\n  [CurrencySymbol],\n  [CurrencyName],\n  [LastPriceUsd],\n  [LastPriceTry],\n  [AvgPriceUsd],\n  [AvgPriceTry])\n  select a.[Date], \n  cur.Id as CurrencyId, \n  cur.Symbol as CurrencySymbol,\n  cur.Name as CurrencyName,\n  1/a.LastPriceTry as LastPriceUsd,\n  1 as LastPriceTry,\n  1/a.AvgPriceTry as AvgPriceUsd,\n  1 as AvgPriceTry\n  from [model].[FactCoingeckoCurrencyPrices] a\n  cross join [ods_multicoin].[Currencies] cur\n  where a.[Date] = @begindate\n  and a.[CurrencySymbol] = 'USDT'\n  and cur.Id = 1;\n\n  set @begindate = dateadd(day,1,@begindate);\n\nend",
+                                "type": "Expression"
+                            }
+                        }
+                    ],
+                    "scriptBlockExecutionTimeout": "20:00:00"
+                }
+            }
+        ],
+        "variables": {
+            "xxxx": {
+                "type": "String"
+            },
+            "TableName": {
+                "type": "String"
+            },
+            "var_btcturk_json": {
+                "type": "String"
+            },
+            "var_date": {
+                "type": "String"
+            }
+        },
+        "folder": {
+            "name": "Test"
+        },
+        "annotations": [],
+        "lastPublishTime": "2024-07-10T09:44:10Z"
+    },
+    "type": "Microsoft.Synapse/workspaces/pipelines"
+}

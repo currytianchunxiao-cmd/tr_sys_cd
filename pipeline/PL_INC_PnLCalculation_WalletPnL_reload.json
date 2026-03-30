@@ -1,0 +1,585 @@
+{
+	"name": "PL_INC_PnLCalculation_WalletPnL_reload",
+	"properties": {
+		"activities": [
+			{
+				"name": "Daily_DatePath",
+				"type": "Lookup",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.01:30:00",
+					"retry": 2,
+					"retryIntervalInSeconds": 60,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "SqlDWSource",
+						"sqlReaderQuery": "select cast(min(CalendarDate) as date) as BeginDate,\ncast(max(CalendarDate) as date) as EndDate\nfrom [model].[DimCalendar]\nwhere CalendarDate between '2025-09-08' and '2025-09-28'",
+						"queryTimeout": "01:30:00",
+						"partitionOption": "None"
+					},
+					"dataset": {
+						"referenceName": "Synapse_model_DimCalendar",
+						"type": "DatasetReference"
+					},
+					"firstRowOnly": true
+				}
+			},
+			{
+				"name": "dbo_WalletPnL",
+				"type": "Copy",
+				"dependsOn": [
+					{
+						"activity": "Daily_DatePath",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.01:30:00",
+					"retry": 2,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "SqlDWSource",
+						"sqlReaderQuery": {
+							"value": "SELECT  [Id]\n      ,[WalletId]\n      ,[Date]\n      ,[UserId]\n      ,[CurrencyId]\n      ,[Amount]\n      ,[BalanceTry]\n      ,[BalanceUsdt]\n      ,[BalanceBtc]\n      ,[TotalCostTry]\n      ,[TotalCostUsdt]\n      ,[TotalCostBtc]\n      ,[DailyRealizedPnLTry]\n      ,[DailyRealizedPnLUsdt]\n      ,[DailyRealizedPnLBtc]\n      ,[DailyEstimatedPnLTry]\n      ,[DailyEstimatedPnLUsdt]\n      ,[DailyEstimatedPnLBtc]\n      ,[OverallRealizedPnLTry]\n      ,[OverallRealizedPnLUsdt]\n      ,[OverallRealizedPnLBtc]\n      ,[Day2DayOverallPnLTry]\n      ,[Day2DayOverallPnLUsdt]\n      ,[Day2DayOverallPnLBtc]\n      ,[OverallPnLTry]\n      ,[OverallPnLUsdt]\n      ,[OverallPnLBtc]\n  FROM [pnl].[WalletPnL]  where [Date] between '@{activity('Daily_DatePath').output.firstRow.BeginDate}'\n  and '@{activity('Daily_DatePath').output.firstRow.EndDate}'\n  and (([BalanceTry] >= 0.01 or [BalanceTry] <= -0.01) or [DailyRealizedPnLTry] != 0)\n  and [UserId] in (select [UserId] from [pnl].[RecalculatedUsers])",
+							"type": "Expression"
+						},
+						"queryTimeout": "01:30:00",
+						"partitionOption": "None"
+					},
+					"sink": {
+						"type": "SqlServerSink",
+						"writeBatchTimeout": "2:00:00",
+						"preCopyScript": {
+							"value": "truncate table [staging].[WalletPnL] ",
+							"type": "Expression"
+						},
+						"writeBehavior": "insert",
+						"sqlWriterUseTableLock": false
+					},
+					"enableStaging": false,
+					"translator": {
+						"type": "TabularTranslator",
+						"mappings": [
+							{
+								"source": {
+									"name": "Id",
+									"type": "String",
+									"physicalType": "varchar"
+								},
+								"sink": {
+									"name": "Id",
+									"type": "String",
+									"physicalType": "varchar"
+								}
+							},
+							{
+								"source": {
+									"name": "WalletId",
+									"type": "String",
+									"physicalType": "varchar"
+								},
+								"sink": {
+									"name": "WalletId",
+									"type": "String",
+									"physicalType": "varchar"
+								}
+							},
+							{
+								"source": {
+									"name": "Date",
+									"type": "DateTime",
+									"physicalType": "date"
+								},
+								"sink": {
+									"name": "Date",
+									"type": "DateTime",
+									"physicalType": "date"
+								}
+							},
+							{
+								"source": {
+									"name": "UserId",
+									"type": "Int64",
+									"physicalType": "bigint"
+								},
+								"sink": {
+									"name": "UserId",
+									"type": "Int64",
+									"physicalType": "bigint"
+								}
+							},
+							{
+								"source": {
+									"name": "CurrencyId",
+									"type": "Int64",
+									"physicalType": "bigint"
+								},
+								"sink": {
+									"name": "CurrencyId",
+									"type": "Int64",
+									"physicalType": "bigint"
+								}
+							},
+							{
+								"source": {
+									"name": "Amount",
+									"type": "Decimal",
+									"physicalType": "decimal",
+									"scale": 16,
+									"precision": 38
+								},
+								"sink": {
+									"name": "Amount",
+									"type": "Decimal",
+									"physicalType": "decimal",
+									"scale": 16,
+									"precision": 38
+								}
+							},
+							{
+								"source": {
+									"name": "BalanceTry",
+									"type": "Decimal",
+									"physicalType": "decimal",
+									"scale": 16,
+									"precision": 38
+								},
+								"sink": {
+									"name": "BalanceTry",
+									"type": "Decimal",
+									"physicalType": "decimal",
+									"scale": 16,
+									"precision": 38
+								}
+							},
+							{
+								"source": {
+									"name": "BalanceUsdt",
+									"type": "Decimal",
+									"physicalType": "decimal",
+									"scale": 16,
+									"precision": 38
+								},
+								"sink": {
+									"name": "BalanceUsdt",
+									"type": "Decimal",
+									"physicalType": "decimal",
+									"scale": 16,
+									"precision": 38
+								}
+							},
+							{
+								"source": {
+									"name": "BalanceBtc",
+									"type": "Decimal",
+									"physicalType": "decimal",
+									"scale": 16,
+									"precision": 38
+								},
+								"sink": {
+									"name": "BalanceBtc",
+									"type": "Decimal",
+									"physicalType": "decimal",
+									"scale": 16,
+									"precision": 38
+								}
+							},
+							{
+								"source": {
+									"name": "TotalCostTry",
+									"type": "Decimal",
+									"physicalType": "decimal",
+									"scale": 16,
+									"precision": 38
+								},
+								"sink": {
+									"name": "TotalCostTry",
+									"type": "Decimal",
+									"physicalType": "decimal",
+									"scale": 16,
+									"precision": 38
+								}
+							},
+							{
+								"source": {
+									"name": "TotalCostUsdt",
+									"type": "Decimal",
+									"physicalType": "decimal",
+									"scale": 16,
+									"precision": 38
+								},
+								"sink": {
+									"name": "TotalCostUsdt",
+									"type": "Decimal",
+									"physicalType": "decimal",
+									"scale": 16,
+									"precision": 38
+								}
+							},
+							{
+								"source": {
+									"name": "TotalCostBtc",
+									"type": "Decimal",
+									"physicalType": "decimal",
+									"scale": 16,
+									"precision": 38
+								},
+								"sink": {
+									"name": "TotalCostBtc",
+									"type": "Decimal",
+									"physicalType": "decimal",
+									"scale": 16,
+									"precision": 38
+								}
+							},
+							{
+								"source": {
+									"name": "DailyRealizedPnLTry",
+									"type": "Decimal",
+									"physicalType": "decimal",
+									"scale": 16,
+									"precision": 38
+								},
+								"sink": {
+									"name": "DailyRealizedPnLTry",
+									"type": "Decimal",
+									"physicalType": "decimal",
+									"scale": 16,
+									"precision": 38
+								}
+							},
+							{
+								"source": {
+									"name": "DailyRealizedPnLUsdt",
+									"type": "Decimal",
+									"physicalType": "decimal",
+									"scale": 16,
+									"precision": 38
+								},
+								"sink": {
+									"name": "DailyRealizedPnLUsdt",
+									"type": "Decimal",
+									"physicalType": "decimal",
+									"scale": 16,
+									"precision": 38
+								}
+							},
+							{
+								"source": {
+									"name": "DailyRealizedPnLBtc",
+									"type": "Decimal",
+									"physicalType": "decimal",
+									"scale": 16,
+									"precision": 38
+								},
+								"sink": {
+									"name": "DailyRealizedPnLBtc",
+									"type": "Decimal",
+									"physicalType": "decimal",
+									"scale": 16,
+									"precision": 38
+								}
+							},
+							{
+								"source": {
+									"name": "DailyEstimatedPnLTry",
+									"type": "Decimal",
+									"physicalType": "decimal",
+									"scale": 16,
+									"precision": 38
+								},
+								"sink": {
+									"name": "DailyEstimatedPnLTry",
+									"type": "Decimal",
+									"physicalType": "decimal",
+									"scale": 16,
+									"precision": 38
+								}
+							},
+							{
+								"source": {
+									"name": "DailyEstimatedPnLUsdt",
+									"type": "Decimal",
+									"physicalType": "decimal",
+									"scale": 16,
+									"precision": 38
+								},
+								"sink": {
+									"name": "DailyEstimatedPnLUsdt",
+									"type": "Decimal",
+									"physicalType": "decimal",
+									"scale": 16,
+									"precision": 38
+								}
+							},
+							{
+								"source": {
+									"name": "DailyEstimatedPnLBtc",
+									"type": "Decimal",
+									"physicalType": "decimal",
+									"scale": 16,
+									"precision": 38
+								},
+								"sink": {
+									"name": "DailyEstimatedPnLBtc",
+									"type": "Decimal",
+									"physicalType": "decimal",
+									"scale": 16,
+									"precision": 38
+								}
+							},
+							{
+								"source": {
+									"name": "OverallRealizedPnLTry",
+									"type": "Decimal",
+									"physicalType": "decimal",
+									"scale": 16,
+									"precision": 38
+								},
+								"sink": {
+									"name": "OverallRealizedPnLTry",
+									"type": "Decimal",
+									"physicalType": "decimal",
+									"scale": 16,
+									"precision": 38
+								}
+							},
+							{
+								"source": {
+									"name": "OverallRealizedPnLUsdt",
+									"type": "Decimal",
+									"physicalType": "decimal",
+									"scale": 16,
+									"precision": 38
+								},
+								"sink": {
+									"name": "OverallRealizedPnLUsdt",
+									"type": "Decimal",
+									"physicalType": "decimal",
+									"scale": 16,
+									"precision": 38
+								}
+							},
+							{
+								"source": {
+									"name": "OverallRealizedPnLBtc",
+									"type": "Decimal",
+									"physicalType": "decimal",
+									"scale": 16,
+									"precision": 38
+								},
+								"sink": {
+									"name": "OverallRealizedPnLBtc",
+									"type": "Decimal",
+									"physicalType": "decimal",
+									"scale": 16,
+									"precision": 38
+								}
+							},
+							{
+								"source": {
+									"name": "Day2DayOverallPnLTry",
+									"type": "Decimal",
+									"physicalType": "decimal",
+									"scale": 16,
+									"precision": 38
+								},
+								"sink": {
+									"name": "Day2DayOverallPnLTry",
+									"type": "Decimal",
+									"physicalType": "decimal",
+									"scale": 16,
+									"precision": 38
+								}
+							},
+							{
+								"source": {
+									"name": "Day2DayOverallPnLUsdt",
+									"type": "Decimal",
+									"physicalType": "decimal",
+									"scale": 16,
+									"precision": 38
+								},
+								"sink": {
+									"name": "Day2DayOverallPnLUsdt",
+									"type": "Decimal",
+									"physicalType": "decimal",
+									"scale": 16,
+									"precision": 38
+								}
+							},
+							{
+								"source": {
+									"name": "Day2DayOverallPnLBtc",
+									"type": "Decimal",
+									"physicalType": "decimal",
+									"scale": 16,
+									"precision": 38
+								},
+								"sink": {
+									"name": "Day2DayOverallPnLBtc",
+									"type": "Decimal",
+									"physicalType": "decimal",
+									"scale": 16,
+									"precision": 38
+								}
+							},
+							{
+								"source": {
+									"name": "OverallPnLTry",
+									"type": "Decimal",
+									"physicalType": "decimal",
+									"scale": 16,
+									"precision": 38
+								},
+								"sink": {
+									"name": "OverallPnLTry",
+									"type": "Decimal",
+									"physicalType": "decimal",
+									"scale": 16,
+									"precision": 38
+								}
+							},
+							{
+								"source": {
+									"name": "OverallPnLUsdt",
+									"type": "Decimal",
+									"physicalType": "decimal",
+									"scale": 16,
+									"precision": 38
+								},
+								"sink": {
+									"name": "OverallPnLUsdt",
+									"type": "Decimal",
+									"physicalType": "decimal",
+									"scale": 16,
+									"precision": 38
+								}
+							},
+							{
+								"source": {
+									"name": "OverallPnLBtc",
+									"type": "Decimal",
+									"physicalType": "decimal",
+									"scale": 16,
+									"precision": 38
+								},
+								"sink": {
+									"name": "OverallPnLBtc",
+									"type": "Decimal",
+									"physicalType": "decimal",
+									"scale": 16,
+									"precision": 38
+								}
+							}
+						],
+						"typeConversion": true,
+						"typeConversionSettings": {
+							"allowDataTruncation": true,
+							"treatBooleanAsNumber": false
+						}
+					}
+				},
+				"inputs": [
+					{
+						"referenceName": "Synapse_pnl_WalletPnL",
+						"type": "DatasetReference"
+					}
+				],
+				"outputs": [
+					{
+						"referenceName": "Kripto_PnL_SqlDb_PnlCalculation_staging_WalletPnL",
+						"type": "DatasetReference"
+					}
+				]
+			},
+			{
+				"name": "Insert_Script",
+				"type": "Script",
+				"dependsOn": [
+					{
+						"activity": "Delete_Script",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.02:30:00",
+					"retry": 2,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"linkedServiceName": {
+					"referenceName": "Kripto_PnL_SqlDb_PnlCalculation",
+					"type": "LinkedServiceReference"
+				},
+				"typeProperties": {
+					"scripts": [
+						{
+							"type": "Query",
+							"text": {
+								"value": "DECLARE @Rows INT=0;\nDECLARE @BatchSize INT=20000;\nDECLARE @AffectedRows INT=@BatchSize;\nWHILE(@AffectedRows=@BatchSize)\nBEGIN\n\ninsert into [pnl].[WalletPnL]\n(\t\t[Id]\n      ,[WalletId]\n      ,[Date]\n      ,[UserId]\n      ,[CurrencyId]\n      ,[Amount]\n      ,[BalanceTry]\n      ,[BalanceUsdt]\n      ,[BalanceBtc]\n      ,[TotalCostTry]\n      ,[TotalCostUsdt]\n      ,[TotalCostBtc]\n      ,[DailyRealizedPnLTry]\n      ,[DailyRealizedPnLUsdt]\n      ,[DailyRealizedPnLBtc]\n      ,[DailyEstimatedPnLTry]\n      ,[DailyEstimatedPnLUsdt]\n      ,[DailyEstimatedPnLBtc]\n      ,[OverallRealizedPnLTry]\n      ,[OverallRealizedPnLUsdt]\n      ,[OverallRealizedPnLBtc]\n      ,[Day2DayOverallPnLTry]\n      ,[Day2DayOverallPnLUsdt]\n      ,[Day2DayOverallPnLBtc]\n      ,[OverallPnLTry]\n      ,[OverallPnLUsdt]\n      ,[OverallPnLBtc]\n)\nselect [Id]\n      ,[WalletId]\n      ,[Date]\n      ,[UserId]\n      ,[CurrencyId]\n      ,[Amount]\n      ,[BalanceTry]\n      ,[BalanceUsdt]\n      ,[BalanceBtc]\n      ,[TotalCostTry]\n      ,[TotalCostUsdt]\n      ,[TotalCostBtc]\n      ,[DailyRealizedPnLTry]\n      ,[DailyRealizedPnLUsdt]\n      ,[DailyRealizedPnLBtc]\n      ,[DailyEstimatedPnLTry]\n      ,[DailyEstimatedPnLUsdt]\n      ,[DailyEstimatedPnLBtc]\n      ,[OverallRealizedPnLTry]\n      ,[OverallRealizedPnLUsdt]\n      ,[OverallRealizedPnLBtc]\n      ,[Day2DayOverallPnLTry]\n      ,[Day2DayOverallPnLUsdt]\n      ,[Day2DayOverallPnLBtc]\n      ,[OverallPnLTry]\n      ,[OverallPnLUsdt]\n      ,[OverallPnLBtc]\nfrom [staging].[WalletPnL] \nWHERE [Identity]> @Rows and [Identity]<=@Rows+@BatchSize\n\n\nSET @AffectedRows=@@ROWCOUNT;\nSET @Rows=@Rows+@BatchSize\nEND",
+								"type": "Expression"
+							}
+						}
+					],
+					"scriptBlockExecutionTimeout": "04:00:00"
+				}
+			},
+			{
+				"name": "Delete_Script",
+				"type": "Script",
+				"dependsOn": [
+					{
+						"activity": "dbo_WalletPnL",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.02:30:00",
+					"retry": 2,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"linkedServiceName": {
+					"referenceName": "Kripto_PnL_SqlDb_PnlCalculation",
+					"type": "LinkedServiceReference"
+				},
+				"typeProperties": {
+					"scripts": [
+						{
+							"type": "Query",
+							"text": {
+								"value": "declare @deletedRowCount int = 100000\nwhile(@deletedRowCount = 100000)\nBEGIN\ndelete top (100000) \nfrom [pnl].[WalletPnL] \nwhere [Date] between '@{activity('Daily_DatePath').output.firstRow.BeginDate}'\n  and '@{activity('Daily_DatePath').output.firstRow.EndDate}'\n  and [UserId] in (select [UserId] from [pnl].[RecalculatedUsers])\nSET @deletedRowCount = @@ROWCOUNT\nEND",
+								"type": "Expression"
+							}
+						}
+					],
+					"scriptBlockExecutionTimeout": "04:00:00"
+				}
+			}
+		],
+		"folder": {
+			"name": "Kripto/PnL"
+		},
+		"annotations": []
+	}
+}

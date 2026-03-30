@@ -1,0 +1,184 @@
+{
+	"name": "PL_INI_Hisse_Fiat_DepositBankAccounts",
+	"properties": {
+		"activities": [
+			{
+				"name": "ods_fiat_DepositBankAccounts",
+				"type": "Copy",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.01:30:00",
+					"retry": 2,
+					"retryIntervalInSeconds": 60,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "SqlServerSource",
+						"additionalColumns": [
+							{
+								"name": "EtlDate",
+								"value": {
+									"value": "@addhours(utcnow(),3)",
+									"type": "Expression"
+								}
+							}
+						],
+						"queryTimeout": "01:30:00",
+						"partitionOption": "None"
+					},
+					"sink": {
+						"type": "SqlDWSink",
+						"preCopyScript": "truncate table [ods_fiat].[DepositBankAccounts]",
+						"allowCopyCommand": true,
+						"disableMetricsCollection": false
+					},
+					"enableStaging": true,
+					"stagingSettings": {
+						"linkedServiceName": {
+							"referenceName": "AzureDataLakeStorage_Btcturk",
+							"type": "LinkedServiceReference"
+						},
+						"path": "polybase",
+						"enableCompression": true
+					},
+					"translator": {
+						"type": "TabularTranslator",
+						"mappings": [
+							{
+								"source": {
+									"name": "Id",
+									"type": "Int32"
+								},
+								"sink": {
+									"name": "Id",
+									"type": "Int32"
+								}
+							},
+							{
+								"source": {
+									"name": "BankId",
+									"type": "Int32"
+								},
+								"sink": {
+									"name": "BankId",
+									"type": "Int32"
+								}
+							},
+							{
+								"source": {
+									"name": "CurrencyId",
+									"type": "Int32"
+								},
+								"sink": {
+									"name": "CurrencyId",
+									"type": "Int32"
+								}
+							},
+							{
+								"source": {
+									"name": "RecipientName",
+									"type": "String"
+								},
+								"sink": {
+									"name": "RecipientName",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "IsEftAllowed",
+									"type": "Boolean"
+								},
+								"sink": {
+									"name": "IsEftAllowed",
+									"type": "Boolean"
+								}
+							},
+							{
+								"source": {
+									"name": "IsRemittanceAllowed",
+									"type": "Boolean"
+								},
+								"sink": {
+									"name": "IsRemittanceAllowed",
+									"type": "Boolean"
+								}
+							},
+							{
+								"source": {
+									"name": "IsPrivilegedDepositBank",
+									"type": "Boolean"
+								},
+								"sink": {
+									"name": "IsPrivilegedDepositBank",
+									"type": "Boolean"
+								}
+							},
+							{
+								"source": {
+									"name": "CreatedAt",
+									"type": "DateTime"
+								},
+								"sink": {
+									"name": "CreatedAt",
+									"type": "DateTime"
+								}
+							},
+							{
+								"source": {
+									"name": "UpdatedAt",
+									"type": "DateTime"
+								},
+								"sink": {
+									"name": "UpdatedAt",
+									"type": "DateTime"
+								}
+							},
+							{
+								"source": {
+									"name": "IsDeleted",
+									"type": "Boolean"
+								},
+								"sink": {
+									"name": "IsDeleted",
+									"type": "Boolean"
+								}
+							},
+							{
+								"source": {
+									"name": "EtlDate",
+									"type": "String"
+								},
+								"sink": {
+									"name": "EtlDate",
+									"type": "DateTime"
+								}
+							}
+						]
+					}
+				},
+				"inputs": [
+					{
+						"referenceName": "Elya_SqlDb_Fiat_DepositBankAccounts",
+						"type": "DatasetReference"
+					}
+				],
+				"outputs": [
+					{
+						"referenceName": "Synapse_Hisse_ods_fiat_DepositBankAccounts",
+						"type": "DatasetReference"
+					}
+				]
+			}
+		],
+		"folder": {
+			"name": "Hisse/InitialODS"
+		},
+		"annotations": [],
+		"lastPublishTime": "2024-06-04T12:44:05Z"
+	},
+	"type": "Microsoft.Synapse/workspaces/pipelines"
+}

@@ -1,0 +1,122 @@
+{
+	"name": "Synapse_ods_saas_banking_WithdrawalRequests",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Synapse",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "AzureSqlDWTable",
+		"schema": [
+			{
+				"name": "Id",
+				"type": "uniqueidentifier"
+			},
+			{
+				"name": "TenantId",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "SenderIban",
+				"type": "varchar"
+			},
+			{
+				"name": "ReceiverIban",
+				"type": "varchar"
+			},
+			{
+				"name": "Amount",
+				"type": "decimal",
+				"precision": 18,
+				"scale": 2
+			},
+			{
+				"name": "CurrencySymbol",
+				"type": "nvarchar"
+			},
+			{
+				"name": "ReceiverName",
+				"type": "nvarchar"
+			},
+			{
+				"name": "ReceiverIdentityNumber",
+				"type": "nvarchar"
+			},
+			{
+				"name": "Explanation",
+				"type": "nvarchar"
+			},
+			{
+				"name": "UniqueTransactionId",
+				"type": "nvarchar"
+			},
+			{
+				"name": "OptionalField",
+				"type": "nvarchar"
+			},
+			{
+				"name": "WebhookUrl",
+				"type": "nvarchar"
+			},
+			{
+				"name": "BankTransferReferenceNo",
+				"type": "nvarchar"
+			},
+			{
+				"name": "Status",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "RowVersion",
+				"type": "nvarchar"
+			},
+			{
+				"name": "CreatedAt",
+				"type": "datetime2",
+				"scale": 3
+			},
+			{
+				"name": "CreatedBy",
+				"type": "nvarchar"
+			},
+			{
+				"name": "UpdatedAt",
+				"type": "datetime2",
+				"scale": 3
+			},
+			{
+				"name": "UpdatedBy",
+				"type": "nvarchar"
+			},
+			{
+				"name": "IpAddress",
+				"type": "nvarchar"
+			},
+			{
+				"name": "TransactionDateTime",
+				"type": "datetime2",
+				"scale": 3
+			},
+			{
+				"name": "TransferType",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "IsNotified",
+				"type": "bit"
+			},
+			{
+				"name": "NotifiedAt",
+				"type": "datetime2",
+				"scale": 3
+			}
+		],
+		"typeProperties": {
+			"schema": "ods_saas_banking",
+			"table": "WithdrawalRequests"
+		}
+	}
+}

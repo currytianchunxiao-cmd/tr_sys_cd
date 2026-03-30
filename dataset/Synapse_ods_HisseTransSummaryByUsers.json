@@ -1,0 +1,300 @@
+{
+	"name": "Synapse_ods_HisseTransSummaryByUsers",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Synapse",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "AzureSqlDWTable",
+		"schema": [
+			{
+				"name": "Date",
+				"type": "date"
+			},
+			{
+				"name": "HisseUserId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "UserAccountId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "BrokerageAccountId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "DepositAmount",
+				"type": "decimal",
+				"precision": 38,
+				"scale": 2
+			},
+			{
+				"name": "DepositAmountUsd",
+				"type": "decimal",
+				"precision": 38,
+				"scale": 16
+			},
+			{
+				"name": "DepositCount",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "WithdrawalAmount",
+				"type": "decimal",
+				"precision": 38,
+				"scale": 2
+			},
+			{
+				"name": "WithdrawalAmountUsd",
+				"type": "decimal",
+				"precision": 38,
+				"scale": 16
+			},
+			{
+				"name": "WithdrawalCount",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "TradeBuyAmount",
+				"type": "decimal",
+				"precision": 38,
+				"scale": 16
+			},
+			{
+				"name": "TradeBuyAmountUsd",
+				"type": "decimal",
+				"precision": 38,
+				"scale": 16
+			},
+			{
+				"name": "TradeSellAmount",
+				"type": "decimal",
+				"precision": 38,
+				"scale": 16
+			},
+			{
+				"name": "TradeSellAmountUsd",
+				"type": "decimal",
+				"precision": 38,
+				"scale": 16
+			},
+			{
+				"name": "TradeBuyCount",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "TradeSellCount",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "TotalTradingCount",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "AvgCommissionRate",
+				"type": "decimal",
+				"precision": 38,
+				"scale": 16
+			},
+			{
+				"name": "TotalCommissionAmount",
+				"type": "decimal",
+				"precision": 38,
+				"scale": 16
+			},
+			{
+				"name": "TotalCommissionAmountUsd",
+				"type": "decimal",
+				"precision": 38,
+				"scale": 16
+			},
+			{
+				"name": "Volume",
+				"type": "decimal",
+				"precision": 38,
+				"scale": 16
+			},
+			{
+				"name": "VolumeUsd",
+				"type": "decimal",
+				"precision": 38,
+				"scale": 16
+			},
+			{
+				"name": "LastMonthVolume",
+				"type": "decimal",
+				"precision": 38,
+				"scale": 16
+			},
+			{
+				"name": "LastMonthVolumeUsd",
+				"type": "decimal",
+				"precision": 38,
+				"scale": 16
+			},
+			{
+				"name": "Amount_T0",
+				"type": "decimal",
+				"precision": 38,
+				"scale": 16
+			},
+			{
+				"name": "Amount_T0Usd",
+				"type": "decimal",
+				"precision": 38,
+				"scale": 16
+			},
+			{
+				"name": "LastMonthTotalAmount",
+				"type": "decimal",
+				"precision": 38,
+				"scale": 16
+			},
+			{
+				"name": "LastMonthTotalAmountUsd",
+				"type": "decimal",
+				"precision": 38,
+				"scale": 16
+			},
+			{
+				"name": "HisseCommissionLevel",
+				"type": "varchar"
+			},
+			{
+				"name": "OrderCount",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "CanceledOrderCount",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "LimitOrderCount",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "MarketOrderCount",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "ActiveOrderCount",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "EtlDate",
+				"type": "datetime",
+				"precision": 23,
+				"scale": 3
+			},
+			{
+				"name": "EasyDepositAmount",
+				"type": "decimal",
+				"precision": 38,
+				"scale": 16
+			},
+			{
+				"name": "EasyDepositAmountUsd",
+				"type": "decimal",
+				"precision": 38,
+				"scale": 16
+			},
+			{
+				"name": "EasyWitdrawalAmount",
+				"type": "decimal",
+				"precision": 38,
+				"scale": 16
+			},
+			{
+				"name": "EasyWitdrawalAmountUsd",
+				"type": "decimal",
+				"precision": 38,
+				"scale": 16
+			},
+			{
+				"name": "CommissionAmount_T0",
+				"type": "decimal",
+				"precision": 38,
+				"scale": 16
+			},
+			{
+				"name": "CommissionAmount_T0Usd",
+				"type": "decimal",
+				"precision": 38,
+				"scale": 16
+			},
+			{
+				"name": "IsActive",
+				"type": "bit"
+			},
+			{
+				"name": "TradedOrderCount",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "Count_T0",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "EasyDepositCount",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "EasyWitdrawalCount",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "LicenceSubscriptionCount",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "LicenceSubscriptionAmount",
+				"type": "decimal",
+				"precision": 38,
+				"scale": 16
+			},
+			{
+				"name": "LicenceSubscriptionAmountUsd",
+				"type": "decimal",
+				"precision": 38,
+				"scale": 16
+			},
+			{
+				"name": "LicenceSubscriptionFeeAmount",
+				"type": "decimal",
+				"precision": 38,
+				"scale": 16
+			},
+			{
+				"name": "LicenceSubscriptionFeeAmountUsd",
+				"type": "decimal",
+				"precision": 38,
+				"scale": 16
+			}
+		],
+		"typeProperties": {
+			"schema": "ods",
+			"table": "HisseTransSummaryByUsers"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

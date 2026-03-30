@@ -1,0 +1,30 @@
+{
+	"name": "Kripto_PnL_SqlDb_PnlCalculation_pnl_RecalculatedUsers",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Kripto_PnL_SqlDb_PnlCalculation",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "SqlServerTable",
+		"schema": [
+			{
+				"name": "UserId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "BeginDate",
+				"type": "date"
+			},
+			{
+				"name": "EndDate",
+				"type": "date"
+			}
+		],
+		"typeProperties": {
+			"schema": "pnl",
+			"table": "RecalculatedUsers"
+		}
+	}
+}

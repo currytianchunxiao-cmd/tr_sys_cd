@@ -1,0 +1,303 @@
+{
+	"name": "PL_INI_Hisse_Findata_voucher_archiv",
+	"properties": {
+		"activities": [
+			{
+				"name": "ods_findata_voucher_archiv",
+				"type": "Copy",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.01:30:00",
+					"retry": 2,
+					"retryIntervalInSeconds": 60,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "SqlServerSource",
+						"additionalColumns": [
+							{
+								"name": "EtlDate",
+								"value": {
+									"value": "@addhours(utcnow(),3)",
+									"type": "Expression"
+								}
+							}
+						],
+						"queryTimeout": "01:30:00",
+						"partitionOption": "None"
+					},
+					"sink": {
+						"type": "SqlDWSink",
+						"preCopyScript": "TRUNCATE table [ods_findata].[voucher_archiv];",
+						"allowCopyCommand": true,
+						"disableMetricsCollection": false
+					},
+					"enableStaging": true,
+					"stagingSettings": {
+						"linkedServiceName": {
+							"referenceName": "AzureDataLakeStorage_Btcturk",
+							"type": "LinkedServiceReference"
+						},
+						"path": "polybase"
+					},
+					"translator": {
+						"type": "TabularTranslator",
+						"mappings": [
+							{
+								"source": {
+									"name": "id_no",
+									"type": "Decimal"
+								},
+								"sink": {
+									"name": "id_no",
+									"type": "Decimal"
+								}
+							},
+							{
+								"source": {
+									"name": "acc_id",
+									"type": "Int16"
+								},
+								"sink": {
+									"name": "acc_id",
+									"type": "Int32"
+								}
+							},
+							{
+								"source": {
+									"name": "version",
+									"type": "Byte"
+								},
+								"sink": {
+									"name": "version",
+									"type": "Int32"
+								}
+							},
+							{
+								"source": {
+									"name": "x_date",
+									"type": "DateTime"
+								},
+								"sink": {
+									"name": "x_date",
+									"type": "DateTime"
+								}
+							},
+							{
+								"source": {
+									"name": "type",
+									"type": "String"
+								},
+								"sink": {
+									"name": "type",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "off_id_no",
+									"type": "Decimal"
+								},
+								"sink": {
+									"name": "off_id_no",
+									"type": "Decimal"
+								}
+							},
+							{
+								"source": {
+									"name": "v_date",
+									"type": "DateTime"
+								},
+								"sink": {
+									"name": "v_date",
+									"type": "DateTime"
+								}
+							},
+							{
+								"source": {
+									"name": "p_date",
+									"type": "DateTime"
+								},
+								"sink": {
+									"name": "p_date",
+									"type": "DateTime"
+								}
+							},
+							{
+								"source": {
+									"name": "xaction_id",
+									"type": "Decimal"
+								},
+								"sink": {
+									"name": "xaction_id",
+									"type": "Decimal"
+								}
+							},
+							{
+								"source": {
+									"name": "user_id",
+									"type": "Int16"
+								},
+								"sink": {
+									"name": "user_id",
+									"type": "Int16"
+								}
+							},
+							{
+								"source": {
+									"name": "chk_user_id",
+									"type": "Int16"
+								},
+								"sink": {
+									"name": "chk_user_id",
+									"type": "Int16"
+								}
+							},
+							{
+								"source": {
+									"name": "branch_id",
+									"type": "Decimal"
+								},
+								"sink": {
+									"name": "branch_id",
+									"type": "Int32"
+								}
+							},
+							{
+								"source": {
+									"name": "belge_tipi",
+									"type": "String"
+								},
+								"sink": {
+									"name": "belge_tipi",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "belge_trh",
+									"type": "DateTime"
+								},
+								"sink": {
+									"name": "belge_trh",
+									"type": "DateTime"
+								}
+							},
+							{
+								"source": {
+									"name": "belge_no",
+									"type": "String"
+								},
+								"sink": {
+									"name": "belge_no",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "belge_diger_ack",
+									"type": "String"
+								},
+								"sink": {
+									"name": "belge_diger_ack",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "odeme_tipi",
+									"type": "String"
+								},
+								"sink": {
+									"name": "odeme_tipi",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "odeme_diger_ack",
+									"type": "String"
+								},
+								"sink": {
+									"name": "odeme_diger_ack",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "sub_xaction",
+									"type": "String"
+								},
+								"sink": {
+									"name": "sub_xaction",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "personnelId",
+									"type": "Int16"
+								},
+								"sink": {
+									"name": "personnelId",
+									"type": "Int16"
+								}
+							},
+							{
+								"source": {
+									"name": "infAccVch",
+									"type": "Byte"
+								},
+								"sink": {
+									"name": "infAccVch",
+									"type": "Byte"
+								}
+							},
+							{
+								"source": {
+									"name": "deletionDescr",
+									"type": "String"
+								},
+								"sink": {
+									"name": "deletionDescr",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "EtlDate",
+									"type": "String"
+								},
+								"sink": {
+									"name": "EtlDate",
+									"type": "DateTime"
+								}
+							}
+						]
+					}
+				},
+				"inputs": [
+					{
+						"referenceName": "Elya_SqlDb_Findata_voucher_archiv",
+						"type": "DatasetReference"
+					}
+				],
+				"outputs": [
+					{
+						"referenceName": "Synapse_Hisse_ods_findata_voucher_archiv",
+						"type": "DatasetReference"
+					}
+				]
+			}
+		],
+		"folder": {
+			"name": "template_PL"
+		},
+		"annotations": [],
+		"lastPublishTime": "2024-06-27T12:41:51Z"
+	},
+	"type": "Microsoft.Synapse/workspaces/pipelines"
+}

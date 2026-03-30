@@ -1,0 +1,213 @@
+{
+    "name": "PL_INI_TransactionsETH",
+    "properties": {
+        "activities": [
+            {
+                "name": "ods TransactionsETH",
+                "type": "Copy",
+                "dependsOn": [],
+                "policy": {
+                    "timeout": "0.01:30:00",
+                    "retry": 2,
+                    "retryIntervalInSeconds": 60,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "source": {
+                        "type": "AzureSqlSource",
+                        "additionalColumns": [
+                            {
+                                "name": "EtlDate",
+                                "value": {
+                                    "value": "@addhours(utcnow(),3)",
+                                    "type": "Expression"
+                                }
+                            }
+                        ],
+                        "queryTimeout": "01:30:00",
+                        "partitionOption": "None"
+                    },
+                    "sink": {
+                        "type": "SqlDWSink",
+                        "preCopyScript": "truncate table ods.TransactionsETH;",
+                        "disableMetricsCollection": false
+                    },
+                    "enableStaging": true,
+                    "stagingSettings": {
+                        "linkedServiceName": {
+                            "referenceName": "AzureDataLakeStorage_Btcturk",
+                            "type": "LinkedServiceReference"
+                        },
+                        "path": "polybase",
+                        "enableCompression": true
+                    },
+                    "translator": {
+                        "type": "TabularTranslator",
+                        "mappings": [
+                            {
+                                "source": {
+                                    "name": "ID",
+                                    "type": "Int32"
+                                },
+                                "sink": {
+                                    "name": "ID",
+                                    "type": "Int32"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "CreatedAt",
+                                    "type": "DateTime"
+                                },
+                                "sink": {
+                                    "name": "CreatedAt",
+                                    "type": "DateTime"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "Type",
+                                    "type": "Int32"
+                                },
+                                "sink": {
+                                    "name": "Type",
+                                    "type": "Int32"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "TransactionIndex",
+                                    "type": "Decimal"
+                                },
+                                "sink": {
+                                    "name": "TransactionIndex",
+                                    "type": "Decimal"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "From",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "From",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "To",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "To",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "Value",
+                                    "type": "Decimal"
+                                },
+                                "sink": {
+                                    "name": "Value",
+                                    "type": "Decimal"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "Gas",
+                                    "type": "Decimal"
+                                },
+                                "sink": {
+                                    "name": "Gas",
+                                    "type": "Decimal"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "GasPrice",
+                                    "type": "Decimal"
+                                },
+                                "sink": {
+                                    "name": "GasPrice",
+                                    "type": "Decimal"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "GasUsed",
+                                    "type": "Decimal"
+                                },
+                                "sink": {
+                                    "name": "GasUsed",
+                                    "type": "Decimal"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "Input",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "Input",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "Confirmations",
+                                    "type": "Int32"
+                                },
+                                "sink": {
+                                    "name": "Confirmations",
+                                    "type": "Int32"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "NotificationDone",
+                                    "type": "Boolean"
+                                },
+                                "sink": {
+                                    "name": "NotificationDone",
+                                    "type": "Boolean"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "EtlDate",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "EtlDate",
+                                    "type": "DateTime"
+                                }
+                            }
+                        ]
+                    }
+                },
+                "inputs": [
+                    {
+                        "referenceName": "SqlDB_TransactionsETH",
+                        "type": "DatasetReference"
+                    }
+                ],
+                "outputs": [
+                    {
+                        "referenceName": "Synapse_ods_TransactionsETH",
+                        "type": "DatasetReference"
+                    }
+                ]
+            }
+        ],
+        "folder": {
+            "name": "Kripto/InitialODSData"
+        },
+        "annotations": [],
+        "lastPublishTime": "2023-07-26T13:01:47Z"
+    },
+    "type": "Microsoft.Synapse/workspaces/pipelines"
+}

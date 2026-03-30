@@ -1,0 +1,514 @@
+{
+    "name": "PL_INI_model_FactCoingeckoCurrencyPricesLast",
+    "properties": {
+        "activities": [
+            {
+                "name": "LU_Date",
+                "type": "Lookup",
+                "dependsOn": [],
+                "policy": {
+                    "timeout": "0.01:30:00",
+                    "retry": 2,
+                    "retryIntervalInSeconds": 60,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "source": {
+                        "type": "SqlDWSource",
+                        "sqlReaderQuery": "select cast(convert(varchar, getdate()-1, 34) as char) as TrDate,\r\ndateadd(hour,3,getdate()) Date",
+                        "queryTimeout": "01:30:00",
+                        "partitionOption": "None"
+                    },
+                    "dataset": {
+                        "referenceName": "Synapse_staging_CoingeckoCurrencyPrices",
+                        "type": "DatasetReference"
+                    }
+                }
+            },
+            {
+                "name": "Variable Date",
+                "type": "SetVariable",
+                "dependsOn": [
+                    {
+                        "activity": "LU_Date",
+                        "dependencyConditions": [
+                            "Succeeded"
+                        ]
+                    }
+                ],
+                "policy": {
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "variableName": "var_date",
+                    "value": {
+                        "value": "@string(activity('LU_Date').output.firstRow.Date)",
+                        "type": "Expression"
+                    }
+                }
+            },
+            {
+                "name": "LU_Currencies",
+                "type": "Lookup",
+                "dependsOn": [],
+                "policy": {
+                    "timeout": "0.01:30:00",
+                    "retry": 2,
+                    "retryIntervalInSeconds": 60,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "source": {
+                        "type": "SqlDWSource",
+                        "sqlReaderQuery": "select STRING_AGG(id, '%2C') as Currencies from  [ods].[CoingeckoCurrencies]\nwhere symbol in (select c.symbol from [ods].[Currencies] c)",
+                        "queryTimeout": "01:30:00",
+                        "partitionOption": "None"
+                    },
+                    "dataset": {
+                        "referenceName": "Synapse_staging_CoingeckoCurrencyPrices",
+                        "type": "DatasetReference"
+                    }
+                }
+            },
+            {
+                "name": "Variable Currencies",
+                "type": "SetVariable",
+                "dependsOn": [
+                    {
+                        "activity": "LU_Currencies",
+                        "dependencyConditions": [
+                            "Succeeded"
+                        ]
+                    }
+                ],
+                "policy": {
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "variableName": "var_curr",
+                    "value": {
+                        "value": "@string(activity('LU_Currencies').output.firstRow)",
+                        "type": "Expression"
+                    }
+                }
+            },
+            {
+                "name": "CurrencyPrices",
+                "type": "WebActivity",
+                "dependsOn": [
+                    {
+                        "activity": "Variable Currencies",
+                        "dependencyConditions": [
+                            "Succeeded"
+                        ]
+                    }
+                ],
+                "policy": {
+                    "timeout": "0.01:30:00",
+                    "retry": 2,
+                    "retryIntervalInSeconds": 60,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "method": "GET",
+                    "url": {
+                        "value": "@concat(concat('https://api.coingecko.com/api/v3/simple/price?ids=',string(variables('var_curr'))),'&vs_currencies=usd%2Ctry&include_market_cap=true&include_24hr_vol=true&include_24hr_change=true&precision=16')",
+                        "type": "Expression"
+                    },
+                    "connectVia": {
+                        "referenceName": "AutoResolveIntegrationRuntime",
+                        "type": "IntegrationRuntimeReference"
+                    }
+                }
+            },
+            {
+                "name": "json",
+                "type": "SetVariable",
+                "dependsOn": [
+                    {
+                        "activity": "CurrencyPrices",
+                        "dependencyConditions": [
+                            "Succeeded"
+                        ]
+                    }
+                ],
+                "policy": {
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "variableName": "var_json",
+                    "value": {
+                        "value": "@replace(string(activity('CurrencyPrices').output),'''','')",
+                        "type": "Expression"
+                    }
+                }
+            },
+            {
+                "name": "CoingeckoCurrencyPrices",
+                "type": "Script",
+                "dependsOn": [
+                    {
+                        "activity": "Variable Date",
+                        "dependencyConditions": [
+                            "Succeeded"
+                        ]
+                    },
+                    {
+                        "activity": "json",
+                        "dependencyConditions": [
+                            "Succeeded"
+                        ]
+                    }
+                ],
+                "policy": {
+                    "timeout": "0.01:30:00",
+                    "retry": 2,
+                    "retryIntervalInSeconds": 60,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "linkedServiceName": {
+                    "referenceName": "Synapse",
+                    "type": "LinkedServiceReference"
+                },
+                "typeProperties": {
+                    "scripts": [
+                        {
+                            "type": "Query",
+                            "text": {
+                                "value": "truncate table [staging].[CoingeckoCurrencyPrices];\n\n\ninsert into [staging].[CoingeckoCurrencyPrices] (\n[Date], [JsonFormat])\nvalues\n('@{variables('var_date')}', '@{variables('var_json')}');\n\ninsert into [ods].[CoingeckoCurrencyPrices]\n([Date],\n[Datetime],\n[Id],\n[PriceUsd],\n[MarketCapUsd],\n[Volume24hUsd],\n[PriceChange24hUsd],\n[PriceTry],\n[MarketCapTry],\n[Volume24hTry],\n[PriceChange24hTry])\nselect CONVERT(DATE, trim(a.[Date]), 103) as [Date],\nCONVERT(DATETIME, trim(a.[Date])) as [Datetime] ,\nj.[key] as [Id],\nCONVERT(numeric(38,16), cast(json_value(j.[value],'$.usd') AS FLOAT)) as PriceUsd,\nCONVERT(numeric(38,16), cast(json_value(j.[value],'$.usd_market_cap') AS FLOAT)) as MarketCapUsd,\nCONVERT(numeric(38,16), cast(json_value(j.[value],'$.usd_24h_vol') AS FLOAT)) as Volume24hUsd,\nCONVERT(numeric(38,16), cast(json_value(j.[value],'$.usd_24h_change') AS FLOAT)) as PriceChange24hUsd,\nCONVERT(numeric(38,16), cast(json_value(j.[value],'$.try') AS FLOAT)) as PriceTry,\nCONVERT(numeric(38,16), cast(json_value(j.[value],'$.try_market_cap') AS FLOAT)) as MarketCapTry,\nCONVERT(numeric(38,16), cast(json_value(j.[value],'$.try_24h_vol') AS FLOAT)) as Volume24hTry,\nCONVERT(numeric(38,16), cast(json_value(j.[value],'$.try_24h_change') AS FLOAT)) as PriceChange24hTry\nfrom [staging].[CoingeckoCurrencyPrices] a\nCROSS APPLY OPENJSON(a.JsonFormat) j\nwhere j.[key] not in ('ADFWebActivityResponseHeaders',\n'effectiveIntegrationRuntime',\n'executionDuration',\n'durationInQueue',\n'billingReference')\n\nUPDATE [ods].[CoingeckoCurrencyPrices]\nSET symbol = c.symbol,\nname = c.name\nFROM [ods].[CoingeckoCurrencyPrices] p\nINNER JOIN [ods].[CoingeckoCurrencies] c\nON (p.id = c.id)\nwhere [Datetime] = (select max([Datetime]) from [ods].[CoingeckoCurrencyPrices]);",
+                                "type": "Expression"
+                            }
+                        }
+                    ],
+                    "scriptBlockExecutionTimeout": "02:00:00"
+                }
+            },
+            {
+                "name": "LU_UnfilledCurrencies",
+                "type": "Lookup",
+                "dependsOn": [
+                    {
+                        "activity": "CoingeckoCurrencyPrices",
+                        "dependencyConditions": [
+                            "Succeeded"
+                        ]
+                    }
+                ],
+                "policy": {
+                    "timeout": "0.01:30:00",
+                    "retry": 2,
+                    "retryIntervalInSeconds": 60,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "source": {
+                        "type": "SqlDWSource",
+                        "sqlReaderQuery": {
+                            "value": "select count(*) as UnfilledCurrencyCount  from \n(select a.id, b.id as FilledId from [ods].[CoingeckoCurrencies] a\nleft join (select * from [ods].[CoingeckoCurrencyPrices] a\nwhere [Datetime] = CONVERT(DATETIME, trim('@{variables('var_date')}'))) b on a.id = b.id\nwhere a.symbol in (select c.symbol from [ods].[Currencies] c)) a\nwhere FilledId is null",
+                            "type": "Expression"
+                        },
+                        "queryTimeout": "01:30:00",
+                        "partitionOption": "None"
+                    },
+                    "dataset": {
+                        "referenceName": "Synapse_staging_CoingeckoCurrencyPrices",
+                        "type": "DatasetReference"
+                    }
+                }
+            },
+            {
+                "name": "Until Unfilled Currencies",
+                "type": "Until",
+                "dependsOn": [
+                    {
+                        "activity": "Variable UnfilledCurrencyCount",
+                        "dependencyConditions": [
+                            "Succeeded"
+                        ]
+                    }
+                ],
+                "userProperties": [],
+                "typeProperties": {
+                    "expression": {
+                        "value": "@equals(variables('var_unfilledcurrcount'),0)",
+                        "type": "Expression"
+                    },
+                    "activities": [
+                        {
+                            "name": "LU_UnfilledCurrenciesLoop",
+                            "type": "Lookup",
+                            "dependsOn": [],
+                            "policy": {
+                                "timeout": "0.01:30:00",
+                                "retry": 2,
+                                "retryIntervalInSeconds": 30,
+                                "secureOutput": false,
+                                "secureInput": false
+                            },
+                            "userProperties": [],
+                            "typeProperties": {
+                                "source": {
+                                    "type": "SqlDWSource",
+                                    "sqlReaderQuery": {
+                                        "value": "select STRING_AGG(id, '%2C') as UnfilledCurrencies  from \n(select a.id, b.id as FilledId from [ods].[CoingeckoCurrencies] a\nleft join (select * from [ods].[CoingeckoCurrencyPrices] a\nwhere [Datetime] = CONVERT(DATETIME, trim('@{variables('var_date')}'))) b on a.id = b.id\nwhere a.symbol in (select c.symbol from [ods].[Currencies] c)) a\nwhere FilledId is null",
+                                        "type": "Expression"
+                                    },
+                                    "queryTimeout": "01:30:00",
+                                    "partitionOption": "None"
+                                },
+                                "dataset": {
+                                    "referenceName": "Synapse_staging_CoingeckoCurrencyPrices",
+                                    "type": "DatasetReference"
+                                }
+                            }
+                        },
+                        {
+                            "name": "Variable UnfilledCurrencies",
+                            "type": "SetVariable",
+                            "dependsOn": [
+                                {
+                                    "activity": "LU_UnfilledCurrenciesLoop",
+                                    "dependencyConditions": [
+                                        "Succeeded"
+                                    ]
+                                }
+                            ],
+                            "policy": {
+                                "secureOutput": false,
+                                "secureInput": false
+                            },
+                            "userProperties": [],
+                            "typeProperties": {
+                                "variableName": "var_unfilledcurr",
+                                "value": {
+                                    "value": "@string(activity('LU_UnfilledCurrenciesLoop').output.firstRow.UnfilledCurrencies)",
+                                    "type": "Expression"
+                                }
+                            }
+                        },
+                        {
+                            "name": "CurrencyPrices_unfilled",
+                            "type": "WebActivity",
+                            "dependsOn": [
+                                {
+                                    "activity": "Variable UnfilledCurrencies",
+                                    "dependencyConditions": [
+                                        "Succeeded"
+                                    ]
+                                }
+                            ],
+                            "policy": {
+                                "timeout": "0.01:30:00",
+                                "retry": 2,
+                                "retryIntervalInSeconds": 60,
+                                "secureOutput": false,
+                                "secureInput": false
+                            },
+                            "userProperties": [],
+                            "typeProperties": {
+                                "method": "GET",
+                                "url": {
+                                    "value": "@concat(concat('https://api.coingecko.com/api/v3/simple/price?ids=',string(variables('var_unfilledcurr'))),'&vs_currencies=usd%2Ctry&include_market_cap=true&include_24hr_vol=true&include_24hr_change=true&precision=16')",
+                                    "type": "Expression"
+                                },
+                                "connectVia": {
+                                    "referenceName": "AutoResolveIntegrationRuntime",
+                                    "type": "IntegrationRuntimeReference"
+                                }
+                            }
+                        },
+                        {
+                            "name": "CoingeckoCurrencyPrices_unfilled",
+                            "type": "Script",
+                            "dependsOn": [
+                                {
+                                    "activity": "CurrencyPrices_unfilled",
+                                    "dependencyConditions": [
+                                        "Succeeded"
+                                    ]
+                                }
+                            ],
+                            "policy": {
+                                "timeout": "0.01:30:00",
+                                "retry": 2,
+                                "retryIntervalInSeconds": 60,
+                                "secureOutput": false,
+                                "secureInput": false
+                            },
+                            "userProperties": [],
+                            "linkedServiceName": {
+                                "referenceName": "Synapse",
+                                "type": "LinkedServiceReference"
+                            },
+                            "typeProperties": {
+                                "scripts": [
+                                    {
+                                        "type": "Query",
+                                        "text": {
+                                            "value": "truncate table [staging].[CoingeckoCurrencyPrices];\n\n\ninsert into [staging].[CoingeckoCurrencyPrices] (\n[Date], [JsonFormat])\nvalues\n('@{variables('var_date')}', '@{replace(string(activity('CurrencyPrices_unfilled').output),'''','')}');\n\ninsert into [ods].[CoingeckoCurrencyPrices]\n([Date],\n[Datetime],\n[Id],\n[PriceUsd],\n[MarketCapUsd],\n[Volume24hUsd],\n[PriceChange24hUsd],\n[PriceTry],\n[MarketCapTry],\n[Volume24hTry],\n[PriceChange24hTry])\nselect CONVERT(DATE, trim(a.[Date]), 103) as [Date],\nCONVERT(DATETIME, trim(a.[Date])) as [Datetime] ,\nj.[key] as [Id],\nCONVERT(numeric(38,16), cast(json_value(j.[value],'$.usd') AS FLOAT)) as PriceUsd,\nCONVERT(numeric(38,16), cast(json_value(j.[value],'$.usd_market_cap') AS FLOAT)) as MarketCapUsd,\nCONVERT(numeric(38,16), cast(json_value(j.[value],'$.usd_24h_vol') AS FLOAT)) as Volume24hUsd,\nCONVERT(numeric(38,16), cast(json_value(j.[value],'$.usd_24h_change') AS FLOAT)) as PriceChange24hUsd,\nCONVERT(numeric(38,16), cast(json_value(j.[value],'$.try') AS FLOAT)) as PriceTry,\nCONVERT(numeric(38,16), cast(json_value(j.[value],'$.try_market_cap') AS FLOAT)) as MarketCapTry,\nCONVERT(numeric(38,16), cast(json_value(j.[value],'$.try_24h_vol') AS FLOAT)) as Volume24hTry,\nCONVERT(numeric(38,16), cast(json_value(j.[value],'$.try_24h_change') AS FLOAT)) as PriceChange24hTry\nfrom [staging].[CoingeckoCurrencyPrices] a\nCROSS APPLY OPENJSON(a.JsonFormat) j\nwhere j.[key] not in ('ADFWebActivityResponseHeaders',\n'effectiveIntegrationRuntime',\n'executionDuration',\n'durationInQueue',\n'billingReference');\n\nUPDATE [ods].[CoingeckoCurrencyPrices]\nSET symbol = c.symbol,\nname = c.name\nFROM [ods].[CoingeckoCurrencyPrices] p\nINNER JOIN [ods].[CoingeckoCurrencies] c\nON (p.id = c.id)\nwhere [Datetime] = (select max([Datetime]) from [ods].[CoingeckoCurrencyPrices]);",
+                                            "type": "Expression"
+                                        }
+                                    }
+                                ],
+                                "scriptBlockExecutionTimeout": "02:00:00"
+                            }
+                        },
+                        {
+                            "name": "LU_UnfilledCurrenciesControl",
+                            "type": "Lookup",
+                            "dependsOn": [
+                                {
+                                    "activity": "CoingeckoCurrencyPrices_unfilled",
+                                    "dependencyConditions": [
+                                        "Succeeded"
+                                    ]
+                                }
+                            ],
+                            "policy": {
+                                "timeout": "0.01:30:00",
+                                "retry": 2,
+                                "retryIntervalInSeconds": 30,
+                                "secureOutput": false,
+                                "secureInput": false
+                            },
+                            "userProperties": [],
+                            "typeProperties": {
+                                "source": {
+                                    "type": "SqlDWSource",
+                                    "sqlReaderQuery": {
+                                        "value": "select count(*) as UnfilledCurrencyCount, STRING_AGG(id, '%2C') as UnfilledCurrencies  from \n(select a.id, b.id as FilledId from [ods].[CoingeckoCurrencies] a\nleft join (select * from [ods].[CoingeckoCurrencyPrices] a\nwhere [Datetime] = CONVERT(DATETIME, trim('@{variables('var_date')}'))) b on a.id = b.id\nwhere a.symbol in (select c.symbol from [ods].[Currencies] c)) a\nwhere FilledId is null",
+                                        "type": "Expression"
+                                    },
+                                    "queryTimeout": "01:30:00",
+                                    "partitionOption": "None"
+                                },
+                                "dataset": {
+                                    "referenceName": "Synapse_staging_CoingeckoCurrencyPrices",
+                                    "type": "DatasetReference"
+                                }
+                            }
+                        },
+                        {
+                            "name": "Variable UnfilledCurrCountControl",
+                            "type": "SetVariable",
+                            "dependsOn": [
+                                {
+                                    "activity": "LU_UnfilledCurrenciesControl",
+                                    "dependencyConditions": [
+                                        "Succeeded"
+                                    ]
+                                }
+                            ],
+                            "policy": {
+                                "secureOutput": false,
+                                "secureInput": false
+                            },
+                            "userProperties": [],
+                            "typeProperties": {
+                                "variableName": "var_unfilledcurrcount",
+                                "value": {
+                                    "value": "@int(activity('LU_UnfilledCurrenciesControl').output.firstRow.UnfilledCurrencyCount)",
+                                    "type": "Expression"
+                                }
+                            }
+                        }
+                    ],
+                    "timeout": "0.01:30:00"
+                }
+            },
+            {
+                "name": "Variable UnfilledCurrencyCount",
+                "type": "SetVariable",
+                "dependsOn": [
+                    {
+                        "activity": "LU_UnfilledCurrencies",
+                        "dependencyConditions": [
+                            "Succeeded"
+                        ]
+                    }
+                ],
+                "policy": {
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "variableName": "var_unfilledcurrcount",
+                    "value": {
+                        "value": "@int(activity('LU_UnfilledCurrencies').output.firstRow.UnfilledCurrencyCount)\n\n",
+                        "type": "Expression"
+                    }
+                }
+            },
+            {
+                "name": "model_spFactCoingeckoCurrencyPricesLast",
+                "type": "SqlPoolStoredProcedure",
+                "dependsOn": [
+                    {
+                        "activity": "Until Unfilled Currencies",
+                        "dependencyConditions": [
+                            "Succeeded"
+                        ]
+                    }
+                ],
+                "policy": {
+                    "timeout": "0.01:30:00",
+                    "retry": 2,
+                    "retryIntervalInSeconds": 30,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "sqlPool": {
+                    "referenceName": "sqlbtcturkprod",
+                    "type": "SqlPoolReference"
+                },
+                "typeProperties": {
+                    "storedProcedureName": "[model].[spFactCoingeckoCurrencyPricesLast]"
+                }
+            }
+        ],
+        "variables": {
+            "var_date": {
+                "type": "String"
+            },
+            "var_curr": {
+                "type": "String"
+            },
+            "var_json": {
+                "type": "String"
+            },
+            "var_unfilledcurr": {
+                "type": "String"
+            },
+            "var_unfilledcurrcount": {
+                "type": "Integer"
+            },
+            "var_CurrErrorCount": {
+                "type": "Integer"
+            }
+        },
+        "folder": {
+            "name": "Kripto"
+        },
+        "annotations": [],
+        "lastPublishTime": "2024-07-03T11:24:04Z"
+    },
+    "type": "Microsoft.Synapse/workspaces/pipelines"
+}

@@ -1,0 +1,81 @@
+{
+	"name": "Synapse_Hisse_ods_user_UserAgreements",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Synapse Hisse",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "AzureSqlDWTable",
+		"schema": [
+			{
+				"name": "Id",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "UserId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "AgreementId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "IsApproved",
+				"type": "bit"
+			},
+			{
+				"name": "ApprovedAt",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "CreatedIpAddress",
+				"type": "varchar"
+			},
+			{
+				"name": "ApprovedIpAddress",
+				"type": "varchar"
+			},
+			{
+				"name": "CreatedBy",
+				"type": "nvarchar"
+			},
+			{
+				"name": "UpdatedBy",
+				"type": "nvarchar"
+			},
+			{
+				"name": "CreatedAt",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "UpdatedAt",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "IsDeleted",
+				"type": "bit"
+			},
+			{
+				"name": "SecondaryUniqueId",
+				"type": "uniqueidentifier"
+			},
+			{
+				"name": "EtlDate",
+				"type": "datetime",
+				"precision": 23,
+				"scale": 3
+			}
+		],
+		"typeProperties": {
+			"schema": "ods_user",
+			"table": "UserAgreements"
+		}
+	}
+}

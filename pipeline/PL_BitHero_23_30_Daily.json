@@ -1,0 +1,127 @@
+{
+    "name": "PL_BitHero_23_30_Daily",
+    "properties": {
+        "activities": [
+            {
+                "name": "PL_INC_BitHero_Multicoin_Trades",
+                "type": "ExecutePipeline",
+                "dependsOn": [
+                    {
+                        "activity": "PL_INC_BitHero_User_Users",
+                        "dependencyConditions": [
+                            "Succeeded"
+                        ]
+                    }
+                ],
+                "policy": {
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "pipeline": {
+                        "referenceName": "PL_INC_BitHero_Multicoin_Trades",
+                        "type": "PipelineReference"
+                    },
+                    "waitOnCompletion": true
+                }
+            },
+            {
+                "name": "PL_INC_BitHero_User_Users",
+                "type": "ExecutePipeline",
+                "dependsOn": [
+                    {
+                        "activity": "LU_Tarih",
+                        "dependencyConditions": [
+                            "Succeeded"
+                        ]
+                    }
+                ],
+                "policy": {
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "pipeline": {
+                        "referenceName": "PL_INC_BitHero_User_Users",
+                        "type": "PipelineReference"
+                    },
+                    "waitOnCompletion": true
+                }
+            },
+            {
+                "name": "model_spFactTradeByUsers",
+                "type": "SqlPoolStoredProcedure",
+                "dependsOn": [
+                    {
+                        "activity": "PL_INC_BitHero_Multicoin_Trades",
+                        "dependencyConditions": [
+                            "Succeeded"
+                        ]
+                    }
+                ],
+                "policy": {
+                    "timeout": "0.01:30:00",
+                    "retry": 2,
+                    "retryIntervalInSeconds": 30,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "sqlPool": {
+                    "referenceName": "sqlbitheroprod",
+                    "type": "SqlPoolReference"
+                },
+                "typeProperties": {
+                    "storedProcedureName": "[model].[spFactTradeByUsers]",
+                    "storedProcedureParameters": {
+                        "BeginDate": {
+                            "value": {
+                                "value": "@activity('LU_Tarih').output.firstRow.BeginDate",
+                                "type": "Expression"
+                            },
+                            "type": "Datetime"
+                        },
+                        "EndDate": {
+                            "value": {
+                                "value": "@activity('LU_Tarih').output.firstRow.EndDate",
+                                "type": "Expression"
+                            },
+                            "type": "Datetime"
+                        }
+                    }
+                }
+            },
+            {
+                "name": "LU_Tarih",
+                "type": "Lookup",
+                "dependsOn": [],
+                "policy": {
+                    "timeout": "0.01:30:00",
+                    "retry": 2,
+                    "retryIntervalInSeconds": 60,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "source": {
+                        "type": "AzureSqlSource",
+                        "sqlReaderQuery": "select cast(getdate()-3 as date) BeginDate, cast(getdate() as date) EndDate",
+                        "queryTimeout": "01:30:00",
+                        "partitionOption": "None"
+                    },
+                    "dataset": {
+                        "referenceName": "SqlDB_Currencies",
+                        "type": "DatasetReference"
+                    }
+                }
+            }
+        ],
+        "folder": {
+            "name": "BitHero"
+        },
+        "annotations": [],
+        "lastPublishTime": "2024-05-23T12:01:39Z"
+    },
+    "type": "Microsoft.Synapse/workspaces/pipelines"
+}

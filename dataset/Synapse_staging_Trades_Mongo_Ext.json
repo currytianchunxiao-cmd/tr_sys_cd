@@ -1,0 +1,55 @@
+{
+	"name": "Synapse_staging_Trades_Mongo_Ext",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Synapse",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "Kripto/Target/Synapse_staging"
+		},
+		"annotations": [],
+		"type": "AzureSqlDWTable",
+		"schema": [
+			{
+				"name": "Id",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "UpdatedDate",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "UpdatedBy",
+				"type": "nvarchar"
+			},
+			{
+				"name": "Pairsymbol",
+				"type": "nvarchar"
+			},
+			{
+				"name": "numeratorAmount",
+				"type": "nvarchar"
+			},
+			{
+				"name": "denominatorAmount",
+				"type": "nvarchar"
+			},
+			{
+				"name": "feeAmount",
+				"type": "nvarchar"
+			},
+			{
+				"name": "taxAmount",
+				"type": "nvarchar"
+			}
+		],
+		"typeProperties": {
+			"schema": "staging",
+			"table": "Trades_Mongo_Ext"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

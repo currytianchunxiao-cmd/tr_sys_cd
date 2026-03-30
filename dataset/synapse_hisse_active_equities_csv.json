@@ -1,0 +1,37 @@
+{
+	"name": "synapse_hisse_active_equities_csv",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "AzureBlobStorage",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "DelimitedText",
+		"typeProperties": {
+			"location": {
+				"type": "AzureBlobStorageLocation",
+				"fileName": "active_equities.csv",
+				"folderPath": "DataScience/Prod/Hisse_Csv",
+				"container": "btcturkfsproddwh"
+			},
+			"columnDelimiter": ",",
+			"escapeChar": "\\",
+			"firstRowAsHeader": true,
+			"quoteChar": "\""
+		},
+		"schema": [
+			{
+				"name": "Kod",
+				"type": "String"
+			},
+			{
+				"name": "Hisse Adı",
+				"type": "String"
+			},
+			{
+				"name": "Sektör",
+				"type": "String"
+			}
+		]
+	}
+}

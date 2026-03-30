@@ -1,0 +1,78 @@
+{
+	"name": "Synapse_Nationalities",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Synapse",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "Kripto/Target/Synapse_ods"
+		},
+		"annotations": [],
+		"type": "AzureSqlDWTable",
+		"schema": [
+			{
+				"name": "Id",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "Name",
+				"type": "nvarchar"
+			},
+			{
+				"name": "ISOAlpha2Code",
+				"type": "nvarchar"
+			},
+			{
+				"name": "ISOAlpha3Code",
+				"type": "nvarchar"
+			},
+			{
+				"name": "Region",
+				"type": "nvarchar"
+			},
+			{
+				"name": "LanguageId",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "IsDeleted",
+				"type": "bit"
+			},
+			{
+				"name": "CreationDate",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "CreatedBy",
+				"type": "nvarchar"
+			},
+			{
+				"name": "ModifiedDate",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "ModifiedBy",
+				"type": "nvarchar"
+			},
+			{
+				"name": "DisplayOrderNo",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "ShowInNationality",
+				"type": "bit"
+			}
+		],
+		"typeProperties": {
+			"schema": "ods",
+			"table": "Nationalities"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

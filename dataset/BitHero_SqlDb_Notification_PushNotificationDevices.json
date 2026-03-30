@@ -1,0 +1,83 @@
+{
+	"name": "BitHero_SqlDb_Notification_PushNotificationDevices",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "BitHero_SqlDb_MultiCoinNotification",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "BitHero/Source/BitHero_SqlDb_Notification"
+		},
+		"annotations": [],
+		"type": "SqlServerTable",
+		"schema": [
+			{
+				"name": "Id",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "Culture",
+				"type": "varchar"
+			},
+			{
+				"name": "DeviceId",
+				"type": "varchar"
+			},
+			{
+				"name": "DeviceToken",
+				"type": "nvarchar"
+			},
+			{
+				"name": "DeviceTokenHash",
+				"type": "varchar"
+			},
+			{
+				"name": "PushProvider",
+				"type": "tinyint",
+				"precision": 3
+			},
+			{
+				"name": "Type",
+				"type": "tinyint",
+				"precision": 3
+			},
+			{
+				"name": "UserId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "CreatedAt",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "CreatedBy",
+				"type": "nvarchar"
+			},
+			{
+				"name": "UpdatedAt",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "UpdatedBy",
+				"type": "nvarchar"
+			},
+			{
+				"name": "IsDeleted",
+				"type": "bit"
+			},
+			{
+				"name": "SecondaryUniqueId",
+				"type": "uniqueidentifier"
+			}
+		],
+		"typeProperties": {
+			"schema": "dbo",
+			"table": "PushNotificationDevices"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

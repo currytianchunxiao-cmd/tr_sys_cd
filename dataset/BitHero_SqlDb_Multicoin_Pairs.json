@@ -1,0 +1,177 @@
+{
+	"name": "BitHero_SqlDb_Multicoin_Pairs",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "BitHero_SqlDb_MultiCoin",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "BitHero/Source/BitHero_SqlDb_Multicoin"
+		},
+		"annotations": [],
+		"type": "SqlServerTable",
+		"schema": [
+			{
+				"name": "Id",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "NumeratorId",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "DenominatorId",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "PairSymbol",
+				"type": "nvarchar"
+			},
+			{
+				"name": "NumeratorPrecision",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "DenominatorPrecision",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "MinExchangeValue",
+				"type": "decimal",
+				"precision": 28,
+				"scale": 16
+			},
+			{
+				"name": "NumeratorSymbol",
+				"type": "nvarchar"
+			},
+			{
+				"name": "DenominatorSymbol",
+				"type": "nvarchar"
+			},
+			{
+				"name": "HasFraction",
+				"type": "bit"
+			},
+			{
+				"name": "Order",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "TickSize",
+				"type": "decimal",
+				"precision": 28,
+				"scale": 16
+			},
+			{
+				"name": "MinPrice",
+				"type": "decimal",
+				"precision": 28,
+				"scale": 16
+			},
+			{
+				"name": "MaxPrice",
+				"type": "decimal",
+				"precision": 28,
+				"scale": 16
+			},
+			{
+				"name": "Market",
+				"type": "bit"
+			},
+			{
+				"name": "Limit",
+				"type": "bit"
+			},
+			{
+				"name": "StopMarket",
+				"type": "bit"
+			},
+			{
+				"name": "StopLimit",
+				"type": "bit"
+			},
+			{
+				"name": "DisplayFormat",
+				"type": "nvarchar"
+			},
+			{
+				"name": "IsEnabled",
+				"type": "bit"
+			},
+			{
+				"name": "PriceRounding",
+				"type": "bit"
+			},
+			{
+				"name": "EnabledEnvironments",
+				"type": "nvarchar"
+			},
+			{
+				"name": "IsNew",
+				"type": "bit"
+			},
+			{
+				"name": "MarketPriceWarningThresholdPercentage",
+				"type": "decimal",
+				"precision": 28,
+				"scale": 16
+			},
+			{
+				"name": "MaximumOrderAmount",
+				"type": "decimal",
+				"precision": 28,
+				"scale": 16
+			},
+			{
+				"name": "IsMaximumOrderAmountEnabled",
+				"type": "bit"
+			},
+			{
+				"name": "MaximumLimitOrderPrice",
+				"type": "decimal",
+				"precision": 28,
+				"scale": 16
+			},
+			{
+				"name": "MinimumLimitOrderPrice",
+				"type": "decimal",
+				"precision": 28,
+				"scale": 16
+			},
+			{
+				"name": "IsPriceLimitsActive",
+				"type": "bit"
+			},
+			{
+				"name": "CreatedAt",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "CreatedBy",
+				"type": "nvarchar"
+			},
+			{
+				"name": "UpdatedAt",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "UpdatedBy",
+				"type": "nvarchar"
+			}
+		],
+		"typeProperties": {
+			"schema": "dbo",
+			"table": "Pairs"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

@@ -1,0 +1,20 @@
+{
+	"name": "Synapse_ods_Receipts",
+	"properties": {
+		"folder": {
+			"name": "Kripto/Target/Synapse_ods"
+		},
+		"annotations": [],
+		"type": "SqlPoolTable",
+		"schema": [],
+		"typeProperties": {
+			"schema": "ods",
+			"table": "Receipts"
+		},
+		"sqlPool": {
+			"referenceName": "sqlbtcturkprod",
+			"type": "SqlPoolReference"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

@@ -1,0 +1,735 @@
+{
+	"name": "PL_INC_Hisse_Fiat_ExchangeTransactions",
+	"properties": {
+		"activities": [
+			{
+				"name": "LU_Tarih",
+				"type": "Lookup",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.01:30:00",
+					"retry": 2,
+					"retryIntervalInSeconds": 60,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "AzureSqlSource",
+						"sqlReaderQuery": "select cast(getdate()-3 as date) BeginDate, cast(getdate() as date) EndDate",
+						"queryTimeout": "01:30:00",
+						"partitionOption": "None"
+					},
+					"dataset": {
+						"referenceName": "SqlDB_Currencies",
+						"type": "DatasetReference"
+					}
+				}
+			},
+			{
+				"name": "staging_ExchangeTransactions",
+				"type": "Copy",
+				"dependsOn": [
+					{
+						"activity": "LU_Tarih",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.01:30:00",
+					"retry": 2,
+					"retryIntervalInSeconds": 60,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "SqlServerSource",
+						"sqlReaderQuery": {
+							"value": "SELECT \t[Id]\n      ,[GuaranteedRateId]\n      ,[UserId]\n      ,[UserAccountId]\n      ,[BrokerageAccountId]\n      ,[Type]\n      ,[Status]\n      ,[StatusReason]\n      ,[NumeratorAmount]\n      ,[NumeratorCurrencyId]\n      ,[DenominatorAmount]\n      ,[DenominatorCurrencyId]\n      ,[TaxRate]\n      ,[TaxAmount]\n      ,[TaxCurrencyId]\n      ,[BlockageId]\n      ,[AmountBlockedDate]\n      ,[UserWalletTransactionId]\n      ,[IpAddress]\n      ,[IpAddressPort]\n      ,[CreatedAt]\n      ,[CreatedBy]\n      ,[UpdatedAt]\n      ,[UpdatedBy]\n      ,[IsDeleted]\n      ,[IsYieldCancellationRequired]\n      ,[UserFullName]\n      ,[SecondaryUniqueId]\n  FROM [dbo].[ExchangeTransactions]\n  where [UpdatedAt] between '@{activity('LU_Tarih').output.firstRow.BeginDate}' and '@{activity('LU_Tarih').output.firstRow.EndDate}'",
+							"type": "Expression"
+						},
+						"queryTimeout": "02:00:00",
+						"partitionOption": "None"
+					},
+					"sink": {
+						"type": "SqlDWSink",
+						"preCopyScript": "truncate table staging.ExchangeTransactions",
+						"allowCopyCommand": true,
+						"disableMetricsCollection": false
+					},
+					"enableStaging": true,
+					"stagingSettings": {
+						"linkedServiceName": {
+							"referenceName": "AzureDataLakeStorage_Btcturk",
+							"type": "LinkedServiceReference"
+						},
+						"path": "polybase"
+					},
+					"translator": {
+						"type": "TabularTranslator",
+						"mappings": [
+							{
+								"source": {
+									"name": "Id",
+									"type": "Guid"
+								},
+								"sink": {
+									"name": "Id",
+									"type": "Guid"
+								}
+							},
+							{
+								"source": {
+									"name": "GuaranteedRateId",
+									"type": "Guid"
+								},
+								"sink": {
+									"name": "GuaranteedRateId",
+									"type": "Guid"
+								}
+							},
+							{
+								"source": {
+									"name": "UserId",
+									"type": "Int64"
+								},
+								"sink": {
+									"name": "UserId",
+									"type": "Int64"
+								}
+							},
+							{
+								"source": {
+									"name": "UserAccountId",
+									"type": "Int64"
+								},
+								"sink": {
+									"name": "UserAccountId",
+									"type": "Int64"
+								}
+							},
+							{
+								"source": {
+									"name": "BrokerageAccountId",
+									"type": "String"
+								},
+								"sink": {
+									"name": "BrokerageAccountId",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "Type",
+									"type": "Int32"
+								},
+								"sink": {
+									"name": "Type",
+									"type": "Int32"
+								}
+							},
+							{
+								"source": {
+									"name": "Status",
+									"type": "Int32"
+								},
+								"sink": {
+									"name": "Status",
+									"type": "Int32"
+								}
+							},
+							{
+								"source": {
+									"name": "StatusReason",
+									"type": "Int32"
+								},
+								"sink": {
+									"name": "StatusReason",
+									"type": "Int32"
+								}
+							},
+							{
+								"source": {
+									"name": "NumeratorAmount",
+									"type": "Decimal"
+								},
+								"sink": {
+									"name": "NumeratorAmount",
+									"type": "Decimal"
+								}
+							},
+							{
+								"source": {
+									"name": "NumeratorCurrencyId",
+									"type": "Int32"
+								},
+								"sink": {
+									"name": "NumeratorCurrencyId",
+									"type": "Int32"
+								}
+							},
+							{
+								"source": {
+									"name": "DenominatorAmount",
+									"type": "Decimal"
+								},
+								"sink": {
+									"name": "DenominatorAmount",
+									"type": "Decimal"
+								}
+							},
+							{
+								"source": {
+									"name": "DenominatorCurrencyId",
+									"type": "Int32"
+								},
+								"sink": {
+									"name": "DenominatorCurrencyId",
+									"type": "Int32"
+								}
+							},
+							{
+								"source": {
+									"name": "TaxRate",
+									"type": "Decimal"
+								},
+								"sink": {
+									"name": "TaxRate",
+									"type": "Decimal"
+								}
+							},
+							{
+								"source": {
+									"name": "TaxAmount",
+									"type": "Decimal"
+								},
+								"sink": {
+									"name": "TaxAmount",
+									"type": "Decimal"
+								}
+							},
+							{
+								"source": {
+									"name": "TaxCurrencyId",
+									"type": "Int32"
+								},
+								"sink": {
+									"name": "TaxCurrencyId",
+									"type": "Int32"
+								}
+							},
+							{
+								"source": {
+									"name": "BlockageId",
+									"type": "String"
+								},
+								"sink": {
+									"name": "BlockageId",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "AmountBlockedDate",
+									"type": "DateTime"
+								},
+								"sink": {
+									"name": "AmountBlockedDate",
+									"type": "DateTime"
+								}
+							},
+							{
+								"source": {
+									"name": "UserWalletTransactionId",
+									"type": "String"
+								},
+								"sink": {
+									"name": "UserWalletTransactionId",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "IpAddress",
+									"type": "String"
+								},
+								"sink": {
+									"name": "IpAddress",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "IpAddressPort",
+									"type": "String"
+								},
+								"sink": {
+									"name": "IpAddressPort",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "CreatedAt",
+									"type": "DateTime"
+								},
+								"sink": {
+									"name": "CreatedAt",
+									"type": "DateTime"
+								}
+							},
+							{
+								"source": {
+									"name": "CreatedBy",
+									"type": "String"
+								},
+								"sink": {
+									"name": "CreatedBy",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "UpdatedAt",
+									"type": "DateTime"
+								},
+								"sink": {
+									"name": "UpdatedAt",
+									"type": "DateTime"
+								}
+							},
+							{
+								"source": {
+									"name": "UpdatedBy",
+									"type": "String"
+								},
+								"sink": {
+									"name": "UpdatedBy",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "IsDeleted",
+									"type": "Boolean"
+								},
+								"sink": {
+									"name": "IsDeleted",
+									"type": "Boolean"
+								}
+							},
+							{
+								"source": {
+									"name": "IsYieldCancellationRequired",
+									"type": "Boolean"
+								},
+								"sink": {
+									"name": "IsYieldCancellationRequired",
+									"type": "Boolean"
+								}
+							},
+							{
+								"source": {
+									"name": "UserFullName",
+									"type": "String"
+								},
+								"sink": {
+									"name": "UserFullName",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "SecondaryUniqueId",
+									"type": "Int64"
+								},
+								"sink": {
+									"name": "SecondaryUniqueId",
+									"type": "Int64"
+								}
+							}
+						]
+					}
+				},
+				"inputs": [
+					{
+						"referenceName": "Elya_SqlDb_Fiat_ExchangeTransactions",
+						"type": "DatasetReference"
+					}
+				],
+				"outputs": [
+					{
+						"referenceName": "Synapse_Hisse_staging_ExchangeTransactions",
+						"type": "DatasetReference"
+					}
+				]
+			},
+			{
+				"name": "ods_fiat_ExchangeTransactions",
+				"type": "Copy",
+				"dependsOn": [
+					{
+						"activity": "staging_ExchangeTransactions",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.01:30:00",
+					"retry": 2,
+					"retryIntervalInSeconds": 60,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "SqlDWSource",
+						"additionalColumns": [
+							{
+								"name": "EtlDate",
+								"value": {
+									"value": "@addhours(utcnow(),3)",
+									"type": "Expression"
+								}
+							}
+						],
+						"queryTimeout": "01:30:00",
+						"partitionOption": "None"
+					},
+					"sink": {
+						"type": "SqlDWSink",
+						"preCopyScript": "delete from [ods_fiat].[ExchangeTransactions]\n  where [Id] in (select Id from [staging].[ExchangeTransactions])\n",
+						"allowCopyCommand": true,
+						"disableMetricsCollection": false
+					},
+					"enableStaging": true,
+					"stagingSettings": {
+						"linkedServiceName": {
+							"referenceName": "AzureDataLakeStorage_Btcturk",
+							"type": "LinkedServiceReference"
+						},
+						"path": "polybase"
+					},
+					"translator": {
+						"type": "TabularTranslator",
+						"mappings": [
+							{
+								"source": {
+									"name": "Id",
+									"type": "Guid"
+								},
+								"sink": {
+									"name": "Id",
+									"type": "Guid"
+								}
+							},
+							{
+								"source": {
+									"name": "GuaranteedRateId",
+									"type": "Guid"
+								},
+								"sink": {
+									"name": "GuaranteedRateId",
+									"type": "Guid"
+								}
+							},
+							{
+								"source": {
+									"name": "UserId",
+									"type": "Int64"
+								},
+								"sink": {
+									"name": "UserId",
+									"type": "Int64"
+								}
+							},
+							{
+								"source": {
+									"name": "UserAccountId",
+									"type": "Int64"
+								},
+								"sink": {
+									"name": "UserAccountId",
+									"type": "Int64"
+								}
+							},
+							{
+								"source": {
+									"name": "BrokerageAccountId",
+									"type": "String"
+								},
+								"sink": {
+									"name": "BrokerageAccountId",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "Type",
+									"type": "Int32"
+								},
+								"sink": {
+									"name": "Type",
+									"type": "Int32"
+								}
+							},
+							{
+								"source": {
+									"name": "Status",
+									"type": "Int32"
+								},
+								"sink": {
+									"name": "Status",
+									"type": "Int32"
+								}
+							},
+							{
+								"source": {
+									"name": "StatusReason",
+									"type": "Int32"
+								},
+								"sink": {
+									"name": "StatusReason",
+									"type": "Int32"
+								}
+							},
+							{
+								"source": {
+									"name": "NumeratorAmount",
+									"type": "Decimal"
+								},
+								"sink": {
+									"name": "NumeratorAmount",
+									"type": "Decimal"
+								}
+							},
+							{
+								"source": {
+									"name": "NumeratorCurrencyId",
+									"type": "Int32"
+								},
+								"sink": {
+									"name": "NumeratorCurrencyId",
+									"type": "Int32"
+								}
+							},
+							{
+								"source": {
+									"name": "DenominatorAmount",
+									"type": "Decimal"
+								},
+								"sink": {
+									"name": "DenominatorAmount",
+									"type": "Decimal"
+								}
+							},
+							{
+								"source": {
+									"name": "DenominatorCurrencyId",
+									"type": "Int32"
+								},
+								"sink": {
+									"name": "DenominatorCurrencyId",
+									"type": "Int32"
+								}
+							},
+							{
+								"source": {
+									"name": "TaxRate",
+									"type": "Decimal"
+								},
+								"sink": {
+									"name": "TaxRate",
+									"type": "Decimal"
+								}
+							},
+							{
+								"source": {
+									"name": "TaxAmount",
+									"type": "Decimal"
+								},
+								"sink": {
+									"name": "TaxAmount",
+									"type": "Decimal"
+								}
+							},
+							{
+								"source": {
+									"name": "TaxCurrencyId",
+									"type": "Int32"
+								},
+								"sink": {
+									"name": "TaxCurrencyId",
+									"type": "Int32"
+								}
+							},
+							{
+								"source": {
+									"name": "BlockageId",
+									"type": "String"
+								},
+								"sink": {
+									"name": "BlockageId",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "AmountBlockedDate",
+									"type": "DateTime"
+								},
+								"sink": {
+									"name": "AmountBlockedDate",
+									"type": "DateTime"
+								}
+							},
+							{
+								"source": {
+									"name": "UserWalletTransactionId",
+									"type": "String"
+								},
+								"sink": {
+									"name": "UserWalletTransactionId",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "IpAddress",
+									"type": "String"
+								},
+								"sink": {
+									"name": "IpAddress",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "IpAddressPort",
+									"type": "String"
+								},
+								"sink": {
+									"name": "IpAddressPort",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "CreatedAt",
+									"type": "DateTime"
+								},
+								"sink": {
+									"name": "CreatedAt",
+									"type": "DateTime"
+								}
+							},
+							{
+								"source": {
+									"name": "CreatedBy",
+									"type": "String"
+								},
+								"sink": {
+									"name": "CreatedBy",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "UpdatedAt",
+									"type": "DateTime"
+								},
+								"sink": {
+									"name": "UpdatedAt",
+									"type": "DateTime"
+								}
+							},
+							{
+								"source": {
+									"name": "UpdatedBy",
+									"type": "String"
+								},
+								"sink": {
+									"name": "UpdatedBy",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "IsDeleted",
+									"type": "Boolean"
+								},
+								"sink": {
+									"name": "IsDeleted",
+									"type": "Boolean"
+								}
+							},
+							{
+								"source": {
+									"name": "IsYieldCancellationRequired",
+									"type": "Boolean"
+								},
+								"sink": {
+									"name": "IsYieldCancellationRequired",
+									"type": "Boolean"
+								}
+							},
+							{
+								"source": {
+									"name": "UserFullName",
+									"type": "String"
+								},
+								"sink": {
+									"name": "UserFullName",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "SecondaryUniqueId",
+									"type": "Int64"
+								},
+								"sink": {
+									"name": "SecondaryUniqueId",
+									"type": "Int64"
+								}
+							},
+							{
+								"source": {
+									"name": "EtlDate",
+									"type": "String"
+								},
+								"sink": {
+									"name": "EtlDate",
+									"type": "DateTime"
+								}
+							}
+						]
+					}
+				},
+				"inputs": [
+					{
+						"referenceName": "Synapse_Hisse_staging_ExchangeTransactions",
+						"type": "DatasetReference"
+					}
+				],
+				"outputs": [
+					{
+						"referenceName": "Synapse_Hisse_ods_fiat_ExchangeTransactions",
+						"type": "DatasetReference"
+					}
+				]
+			}
+		],
+		"folder": {
+			"name": "Hisse/IncrementalODS"
+		},
+		"annotations": []
+	}
+}

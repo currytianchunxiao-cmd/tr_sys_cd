@@ -1,0 +1,41 @@
+{
+	"name": "AzureBlobStorage_DataScience_BinanceTr_Live",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "AzureBlobStorage",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "Kripto/Source/DataScience"
+		},
+		"annotations": [],
+		"type": "DelimitedText",
+		"typeProperties": {
+			"location": {
+				"type": "AzureBlobStorageLocation",
+				"fileName": "binancetr_file.csv",
+				"folderPath": "DataScience/Prod/Binancetr_Api/file",
+				"container": "btcturkfsproddwh"
+			},
+			"columnDelimiter": ",",
+			"escapeChar": "\\",
+			"firstRowAsHeader": true,
+			"quoteChar": "\""
+		},
+		"schema": [
+			{
+				"name": "Pair",
+				"type": "String"
+			},
+			{
+				"name": "Bids",
+				"type": "String"
+			},
+			{
+				"name": "Asks",
+				"type": "String"
+			}
+		]
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

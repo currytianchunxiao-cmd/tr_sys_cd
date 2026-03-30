@@ -1,0 +1,852 @@
+{
+	"name": "PL_INC_Bithero_Waas_Deposit",
+	"properties": {
+		"activities": [
+			{
+				"name": "ods_waas_desposit",
+				"type": "Copy",
+				"dependsOn": [
+					{
+						"activity": "staging_waas_deposit",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.01:30:00",
+					"retry": 2,
+					"retryIntervalInSeconds": 60,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "SqlDWSource",
+						"additionalColumns": [
+							{
+								"name": "EtlDate",
+								"value": {
+									"value": "@addhours(utcnow(),3)",
+									"type": "Expression"
+								}
+							}
+						],
+						"queryTimeout": "01:30:00",
+						"partitionOption": "None"
+					},
+					"sink": {
+						"type": "SqlDWSink",
+						"preCopyScript": "DELETE\nFROM [ods_waas].[Deposit]\nwhere id in (select id from [staging_waas].[Deposit])",
+						"allowCopyCommand": true,
+						"disableMetricsCollection": false
+					},
+					"enableStaging": true,
+					"stagingSettings": {
+						"linkedServiceName": {
+							"referenceName": "AzureDataLakeStorage_Btcturk",
+							"type": "LinkedServiceReference"
+						},
+						"path": "polybase",
+						"enableCompression": true
+					},
+					"translator": {
+						"type": "TabularTranslator",
+						"mappings": [
+							{
+								"source": {
+									"name": "Id",
+									"type": "String"
+								},
+								"sink": {
+									"name": "Id",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "NetworkId",
+									"type": "Int16"
+								},
+								"sink": {
+									"name": "NetworkId",
+									"type": "Int16"
+								}
+							},
+							{
+								"source": {
+									"name": "NetworkFamilyId",
+									"type": "Int16"
+								},
+								"sink": {
+									"name": "NetworkFamilyId",
+									"type": "Int16"
+								}
+							},
+							{
+								"source": {
+									"name": "CurrencyId",
+									"type": "Int16"
+								},
+								"sink": {
+									"name": "CurrencyId",
+									"type": "Int16"
+								}
+							},
+							{
+								"source": {
+									"name": "AssetId",
+									"type": "Int16"
+								},
+								"sink": {
+									"name": "AssetId",
+									"type": "Int16"
+								}
+							},
+							{
+								"source": {
+									"name": "AccountId",
+									"type": "String"
+								},
+								"sink": {
+									"name": "AccountId",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "VaultId",
+									"type": "Int64"
+								},
+								"sink": {
+									"name": "VaultId",
+									"type": "Int64"
+								}
+							},
+							{
+								"source": {
+									"name": "WalletId",
+									"type": "String"
+								},
+								"sink": {
+									"name": "WalletId",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "AddressId",
+									"type": "String"
+								},
+								"sink": {
+									"name": "AddressId",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "AddressType",
+									"type": "String"
+								},
+								"sink": {
+									"name": "AddressType",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "ToAddress",
+									"type": "String"
+								},
+								"sink": {
+									"name": "ToAddress",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "ToMemo",
+									"type": "String"
+								},
+								"sink": {
+									"name": "ToMemo",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "CustomerRefId",
+									"type": "String"
+								},
+								"sink": {
+									"name": "CustomerRefId",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "FromAddress",
+									"type": "String"
+								},
+								"sink": {
+									"name": "FromAddress",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "BlockNumber",
+									"type": "Int64"
+								},
+								"sink": {
+									"name": "BlockNumber",
+									"type": "Int64"
+								}
+							},
+							{
+								"source": {
+									"name": "BlockHash",
+									"type": "String"
+								},
+								"sink": {
+									"name": "BlockHash",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "TransactionHash",
+									"type": "String"
+								},
+								"sink": {
+									"name": "TransactionHash",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "TransactionIndex",
+									"type": "Int32"
+								},
+								"sink": {
+									"name": "TransactionIndex",
+									"type": "Int32"
+								}
+							},
+							{
+								"source": {
+									"name": "Status",
+									"type": "String"
+								},
+								"sink": {
+									"name": "Status",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "SpentStatus",
+									"type": "String"
+								},
+								"sink": {
+									"name": "SpentStatus",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "WithdrawalId",
+									"type": "String"
+								},
+								"sink": {
+									"name": "WithdrawalId",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "AmountAtomicValue",
+									"type": "String"
+								},
+								"sink": {
+									"name": "AmountAtomicValue",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "AmountDecimals",
+									"type": "Int32"
+								},
+								"sink": {
+									"name": "AmountDecimals",
+									"type": "Int32"
+								}
+							},
+							{
+								"source": {
+									"name": "AmountValue",
+									"type": "Decimal"
+								},
+								"sink": {
+									"name": "AmountValue",
+									"type": "Decimal"
+								}
+							},
+							{
+								"source": {
+									"name": "DepositCreatedAt",
+									"type": "DateTime"
+								},
+								"sink": {
+									"name": "DepositCreatedAt",
+									"type": "DateTime"
+								}
+							},
+							{
+								"source": {
+									"name": "CreatedAt",
+									"type": "DateTime"
+								},
+								"sink": {
+									"name": "CreatedAt",
+									"type": "DateTime"
+								}
+							},
+							{
+								"source": {
+									"name": "CreatedBy",
+									"type": "String"
+								},
+								"sink": {
+									"name": "CreatedBy",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "UpdatedAt",
+									"type": "DateTime"
+								},
+								"sink": {
+									"name": "UpdatedAt",
+									"type": "DateTime"
+								}
+							},
+							{
+								"source": {
+									"name": "UpdatedBy",
+									"type": "String"
+								},
+								"sink": {
+									"name": "UpdatedBy",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "RowVersion",
+									"type": "String"
+								},
+								"sink": {
+									"name": "RowVersion",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "EtlDate",
+									"type": "String"
+								},
+								"sink": {
+									"name": "EtlDate",
+									"type": "DateTime"
+								}
+							}
+						]
+					}
+				},
+				"inputs": [
+					{
+						"referenceName": "Synapse_Bithero_staging_waas_Deposit",
+						"type": "DatasetReference"
+					}
+				],
+				"outputs": [
+					{
+						"referenceName": "Synapse_Bithero_ods_waas_Deposit",
+						"type": "DatasetReference"
+					}
+				]
+			},
+			{
+				"name": "staging_waas_deposit",
+				"type": "Copy",
+				"dependsOn": [
+					{
+						"activity": "OldWaterMark",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					},
+					{
+						"activity": "NewWaterMark",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.01:30:00",
+					"retry": 2,
+					"retryIntervalInSeconds": 60,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "AzureSqlSource",
+						"sqlReaderQuery": {
+							"value": "SELECT \n[Id]\n      ,[NetworkId]\n      ,[NetworkFamilyId]\n      ,[CurrencyId]\n      ,[AssetId]\n      ,[AccountId]\n      ,[VaultId]\n      ,[WalletId]\n      ,[AddressId]\n      ,[AddressType]\n      ,[ToAddress]\n      ,[ToMemo]\n      ,[CustomerRefId]\n      ,[FromAddress]\n      ,[BlockNumber]\n      ,[BlockHash]\n      ,[TransactionHash]\n      ,[TransactionIndex]\n      ,[Status]\n      ,[SpentStatus]\n      ,[WithdrawalId]\n      ,[AmountAtomicValue]\n      ,[AmountDecimals]\n      ,[AmountValue]\n      ,[DepositCreatedAt]\n      ,[CreatedAt]\n      ,[CreatedBy]\n      ,[UpdatedAt]\n      ,[UpdatedBy]\n      ,[RowVersion]\n    \nFROM [dbo].[Deposit]\nwhere ([UpdatedAt] <= '@{activity('NewWaterMark').output.firstRow.NewLoadingDate}' \n   and [UpdatedAt] > '@{activity('OldWaterMark').output.firstRow.LastLoadingDate}' )",
+							"type": "Expression"
+						},
+						"queryTimeout": "02:00:00",
+						"partitionOption": "None"
+					},
+					"sink": {
+						"type": "SqlDWSink",
+						"preCopyScript": "TRUNCATE table [staging_waas].[Deposit]",
+						"allowCopyCommand": true,
+						"disableMetricsCollection": false
+					},
+					"enableStaging": true,
+					"stagingSettings": {
+						"linkedServiceName": {
+							"referenceName": "AzureDataLakeStorage_Btcturk",
+							"type": "LinkedServiceReference"
+						},
+						"path": "polybase"
+					},
+					"translator": {
+						"type": "TabularTranslator",
+						"mappings": [
+							{
+								"source": {
+									"name": "Id",
+									"type": "String"
+								},
+								"sink": {
+									"name": "Id",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "NetworkId",
+									"type": "Int16"
+								},
+								"sink": {
+									"name": "NetworkId",
+									"type": "Int16"
+								}
+							},
+							{
+								"source": {
+									"name": "NetworkFamilyId",
+									"type": "Int16"
+								},
+								"sink": {
+									"name": "NetworkFamilyId",
+									"type": "Int16"
+								}
+							},
+							{
+								"source": {
+									"name": "CurrencyId",
+									"type": "Int16"
+								},
+								"sink": {
+									"name": "CurrencyId",
+									"type": "Int16"
+								}
+							},
+							{
+								"source": {
+									"name": "AssetId",
+									"type": "Int16"
+								},
+								"sink": {
+									"name": "AssetId",
+									"type": "Int16"
+								}
+							},
+							{
+								"source": {
+									"name": "AccountId",
+									"type": "String"
+								},
+								"sink": {
+									"name": "AccountId",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "VaultId",
+									"type": "Int64"
+								},
+								"sink": {
+									"name": "VaultId",
+									"type": "Int64"
+								}
+							},
+							{
+								"source": {
+									"name": "WalletId",
+									"type": "String"
+								},
+								"sink": {
+									"name": "WalletId",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "AddressId",
+									"type": "String"
+								},
+								"sink": {
+									"name": "AddressId",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "AddressType",
+									"type": "String"
+								},
+								"sink": {
+									"name": "AddressType",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "ToAddress",
+									"type": "String"
+								},
+								"sink": {
+									"name": "ToAddress",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "ToMemo",
+									"type": "String"
+								},
+								"sink": {
+									"name": "ToMemo",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "CustomerRefId",
+									"type": "String"
+								},
+								"sink": {
+									"name": "CustomerRefId",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "FromAddress",
+									"type": "String"
+								},
+								"sink": {
+									"name": "FromAddress",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "BlockNumber",
+									"type": "Int64"
+								},
+								"sink": {
+									"name": "BlockNumber",
+									"type": "Int64"
+								}
+							},
+							{
+								"source": {
+									"name": "BlockHash",
+									"type": "String"
+								},
+								"sink": {
+									"name": "BlockHash",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "TransactionHash",
+									"type": "String"
+								},
+								"sink": {
+									"name": "TransactionHash",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "TransactionIndex",
+									"type": "Int32"
+								},
+								"sink": {
+									"name": "TransactionIndex",
+									"type": "Int32"
+								}
+							},
+							{
+								"source": {
+									"name": "Status",
+									"type": "String"
+								},
+								"sink": {
+									"name": "Status",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "SpentStatus",
+									"type": "String"
+								},
+								"sink": {
+									"name": "SpentStatus",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "WithdrawalId",
+									"type": "String"
+								},
+								"sink": {
+									"name": "WithdrawalId",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "AmountAtomicValue",
+									"type": "String"
+								},
+								"sink": {
+									"name": "AmountAtomicValue",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "AmountDecimals",
+									"type": "Int32"
+								},
+								"sink": {
+									"name": "AmountDecimals",
+									"type": "Int32"
+								}
+							},
+							{
+								"source": {
+									"name": "AmountValue",
+									"type": "Decimal"
+								},
+								"sink": {
+									"name": "AmountValue",
+									"type": "Decimal"
+								}
+							},
+							{
+								"source": {
+									"name": "DepositCreatedAt",
+									"type": "DateTime"
+								},
+								"sink": {
+									"name": "DepositCreatedAt",
+									"type": "DateTime"
+								}
+							},
+							{
+								"source": {
+									"name": "CreatedAt",
+									"type": "DateTime"
+								},
+								"sink": {
+									"name": "CreatedAt",
+									"type": "DateTime"
+								}
+							},
+							{
+								"source": {
+									"name": "CreatedBy",
+									"type": "String"
+								},
+								"sink": {
+									"name": "CreatedBy",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "UpdatedAt",
+									"type": "DateTime"
+								},
+								"sink": {
+									"name": "UpdatedAt",
+									"type": "DateTime"
+								}
+							},
+							{
+								"source": {
+									"name": "UpdatedBy",
+									"type": "String"
+								},
+								"sink": {
+									"name": "UpdatedBy",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "RowVersion",
+									"type": "Byte[]"
+								},
+								"sink": {
+									"name": "RowVersion",
+									"type": "String"
+								}
+							}
+						]
+					}
+				},
+				"inputs": [
+					{
+						"referenceName": "Kripto_SqlDb_Waas_Deposit",
+						"type": "DatasetReference"
+					}
+				],
+				"outputs": [
+					{
+						"referenceName": "Synapse_Bithero_staging_waas_Deposit",
+						"type": "DatasetReference"
+					}
+				]
+			},
+			{
+				"name": "OldWaterMark",
+				"type": "Lookup",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.01:30:00",
+					"retry": 2,
+					"retryIntervalInSeconds": 60,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "SqlDWSource",
+						"sqlReaderQuery": "SELECT\n      [TableName]\n      ,[LastLoadingDate]\n  FROM [dbo].[WaterMarkTable]\n where TableName = 'WaasDeposit' ",
+						"queryTimeout": "01:30:00",
+						"partitionOption": "None"
+					},
+					"dataset": {
+						"referenceName": "Synapse_BitHero_WaterMarkTable",
+						"type": "DatasetReference"
+					}
+				}
+			},
+			{
+				"name": "NewWaterMark",
+				"type": "Lookup",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.01:30:00",
+					"retry": 2,
+					"retryIntervalInSeconds": 60,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "SqlDWSource",
+						"sqlReaderQuery": "select GETDATE() NewLoadingDate",
+						"queryTimeout": "01:30:00",
+						"partitionOption": "None"
+					},
+					"dataset": {
+						"referenceName": "Synapse_BitHero_WaterMarkTable",
+						"type": "DatasetReference"
+					}
+				}
+			},
+			{
+				"name": "Update WaterMarkTable",
+				"type": "SqlServerStoredProcedure",
+				"dependsOn": [
+					{
+						"activity": "ods_waas_desposit",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.01:30:00",
+					"retry": 2,
+					"retryIntervalInSeconds": 60,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"storedProcedureName": "[dbo].[spUpdateWatermark]",
+					"storedProcedureParameters": {
+						"lastLoadingDate": {
+							"value": {
+								"value": "@{activity('NewWaterMark').output.firstRow.NewLoadingDate}",
+								"type": "Expression"
+							},
+							"type": "DateTime"
+						},
+						"tableName": {
+							"value": {
+								"value": "@{activity('OldWaterMark').output.firstRow.TableName}",
+								"type": "Expression"
+							},
+							"type": "String"
+						}
+					}
+				},
+				"linkedServiceName": {
+					"referenceName": "Synapse BitHero",
+					"type": "LinkedServiceReference"
+				}
+			}
+		],
+		"folder": {
+			"name": "BitHero/IncrementalODS"
+		},
+		"annotations": [],
+		"lastPublishTime": "2024-06-27T12:41:51Z"
+	},
+	"type": "Microsoft.Synapse/workspaces/pipelines"
+}

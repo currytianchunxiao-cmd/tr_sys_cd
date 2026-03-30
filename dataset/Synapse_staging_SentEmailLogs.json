@@ -1,0 +1,55 @@
+{
+	"name": "Synapse_staging_SentEmailLogs",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Synapse",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "AzureSqlDWTable",
+		"schema": [
+			{
+				"name": "Id",
+				"type": "nvarchar"
+			},
+			{
+				"name": "emails",
+				"type": "nvarchar"
+			},
+			{
+				"name": "userId",
+				"type": "nvarchar"
+			},
+			{
+				"name": "BrokerId",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "client",
+				"type": "nvarchar"
+			},
+			{
+				"name": "provider",
+				"type": "nvarchar"
+			},
+			{
+				"name": "templateKey",
+				"type": "nvarchar"
+			},
+			{
+				"name": "parameters",
+				"type": "nvarchar"
+			},
+			{
+				"name": "createdAt",
+				"type": "bigint",
+				"precision": 19
+			}
+		],
+		"typeProperties": {
+			"schema": "staging",
+			"table": "SentEmailLogs"
+		}
+	}
+}

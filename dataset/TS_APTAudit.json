@@ -1,0 +1,19 @@
+{
+	"name": "TS_APTAudit",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "traderbtcaccounting",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "Kripto/Source/Audit Table Storage"
+		},
+		"annotations": [],
+		"type": "AzureTable",
+		"schema": [],
+		"typeProperties": {
+			"tableName": "AptosAudit"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

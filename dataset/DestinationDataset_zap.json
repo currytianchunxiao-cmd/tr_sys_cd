@@ -1,0 +1,16 @@
+{
+	"name": "DestinationDataset_zap",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "SqlDB",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "AzureSqlTable",
+		"schema": [],
+		"typeProperties": {
+			"schema": "adhoc",
+			"table": "ITBTC-34060_predata"
+		}
+	}
+}

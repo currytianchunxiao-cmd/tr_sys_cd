@@ -1,0 +1,29 @@
+{
+	"name": "Synapse_staging_EVDS_USD",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Synapse",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "Kripto/Target/Synapse_staging"
+		},
+		"annotations": [],
+		"type": "AzureSqlDWTable",
+		"schema": [
+			{
+				"name": "TrDate",
+				"type": "nvarchar"
+			},
+			{
+				"name": "Value_json",
+				"type": "nvarchar"
+			}
+		],
+		"typeProperties": {
+			"schema": "staging",
+			"table": "EVDS_USD"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

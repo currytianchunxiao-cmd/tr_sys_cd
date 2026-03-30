@@ -1,0 +1,19 @@
+{
+	"name": "Kripto_MongoDb_UserVolumesDB_DefaultUserBrokerPairFeeLevels",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Kripto_MongoDb_UserVolumesDB",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "Kripto/Source/Kripto MongoDb UserVolumes"
+		},
+		"annotations": [],
+		"type": "MongoDbAtlasCollection",
+		"schema": [],
+		"typeProperties": {
+			"collection": "defaultUserBrokerPairFeeLevels"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

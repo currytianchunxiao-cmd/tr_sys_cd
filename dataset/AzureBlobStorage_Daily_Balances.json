@@ -1,0 +1,73 @@
+{
+	"name": "AzureBlobStorage_Daily_Balances",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "AzureBlobStorage",
+			"type": "LinkedServiceReference"
+		},
+		"parameters": {
+			"PnlDates": {
+				"type": "String"
+			}
+		},
+		"folder": {
+			"name": "Kripto/Source/BlobStorage"
+		},
+		"annotations": [],
+		"type": "DelimitedText",
+		"typeProperties": {
+			"location": {
+				"type": "AzureBlobStorageLocation",
+				"fileName": {
+					"value": "@dataset().PnlDates",
+					"type": "Expression"
+				},
+				"folderPath": "DataScience/Dev/PnL/calculation_v13",
+				"container": "btcturkfsproddwh"
+			},
+			"columnDelimiter": ",",
+			"escapeChar": "\\",
+			"firstRowAsHeader": true,
+			"quoteChar": "\""
+		},
+		"schema": [
+			{
+				"name": "Date",
+				"type": "String"
+			},
+			{
+				"name": "UserId",
+				"type": "String"
+			},
+			{
+				"name": "CurrencyID",
+				"type": "String"
+			},
+			{
+				"name": "Type",
+				"type": "String"
+			},
+			{
+				"name": "CostTRY",
+				"type": "String"
+			},
+			{
+				"name": "CostUSDT",
+				"type": "String"
+			},
+			{
+				"name": "Amount",
+				"type": "String"
+			},
+			{
+				"name": "FeeTry",
+				"type": "String"
+			},
+			{
+				"name": "FeeUSDT",
+				"type": "String"
+			}
+		]
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

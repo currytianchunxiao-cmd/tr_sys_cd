@@ -1,0 +1,72 @@
+{
+	"name": "AzureSynapseAnalyticsTable4",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Synapse_AutoIR",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "AzureSqlDWTable",
+		"schema": [
+			{
+				"name": "Date",
+				"type": "date"
+			},
+			{
+				"name": "UserId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "CurrencyId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "TotalAmount",
+				"type": "float",
+				"precision": 15
+			},
+			{
+				"name": "TotalCostTry",
+				"type": "float",
+				"precision": 15
+			},
+			{
+				"name": "TotalCostUsdt",
+				"type": "float",
+				"precision": 15
+			},
+			{
+				"name": "TotalCostBtc",
+				"type": "float",
+				"precision": 15
+			},
+			{
+				"name": "AvgCostTry",
+				"type": "float",
+				"precision": 15
+			},
+			{
+				"name": "AvgCostUsdt",
+				"type": "float",
+				"precision": 15
+			},
+			{
+				"name": "AvgCostBtc",
+				"type": "float",
+				"precision": 15
+			},
+			{
+				"name": "EtlDate",
+				"type": "datetime",
+				"precision": 23,
+				"scale": 3
+			}
+		],
+		"typeProperties": {
+			"schema": "pnl",
+			"table": "WalletPnLAverageCost"
+		}
+	}
+}

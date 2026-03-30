@@ -1,0 +1,120 @@
+{
+	"name": "Synapse_Hisse_staging_Users",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Synapse Hisse",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "Hisse/Target/Synapse_Hisse_staging"
+		},
+		"annotations": [],
+		"type": "AzureSqlDWTable",
+		"schema": [
+			{
+				"name": "Id",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "IsEmailVerified",
+				"type": "bit"
+			},
+			{
+				"name": "EmailVerificationDate",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "IsPhoneNumberVerified",
+				"type": "bit"
+			},
+			{
+				"name": "PhoneNumberVerificationDate",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "DateOfBirth",
+				"type": "date"
+			},
+			{
+				"name": "BirthPlace",
+				"type": "nvarchar"
+			},
+			{
+				"name": "NationalityId",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "IdentityCardType",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "IsRegistrationCompleted",
+				"type": "bit"
+			},
+			{
+				"name": "IsDeleted",
+				"type": "bit"
+			},
+			{
+				"name": "CreatedAt",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "UpdatedAt",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "IsTurkishCitizen",
+				"type": "bit"
+			},
+			{
+				"name": "Gender",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "AccessFailedCount",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "LockoutEnabled",
+				"type": "bit"
+			},
+			{
+				"name": "LockoutEnd",
+				"type": "datetimeoffset",
+				"scale": 7
+			},
+			{
+				"name": "PhoneNumberConfirmed",
+				"type": "bit"
+			},
+			{
+				"name": "EmailConfirmed",
+				"type": "bit"
+			},
+			{
+				"name": "PhoneNumberCountryCode",
+				"type": "nvarchar"
+			},
+			{
+				"name": "MembershipLevel",
+				"type": "int",
+				"precision": 10
+			}
+		],
+		"typeProperties": {
+			"schema": "staging",
+			"table": "Users"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

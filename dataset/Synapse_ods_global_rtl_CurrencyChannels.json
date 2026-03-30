@@ -1,0 +1,140 @@
+{
+	"name": "Synapse_ods_global_rtl_CurrencyChannels",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Synapse",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "AzureSqlDWTable",
+		"schema": [
+			{
+				"name": "Id",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "Symbol",
+				"type": "nvarchar"
+			},
+			{
+				"name": "Name",
+				"type": "nvarchar"
+			},
+			{
+				"name": "MainCurrencySymbol",
+				"type": "nvarchar"
+			},
+			{
+				"name": "MainCurrencyId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "MinConfirmCount",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "CryptoChannelId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "CreatedDate",
+				"type": "datetime",
+				"precision": 23,
+				"scale": 3
+			},
+			{
+				"name": "CreatedBy",
+				"type": "nvarchar"
+			},
+			{
+				"name": "UpdatedDate",
+				"type": "datetime",
+				"precision": 23,
+				"scale": 3
+			},
+			{
+				"name": "UpdatedBy",
+				"type": "nvarchar"
+			},
+			{
+				"name": "ExplorerUrl",
+				"type": "nvarchar"
+			},
+			{
+				"name": "IsAddMissingImplemented",
+				"type": "bit"
+			},
+			{
+				"name": "IsAddMissingEnabled",
+				"type": "bit"
+			},
+			{
+				"name": "AddMissingExtraFields",
+				"type": "nvarchar"
+			},
+			{
+				"name": "MinWithdrawalAmount",
+				"type": "decimal",
+				"precision": 28,
+				"scale": 16
+			},
+			{
+				"name": "MinDepositAmount",
+				"type": "decimal",
+				"precision": 28,
+				"scale": 16
+			},
+			{
+				"name": "MinDepositToleranceAmount",
+				"type": "decimal",
+				"precision": 28,
+				"scale": 16
+			},
+			{
+				"name": "256WithdrawalAmount",
+				"type": "decimal",
+				"precision": 28,
+				"scale": 16
+			},
+			{
+				"name": "256DepositAmount",
+				"type": "decimal",
+				"precision": 28,
+				"scale": 16
+			},
+			{
+				"name": "EnabledEnvironments",
+				"type": "nvarchar"
+			},
+			{
+				"name": "DisplayChannelName",
+				"type": "nvarchar"
+			},
+			{
+				"name": "RemoteReferenceId",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "FeeCoefficient",
+				"type": "decimal",
+				"precision": 18,
+				"scale": 2
+			},
+			{
+				"name": "EtlDate",
+				"type": "datetime",
+				"precision": 23,
+				"scale": 3
+			}
+		],
+		"typeProperties": {
+			"schema": "ods_global_rtl",
+			"table": "CurrencyChannels"
+		}
+	}
+}

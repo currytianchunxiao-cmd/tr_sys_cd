@@ -1,0 +1,37 @@
+{
+	"name": "AzureBlobStorage_DataScience_EquityCodeChanges",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "AzureBlobStorage",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "DelimitedText",
+		"typeProperties": {
+			"location": {
+				"type": "AzureBlobStorageLocation",
+				"fileName": "PayKoduDegisiklikleri.csv",
+				"folderPath": "DataScience/Prod/Equity_Changes",
+				"container": "btcturkfsproddwh"
+			},
+			"columnDelimiter": ",",
+			"escapeChar": "\\",
+			"firstRowAsHeader": true,
+			"quoteChar": "\""
+		},
+		"schema": [
+			{
+				"name": "CODE BEFORE CHANGE",
+				"type": "String"
+			},
+			{
+				"name": "CODE AFTER CHANGE",
+				"type": "String"
+			},
+			{
+				"name": "DATE",
+				"type": "String"
+			}
+		]
+	}
+}

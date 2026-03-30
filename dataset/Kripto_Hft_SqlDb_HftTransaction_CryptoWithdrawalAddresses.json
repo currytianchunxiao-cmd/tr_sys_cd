@@ -1,0 +1,79 @@
+{
+	"name": "Kripto_Hft_SqlDb_HftTransaction_CryptoWithdrawalAddresses",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Kripto_Hft_SqlDb_HftTransaction",
+			"type": "LinkedServiceReference",
+			"parameters": {
+				"ServerName": "@dataset().ServerName"
+			}
+		},
+		"parameters": {
+			"ServerName": {
+				"type": "string"
+			}
+		},
+		"annotations": [],
+		"type": "SqlServerTable",
+		"schema": [
+			{
+				"name": "Id",
+				"type": "varchar"
+			},
+			{
+				"name": "AccountId",
+				"type": "varchar"
+			},
+			{
+				"name": "CryptoNetworkId",
+				"type": "varchar"
+			},
+			{
+				"name": "Label",
+				"type": "nvarchar"
+			},
+			{
+				"name": "Address",
+				"type": "nvarchar"
+			},
+			{
+				"name": "MemoTag",
+				"type": "nvarchar"
+			},
+			{
+				"name": "RequireConfirmation",
+				"type": "bit"
+			},
+			{
+				"name": "WithdrawViaApi",
+				"type": "bit"
+			},
+			{
+				"name": "IsDeleted",
+				"type": "bit"
+			},
+			{
+				"name": "CreatedAt",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "CreatedBy",
+				"type": "nvarchar"
+			},
+			{
+				"name": "UpdatedAt",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "UpdatedBy",
+				"type": "nvarchar"
+			}
+		],
+		"typeProperties": {
+			"schema": "dbo",
+			"table": "CryptoWithdrawalAddresses"
+		}
+	}
+}

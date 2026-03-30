@@ -1,0 +1,213 @@
+{
+	"name": "PL_INI_Hisse_Findata_account",
+	"properties": {
+		"activities": [
+			{
+				"name": "ods_findata_account",
+				"type": "Copy",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.01:30:00",
+					"retry": 2,
+					"retryIntervalInSeconds": 60,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "SqlServerSource",
+						"additionalColumns": [
+							{
+								"name": "EtlDate",
+								"value": {
+									"value": "@addhours(utcnow(),3)",
+									"type": "Expression"
+								}
+							}
+						],
+						"queryTimeout": "01:30:00",
+						"partitionOption": "None"
+					},
+					"sink": {
+						"type": "SqlDWSink",
+						"preCopyScript": "TRUNCATE table [ods_findata].[account];",
+						"allowCopyCommand": true,
+						"disableMetricsCollection": false
+					},
+					"enableStaging": true,
+					"stagingSettings": {
+						"linkedServiceName": {
+							"referenceName": "AzureDataLakeStorage_Btcturk",
+							"type": "LinkedServiceReference"
+						},
+						"path": "polybase"
+					},
+					"translator": {
+						"type": "TabularTranslator",
+						"mappings": [
+							{
+								"source": {
+									"name": "id_no",
+									"type": "Int16"
+								},
+								"sink": {
+									"name": "id_no",
+									"type": "Int16"
+								}
+							},
+							{
+								"source": {
+									"name": "no",
+									"type": "String"
+								},
+								"sink": {
+									"name": "no",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "curr_code",
+									"type": "Decimal"
+								},
+								"sink": {
+									"name": "curr_code",
+									"type": "Decimal"
+								}
+							},
+							{
+								"source": {
+									"name": "description",
+									"type": "String"
+								},
+								"sink": {
+									"name": "description",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "route",
+									"type": "Decimal"
+								},
+								"sink": {
+									"name": "route",
+									"type": "Decimal"
+								}
+							},
+							{
+								"source": {
+									"name": "opt",
+									"type": "Boolean"
+								},
+								"sink": {
+									"name": "opt",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "branch_id",
+									"type": "Decimal"
+								},
+								"sink": {
+									"name": "branch_id",
+									"type": "Int32"
+								}
+							},
+							{
+								"source": {
+									"name": "visible",
+									"type": "Byte"
+								},
+								"sink": {
+									"name": "visible",
+									"type": "Byte"
+								}
+							},
+							{
+								"source": {
+									"name": "no_decode",
+									"type": "String"
+								},
+								"sink": {
+									"name": "no_decode",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "no_comp",
+									"type": "String"
+								},
+								"sink": {
+									"name": "no_comp",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "checkerName",
+									"type": "String"
+								},
+								"sink": {
+									"name": "checkerName",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "insDate",
+									"type": "DateTime"
+								},
+								"sink": {
+									"name": "insDate",
+									"type": "DateTime"
+								}
+							},
+							{
+								"source": {
+									"name": "insUserId",
+									"type": "Int16"
+								},
+								"sink": {
+									"name": "insUserId",
+									"type": "Int16"
+								}
+							},
+							{
+								"source": {
+									"name": "EtlDate",
+									"type": "String"
+								},
+								"sink": {
+									"name": "EtlDate",
+									"type": "DateTime"
+								}
+							}
+						]
+					}
+				},
+				"inputs": [
+					{
+						"referenceName": "Elya_SqlDb_Findata_account",
+						"type": "DatasetReference"
+					}
+				],
+				"outputs": [
+					{
+						"referenceName": "Synapse_Hisse_ods_findata_account",
+						"type": "DatasetReference"
+					}
+				]
+			}
+		],
+		"folder": {
+			"name": "template_PL"
+		},
+		"annotations": [],
+		"lastPublishTime": "2024-06-27T12:41:51Z"
+	},
+	"type": "Microsoft.Synapse/workspaces/pipelines"
+}

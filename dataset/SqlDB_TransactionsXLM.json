@@ -1,0 +1,128 @@
+{
+	"name": "SqlDB_TransactionsXLM",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "jirxpaeh9_stellar_service_live",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "Kripto/Source/SqlDB"
+		},
+		"annotations": [],
+		"type": "AzureSqlTable",
+		"schema": [
+			{
+				"name": "Id",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "CreatedAt",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "EnvelopeXdr",
+				"type": "nvarchar"
+			},
+			{
+				"name": "FeeMetaXdr",
+				"type": "nvarchar"
+			},
+			{
+				"name": "FeePaid",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "Hash",
+				"type": "nvarchar"
+			},
+			{
+				"name": "IsEnable",
+				"type": "bit"
+			},
+			{
+				"name": "Ledger",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "Memo",
+				"type": "nvarchar"
+			},
+			{
+				"name": "MemoType",
+				"type": "nvarchar"
+			},
+			{
+				"name": "NetworkCreatedAt",
+				"type": "nvarchar"
+			},
+			{
+				"name": "OperationCount",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "PagingToken",
+				"type": "nvarchar"
+			},
+			{
+				"name": "ResultMetaXdr",
+				"type": "nvarchar"
+			},
+			{
+				"name": "ResultXdr",
+				"type": "nvarchar"
+			},
+			{
+				"name": "SourceAccount",
+				"type": "nvarchar"
+			},
+			{
+				"name": "SourceAccountSequence",
+				"type": "nvarchar"
+			},
+			{
+				"name": "TransactionId",
+				"type": "nvarchar"
+			},
+			{
+				"name": "TransactionType",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "UpdatedAt",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "Amount",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "IsNotificationDone",
+				"type": "bit"
+			},
+			{
+				"name": "Xlm",
+				"type": "decimal",
+				"precision": 28,
+				"scale": 7
+			},
+			{
+				"name": "Status",
+				"type": "int",
+				"precision": 10
+			}
+		],
+		"typeProperties": {
+			"schema": "dbo",
+			"table": "Transactions"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

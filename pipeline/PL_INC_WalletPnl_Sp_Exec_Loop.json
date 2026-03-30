@@ -1,0 +1,390 @@
+{
+    "name": "PL_INC_WalletPnl_Sp_Exec_Loop",
+    "properties": {
+        "activities": [
+            {
+                "name": "LU_Date",
+                "type": "Lookup",
+                "dependsOn": [],
+                "policy": {
+                    "timeout": "0.01:30:00",
+                    "retry": 2,
+                    "retryIntervalInSeconds": 60,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "source": {
+                        "type": "SqlDWSource",
+                        "sqlReaderQuery": "select format(min([CalendarDate]),'yyyy-MM-dd') as [BeginDate],\nformat(dateadd(day,-1,dateadd(month,1,min([CalendarDate]))),'yyyy-MM-dd') as [EndDate],\ncast(min([YearMonth]) as varchar) as [MinYearMonth],\ncast(max([YearMonth]) as varchar) as [MaxYearMonth]\nfrom [model].[DimCalendar]\nwhere CalendarDate between '2024-04-01' and '2024-08-01'",
+                        "queryTimeout": "01:30:00",
+                        "partitionOption": "None"
+                    },
+                    "dataset": {
+                        "referenceName": "Synapse_model_DimCalendar",
+                        "type": "DatasetReference"
+                    },
+                    "firstRowOnly": true
+                }
+            },
+            {
+                "name": "Var BeginDate",
+                "type": "SetVariable",
+                "dependsOn": [
+                    {
+                        "activity": "LU_Date",
+                        "dependencyConditions": [
+                            "Succeeded"
+                        ]
+                    }
+                ],
+                "policy": {
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "variableName": "var_BeginDate",
+                    "value": {
+                        "value": "@activity('LU_Date').output.firstRow.BeginDate",
+                        "type": "Expression"
+                    }
+                }
+            },
+            {
+                "name": "Var EndDate",
+                "type": "SetVariable",
+                "dependsOn": [
+                    {
+                        "activity": "LU_Date",
+                        "dependencyConditions": [
+                            "Succeeded"
+                        ]
+                    }
+                ],
+                "policy": {
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "variableName": "var_EndDate",
+                    "value": {
+                        "value": "@activity('LU_Date').output.firstRow.EndDate",
+                        "type": "Expression"
+                    }
+                }
+            },
+            {
+                "name": "Until_WalletPnl",
+                "type": "Until",
+                "dependsOn": [
+                    {
+                        "activity": "Var BeginDate",
+                        "dependencyConditions": [
+                            "Succeeded"
+                        ]
+                    },
+                    {
+                        "activity": "Var EndDate",
+                        "dependencyConditions": [
+                            "Succeeded"
+                        ]
+                    },
+                    {
+                        "activity": "Var BeginYearMonth",
+                        "dependencyConditions": [
+                            "Succeeded"
+                        ]
+                    }
+                ],
+                "userProperties": [],
+                "typeProperties": {
+                    "expression": {
+                        "value": "@equals(variables('var_BeginYearMonth'),activity('LU_Date').output.firstRow.MaxYearMonth)",
+                        "type": "Expression"
+                    },
+                    "activities": [
+                        {
+                            "name": "LU_New_Dates",
+                            "type": "Lookup",
+                            "dependsOn": [
+                                {
+                                    "activity": "pnl_spWalletPnL",
+                                    "dependencyConditions": [
+                                        "Succeeded"
+                                    ]
+                                }
+                            ],
+                            "policy": {
+                                "timeout": "0.01:30:00",
+                                "retry": 2,
+                                "retryIntervalInSeconds": 30,
+                                "secureOutput": false,
+                                "secureInput": false
+                            },
+                            "userProperties": [],
+                            "typeProperties": {
+                                "source": {
+                                    "type": "SqlDWSource",
+                                    "sqlReaderQuery": {
+                                        "value": "select format(dateadd(month,1,'@{variables('var_BeginDate')}'),'yyyy-MM-dd')  as NewBeginDate,\nformat(dateadd(day,-1,dateadd(month,2,'@{variables('var_BeginDate')}')),'yyyy-MM-dd')  as NewEndDate,\nformat(dateadd(month,1,'@{variables('var_BeginDate')}'),'yyyyMM') as NewYearMonth",
+                                        "type": "Expression"
+                                    },
+                                    "queryTimeout": "01:30:00",
+                                    "partitionOption": "None"
+                                },
+                                "dataset": {
+                                    "referenceName": "Synapse_model_DimCalendar",
+                                    "type": "DatasetReference"
+                                }
+                            }
+                        },
+                        {
+                            "name": "Var_BeginDate_Update",
+                            "type": "SetVariable",
+                            "dependsOn": [
+                                {
+                                    "activity": "LU_New_Dates",
+                                    "dependencyConditions": [
+                                        "Succeeded"
+                                    ]
+                                }
+                            ],
+                            "policy": {
+                                "secureOutput": false,
+                                "secureInput": false
+                            },
+                            "userProperties": [],
+                            "typeProperties": {
+                                "variableName": "var_BeginDate",
+                                "value": {
+                                    "value": "@activity('LU_New_Dates').output.firstRow.NewBeginDate",
+                                    "type": "Expression"
+                                }
+                            }
+                        },
+                        {
+                            "name": "pnl_spWalletPnL_temp",
+                            "type": "SqlPoolStoredProcedure",
+                            "dependsOn": [],
+                            "policy": {
+                                "timeout": "0.01:30:00",
+                                "retry": 2,
+                                "retryIntervalInSeconds": 30,
+                                "secureOutput": false,
+                                "secureInput": false
+                            },
+                            "userProperties": [],
+                            "sqlPool": {
+                                "referenceName": "sqlbtcturkprod",
+                                "type": "SqlPoolReference"
+                            },
+                            "typeProperties": {
+                                "storedProcedureName": "[pnl].[spWalletPnL_temp]",
+                                "storedProcedureParameters": {
+                                    "begindate": {
+                                        "value": {
+                                            "value": "@variables('var_BeginDate')",
+                                            "type": "Expression"
+                                        },
+                                        "type": "DateTime"
+                                    },
+                                    "enddate": {
+                                        "value": {
+                                            "value": "@variables('var_EndDate')",
+                                            "type": "Expression"
+                                        },
+                                        "type": "DateTime"
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "name": "pnl_spOverallRealizedPnL",
+                            "type": "SqlPoolStoredProcedure",
+                            "dependsOn": [],
+                            "policy": {
+                                "timeout": "0.01:30:00",
+                                "retry": 2,
+                                "retryIntervalInSeconds": 30,
+                                "secureOutput": false,
+                                "secureInput": false
+                            },
+                            "userProperties": [],
+                            "sqlPool": {
+                                "referenceName": "sqlbtcturkprod",
+                                "type": "SqlPoolReference"
+                            },
+                            "typeProperties": {
+                                "storedProcedureName": "[pnl].[spOverallRealizedPnL]",
+                                "storedProcedureParameters": {
+                                    "begindate": {
+                                        "value": {
+                                            "value": "@variables('var_BeginDate')",
+                                            "type": "Expression"
+                                        },
+                                        "type": "DateTime"
+                                    },
+                                    "enddate": {
+                                        "value": {
+                                            "value": "@variables('var_EndDate')",
+                                            "type": "Expression"
+                                        },
+                                        "type": "DateTime"
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "name": "pnl_spWalletPnL",
+                            "type": "SqlPoolStoredProcedure",
+                            "dependsOn": [
+                                {
+                                    "activity": "pnl_spWalletPnL_temp",
+                                    "dependencyConditions": [
+                                        "Succeeded"
+                                    ]
+                                },
+                                {
+                                    "activity": "pnl_spOverallRealizedPnL",
+                                    "dependencyConditions": [
+                                        "Succeeded"
+                                    ]
+                                }
+                            ],
+                            "policy": {
+                                "timeout": "0.01:30:00",
+                                "retry": 2,
+                                "retryIntervalInSeconds": 30,
+                                "secureOutput": false,
+                                "secureInput": false
+                            },
+                            "userProperties": [],
+                            "sqlPool": {
+                                "referenceName": "sqlbtcturkprod",
+                                "type": "SqlPoolReference"
+                            },
+                            "typeProperties": {
+                                "storedProcedureName": "[pnl].[spWalletPnL]",
+                                "storedProcedureParameters": {
+                                    "begindate": {
+                                        "value": {
+                                            "value": "@variables('var_BeginDate')",
+                                            "type": "Expression"
+                                        },
+                                        "type": "DateTime"
+                                    },
+                                    "enddate": {
+                                        "value": {
+                                            "value": "@variables('var_EndDate')",
+                                            "type": "Expression"
+                                        },
+                                        "type": "DateTime"
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "name": "Var_EndDate_Update",
+                            "type": "SetVariable",
+                            "dependsOn": [
+                                {
+                                    "activity": "LU_New_Dates",
+                                    "dependencyConditions": [
+                                        "Succeeded"
+                                    ]
+                                }
+                            ],
+                            "policy": {
+                                "secureOutput": false,
+                                "secureInput": false
+                            },
+                            "userProperties": [],
+                            "typeProperties": {
+                                "variableName": "var_EndDate",
+                                "value": {
+                                    "value": "@activity('LU_New_Dates').output.firstRow.NewEndDate",
+                                    "type": "Expression"
+                                }
+                            }
+                        },
+                        {
+                            "name": "Var_BeginYearMonth_Update",
+                            "type": "SetVariable",
+                            "dependsOn": [
+                                {
+                                    "activity": "LU_New_Dates",
+                                    "dependencyConditions": [
+                                        "Succeeded"
+                                    ]
+                                }
+                            ],
+                            "policy": {
+                                "secureOutput": false,
+                                "secureInput": false
+                            },
+                            "userProperties": [],
+                            "typeProperties": {
+                                "variableName": "var_BeginYearMonth",
+                                "value": {
+                                    "value": "@activity('LU_New_Dates').output.firstRow.NewYearMonth",
+                                    "type": "Expression"
+                                }
+                            }
+                        }
+                    ],
+                    "timeout": "0.01:30:00"
+                }
+            },
+            {
+                "name": "Var BeginYearMonth",
+                "type": "SetVariable",
+                "dependsOn": [
+                    {
+                        "activity": "LU_Date",
+                        "dependencyConditions": [
+                            "Succeeded"
+                        ]
+                    }
+                ],
+                "policy": {
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "variableName": "var_BeginYearMonth",
+                    "value": {
+                        "value": "@activity('LU_Date').output.firstRow.MinYearMonth",
+                        "type": "Expression"
+                    }
+                }
+            }
+        ],
+        "variables": {
+            "var_BeginDate": {
+                "type": "String"
+            },
+            "var_EndDate": {
+                "type": "String"
+            },
+            "var_EndYearMM": {
+                "type": "String"
+            },
+            "var_EndYearMonth": {
+                "type": "String"
+            },
+            "var_BeginYearMonth": {
+                "type": "String"
+            }
+        },
+        "folder": {
+            "name": "Kripto/PnL"
+        },
+        "annotations": [],
+        "lastPublishTime": "2024-07-03T06:39:34Z"
+    },
+    "type": "Microsoft.Synapse/workspaces/pipelines"
+}

@@ -1,0 +1,66 @@
+{
+	"name": "Synapse_ods_BitcoinAudit",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Synapse",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "Kripto/Target/Synapse_ods"
+		},
+		"annotations": [],
+		"type": "AzureSqlDWTable",
+		"schema": [
+			{
+				"name": "PartitionKey",
+				"type": "nvarchar"
+			},
+			{
+				"name": "RowKey",
+				"type": "nvarchar"
+			},
+			{
+				"name": "Timestamp",
+				"type": "datetimeoffset",
+				"scale": 7
+			},
+			{
+				"name": "BTCTurkUserBalance",
+				"type": "nvarchar"
+			},
+			{
+				"name": "CoinxUserBalance",
+				"type": "nvarchar"
+			},
+			{
+				"name": "ColdCoverage",
+				"type": "nvarchar"
+			},
+			{
+				"name": "ColdStorageBalance",
+				"type": "nvarchar"
+			},
+			{
+				"name": "Difference",
+				"type": "nvarchar"
+			},
+			{
+				"name": "FeeDifference",
+				"type": "nvarchar"
+			},
+			{
+				"name": "OtherThings",
+				"type": "nvarchar"
+			},
+			{
+				"name": "WarmStorageBalance",
+				"type": "nvarchar"
+			}
+		],
+		"typeProperties": {
+			"schema": "ods",
+			"table": "BitcoinAudit"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

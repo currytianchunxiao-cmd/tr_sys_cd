@@ -1,0 +1,95 @@
+{
+	"name": "Synapse_ods_TransactionsToken_ERC",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Synapse",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "Kripto/Target/Synapse_ods"
+		},
+		"annotations": [],
+		"type": "AzureSqlDWTable",
+		"schema": [
+			{
+				"name": "Id",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "Erc20ContractId",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "From",
+				"type": "nvarchar"
+			},
+			{
+				"name": "To",
+				"type": "nvarchar"
+			},
+			{
+				"name": "Value",
+				"type": "decimal",
+				"precision": 30,
+				"scale": 0
+			},
+			{
+				"name": "DecimalValue",
+				"type": "decimal",
+				"precision": 28,
+				"scale": 8
+			},
+			{
+				"name": "Confirmation",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "CreatedAt",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "UpdatedAt",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "Type",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "NotificationDone",
+				"type": "bit"
+			},
+			{
+				"name": "IsForwarded",
+				"type": "bit"
+			},
+			{
+				"name": "Gas",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "GasPrice",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "GasUsed",
+				"type": "decimal",
+				"precision": 28,
+				"scale": 8
+			}
+		],
+		"typeProperties": {
+			"schema": "ods",
+			"table": "TransactionsToken_ERC"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

@@ -1,0 +1,65 @@
+{
+	"name": "Global_Rtl_SqlDb_Broker_CryptoChannels",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Global_Rtl_SqlDb_Broker",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "SqlServerTable",
+		"schema": [
+			{
+				"name": "Id",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "Name",
+				"type": "nvarchar"
+			},
+			{
+				"name": "CreatedDate",
+				"type": "datetime",
+				"precision": 23,
+				"scale": 3
+			},
+			{
+				"name": "CreatedBy",
+				"type": "nvarchar"
+			},
+			{
+				"name": "UpdatedDate",
+				"type": "datetime",
+				"precision": 23,
+				"scale": 3
+			},
+			{
+				"name": "UpdatedBy",
+				"type": "nvarchar"
+			},
+			{
+				"name": "EnabledEnvironments",
+				"type": "nvarchar"
+			},
+			{
+				"name": "AddressFamilyId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "RemoteReferenceFamilyId",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "RemoteReferenceId",
+				"type": "int",
+				"precision": 10
+			}
+		],
+		"typeProperties": {
+			"schema": "dbo",
+			"table": "CryptoChannels"
+		}
+	}
+}

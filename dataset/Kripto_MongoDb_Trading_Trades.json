@@ -1,0 +1,19 @@
+{
+	"name": "Kripto_MongoDb_Trading_Trades",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Kripto_MongoDb_Trading",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "Kripto/Source/Kripto MongoDb Trading"
+		},
+		"annotations": [],
+		"type": "MongoDbAtlasCollection",
+		"schema": [],
+		"typeProperties": {
+			"collection": "trades"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

@@ -1,0 +1,130 @@
+{
+	"name": "Synapse_BitHero_staging_Deposits",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Synapse BitHero",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "BitHero/Target/Synapse_Bithero_staging"
+		},
+		"annotations": [],
+		"type": "AzureSqlDWTable",
+		"schema": [
+			{
+				"name": "Id",
+				"type": "uniqueidentifier"
+			},
+			{
+				"name": "Amount",
+				"type": "decimal",
+				"precision": 18,
+				"scale": 2
+			},
+			{
+				"name": "ReceiptId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "BankReceiptNo",
+				"type": "nvarchar"
+			},
+			{
+				"name": "UserId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "BankTransferType",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "CitizenshipNumber",
+				"type": "varchar"
+			},
+			{
+				"name": "TaxIdentificationNumber",
+				"type": "varchar"
+			},
+			{
+				"name": "CurrencySymbol",
+				"type": "varchar"
+			},
+			{
+				"name": "ReceiverBankName",
+				"type": "nvarchar"
+			},
+			{
+				"name": "ReceiverBankCode",
+				"type": "nvarchar"
+			},
+			{
+				"name": "DepositBankAccountId",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "ReceiverIban",
+				"type": "varchar"
+			},
+			{
+				"name": "SenderBankName",
+				"type": "nvarchar"
+			},
+			{
+				"name": "SenderIban",
+				"type": "varchar"
+			},
+			{
+				"name": "SenderName",
+				"type": "nvarchar"
+			},
+			{
+				"name": "SenderBankCode",
+				"type": "varchar"
+			},
+			{
+				"name": "BankTimestamp",
+				"type": "varchar"
+			},
+			{
+				"name": "IpAddress",
+				"type": "varchar"
+			},
+			{
+				"name": "BankTransactionDateTime",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "CreatedAt",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "CreatedBy",
+				"type": "nvarchar"
+			},
+			{
+				"name": "UpdatedAt",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "UpdatedBy",
+				"type": "nvarchar"
+			},
+			{
+				"name": "IsDeleted",
+				"type": "bit"
+			}
+		],
+		"typeProperties": {
+			"schema": "staging",
+			"table": "Deposits"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

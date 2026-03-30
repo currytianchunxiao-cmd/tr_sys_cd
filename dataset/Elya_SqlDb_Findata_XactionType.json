@@ -1,0 +1,52 @@
+{
+	"name": "Elya_SqlDb_Findata_XactionType",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Elya_SqlDb_Findata",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "SqlServerTable",
+		"schema": [
+			{
+				"name": "id_no",
+				"type": "decimal",
+				"precision": 3,
+				"scale": 0
+			},
+			{
+				"name": "definition",
+				"type": "varchar"
+			},
+			{
+				"name": "dflt_comm_rate",
+				"type": "decimal",
+				"precision": 6,
+				"scale": 2
+			},
+			{
+				"name": "legal_comm_rate",
+				"type": "decimal",
+				"precision": 5,
+				"scale": 2
+			},
+			{
+				"name": "constant_comm",
+				"type": "decimal",
+				"precision": 17,
+				"scale": 2
+			},
+			{
+				"name": "divisor",
+				"type": "decimal",
+				"precision": 21,
+				"scale": 2
+			}
+		],
+		"typeProperties": {
+			"schema": "dbo",
+			"table": "xaction_type"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

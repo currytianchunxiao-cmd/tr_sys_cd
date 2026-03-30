@@ -1,0 +1,36 @@
+{
+	"name": "Synapse_Rfm_Segmentation_Result",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Synapse",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "Kripto/Target/Synapse_data_science"
+		},
+		"annotations": [],
+		"type": "AzureSqlDWTable",
+		"schema": [
+			{
+				"name": "UserId",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "SegmentId",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "YearMonth",
+				"type": "int",
+				"precision": 10
+			}
+		],
+		"typeProperties": {
+			"schema": "ds",
+			"table": "rfm_segmentation_result"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

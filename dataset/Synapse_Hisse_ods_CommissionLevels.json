@@ -1,0 +1,51 @@
+{
+	"name": "Synapse_Hisse_ods_CommissionLevels",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Synapse Hisse",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "Hisse/Target/Synapse_Hisse_ods"
+		},
+		"annotations": [],
+		"type": "AzureSqlDWTable",
+		"schema": [
+			{
+				"name": "Date",
+				"type": "date"
+			},
+			{
+				"name": "UserId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "KriptoUserId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "KriptoLastMonthAmount_Try",
+				"type": "decimal",
+				"precision": 38,
+				"scale": 16
+			},
+			{
+				"name": "KriptoCommissionLevel",
+				"type": "nvarchar"
+			},
+			{
+				"name": "EtlDate",
+				"type": "datetime",
+				"precision": 23,
+				"scale": 3
+			}
+		],
+		"typeProperties": {
+			"schema": "ods",
+			"table": "CommissionLevels"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

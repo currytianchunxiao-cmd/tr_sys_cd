@@ -1,0 +1,96 @@
+{
+	"name": "Synapse_ods_gollum_CryptoAddresses",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Synapse",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "AzureSqlDWTable",
+		"schema": [
+			{
+				"name": "Id",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "AssetId",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "BrokerId",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "Address",
+				"type": "nvarchar"
+			},
+			{
+				"name": "ConfidentialAddress",
+				"type": "nvarchar"
+			},
+			{
+				"name": "BrokerReference",
+				"type": "nvarchar"
+			},
+			{
+				"name": "IsUsedBefore",
+				"type": "bit"
+			},
+			{
+				"name": "AddressType",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "Index",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "Script",
+				"type": "nvarchar"
+			},
+			{
+				"name": "IsDeleted",
+				"type": "bit"
+			},
+			{
+				"name": "PubKeyType",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "Network",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "WalletId",
+				"type": "nvarchar"
+			},
+			{
+				"name": "BrokerWalletId",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "StakingRole",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "EtlDate",
+				"type": "datetime",
+				"precision": 23,
+				"scale": 3
+			}
+		],
+		"typeProperties": {
+			"schema": "ods_gollum",
+			"table": "CryptoAddresses"
+		}
+	}
+}

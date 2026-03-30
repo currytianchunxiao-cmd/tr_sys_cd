@@ -1,0 +1,96 @@
+{
+	"name": "Synapse_model_DimCalendar",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Synapse",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "Kripto/Target/Synapse_model"
+		},
+		"annotations": [],
+		"type": "AzureSqlDWTable",
+		"schema": [
+			{
+				"name": "CalendarDate",
+				"type": "date"
+			},
+			{
+				"name": "CalendarDay",
+				"type": "varchar"
+			},
+			{
+				"name": "CalendarMonth",
+				"type": "varchar"
+			},
+			{
+				"name": "CalendarQuarter",
+				"type": "varchar"
+			},
+			{
+				"name": "CalendarYear",
+				"type": "varchar"
+			},
+			{
+				"name": "DayOfWeekNum",
+				"type": "varchar"
+			},
+			{
+				"name": "DayOfWeekName",
+				"type": "varchar"
+			},
+			{
+				"name": "DateNum",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "QuarterCD",
+				"type": "varchar"
+			},
+			{
+				"name": "MonthNameCD",
+				"type": "varchar"
+			},
+			{
+				"name": "FullMonthName",
+				"type": "varchar"
+			},
+			{
+				"name": "YearMonth",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "YearPreviousMonth",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "LMCalendarDate",
+				"type": "date"
+			},
+			{
+				"name": "FirstOfMonth",
+				"type": "date"
+			},
+			{
+				"name": "EndOfMonth",
+				"type": "date"
+			},
+			{
+				"name": "FirstOfYear",
+				"type": "date"
+			},
+			{
+				"name": "EndOfYear",
+				"type": "date"
+			}
+		],
+		"typeProperties": {
+			"schema": "model",
+			"table": "DimCalendar"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

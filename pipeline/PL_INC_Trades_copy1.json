@@ -1,0 +1,677 @@
+{
+    "name": "PL_INC_Trades_copy1",
+    "properties": {
+        "activities": [
+            {
+                "name": "OldWaterMark",
+                "type": "Lookup",
+                "dependsOn": [],
+                "policy": {
+                    "timeout": "0.01:30:00",
+                    "retry": 2,
+                    "retryIntervalInSeconds": 60,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "source": {
+                        "type": "SqlDWSource",
+                        "sqlReaderQuery": "select \nCAST(DATEDIFF(s,'1970-01-01 00:00:00','2022-10-18 11:00:35.977') AS BIGINT)*1000 Tarih",
+                        "queryTimeout": "01:30:00",
+                        "partitionOption": "None"
+                    },
+                    "dataset": {
+                        "referenceName": "Synapse_WaterMarkTable",
+                        "type": "DatasetReference"
+                    }
+                }
+            },
+            {
+                "name": "NewWaterMark",
+                "type": "Lookup",
+                "dependsOn": [],
+                "policy": {
+                    "timeout": "0.01:30:00",
+                    "retry": 2,
+                    "retryIntervalInSeconds": 60,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "source": {
+                        "type": "SqlDWSource",
+                        "sqlReaderQuery": "select \nCAST(DATEDIFF(s,'1970-01-01 00:00:00','2022-10-20 11:00:35.977') AS BIGINT)*1000 Tarih",
+                        "queryTimeout": "01:30:00",
+                        "partitionOption": "None"
+                    },
+                    "dataset": {
+                        "referenceName": "Synapse_WaterMarkTable",
+                        "type": "DatasetReference"
+                    }
+                }
+            },
+            {
+                "name": "Staging Trades",
+                "type": "Copy",
+                "dependsOn": [
+                    {
+                        "activity": "OldWaterMark",
+                        "dependencyConditions": [
+                            "Succeeded"
+                        ]
+                    },
+                    {
+                        "activity": "NewWaterMark",
+                        "dependencyConditions": [
+                            "Succeeded"
+                        ]
+                    }
+                ],
+                "policy": {
+                    "timeout": "0.01:30:00",
+                    "retry": 2,
+                    "retryIntervalInSeconds": 60,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "source": {
+                        "type": "MongoDbAtlasSource",
+                        "batchSize": 100,
+                        "filter": {
+                            "value": "{\"createdAt\":{$gt: {\"$date\":@{activity('OldWaterMark').output.firstRow.Tarih}   }\n,$lt: {\"$date\":@{activity('NewWaterMark').output.firstRow.Tarih}   }}\n}\n",
+                            "type": "Expression"
+                        }
+                    },
+                    "sink": {
+                        "type": "SqlDWSink",
+                        "preCopyScript": "truncate table [staging].[Trades_Mongo];",
+                        "allowCopyCommand": true,
+                        "disableMetricsCollection": false
+                    },
+                    "enableStaging": true,
+                    "stagingSettings": {
+                        "linkedServiceName": {
+                            "referenceName": "AzureDataLakeStorage_Btcturk",
+                            "type": "LinkedServiceReference"
+                        },
+                        "path": "polybase"
+                    },
+                    "enableSkipIncompatibleRow": false,
+                    "translator": {
+                        "type": "TabularTranslator",
+                        "mappings": [
+                            {
+                                "source": {
+                                    "path": "$['_id']"
+                                },
+                                "sink": {
+                                    "name": "Id",
+                                    "type": "Int64"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "path": "$['orderId']"
+                                },
+                                "sink": {
+                                    "name": "OrderId",
+                                    "type": "Int64"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "path": "$['tradeResultId']"
+                                },
+                                "sink": {
+                                    "name": "TradeResultId",
+                                    "type": "Int64"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "path": "$['price']['$numberDecimal']"
+                                },
+                                "sink": {
+                                    "name": "Price",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "path": "$['createdAt']['$date']"
+                                },
+                                "sink": {
+                                    "name": "UpdatedDate",
+                                    "type": "Int64"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "path": "$['createdBy']"
+                                },
+                                "sink": {
+                                    "name": "UpdatedBy",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "path": "$['userId']"
+                                },
+                                "sink": {
+                                    "name": "UserId",
+                                    "type": "Int64"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "path": "$['side']"
+                                },
+                                "sink": {
+                                    "name": "OrderType",
+                                    "type": "Int16"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "path": "$['feeType']"
+                                },
+                                "sink": {
+                                    "name": "FeeType",
+                                    "type": "Int16"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "path": "$['pairId']"
+                                },
+                                "sink": {
+                                    "name": "PairId",
+                                    "type": "Int64"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "path": "$['pairSymbol']"
+                                },
+                                "sink": {
+                                    "name": "Pairsymbol",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "path": "$['amount']['$numberDecimal']"
+                                },
+                                "sink": {
+                                    "name": "Amount",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "path": "$['brokerId']"
+                                },
+                                "sink": {
+                                    "name": "BrokerId",
+                                    "type": "Int32"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "path": "$['feePercentage']['$numberDecimal']"
+                                },
+                                "sink": {
+                                    "name": "FeePercentage",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "path": "$['taxPercentage']['$numberDecimal']"
+                                },
+                                "sink": {
+                                    "name": "TaxPercentage",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "path": "$['orderPrice']['$numberDecimal']"
+                                },
+                                "sink": {
+                                    "name": "OrderPrice",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "path": "$['tryVolume']['$numberDecimal']"
+                                },
+                                "sink": {
+                                    "name": "TryVolume",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "path": "$['numeratorAmount']['$numberDecimal']"
+                                },
+                                "sink": {
+                                    "name": "numeratorAmount",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "path": "$['denominatorAmount']['$numberDecimal']"
+                                },
+                                "sink": {
+                                    "name": "denominatorAmount",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "path": "$['feeAmount']['$numberDecimal']"
+                                },
+                                "sink": {
+                                    "name": "feeAmount",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "path": "$['taxAmount']['$numberDecimal']"
+                                },
+                                "sink": {
+                                    "name": "taxAmount",
+                                    "type": "String"
+                                }
+                            }
+                        ],
+                        "collectionReference": "_id",
+                        "mapComplexValuesToString": false
+                    }
+                },
+                "inputs": [
+                    {
+                        "referenceName": "Kripto_MongoDb_Trading_Trades",
+                        "type": "DatasetReference"
+                    }
+                ],
+                "outputs": [
+                    {
+                        "referenceName": "Synapse_staging_Trades_Mongo",
+                        "type": "DatasetReference"
+                    }
+                ]
+            },
+            {
+                "name": "Ods Trades",
+                "type": "Copy",
+                "dependsOn": [
+                    {
+                        "activity": "Staging Trades",
+                        "dependencyConditions": [
+                            "Succeeded"
+                        ]
+                    }
+                ],
+                "policy": {
+                    "timeout": "0.01:30:00",
+                    "retry": 2,
+                    "retryIntervalInSeconds": 60,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "source": {
+                        "type": "SqlDWSource",
+                        "sqlReaderQuery": "SELECT [Id]\n      ,[OrderId]\n      ,[TradeResultId]\n      ,[NumeratorBalanceId]\n      ,[DenominatorBalanceId]\n      ,[FeeBalanceId]\n      ,[TaxBalanceId]\n      ,CONVERT(NUMERIC(28, 16), CAST([Price] AS FLOAT)) as [Price]\n      ,DATEADD(MILLISECOND, [UpdatedDate] % 1000, DATEADD(SECOND, [UpdatedDate] / 1000, CAST('1970-01-01' as datetime2(3)))) as [CreatedDate]\n      ,[UpdatedBy] as [CreatedBy]\n      ,DATEADD(MILLISECOND, [UpdatedDate] % 1000, DATEADD(SECOND, [UpdatedDate] / 1000, CAST('1970-01-01' as datetime2(3)))) as [UpdatedDate]\n      ,[UpdatedBy]\n      ,[PairId]\n      ,[Pairsymbol]\n      ,[UserId]\n      ,[OrderParentId]\n      ,[BrokerId]\n      ,CONVERT(NUMERIC(28, 16), CAST([FeePercentage] AS FLOAT)) as [FeePercentage]\n      ,CONVERT(NUMERIC(28, 16), CAST([TaxPercentage] AS FLOAT)) as [TaxPercentage]\n      ,[OrderType]\n      ,[FeeType]\n      ,CONVERT(NUMERIC(28, 16), CAST([Amount] AS FLOAT)) as [Amount]\n      ,CONVERT(NUMERIC(28, 16), CAST([OrderPrice] AS FLOAT)) as [OrderPrice]\n      ,CONVERT(NUMERIC(28, 16), CAST([TryVolume] AS FLOAT)) as [TryVolume]\n      ,CONVERT(NUMERIC(28, 16), CAST([numeratorAmount] AS FLOAT)) as [numeratorAmount]\n      ,CONVERT(NUMERIC(28, 16), CAST([denominatorAmount] AS FLOAT)) as [denominatorAmount]\n      ,CONVERT(NUMERIC(28, 16), CAST([feeAmount] AS FLOAT)) as [feeAmount]\n      ,CONVERT(NUMERIC(28, 16), CAST([taxAmount] AS FLOAT)) as [taxAmount]\n      ,cast(dateadd(hour,3,getdate()) as datetime) as EtlDate\n  FROM [staging].[Trades_Mongo]",
+                        "queryTimeout": "01:30:00",
+                        "partitionOption": "None"
+                    },
+                    "sink": {
+                        "type": "SqlDWSink",
+                        "preCopyScript": "truncate table dbo.trades_test_20221019",
+                        "allowPolyBase": true,
+                        "polyBaseSettings": {
+                            "rejectValue": 0,
+                            "rejectType": "value",
+                            "useTypeDefault": false
+                        },
+                        "disableMetricsCollection": false
+                    },
+                    "enableStaging": true,
+                    "stagingSettings": {
+                        "linkedServiceName": {
+                            "referenceName": "AzureDataLakeStorage_Btcturk",
+                            "type": "LinkedServiceReference"
+                        },
+                        "path": "polybase"
+                    },
+                    "enableSkipIncompatibleRow": false,
+                    "translator": {
+                        "type": "TabularTranslator",
+                        "mappings": [
+                            {
+                                "source": {
+                                    "name": "Id",
+                                    "type": "Int64"
+                                },
+                                "sink": {
+                                    "name": "Id",
+                                    "type": "Int64"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "OrderId",
+                                    "type": "Int64"
+                                },
+                                "sink": {
+                                    "name": "OrderId",
+                                    "type": "Int64"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "TradeResultId",
+                                    "type": "Int64"
+                                },
+                                "sink": {
+                                    "name": "TradeResultId",
+                                    "type": "Int64"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "NumeratorBalanceId",
+                                    "type": "Int64"
+                                },
+                                "sink": {
+                                    "name": "NumeratorBalanceId",
+                                    "type": "Int64"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "DenominatorBalanceId",
+                                    "type": "Int64"
+                                },
+                                "sink": {
+                                    "name": "DenominatorBalanceId",
+                                    "type": "Int64"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "FeeBalanceId",
+                                    "type": "Int64"
+                                },
+                                "sink": {
+                                    "name": "FeeBalanceId",
+                                    "type": "Int64"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "TaxBalanceId",
+                                    "type": "Int64"
+                                },
+                                "sink": {
+                                    "name": "TaxBalanceId",
+                                    "type": "Int64"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "Price",
+                                    "type": "Decimal"
+                                },
+                                "sink": {
+                                    "name": "Price",
+                                    "type": "Decimal"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "CreatedDate",
+                                    "type": "DateTime"
+                                },
+                                "sink": {
+                                    "name": "CreatedDate",
+                                    "type": "DateTime"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "CreatedBy",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "CreatedBy",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "UpdatedDate",
+                                    "type": "DateTime"
+                                },
+                                "sink": {
+                                    "name": "UpdatedDate",
+                                    "type": "DateTime"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "UpdatedBy",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "UpdatedBy",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "PairId",
+                                    "type": "Int64"
+                                },
+                                "sink": {
+                                    "name": "PairId",
+                                    "type": "Int64"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "UserId",
+                                    "type": "Int64"
+                                },
+                                "sink": {
+                                    "name": "UserId",
+                                    "type": "Int64"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "OrderParentId",
+                                    "type": "Int64"
+                                },
+                                "sink": {
+                                    "name": "OrderParentId",
+                                    "type": "Int64"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "BrokerId",
+                                    "type": "Int32"
+                                },
+                                "sink": {
+                                    "name": "BrokerId",
+                                    "type": "Int32"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "FeePercentage",
+                                    "type": "Decimal"
+                                },
+                                "sink": {
+                                    "name": "FeePercentage",
+                                    "type": "Decimal"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "TaxPercentage",
+                                    "type": "Decimal"
+                                },
+                                "sink": {
+                                    "name": "TaxPercentage",
+                                    "type": "Decimal"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "OrderType",
+                                    "type": "Int16"
+                                },
+                                "sink": {
+                                    "name": "OrderType",
+                                    "type": "Int16"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "FeeType",
+                                    "type": "Int16"
+                                },
+                                "sink": {
+                                    "name": "FeeType",
+                                    "type": "Int16"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "Amount",
+                                    "type": "Decimal"
+                                },
+                                "sink": {
+                                    "name": "Amount",
+                                    "type": "Decimal"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "OrderPrice",
+                                    "type": "Decimal"
+                                },
+                                "sink": {
+                                    "name": "OrderPrice",
+                                    "type": "Decimal"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "TryVolume",
+                                    "type": "Decimal"
+                                },
+                                "sink": {
+                                    "name": "TryVolume",
+                                    "type": "Decimal"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "numeratorAmount",
+                                    "type": "Decimal"
+                                },
+                                "sink": {
+                                    "name": "NumeratorAmount",
+                                    "type": "Decimal"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "denominatorAmount",
+                                    "type": "Decimal"
+                                },
+                                "sink": {
+                                    "name": "DenominatorAmount",
+                                    "type": "Decimal"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "feeAmount",
+                                    "type": "Decimal"
+                                },
+                                "sink": {
+                                    "name": "FeeAmount",
+                                    "type": "Decimal"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "taxAmount",
+                                    "type": "Decimal"
+                                },
+                                "sink": {
+                                    "name": "TaxAmount",
+                                    "type": "Decimal"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "Pairsymbol",
+                                    "type": "String"
+                                },
+                                "sink": {
+                                    "name": "PairSymbol",
+                                    "type": "String"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "EtlDate",
+                                    "type": "DateTime"
+                                },
+                                "sink": {
+                                    "name": "EtlDate",
+                                    "type": "DateTime"
+                                }
+                            }
+                        ]
+                    }
+                },
+                "inputs": [
+                    {
+                        "referenceName": "Synapse_staging_Trades_Mongo",
+                        "type": "DatasetReference"
+                    }
+                ],
+                "outputs": [
+                    {
+                        "referenceName": "Synapse_trades_test_20221019",
+                        "type": "DatasetReference"
+                    }
+                ]
+            }
+        ],
+        "folder": {
+            "name": "Test"
+        },
+        "annotations": [],
+        "lastPublishTime": "2024-06-07T08:41:31Z"
+    },
+    "type": "Microsoft.Synapse/workspaces/pipelines"
+}

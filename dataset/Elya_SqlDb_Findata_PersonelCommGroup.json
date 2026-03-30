@@ -1,0 +1,29 @@
+{
+	"name": "Elya_SqlDb_Findata_PersonelCommGroup",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Elya_SqlDb_Findata",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "SqlServerTable",
+		"schema": [
+			{
+				"name": "pers_id_no",
+				"type": "smallint",
+				"precision": 5
+			},
+			{
+				"name": "group_id",
+				"type": "decimal",
+				"precision": 3,
+				"scale": 0
+			}
+		],
+		"typeProperties": {
+			"schema": "dbo",
+			"table": "personelCommGroup"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

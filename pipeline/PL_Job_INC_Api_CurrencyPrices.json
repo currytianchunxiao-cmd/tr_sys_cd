@@ -1,0 +1,45 @@
+{
+	"name": "PL_Job_INC_Api_CurrencyPrices",
+	"properties": {
+		"activities": [
+			{
+				"name": "PL_INC_Api_CMC_Prices",
+				"type": "ExecutePipeline",
+				"dependsOn": [],
+				"policy": {
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"pipeline": {
+						"referenceName": "PL_INC_Api_CMC_Prices",
+						"type": "PipelineReference"
+					},
+					"waitOnCompletion": true
+				}
+			},
+			{
+				"name": "PL_INC_Api_CoingeckoCurrencyPrices",
+				"type": "ExecutePipeline",
+				"dependsOn": [],
+				"policy": {
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"pipeline": {
+						"referenceName": "PL_INC_Api_CoingeckoCurrencyPrices",
+						"type": "PipelineReference"
+					},
+					"waitOnCompletion": true
+				}
+			}
+		],
+		"folder": {
+			"name": "Kripto"
+		},
+		"annotations": [],
+		"lastPublishTime": "2024-03-26T14:35:27Z"
+	},
+	"type": "Microsoft.Synapse/workspaces/pipelines"
+}

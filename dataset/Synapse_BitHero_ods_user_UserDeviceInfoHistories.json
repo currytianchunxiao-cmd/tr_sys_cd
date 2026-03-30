@@ -1,0 +1,66 @@
+{
+	"name": "Synapse_BitHero_ods_user_UserDeviceInfoHistories",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Synapse BitHero",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "BitHero/Target/Synapse_BitHero_ods_user"
+		},
+		"annotations": [],
+		"type": "AzureSqlDWTable",
+		"schema": [
+			{
+				"name": "Id",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "UserId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "Device",
+				"type": "varchar"
+			},
+			{
+				"name": "DeviceId",
+				"type": "varchar"
+			},
+			{
+				"name": "Browser",
+				"type": "varchar"
+			},
+			{
+				"name": "Os",
+				"type": "varchar"
+			},
+			{
+				"name": "Ip",
+				"type": "varchar"
+			},
+			{
+				"name": "CreatedAt",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "CreatedBy",
+				"type": "nvarchar"
+			},
+			{
+				"name": "EtlDate",
+				"type": "datetime",
+				"precision": 23,
+				"scale": 3
+			}
+		],
+		"typeProperties": {
+			"schema": "ods_user",
+			"table": "UserDeviceInfoHistories"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

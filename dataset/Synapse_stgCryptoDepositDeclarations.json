@@ -1,0 +1,89 @@
+{
+	"name": "Synapse_stgCryptoDepositDeclarations",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Synapse",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "AzureSqlDWTable",
+		"schema": [
+			{
+				"name": "CryptoDetailId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "UserId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "CreatedAt",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "Status",
+				"type": "nvarchar"
+			},
+			{
+				"name": "Amount",
+				"type": "decimal",
+				"precision": 28,
+				"scale": 16
+			},
+			{
+				"name": "CurrencyId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "ConfirmedAt",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "ConfirmedBy",
+				"type": "nvarchar"
+			},
+			{
+				"name": "FirstName",
+				"type": "nvarchar"
+			},
+			{
+				"name": "LastName",
+				"type": "nvarchar"
+			},
+			{
+				"name": "LightningInvoice",
+				"type": "nvarchar"
+			},
+			{
+				"name": "Address",
+				"type": "nvarchar"
+			},
+			{
+				"name": "MemoTag",
+				"type": "nvarchar"
+			},
+			{
+				"name": "CryptoChannelId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "TxHash",
+				"type": "nvarchar"
+			},
+			{
+				"name": "IsDeclarationRequired",
+				"type": "bit"
+			}
+		],
+		"typeProperties": {
+			"schema": "staging",
+			"table": "CryptoDepositDeclarations"
+		}
+	}
+}

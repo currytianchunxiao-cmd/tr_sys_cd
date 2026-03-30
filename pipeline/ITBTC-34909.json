@@ -1,0 +1,184 @@
+{
+	"name": "ITBTC-34909",
+	"properties": {
+		"activities": [
+			{
+				"name": "Copy_5a6",
+				"type": "Copy",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 0,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [
+					{
+						"name": "Source",
+						"value": "btcturkfsproddwh/DataScience/Dev/Binancetr_Api/file/ITBTC-34909_data.csv"
+					},
+					{
+						"name": "Destination",
+						"value": "adhoc.ITBTC-34909_data"
+					}
+				],
+				"typeProperties": {
+					"source": {
+						"type": "DelimitedTextSource",
+						"storeSettings": {
+							"type": "AzureBlobStorageReadSettings",
+							"recursive": false,
+							"enablePartitionDiscovery": false
+						},
+						"formatSettings": {
+							"type": "DelimitedTextReadSettings",
+							"skipLineCount": 0
+						}
+					},
+					"sink": {
+						"type": "SqlDWSink",
+						"writeBehavior": "Insert",
+						"tableOption": "autoCreate"
+					},
+					"enableStaging": false,
+					"validateDataConsistency": false,
+					"translator": {
+						"type": "TabularTranslator",
+						"mappings": [
+							{
+								"source": {
+									"name": "ID",
+									"type": "String",
+									"physicalType": "String"
+								},
+								"sink": {
+									"name": "ID",
+									"type": "String",
+									"physicalType": "nvarchar"
+								}
+							},
+							{
+								"source": {
+									"name": "Ad Soyad",
+									"type": "String",
+									"physicalType": "String"
+								},
+								"sink": {
+									"name": "Ad Soyad",
+									"type": "String",
+									"physicalType": "nvarchar"
+								}
+							},
+							{
+								"source": {
+									"name": "TCKN ",
+									"type": "String",
+									"physicalType": "String"
+								},
+								"sink": {
+									"name": "TCKN ",
+									"type": "String",
+									"physicalType": "nvarchar"
+								}
+							},
+							{
+								"source": {
+									"name": "Hesap Açılış Tarihi ",
+									"type": "String",
+									"physicalType": "String"
+								},
+								"sink": {
+									"name": "Hesap Açılış Tarihi ",
+									"type": "String",
+									"physicalType": "nvarchar"
+								}
+							},
+							{
+								"source": {
+									"name": "Adress",
+									"type": "String",
+									"physicalType": "String"
+								},
+								"sink": {
+									"name": "Adress",
+									"type": "String",
+									"physicalType": "nvarchar"
+								}
+							},
+							{
+								"source": {
+									"name": "Adres Adı",
+									"type": "String",
+									"physicalType": "String"
+								},
+								"sink": {
+									"name": "Adres Adı",
+									"type": "String",
+									"physicalType": "nvarchar"
+								}
+							},
+							{
+								"source": {
+									"name": "Kripto İşlem ID ",
+									"type": "String",
+									"physicalType": "String"
+								},
+								"sink": {
+									"name": "Kripto İşlem ID ",
+									"type": "String",
+									"physicalType": "nvarchar"
+								}
+							},
+							{
+								"source": {
+									"name": "From Adress",
+									"type": "String",
+									"physicalType": "String"
+								},
+								"sink": {
+									"name": "From Adress",
+									"type": "String",
+									"physicalType": "nvarchar"
+								}
+							},
+							{
+								"source": {
+									"name": "To Adress",
+									"type": "String",
+									"physicalType": "String"
+								},
+								"sink": {
+									"name": "To Adress",
+									"type": "String",
+									"physicalType": "nvarchar"
+								}
+							}
+						],
+						"typeConversion": true,
+						"typeConversionSettings": {
+							"allowDataTruncation": true,
+							"treatBooleanAsNumber": false
+						}
+					}
+				},
+				"inputs": [
+					{
+						"referenceName": "SourceDataset_5a6",
+						"type": "DatasetReference"
+					}
+				],
+				"outputs": [
+					{
+						"referenceName": "DestinationDataset_5a6",
+						"type": "DatasetReference"
+					}
+				]
+			}
+		],
+		"folder": {
+			"name": "Adhocs"
+		},
+		"annotations": []
+	}
+}

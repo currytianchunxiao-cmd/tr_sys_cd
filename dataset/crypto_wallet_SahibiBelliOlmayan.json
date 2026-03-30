@@ -1,0 +1,16 @@
+{
+	"name": "crypto_wallet_SahibiBelliOlmayan",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "jirxpaehk9_CryptoWalletServiceLive",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "Kripto/Source"
+		},
+		"annotations": [],
+		"type": "SqlServerTable",
+		"schema": []
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

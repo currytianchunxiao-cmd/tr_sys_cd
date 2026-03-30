@@ -1,0 +1,147 @@
+{
+	"name": "PL_INC_SentSmsLogs",
+	"properties": {
+		"activities": [
+			{
+				"name": "Staging SentSmsLogs",
+				"type": "Copy",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.02:30:00",
+					"retry": 2,
+					"retryIntervalInSeconds": 60,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "MongoDbAtlasSource",
+						"batchSize": 100
+					},
+					"sink": {
+						"type": "SqlDWSink",
+						"preCopyScript": "truncate table [staging].[SentSmsLogs];",
+						"allowCopyCommand": true,
+						"disableMetricsCollection": false
+					},
+					"enableStaging": true,
+					"stagingSettings": {
+						"linkedServiceName": {
+							"referenceName": "AzureDataLakeStorage_Btcturk",
+							"type": "LinkedServiceReference"
+						},
+						"path": "polybase"
+					},
+					"enableSkipIncompatibleRow": false,
+					"translator": {
+						"type": "TabularTranslator",
+						"mappings": [
+							{
+								"source": {
+									"path": "$['_id']['$oid']"
+								},
+								"sink": {
+									"name": "Id",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"path": "$['phoneNumber']"
+								},
+								"sink": {
+									"name": "phoneNumber",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"path": "$['userId']"
+								},
+								"sink": {
+									"name": "userId",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"path": "$['brokerId']"
+								},
+								"sink": {
+									"name": "BrokerId",
+									"type": "Int32"
+								}
+							},
+							{
+								"source": {
+									"path": "$['client']"
+								},
+								"sink": {
+									"name": "client",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"path": "$['provider']"
+								},
+								"sink": {
+									"name": "provider",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"path": "$['templateKey']"
+								},
+								"sink": {
+									"name": "templateKey",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"path": "$['parameters']"
+								},
+								"sink": {
+									"name": "parameters",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"path": "$['createdAt']['$date']"
+								},
+								"sink": {
+									"name": "createdAt",
+									"type": "Int64"
+								}
+							}
+						],
+						"collectionReference": "",
+						"mapComplexValuesToString": false
+					}
+				},
+				"inputs": [
+					{
+						"referenceName": "Kripto_MongoDb_NotificationLogDB_sentSmsLogs",
+						"type": "DatasetReference"
+					}
+				],
+				"outputs": [
+					{
+						"referenceName": "Synapse_staging_SentSmsLogs",
+						"type": "DatasetReference"
+					}
+				]
+			}
+		],
+		"folder": {
+			"name": "Kripto/Osiris/Incremental_ods"
+		},
+		"annotations": [],
+		"lastPublishTime": "2024-06-03T12:58:18Z"
+	},
+	"type": "Microsoft.Synapse/workspaces/pipelines"
+}

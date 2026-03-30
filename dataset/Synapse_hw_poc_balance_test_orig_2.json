@@ -1,0 +1,93 @@
+{
+	"name": "Synapse_hw_poc_balance_test_orig_2",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Synapse",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "AzureSqlDWTable",
+		"schema": [
+			{
+				"name": "userid",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "id",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "funds",
+				"type": "decimal",
+				"precision": 28,
+				"scale": 16
+			},
+			{
+				"name": "amount",
+				"type": "decimal",
+				"precision": 28,
+				"scale": 16
+			},
+			{
+				"name": "updateddate",
+				"type": "datetime",
+				"precision": 23,
+				"scale": 3
+			},
+			{
+				"name": "createddate",
+				"type": "datetime",
+				"precision": 23,
+				"scale": 3
+			},
+			{
+				"name": "createdby",
+				"type": "nvarchar"
+			},
+			{
+				"name": "updatedby",
+				"type": "nvarchar"
+			},
+			{
+				"name": "currencyid",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "type",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "status",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "brokerid",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "channelid",
+				"type": "varchar"
+			},
+			{
+				"name": "parentid",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "paymenttype",
+				"type": "int",
+				"precision": 10
+			}
+		],
+		"typeProperties": {
+			"schema": "adhoc",
+			"table": "balance_test_orig_2"
+		}
+	}
+}

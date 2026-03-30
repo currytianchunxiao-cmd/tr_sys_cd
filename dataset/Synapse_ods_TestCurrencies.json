@@ -1,0 +1,135 @@
+{
+	"name": "Synapse_ods_TestCurrencies",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Synapse",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "AzureSqlDWTable",
+		"schema": [
+			{
+				"name": "Id",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "Name",
+				"type": "nvarchar"
+			},
+			{
+				"name": "Symbol",
+				"type": "nvarchar"
+			},
+			{
+				"name": "Type",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "MinConfirmCount",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "Precision",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "IsEnable",
+				"type": "bit"
+			},
+			{
+				"name": "BrokerId",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "MinWithdrawalAmount",
+				"type": "decimal",
+				"precision": 28,
+				"scale": 16
+			},
+			{
+				"name": "MinDepositAmount",
+				"type": "decimal",
+				"precision": 28,
+				"scale": 16
+			},
+			{
+				"name": "IsAddressRenewable",
+				"type": "bit"
+			},
+			{
+				"name": "HasMemoTag",
+				"type": "bit"
+			},
+			{
+				"name": "AddressMinLen",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "AddressMaxLen",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "TagName",
+				"type": "nvarchar"
+			},
+			{
+				"name": "TagMinLen",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "TagMaxLen",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "Color",
+				"type": "nvarchar"
+			},
+			{
+				"name": "WithdrawalDisabled",
+				"type": "bit"
+			},
+			{
+				"name": "DepositDisabled",
+				"type": "bit"
+			},
+			{
+				"name": "GetAutoAddressDisabled",
+				"type": "bit"
+			},
+			{
+				"name": "EnabledEnvironments",
+				"type": "nvarchar"
+			},
+			{
+				"name": "IsNew",
+				"type": "bit"
+			},
+			{
+				"name": "MinDepositToleranceAmount",
+				"type": "decimal",
+				"precision": 28,
+				"scale": 16
+			},
+			{
+				"name": "EtlDate",
+				"type": "datetime",
+				"precision": 23,
+				"scale": 3
+			}
+		],
+		"typeProperties": {
+			"schema": "ods",
+			"table": "TestCurrencies"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

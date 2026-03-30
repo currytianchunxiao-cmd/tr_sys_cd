@@ -1,0 +1,205 @@
+{
+    "name": "pnl_test",
+    "properties": {
+        "activities": [
+            {
+                "name": "PnlCalculation_pnl_WalletPnLAverage",
+                "type": "Copy",
+                "dependsOn": [],
+                "policy": {
+                    "timeout": "0.01:30:00",
+                    "retry": 2,
+                    "retryIntervalInSeconds": 30,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "source": {
+                        "type": "SqlDWSource",
+                        "sqlReaderQuery": {
+                            "value": "SELECT [Date]\n      ,[UserId]\n      ,[CurrencyId]\n      ,[Amount]\n      ,[PriceTry]\n      ,[PriceUsdt]\n      ,[AverageTryCost]\n      ,[AverageUsdtCost]\n      ,[AveragePnLTry]\n      ,[AveragePnLUsdt]\n  FROM [pnl].[WalletPnLAverage]\n  where [UserId] in (5852320)\n",
+                            "type": "Expression"
+                        },
+                        "queryTimeout": "01:30:00",
+                        "partitionOption": "None"
+                    },
+                    "sink": {
+                        "type": "SqlServerSink",
+                        "preCopyScript": {
+                            "value": "delete from [pnl].[WalletPnLAverage] where [UserId] in (5852320)",
+                            "type": "Expression"
+                        },
+                        "writeBehavior": "insert",
+                        "sqlWriterUseTableLock": false
+                    },
+                    "enableStaging": false,
+                    "translator": {
+                        "type": "TabularTranslator",
+                        "mappings": [
+                            {
+                                "source": {
+                                    "name": "Date",
+                                    "type": "DateTime",
+                                    "physicalType": "date"
+                                },
+                                "sink": {
+                                    "name": "Date",
+                                    "type": "DateTime",
+                                    "physicalType": "date"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "UserId",
+                                    "type": "Int64",
+                                    "physicalType": "bigint"
+                                },
+                                "sink": {
+                                    "name": "UserId",
+                                    "type": "Int64",
+                                    "physicalType": "bigint"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "CurrencyId",
+                                    "type": "Int64",
+                                    "physicalType": "bigint"
+                                },
+                                "sink": {
+                                    "name": "CurrencyId",
+                                    "type": "Int64",
+                                    "physicalType": "bigint"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "Amount",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 16,
+                                    "precision": 28
+                                },
+                                "sink": {
+                                    "name": "Amount",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "PriceTry",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 16,
+                                    "precision": 38
+                                },
+                                "sink": {
+                                    "name": "PriceTry",
+                                    "physicalType": "decimal"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "PriceUsdt",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 16,
+                                    "precision": 38
+                                },
+                                "sink": {
+                                    "name": "PriceUsdt",
+                                    "physicalType": "decimal"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "AverageTryCost",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 16,
+                                    "precision": 28
+                                },
+                                "sink": {
+                                    "name": "AverageTryCost",
+                                    "physicalType": "decimal"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "AverageUsdtCost",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 16,
+                                    "precision": 28
+                                },
+                                "sink": {
+                                    "name": "AverageUsdtCost",
+                                    "physicalType": "decimal"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "AveragePnLTry",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 16,
+                                    "precision": 38
+                                },
+                                "sink": {
+                                    "name": "AveragePnLTry",
+                                    "physicalType": "decimal"
+                                }
+                            },
+                            {
+                                "source": {
+                                    "name": "AveragePnLUsdt",
+                                    "type": "Decimal",
+                                    "physicalType": "decimal",
+                                    "scale": 16,
+                                    "precision": 38
+                                },
+                                "sink": {
+                                    "name": "AveragePnLUsdt",
+                                    "physicalType": "decimal"
+                                }
+                            }
+                        ],
+                        "typeConversion": true,
+                        "typeConversionSettings": {
+                            "allowDataTruncation": true,
+                            "treatBooleanAsNumber": false
+                        }
+                    }
+                },
+                "inputs": [
+                    {
+                        "referenceName": "Synapse_pnl_WalletPnLAverage",
+                        "type": "DatasetReference"
+                    }
+                ],
+                "outputs": [
+                    {
+                        "referenceName": "PnlCalculation_dev_SqlDb_WalletPnLAverage",
+                        "type": "DatasetReference"
+                    }
+                ]
+            }
+        ],
+        "variables": {
+            "DailyBalanceDate": {
+                "type": "String"
+            },
+            "DailyPnlDate": {
+                "type": "String"
+            }
+        },
+        "folder": {
+            "name": "Kripto/PnL"
+        },
+        "annotations": [],
+        "lastPublishTime": "2024-04-04T10:48:57Z"
+    },
+    "type": "Microsoft.Synapse/workspaces/pipelines"
+}

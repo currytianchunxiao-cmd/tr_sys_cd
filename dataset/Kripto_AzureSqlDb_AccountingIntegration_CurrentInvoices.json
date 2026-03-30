@@ -1,0 +1,63 @@
+{
+	"name": "Kripto_AzureSqlDb_AccountingIntegration_CurrentInvoices",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Kripto_AzureSqlDb_AccountingIntegration",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "Kripto/Source/Kripto AzureSqlDb AccountingIntegration"
+		},
+		"annotations": [],
+		"type": "AzureSqlTable",
+		"schema": [
+			{
+				"name": "Id",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "UserId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "ServiceCode",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "Amount",
+				"type": "decimal",
+				"precision": 28,
+				"scale": 16
+			},
+			{
+				"name": "FeeAmount",
+				"type": "decimal",
+				"precision": 28,
+				"scale": 16
+			},
+			{
+				"name": "TransactionDate",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "TransactionCount",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "CurrentInvoiceType",
+				"type": "smallint",
+				"precision": 5
+			}
+		],
+		"typeProperties": {
+			"schema": "dbo",
+			"table": "CurrentInvoices"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

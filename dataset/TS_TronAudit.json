@@ -1,0 +1,19 @@
+{
+	"name": "TS_TronAudit",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "traderbtcaccounting",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "Kripto/Source/Audit Table Storage"
+		},
+		"annotations": [],
+		"type": "AzureTable",
+		"schema": [],
+		"typeProperties": {
+			"tableName": "TronAudit"
+		}
+	},
+	"type": "Microsoft.Synapse/workspaces/datasets"
+}

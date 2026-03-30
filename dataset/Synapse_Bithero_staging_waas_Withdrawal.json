@@ -1,0 +1,180 @@
+{
+	"name": "Synapse_Bithero_staging_waas_Withdrawal",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Synapse BitHero",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "AzureSqlDWTable",
+		"schema": [
+			{
+				"name": "Id",
+				"type": "varchar"
+			},
+			{
+				"name": "NetworkId",
+				"type": "smallint",
+				"precision": 5
+			},
+			{
+				"name": "NetworkFamilyId",
+				"type": "smallint",
+				"precision": 5
+			},
+			{
+				"name": "CurrencyId",
+				"type": "smallint",
+				"precision": 5
+			},
+			{
+				"name": "AssetId",
+				"type": "smallint",
+				"precision": 5
+			},
+			{
+				"name": "AccountId",
+				"type": "varchar"
+			},
+			{
+				"name": "VaultId",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "WalletId",
+				"type": "varchar"
+			},
+			{
+				"name": "AddressId",
+				"type": "varchar"
+			},
+			{
+				"name": "CustomerRefId",
+				"type": "nvarchar"
+			},
+			{
+				"name": "Nonce",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "FromAddress",
+				"type": "nvarchar"
+			},
+			{
+				"name": "FromMemo",
+				"type": "nvarchar"
+			},
+			{
+				"name": "ToAddress",
+				"type": "nvarchar"
+			},
+			{
+				"name": "ToMemo",
+				"type": "nvarchar"
+			},
+			{
+				"name": "RemoteReference",
+				"type": "nvarchar"
+			},
+			{
+				"name": "ExternalId",
+				"type": "nvarchar"
+			},
+			{
+				"name": "Type",
+				"type": "nvarchar"
+			},
+			{
+				"name": "BlockNumber",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "BlockHash",
+				"type": "varchar"
+			},
+			{
+				"name": "TransactionHash",
+				"type": "varchar"
+			},
+			{
+				"name": "TransactionHex",
+				"type": "varchar"
+			},
+			{
+				"name": "SpentTransactionHash",
+				"type": "varchar"
+			},
+			{
+				"name": "SpentTransactionIndex",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "Status",
+				"type": "varchar"
+			},
+			{
+				"name": "ParentId",
+				"type": "varchar"
+			},
+			{
+				"name": "AmountAtomicValue",
+				"type": "varchar"
+			},
+			{
+				"name": "AmountDecimals",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "AmountValue",
+				"type": "nvarchar"
+			},
+			{
+				"name": "FeeAtomicValue",
+				"type": "varchar"
+			},
+			{
+				"name": "FeeDecimals",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "FeeValue",
+				"type": "decimal",
+				"precision": 38,
+				"scale": 20
+			},
+			{
+				"name": "WithdrawalCreatedAt",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "CreatedAt",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "CreatedBy",
+				"type": "nvarchar"
+			},
+			{
+				"name": "UpdatedAt",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "UpdatedBy",
+				"type": "nvarchar"
+			}
+		],
+		"typeProperties": {
+			"schema": "staging_waas",
+			"table": "Withdrawal"
+		}
+	}
+}

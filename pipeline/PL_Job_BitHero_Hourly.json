@@ -1,0 +1,43 @@
+{
+	"name": "PL_Job_BitHero_Hourly",
+	"properties": {
+		"activities": [
+			{
+				"name": "PL_INI_BitHero_Multicoin_Currencies",
+				"type": "ExecutePipeline",
+				"dependsOn": [],
+				"policy": {
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"pipeline": {
+						"referenceName": "PL_INI_BitHero_Multicoin_Currencies",
+						"type": "PipelineReference"
+					},
+					"waitOnCompletion": true
+				}
+			},
+			{
+				"name": "PL_INI_Bithero_Multicoin_Coupon",
+				"type": "ExecutePipeline",
+				"dependsOn": [],
+				"policy": {
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"pipeline": {
+						"referenceName": "PL_INI_Bithero_Multicoin_Coupon",
+						"type": "PipelineReference"
+					},
+					"waitOnCompletion": true
+				}
+			}
+		],
+		"folder": {
+			"name": "BitHero"
+		},
+		"annotations": []
+	}
+}
